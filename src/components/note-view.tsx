@@ -1,4 +1,5 @@
 
+
 "use client"
 
 import type { Note, Paper, MCQQuestion, StructuredQuestion, Activity } from "@/lib/types";
@@ -26,6 +27,7 @@ import { NumberSystemConverter } from "./activities/number-system-converter";
 import { SignedNumberConverter } from "./activities/signed-number-converter";
 import { NumberDisplay } from "./number-display";
 import { ColorPickerTool } from "./activities/color-picker-tool";
+import { PositionalAbacus } from "./activities/positional-abacus";
 
 interface NoteViewProps {
   note: Note;
@@ -124,6 +126,14 @@ const ActivityRenderer = ({ activity, isPrintView }: { activity: Activity, isPri
             return <SignedNumberConverter isPrintView={isPrintView} />;
         case 'activity-color-picker-tool':
             return <ColorPickerTool isPrintView={isPrintView} />;
+        case 'activity-positional-abacus':
+            return (
+              <div className="space-y-4">
+                <PositionalAbacus isPrintView={isPrintView} base={2} places={8} />
+                <PositionalAbacus isPrintView={isPrintView} base={8} places={6} />
+                <PositionalAbacus isPrintView={isPrintView} base={16} places={6} />
+              </div>
+            );
         default:
             return null;
     }
@@ -187,11 +197,7 @@ export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQ
                 ))}
             </div>
 
-            {note.type === 'html' ? (
-                <div className="prose max-w-none">{parseAndRenderContent(note.content)}</div>
-            ) : (
-                <pre className="whitespace-pre-wrap font-body text-base">{note.content}</pre>
-            )}
+            <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: note.content }} />
 
             {diagramImage && (
                 <div className="my-8">

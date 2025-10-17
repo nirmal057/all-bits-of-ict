@@ -12,7 +12,8 @@ export type Activity =
   | 'activity-proprietary-foss-sorter'
   | 'activity-number-system-converter'
   | 'activity-signed-number-converter'
-  | 'activity-color-picker-tool';
+  | 'activity-color-picker-tool'
+  | 'activity-positional-abacus';
 
 
 export interface Note {
