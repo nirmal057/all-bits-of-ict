@@ -7,7 +7,7 @@ export const note_1_3_2: Note = {
     content: `
       <h2>මෘදුකාංග (Software)</h2>
       <p>දෘඪාංග වලට කුමක් කළ යුතුද සහ එය කරන්නේ කෙසේද යන්න පවසන උපදෙස් මාලාවක් හෝ වැඩසටහන් සමූහයකි. මෙය ස්පර්ශ කළ නොහැකි, අභෞතික කොටසකි.</p>
-      
+      <Activity id="activity-hardware-software-sorter" />
       <h3>මෘදුකාංග වර්ගීකරණය</h3>
 
       <h4>1. පද්ධති මෘදුකාංග (System Software)</h4>
@@ -29,5 +29,6 @@ export const note_1_3_2: Note = {
       </ul>
     `,
     tags: ["software", "system software", "application software"],
-    activities: ["activity-hardware-software-sorter"]
 };
+
+    

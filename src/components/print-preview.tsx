@@ -8,7 +8,6 @@ import { Tag, BookOpen } from 'lucide-react';
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { allPapers } from "@/lib/data";
-import { Card, CardHeader, CardTitle, CardContent } from "./ui/card";
 import { DataVsInfoQuiz } from "./activities/data-vs-info-quiz";
 import { DataProcessingAnimation } from "./activities/data-processing-animation";
 import { ValuableInfoQuiz } from "./activities/valuable-info-quiz";
@@ -20,7 +19,6 @@ import { HardwareSoftwareSorter } from "./activities/hardware-software-sorter";
 import { ProprietaryFossSorter } from "./activities/proprietary-foss-sorter";
 import { NumberSystemConverter } from "./activities/number-system-converter";
 import { SignedNumberConverter } from "./activities/signed-number-converter";
-import { NumberDisplay } from "./number-display";
 import { ColorPickerTool } from "./activities/color-picker-tool";
 import { PositionalAbacus } from "./activities/positional-abacus";
 
@@ -108,21 +106,23 @@ const ActivityRenderer = ({ activity, isPrintView }: { activity: Activity, isPri
     }
 };
 
-const ActivitiesPrint = ({ activities }: { activities?: Activity[] }) => {
-    if (!activities || activities.length === 0) return null;
-
-    return (
-        <div className="my-8 print:my-4 break-before-page">
-             <h3 className="font-headline text-xl font-semibold mb-4 border-b pb-2">Activities</h3>
-            <div className="space-y-6">
-                {activities.map(activity => (
-                    <div key={activity} className="p-4 border rounded-lg bg-slate-50 break-inside-avoid">
-                        <ActivityRenderer activity={activity} isPrintView={true} />
-                    </div>
-                ))}
-            </div>
-        </div>
-    );
+const parseAndRenderContentForPrint = (htmlContent: string, includeActivities: boolean) => {
+    const parts = htmlContent.split(/(<Activity\s+id="[^"]+"\s*\/>)/g);
+    return parts.map((part, index) => {
+        if (part.startsWith('<Activity')) {
+             if (!includeActivities) return null;
+            const idMatch = part.match(/id="([^"]+)"/);
+            const activityId = idMatch ? idMatch[1] as Activity : null;
+            if(activityId) {
+                return (
+                  <div key={index} className="my-6 p-4 border rounded-lg bg-slate-50 break-inside-avoid">
+                      <ActivityRenderer activity={activityId} isPrintView={true} />
+                  </div>
+                );
+            }
+        }
+        return <div key={index} className="prose max-w-none" dangerouslySetInnerHTML={{ __html: part }} />;
+    });
 };
 
 
@@ -137,19 +137,6 @@ export function PrintPreview({ notes, printSettings }: PrintPreviewProps) {
     );
   }
     
-  // A simple parser to replace <NumberDisplay> placeholders with the actual component
-  // For print view, we just render the value without interactivity.
-  const parseAndRenderContentForPrint = (htmlContent: string) => {
-      const contentWithRenderedNumbers = htmlContent.replace(
-          /<NumberDisplay\s+value="([^"]+)"\s+base={(\d+)}\s*\/>/g,
-          (match, value, base) => {
-              return `<span class="font-mono bg-gray-200 px-1 rounded">${value}<sub>${base}</sub></span>`;
-          }
-      );
-      return <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: contentWithRenderedNumbers }} />;
-  };
-
-
   return (
     <div>
       {notes.map((note) => {
@@ -164,7 +151,9 @@ export function PrintPreview({ notes, printSettings }: PrintPreviewProps) {
                     ))}
                 </div>
 
-                <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: note.content }} />
+                <div>
+                    {parseAndRenderContentForPrint(note.content, printSettings.includeActivities)}
+                </div>
 
                 {diagramImage && (
                     <div className="my-8">
@@ -180,10 +169,11 @@ export function PrintPreview({ notes, printSettings }: PrintPreviewProps) {
                     </div>
                 )}
                 {printSettings.includeQuestions && <RelatedQuestionsPrint questionIds={note.relatedQuestions} />}
-                {printSettings.includeActivities && <ActivitiesPrint activities={note.activities} />}
             </div>
         );
       })}
     </div>
   );
 }
+
+    

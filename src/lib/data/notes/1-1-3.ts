@@ -23,7 +23,9 @@ export const note_1_1_3: Note = {
           <li>යම් සේවාවක් පිළිබඳව පාරිභෝගිකයාගේ අදහස (උදා: හොඳයි, නරකයි)</li>
           <li>හිසකෙස් වර්ණය (උදා: කළු)</li>
       </ul>
+      <Activity id="activity-qual-vs-quan-quiz" />
     `,
     tags: ["data types", "quantitative", "qualitative"],
-    activities: ["activity-qual-vs-quan-quiz"],
 };
+
+    

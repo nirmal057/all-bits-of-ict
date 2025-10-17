@@ -20,6 +20,7 @@ export const note_1_2_3: Note = {
           <h4 class="font-bold">From History</h4>
           <p>1991 දී <b>ටิม බර්නර්ස්-ලී (Tim Berners-Lee)</b> විසින් WWW නිර්මාණය කරන ලදී. ඔහු විසින් හඳුන්වාදුන් URL (වෙබ් ලිපිනය), HTTP (දත්ත හුවමාරු නියමාවලිය) සහ HTML (වෙබ් පිටු නිර්මාණය කරන භාෂාව) යන තාක්ෂණයන් අදටත් වෙබ් අඩවි ක්‍රියාත්මක වීමේ පදනමයි.</p>
       </div>
+      <Activity id="activity-www-deconstructed" />
       <h3>ජංගම සන්නිවේදනය සහ පරිගණනය</h3>
       <p><b>ජංගම සන්නිවේදනය:</b> භෞතික රැහැන් සම්බන්ධතාවයකින් තොරව, දුරස්ථව තොරතුරු හුවමාරු කරගැනීමයි. මුල් කාලයේදී එක් අවස්ථාවක දෙදෙනෙකුට පමණක් කතා කළ හැකි වූ අතර, අද වන විට TDMA, CDMA වැනි තාක්ෂණයන් නිසා දහස් ගණනකට එකවර සන්නිවේදනය කළ හැක.</p>
       <p><b>ජංගම පරිගණනය (Mobile Computing):</b> ගමන් කරමින් සිටින අතරතුර, රැහැන් රහිතව දත්ත සම්ප්‍රේෂණය කරමින් පරිගණක උපාංග (ස්මාර්ට් ෆෝන්, ටැබ්ලට්, ලැප්ටොප්) භාවිත කිරීමයි. මෙය අපට ඕනෑම තැනක සිට වැඩ කිරීමට, ඉගෙනීමට සහ විනෝදාස්වාදය ලැබීමට ඉඩ සලසා ඇත.</p>
@@ -35,7 +36,9 @@ export const note_1_2_3: Note = {
           <li><b>වේදිකාවක් සේවාවක් ලෙස (PaaS - Platform as a Service):</b> මෘදුකාංග නිර්මාණකරුවන්ට ඔවුන්ගේ යෙදවුම් (Applications) නිර්මාණය කිරීමට සහ ක්‍රියාත්මක කිරීමට අවශ්‍ය මෙවලම් සහ පරිසරය ලබා දීම. <i>(උදා: Google App Engine, Heroku)</i></li>
           <li><b>මෘදුකාංග සේවාවක් ලෙස (SaaS - Software as a Service):</b> පරිශීලකයින්ට අන්තර්ජාලය හරහා මෘදුකාංග භාවිත කිරීමට ඉඩ දීම. අප කිසිදු මෘදුකාංගයක් අපගේ පරිගණකයේ ස්ථාපනය කළ යුතු නැත. <i>(උදා: Gmail, Google Drive, Microsoft Office 365, Netflix)</i></li>
       </ul>
+      <Activity id="activity-cloud-service-sorter" />
     `,
     tags: ["internet", "www", "mobile computing", "cloud computing"],
-    activities: ["activity-cloud-service-sorter", "activity-www-deconstructed"]
 };
+
+    

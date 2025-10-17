@@ -57,7 +57,9 @@ export const note_1_3_3: Note = {
           </tr>
         </tbody>
       </table>
+      <Activity id="activity-proprietary-foss-sorter" />
     `,
     tags: ["software", "proprietary", "open source", "foss"],
-    activities: ["activity-proprietary-foss-sorter"],
 };
+
+    

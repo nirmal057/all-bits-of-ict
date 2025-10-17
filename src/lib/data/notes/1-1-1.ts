@@ -22,7 +22,9 @@ export const note_1_1_1: Note = {
         <li>"නිමල්ගේ තොරතුරු තාක්ෂණ විෂය සඳහා ලකුණු 78කි." (මෙහි '78' යන දත්තයට අර්ථයක් ලැබී ඇත)</li>
         <li>"2025 ඔක්තෝබර් 17 වන දින, නිමල් කොළඹ සිට පැමිණියේය."</li>
       </ul>
+      <Activity id="activity-data-vs-info-quiz" />
     `,
     tags: ["data", "information", "දත්ත", "තොරතුරු"],
-    activities: ["activity-data-vs-info-quiz"]
 };
+
+    

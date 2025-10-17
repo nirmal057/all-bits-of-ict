@@ -16,7 +16,9 @@ export const note_1_2_5: Note = {
         <li><b>කොන්දේ සහ බෙල්ලේ වේදනාව:</b> වැරදි ඉරියව්වෙන් වාඩි වී සිටීම නිසා කොඳු ඇට පෙළට සහ බෙල්ලට අනවශ්‍ය පීඩනයක් ඇති වේ.
           <br><b>විසඳුම:</b> පරිගණක තිරය ඇස් මට්ටමට සමාන වන සේ තබා ගැනීම, කොන්දට හොඳ ආධාරකයක් ඇති පුටුවක් භාවිත කිරීම.</li>
       </ul>
+      <Activity id="activity-ergonomics-quiz" />
     `,
     tags: ["ergonomics", "health", "rsi", "eye strain"],
-    activities: ["activity-ergonomics-quiz"]
 };
+
+    

@@ -1,6 +1,5 @@
 
 import type { Note } from "../../types";
-import { NumberDisplay } from "@/components/number-display";
 
 export const note_3_1_3: Note = {
     id: "note-3-1-3",
@@ -36,7 +35,9 @@ export const note_3_1_3: Note = {
           <li>බිංදුව සඳහා ඇත්තේ එක් නිරූපණයක් පමණි (00000000).</li>
           <li>අඩු කිරීම, එකතු කිරීමක් ලෙස සිදු කළ හැක. (උදා: 15 - 5 යනු 15 + (-5) ලෙස ගණනය කිරීම).</li>
       </ul>
+      <Activity id="activity-signed-number-converter" />
     `,
     tags: ["signed numbers", "two's complement", "one's complement", "sign-magnitude"],
-    activities: ["activity-signed-number-converter"],
 };
+
+    

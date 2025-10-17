@@ -16,16 +16,11 @@ import { ValuableInfoQuiz } from "./activities/valuable-info-quiz";
 import { QualitativeVsQuantitativeQuiz } from "./activities/qualitative-vs-quantitative-quiz";
 import { ErgonomicsQuiz } from "./activities/ergonomics-quiz";
 import { CloudServiceSorter } from "./activities/cloud-service-sorter";
-import { Card, CardHeader, CardTitle, CardContent } from "./ui/card";
-import { Checkbox } from "./ui/checkbox";
-import { Label } from "./ui/label";
-import { useState } from "react";
 import { WwwDeconstructed } from "./activities/www-deconstructed";
 import { HardwareSoftwareSorter } from "./activities/hardware-software-sorter";
 import { ProprietaryFossSorter } from "./activities/proprietary-foss-sorter";
 import { NumberSystemConverter } from "./activities/number-system-converter";
 import { SignedNumberConverter } from "./activities/signed-number-converter";
-import { NumberDisplay } from "./number-display";
 import { ColorPickerTool } from "./activities/color-picker-tool";
 import { PositionalAbacus } from "./activities/positional-abacus";
 
@@ -139,52 +134,32 @@ const ActivityRenderer = ({ activity, isPrintView }: { activity: Activity, isPri
     }
 };
 
-const Activities = ({ activities, printSettings }: { activities: Activity[], printSettings: { includeActivities: boolean } }) => {
-    if (!activities || activities.length === 0) return null;
-
-    return (
-        <div className={printSettings.includeActivities ? 'my-8' : 'my-8 print:hidden'}>
-            <Card>
-                <CardHeader>
-                    <CardTitle className="font-headline text-xl">Activities</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                    {activities.map(activity => (
-                      <div key={activity}>
-                        <div className="web-view">
-                          <ActivityRenderer activity={activity} isPrintView={false} />
-                        </div>
-                         <div className="print-view">
-                          <ActivityRenderer activity={activity} isPrintView={true} />
-                        </div>
-                      </div>
-                    ))}
-                </CardContent>
-            </Card>
-        </div>
-    );
+// This parser finds and replaces placeholders for interactive components.
+const parseAndRenderContent = (htmlContent: string) => {
+    const parts = htmlContent.split(/(<Activity\s+id="[^"]+"\s*\/>)/g);
+    return parts.map((part, index) => {
+        if (part.startsWith('<Activity')) {
+            const idMatch = part.match(/id="([^"]+)"/);
+            const activityId = idMatch ? idMatch[1] as Activity : null;
+            if(activityId) {
+                return (
+                  <div key={index} className="my-6">
+                     <div className="web-view">
+                        <ActivityRenderer activity={activityId} isPrintView={false} />
+                     </div>
+                      <div className="print-view p-4 border rounded-lg bg-slate-50 break-inside-avoid">
+                        <ActivityRenderer activity={activityId} isPrintView={true} />
+                     </div>
+                  </div>
+                );
+            }
+        }
+        return <div key={index} className="prose max-w-none" dangerouslySetInnerHTML={{ __html: part }} />;
+    });
 };
-
 
 export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQuestions: true, includeActivities: true } }: NoteViewProps) {
     const diagramImage = PlaceHolderImages.find(img => img.id === note.diagram);
-
-    // A simple parser to replace <NumberDisplay> placeholders with the actual component
-    const parseAndRenderContent = (htmlContent: string) => {
-        const parts = htmlContent.split(/(<NumberDisplay\s+value="[^"]+"\s+base=\{\d+\}\s*\/>)/g);
-        return parts.map((part, index) => {
-            if (part.startsWith('<NumberDisplay')) {
-                const valueMatch = part.match(/value="([^"]+)"/);
-                const baseMatch = part.match(/base=\{(\d+)\}/);
-                if(valueMatch && baseMatch) {
-                    const value = valueMatch[1];
-                    const base = parseInt(baseMatch[1], 10) as 2 | 8 | 10 | 16;
-                    return <NumberDisplay key={index} value={value} base={base} />;
-                }
-            }
-            return <div key={index} dangerouslySetInnerHTML={{ __html: part }} />;
-        });
-    };
 
     return (
         <div className="a4-page">
@@ -197,7 +172,7 @@ export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQ
                 ))}
             </div>
 
-            <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: note.content }} />
+            <div>{parseAndRenderContent(note.content)}</div>
 
             {diagramImage && (
                 <div className="my-8">
@@ -213,11 +188,11 @@ export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQ
                 </div>
             )}
             
-            <Activities activities={note.activities || []} printSettings={printSettings} />
-
             <div className={printSettings.includeQuestions ? '' : 'print:hidden'}>
                 <RelatedQuestions questionIds={note.relatedQuestions || []} onQuestionLinkClick={onQuestionLinkClick} />
             </div>
         </div>
     );
 }
+
+    

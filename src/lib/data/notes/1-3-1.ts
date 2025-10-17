@@ -76,7 +76,9 @@ export const note_1_3_1: Note = {
 
       <h4>මවු පුවරුව (Motherboard)</h4>
       <p>පරිගණකයේ ඇති ඉහත සඳහන් සියලුම දෘඪාංග සංරචක එකිනෙකට සම්බන්ධ කරන ප්‍රධාන පරිපථ පුවරුවයි. එය පරිගණකයේ "කොඳු නාරටිය" ලෙස ක්‍රියා කරයි.</p>
+      <Activity id="activity-hardware-software-sorter" />
     `,
     tags: ["ict", "hardware", "input", "output", "processing", "storage"],
-    activities: ["activity-hardware-software-sorter"]
 };
+
+    

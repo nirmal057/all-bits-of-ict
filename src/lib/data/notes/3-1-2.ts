@@ -113,13 +113,13 @@ export const note_3_1_2: Note = {
       <h3>ii. අනෙක් පාද වලින් දශම (Decimal) වලට</h3>
       <p>ඕනෑම සංඛ්‍යා පද්ධතියක ඇති සංඛ්‍යාවක් දශම බවට පරිවර්තනය කිරීමට, අපි එම සංඛ්‍යාවේ එක් එක් ඉලක්කම එහි 'ස්ථානීය අගය' (Positional Value) සමඟ ගුණ කර, ලැබෙන සියලුම ප්‍රතිඵල එකතු කළ යුතුය. ස්ථානීය අගය යනු, එම ඉලක්කම පිහිටි ස්ථානය මත රඳා පවතින, පාදයේ බලයකි. දශම ලක්ෂයට වම් පස ඇති පළමු ඉලක්කමේ ස්ථානීය අගය පාදයේ 0 වන බලයෙන් (base⁰) ආරම්භ වී වමට යනවිට බලය වැඩිවේ. දශම ලක්ෂයට දකුණු පස ඇති ඉලක්කම් සඳහා ස්ථානීය අගය පාදයේ සෘණ බලයන් (-1, -2...) ලෙස යෙදේ.</p>
       
-      <p class="mt-2"><b>උදාහරණය: <NumberDisplay value="101011" base={2} /> දශමයට හරවමු.</b></p>
+      <p class="mt-2"><b>උදාහරණය: 101011₂ දශමයට හරවමු.</b></p>
       <p class="text-sm text-muted-foreground">මෙම ද්විමය සංඛ්‍යාවේ එක් එක් '1' හෝ '0' ඉලක්කම, එය පිහිටන ස්ථානය අනුව 2 හි බලයකින් ගුණ කරමු. දකුණුපසම ඉලක්කම 2⁰ ස්ථානයයි.</p>
       <div class="font-mono text-sm p-4 bg-muted rounded my-2">= (1 × 2⁵) + (0 × 2⁴) + (1 × 2³) + (0 × 2²) + (1 × 2¹) + (1 × 2⁰)<br>
       = (1 × 32) + (0 × 16) + (1 × 8) + (0 × 4) + (1 × 2) + (1 × 1)<br>
       = 32 + 0 + 8 + 0 + 2 + 1 = <b>43₁₀</b></div>
 
-      <p class="mt-2"><b>උදාහරණය: <NumberDisplay value="2B" base={16} /> දශමයට හරවමු.</b></p>
+      <p class="mt-2"><b>උදාහරණය: 2B₁₆ දශමයට හරවමු.</b></p>
        <p class="text-sm text-muted-foreground">මෙහි B යනු දශම ක්‍රමයේ 11 ට සමාන වේ. ඉලක්කම් දෙක ඒවායේ ස්ථානීය අගයන් වන 16¹ සහ 16⁰ වලින් ගුණ කරමු.</p>
       <div class="font-mono text-sm p-4 bg-muted rounded my-2">= (2 × 16¹) + (11 × 16⁰)<br>
       = (2 × 16) + (11 × 1)<br>
@@ -177,9 +177,9 @@ export const note_3_1_2: Note = {
             <p class="mt-4 text-center font-bold">පිළිතුර: E9₁₆</p>
         </div>
       </div>
+      <Activity id="activity-number-system-converter" />
     `,
     tags: ["number systems", "conversion", "decimal", "binary", "octal", "hexadecimal"],
-    activities: ["activity-number-system-converter"],
 };
 
     

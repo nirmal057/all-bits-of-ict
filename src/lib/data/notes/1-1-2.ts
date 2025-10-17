@@ -32,8 +32,10 @@ export const note_1_1_2: Note = {
           </tr>
         </tbody>
       </table>
+      <Activity id="activity-data-processing-animation" />
     `,
     tags: ["data processing", "input", "output"],
-    activities: ["activity-data-processing-animation"],
     relatedQuestions: ["pq-2024-p2-2a-i", "pq-2012-p2-4a"],
 };
+
+    
