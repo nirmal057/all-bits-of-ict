@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import {
   SidebarProvider,
   Sidebar,
@@ -306,30 +306,32 @@ export default function ICTNotePage() {
   const [notesToPrint, setNotesToPrint] = useState<Set<string>>(new Set());
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const observer = useRef<IntersectionObserver | null>(null);
+  const isScrolling = useRef(false);
 
   useEffect(() => {
     setIsMounted(true);
   }, []);
 
   const filteredNotes = useMemo(() => {
-    if (!searchTerm) return notes;
-    return notes.filter(
+    if (!searchTerm) return allNotes;
+    return allNotes.filter(
       (note) =>
         note.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
         (note.content && note.content.toLowerCase().includes(searchTerm.toLowerCase())) ||
         (note.tags && note.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase())))
     );
-  }, [notes, searchTerm]);
+  }, [searchTerm]);
   
   const handleNoteSelect = (id: string) => {
+    isScrolling.current = true;
     setSelectedNoteId(id);
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => {
+      isScrolling.current = false;
+    }, 1000); // Prevent observer from firing while scrolling
     if(isPrintMode) setPrintMode(false);
   }
-
-  const selectedNote = useMemo(() => {
-    if (!selectedNoteId) return null;
-    return notes.find((note) => note.id === selectedNoteId) || null;
-  }, [notes, selectedNoteId]);
 
   const handlePrintSelect = (noteId: string, checked: boolean) => {
     setNotesToPrint((prev) => {
@@ -379,6 +381,23 @@ export default function ICTNotePage() {
     document.addEventListener("fullscreenchange", onFullscreenChange);
     return () => document.removeEventListener("fullscreenchange", onFullscreenChange);
   }, []);
+
+  useEffect(() => {
+    observer.current = new IntersectionObserver((entries) => {
+        if (isScrolling.current) return;
+        const visibleEntry = entries.find(entry => entry.isIntersecting);
+        if (visibleEntry) {
+            setSelectedNoteId(visibleEntry.target.id);
+        }
+    }, { threshold: 0.5 });
+
+    const noteElements = document.querySelectorAll('.note-page-container');
+    noteElements.forEach(el => observer.current?.observe(el));
+
+    return () => {
+        noteElements.forEach(el => observer.current?.unobserve(el));
+    };
+  }, [filteredNotes, isMounted]);
   
   if (!isMounted) return null;
 
@@ -534,8 +553,14 @@ export default function ICTNotePage() {
           <main className="flex-1 a4-page-container">
             {isPrintMode ? (
               <PrintPreview notes={notesForPreview} />
-            ) : selectedNote ? (
-              <NoteView note={selectedNote} />
+            ) : filteredNotes.length > 0 ? (
+               <div>
+                  {filteredNotes.map(note => (
+                    <div id={note.id} key={note.id} className="note-page-container">
+                      <NoteView note={note} />
+                    </div>
+                  ))}
+               </div>
             ) : (
               <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
                 <BookOpen className="h-16 w-16 mb-4" />
