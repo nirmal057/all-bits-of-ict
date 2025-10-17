@@ -59,8 +59,22 @@ export const topics_structure: Topic[] = [
     {
       id: "topic-3",
       title: "Data Representation",
-      notes: [
-        { id: "note-3-1" },
+      subTopics: [
+        {
+          id: "sub-topic-3-1-1",
+          title: "Introduction to Number Systems",
+          notes: [{ id: "note-3-1-1" }],
+        },
+        {
+          id: "sub-topic-3-1-2",
+          title: "Number System Conversions",
+          notes: [{ id: "note-3-1-2" }],
+        },
+        {
+          id: "sub-topic-3-1-3",
+          title: "Signed Number Representation",
+          notes: [{ id: "note-3-1-3" }],
+        },
       ],
     },
     {
