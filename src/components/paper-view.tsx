@@ -110,24 +110,20 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
             <div className="paper-header">
                 <div className="flex justify-between items-center text-xs font-mono">
                     <span>AL/{paper.year}({paper.year+1})/{paper.subjectCode}/E-I</span>
-                    <span className="font-bold text-center text-xs">[Sinhala / Tamil / English]<br />All Rights Reserved</span>
+                    <span className="font-bold text-center text-xs">All Rights Reserved</span>
                     <span className="font-bold">1228</span>
                 </div>
                 <hr className="paper-hr !my-0" />
                  <div className="text-center my-1">
                     <div className="flex justify-between items-center">
-                        <div className="logo-placeholder">[Gov Seal]</div>
+                        <div className="logo-placeholder"></div>
                         <div className="flex flex-col text-xs leading-tight">
-                             <span className="font-bold">[Sinhala Department Name]</span>
-                             <span className="font-bold">[Tamil Department Name]</span>
                              <span className="font-bold">Department of Examinations, Sri Lanka</span>
                         </div>
-                        <div className="logo-placeholder">[Dept Seal]</div>
+                        <div className="logo-placeholder"></div>
                     </div>
                 </div>
                 <div className="text-center font-bold my-1 space-y-0 leading-tight">
-                    <p className="text-sm">[Sinhala Title] {paper.year}({paper.year+1})</p>
-                    <p className="text-sm">[Tamil Title] {paper.year}({paper.year+1})</p>
                     <p className="text-base">General Certificate of Education (Adv. Level) Examination, {paper.year}({paper.year+1})</p>
                 </div>
             </div>
@@ -135,8 +131,6 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
             {/* -- Subject and Time Block -- */}
             <div className="paper-subject-block">
                 <div className="text-xs flex-1">
-                    <p>[Sinhala Subject]</p>
-                    <p>[Tamil Subject]</p>
                     <p className="font-bold text-sm">{paper.subject}</p>
                 </div>
                 <div className="paper-code-box">
@@ -145,8 +139,6 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                     <span className="border-l-2 border-black pl-1">{paperType.split(' ')[1]}</span>
                 </div>
                 <div className="text-xs text-right flex-1">
-                    <p>[Sinhala Time]</p>
-                    <p>[Tamil Time]</p>
                     <p className="font-bold text-sm">{paper.time}</p>
                 </div>
             </div>
