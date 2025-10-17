@@ -661,7 +661,7 @@ export default function ICTNotePage() {
                   <TooltipTrigger asChild>
                     <Button variant="ghost" size="icon" onClick={toggleFullscreen}>
                       {isFullscreen ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}
-                    </Button>
+                    </Button>                  
                   </TooltipTrigger>
                   <TooltipContent>
                     <p>{isFullscreen ? "Exit Fullscreen" : "Fullscreen"}</p>
@@ -679,5 +679,3 @@ export default function ICTNotePage() {
     </SidebarProvider>
   );
 }
-
-    

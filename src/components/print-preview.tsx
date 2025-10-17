@@ -73,7 +73,7 @@ export function PrintPreview({ notes, printSettings }: PrintPreviewProps) {
                 <div className="flex items-center gap-2 mb-8 text-muted-foreground">
                     <Tag className="h-4 w-4" />
                     {note.tags.map((tag) => (
-                        <Badge key={tag} variant="secondary">{tag}</Badge>
+                        <Badge key={tag} variant="secondary">{tag}</Badge>                    
                     ))}
                 </div>
 
@@ -103,5 +103,3 @@ export function PrintPreview({ notes, printSettings }: PrintPreviewProps) {
     </div>
   );
 }
-
-    
