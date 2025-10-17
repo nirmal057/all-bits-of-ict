@@ -100,17 +100,16 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
     const isPaperI = (content: PaperI | PaperII): content is PaperI => {
         return 'questions' in content && Array.isArray((content as PaperI).questions) && 'instructions' in content;
     }
-    const paperType = isPaperI(paper.content) ? "E I" : "E II";
+    const paperType = isPaperI(paper.content) ? "I" : "II";
     const paperCode = paper.subjectCode ? `${paper.subjectCode}` : ``;
 
 
     return (
         <div className="a4-page paper-view">
-             {/* -- Page Header -- */}
             <div className="paper-header">
                 <div className="flex justify-between items-center text-xs font-mono">
-                    <span>AL/{paper.year}({paper.year+1})/{paper.subjectCode}/E-I</span>
-                    <span className="font-bold text-center text-xs">All Rights Reserved</span>
+                    <span>AL/{paper.year}({paper.year+1})/{paper.subjectCode}/E-{paperType}</span>
+                    <span className="text-center text-xs font-sans">මුළුමනින් ම අයිතිය සුරැකේ/முழுப் பதிப்புரிமையுடையது/All Rights Reserved</span>
                     <span className="font-bold">1228</span>
                 </div>
                 <hr className="paper-hr !my-0" />
@@ -118,39 +117,44 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                     <div className="flex justify-between items-center">
                         <div className="logo-placeholder"></div>
                         <div className="flex flex-col text-xs leading-tight">
-                             <span className="font-bold">Department of Examinations, Sri Lanka</span>
+                            <span className="font-bold">ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව</span>
+                            <span className="font-bold">இலங்கைப் பரீட்சைத் திணைக்களம்</span>
+                            <span className="font-bold">Department of Examinations, Sri Lanka</span>
                         </div>
                         <div className="logo-placeholder"></div>
                     </div>
                 </div>
                 <div className="text-center font-bold my-1 space-y-0 leading-tight">
-                    <p className="text-base">General Certificate of Education (Adv. Level) Examination, {paper.year}({paper.year+1})</p>
+                    <p>අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය, {paper.year}({paper.year+1})</p>
+                    <p>கல்விப் பொதுத் தராதரப் பத்திர (உயர் தர)ப் பரீட்சை, {paper.year}({paper.year+1})</p>
+                    <p>General Certificate of Education (Adv. Level) Examination, {paper.year}({paper.year+1})</p>
                 </div>
             </div>
 
-            {/* -- Subject and Time Block -- */}
             <div className="paper-subject-block">
-                <div className="text-xs flex-1">
-                    <p className="font-bold text-sm">{paper.subject}</p>
+                <div className="text-xs flex-1 space-y-1">
+                    <p className="font-bold">තොරතුරු හා සන්නිවේදන තාක්ෂණය I</p>
+                    <p className="font-bold">தகவல், தொடர்பாடல் தொழினுட்பவியல் I</p>
+                    <p className="font-bold text-sm">Information & Communication Technology I</p>
                 </div>
                 <div className="paper-code-box">
                     <span>{paperCode}</span>
-                    <span className="border-l-2 border-black pl-1">{paperType.split(' ')[0]}</span>
-                    <span className="border-l-2 border-black pl-1">{paperType.split(' ')[1]}</span>
+                    <span className="border-l-2 border-black pl-1">E</span>
+                    <span className="border-l-2 border-black pl-1">{paperType}</span>
                 </div>
-                <div className="text-xs text-right flex-1">
-                    <p className="font-bold text-sm">{paper.time}</p>
+                <div className="text-xs text-right flex-1 space-y-1">
+                    <p className="font-bold">පැය දෙකයි</p>
+                    <p className="font-bold">இரண்டு மணித்தியாலம்</p>
+                    <p className="font-bold text-sm">Two hours</p>
                 </div>
             </div>
             
-            {/* -- Paper Content -- */}
             <div className="paper-content">
                 {isPaperI(paper.content) 
                     ? <PaperIView content={paper.content} onNoteLinkClick={onNoteLinkClick} /> 
                     : <PaperIIView content={paper.content as PaperII} onNoteLinkClick={onNoteLinkClick} />}
             </div>
 
-            {/* -- Footer -- */}
             <div className="paper-footer">
                 <hr className="paper-hr" />
                 <div className="flex justify-between items-center text-xs font-mono">
@@ -162,3 +166,5 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         </div>
     );
 }
+
+    

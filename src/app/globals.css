@@ -104,7 +104,7 @@
   /* Official Paper Styling */
   .paper-view {
     font-family: 'Times New Roman', Times, serif;
-    @apply bg-white text-black p-8 text-sm;
+    @apply bg-white text-black p-4 text-sm;
   }
   .dark .paper-view {
     @apply bg-gray-900 text-gray-100;
@@ -125,7 +125,7 @@
     @apply border-gray-600;
   }
   .paper-code-box {
-    @apply border-2 border-black p-2 font-bold text-lg flex items-center gap-1;
+    @apply border-2 border-black p-2 font-bold text-lg flex items-center gap-1 mx-4;
   }
   .dark .paper-code-box {
     @apply border-gray-400;
@@ -163,3 +163,5 @@
     @apply p-0;
   }
 }
+
+    
