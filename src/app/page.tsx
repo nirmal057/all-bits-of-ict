@@ -47,7 +47,7 @@ import { Logo } from "@/components/icons";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from "@/components/ui/tooltip";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { cn } from "@/lib/utils";
 
@@ -344,7 +344,6 @@ export default function ICTNotePage() {
 
   const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question') => {
     isScrolling.current = true;
-    setSelectedItemId(id);
     
     let elementId = id;
     if (type === 'question') {
@@ -354,25 +353,22 @@ export default function ICTNotePage() {
         .some((q: any) => q.id === id)
       );
       if (paper) {
-        // If we are not on that paper view, we need to switch to it
-        if(currentSelectedItem?.id !== paper.id) {
-           setSelectedItemId(paper.id);
-           // DOM update might take a cycle, so scroll after a timeout
-           setTimeout(() => {
-              document.getElementById(elementId)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-           }, 100);
-           return;
-        }
+        elementId = paper.id;
       }
     }
     
-    document.getElementById(elementId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-    setTimeout(() => {
-      isScrolling.current = false;
-    }, 1000); // Prevent observer from firing while scrolling
-    
+    setSelectedItemId(elementId);
     if(isPrintMode) setPrintMode(false);
+    
+    // DOM update might take a cycle, so scroll after a timeout
+    setTimeout(() => {
+        const targetElement = document.getElementById(type === 'question' ? id : elementId);
+        targetElement?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        
+        setTimeout(() => {
+          isScrolling.current = false;
+        }, 1000); // Prevent observer from firing while scrolling
+    }, 100);
   }
 
   const handlePrintSelect = (noteId: string, checked: boolean) => {
@@ -434,18 +430,30 @@ export default function ICTNotePage() {
     observer.current = new IntersectionObserver((entries) => {
         if (isScrolling.current) return;
         
+        const visibleEntries = entries.filter(entry => entry.isIntersecting);
+        if (visibleEntries.length === 0) return;
+
         // Find the entry that is most visible in the viewport
-        let maxRatio = 0;
-        let mostVisibleEntry: IntersectionObserverEntry | null = null;
-        for (const entry of entries) {
-            if (entry.intersectionRatio > maxRatio) {
-                maxRatio = entry.intersectionRatio;
-                mostVisibleEntry = entry;
-            }
-        }
+        const mostVisibleEntry = visibleEntries.reduce((prev, current) => 
+            (prev.intersectionRatio > current.intersectionRatio) ? prev : current
+        );
         
-        if (mostVisibleEntry && mostVisibleEntry.isIntersecting) {
-            setSelectedItemId(mostVisibleEntry.target.id);
+        if (mostVisibleEntry) {
+            const id = mostVisibleEntry.target.id;
+            const paper = allPapers.find(p => 
+              p.id === id || 
+              (p.content.hasOwnProperty('questions') ? (p.content as any).questions : [...(p.content as any).partA.questions, ...(p.content as any).partB.questions])
+              .some((q: any) => q.id === id)
+            );
+
+            if (paper) {
+              const itemIsPaper = isPaper(allContent.find(item => item.id === id) || {});
+              if (itemIsPaper) {
+                  setSelectedItemId(id);
+              }
+            } else {
+               setSelectedItemId(id);
+            }
         }
     }, { root: scrollableContainer, threshold: [0.1, 0.5, 0.9] });
 
@@ -562,110 +570,112 @@ export default function ICTNotePage() {
 
   return (
     <SidebarProvider>
-      <div className="flex min-h-screen w-full bg-background font-body">
-        <Sidebar className="no-print">
-          <SidebarHeader className="border-b border-sidebar-border">
-            <div className="flex items-center gap-2 p-1">
-              <Logo className="h-8 w-8 text-primary" />
-              <h1 className="text-xl font-headline font-semibold">ICTNote</h1>
-            </div>
-          </SidebarHeader>
-          <SidebarContent className="p-2">
-            <div className="relative mb-2">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input
-                placeholder="Search..."
-                className="pl-9"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-            </div>
-            <ScrollArea className="h-[calc(100vh-250px)]">
-              {searchTerm ? renderSearchResults() : renderStructuredMenu()}
-            </ScrollArea>
-          </SidebarContent>
-          <SidebarFooter className="p-2 border-t border-sidebar-border mt-auto">
-             {isPrintMode && (
-                <>
-                <div className="flex items-center space-x-2 p-2">
-                  <Checkbox 
-                    id="select-all" 
-                    onCheckedChange={handleSelectAllForPrint}
-                    checked={itemsToPrint.size === notes.length && notes.length > 0}
-                    />
-                  <label
-                    htmlFor="select-all"
-                    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                  >
-                    Select all notes
-                  </label>
-                </div>
-                <div className="flex items-center space-x-2 p-2">
-                  <Checkbox 
-                    id="include-questions" 
-                    checked={printSettings.includeQuestions}
-                    onCheckedChange={(checked) => setPrintSettings(prev => ({...prev, includeQuestions: !!checked}))}
-                    />
-                  <label
-                    htmlFor="include-questions"
-                    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                  >
-                    Include past paper questions
-                  </label>
-                </div>
-                </>
-              )}
-            <div className="flex items-center justify-between p-2">
-              <Label htmlFor="print-mode" className="flex items-center gap-2 cursor-pointer">
-                <Printer className="h-4 w-4" />
-                <span>Print Mode</span>
-              </Label>
-              <Switch id="print-mode" checked={isPrintMode} onCheckedChange={setPrintMode} />
-            </div>
-            <div className="flex items-center justify-between p-2">
-              <Label className="flex items-center gap-2">
-                <Settings className="h-4 w-4" />
-                <span>Settings</span>
-              </Label>
-              <ThemeToggle />
-            </div>
-          </SidebarFooter>
-        </Sidebar>
-
-        <SidebarInset>
-          <header className="flex items-center justify-between p-2 border-b no-print bg-background/80 backdrop-blur-sm sticky top-0 z-10">
-            <SidebarTrigger />
-            <div className="flex items-center gap-2">
+      <TooltipProvider>
+        <div className="flex min-h-screen w-full bg-background font-body">
+          <Sidebar className="no-print">
+            <SidebarHeader className="border-b border-sidebar-border">
+              <div className="flex items-center gap-2 p-1">
+                <Logo className="h-8 w-8 text-primary" />
+                <h1 className="text-xl font-headline font-semibold">ICTNote</h1>
+              </div>
+            </SidebarHeader>
+            <SidebarContent className="p-2">
+              <div className="relative mb-2">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                  placeholder="Search..."
+                  className="pl-9"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
+              </div>
+              <ScrollArea className="h-[calc(100vh-250px)]">
+                {searchTerm ? renderSearchResults() : renderStructuredMenu()}
+              </ScrollArea>
+            </SidebarContent>
+            <SidebarFooter className="p-2 border-t border-sidebar-border mt-auto">
               {isPrintMode && (
-                <>
-                <Button variant="outline" onClick={() => setPrintMode(false)} size="sm">
-                  <X className="mr-2 h-4 w-4" />
-                  Exit Print Mode
-                </Button>
-                <Button onClick={handlePrint} size="sm" disabled={itemsForPreview.length === 0}>
-                  <Printer className="mr-2 h-4 w-4" />
-                  Print ({itemsForPreview.length})
-                </Button>
-                </>
-              )}
-               <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button variant="ghost" size="icon" onClick={toggleFullscreen}>
-                    {isFullscreen ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>{isFullscreen ? "Exit Fullscreen" : "Fullscreen"}</p>
-                </TooltipContent>
-              </Tooltip>
-            </div>
-          </header>
+                  <>
+                  <div className="flex items-center space-x-2 p-2">
+                    <Checkbox 
+                      id="select-all" 
+                      onCheckedChange={handleSelectAllForPrint}
+                      checked={itemsToPrint.size === notes.length && notes.length > 0}
+                      />
+                    <label
+                      htmlFor="select-all"
+                      className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                    >
+                      Select all notes
+                    </label>
+                  </div>
+                  <div className="flex items-center space-x-2 p-2">
+                    <Checkbox 
+                      id="include-questions" 
+                      checked={printSettings.includeQuestions}
+                      onCheckedChange={(checked) => setPrintSettings(prev => ({...prev, includeQuestions: !!checked}))}
+                      />
+                    <label
+                      htmlFor="include-questions"
+                      className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                    >
+                      Include past paper questions
+                    </label>
+                  </div>
+                  </>
+                )}
+              <div className="flex items-center justify-between p-2">
+                <Label htmlFor="print-mode" className="flex items-center gap-2 cursor-pointer">
+                  <Printer className="h-4 w-4" />
+                  <span>Print Mode</span>
+                </Label>
+                <Switch id="print-mode" checked={isPrintMode} onCheckedChange={setPrintMode} />
+              </div>
+              <div className="flex items-center justify-between p-2">
+                <Label className="flex items-center gap-2">
+                  <Settings className="h-4 w-4" />
+                  <span>Settings</span>
+                </Label>
+                <ThemeToggle />
+              </div>
+            </SidebarFooter>
+          </Sidebar>
 
-          <main className="flex-1 a4-page-container">
-            {renderContent()}
-          </main>
-        </SidebarInset>
-      </div>
+          <SidebarInset>
+            <header className="flex items-center justify-between p-2 border-b no-print bg-background/80 backdrop-blur-sm sticky top-0 z-10">
+              <SidebarTrigger />
+              <div className="flex items-center gap-2">
+                {isPrintMode && (
+                  <>
+                  <Button variant="outline" onClick={() => setPrintMode(false)} size="sm">
+                    <X className="mr-2 h-4 w-4" />
+                    Exit Print Mode
+                  </Button>
+                  <Button onClick={handlePrint} size="sm" disabled={itemsForPreview.length === 0}>
+                    <Printer className="mr-2 h-4 w-4" />
+                    Print ({itemsForPreview.length})
+                  </Button>
+                  </>
+                )}
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button variant="ghost" size="icon" onClick={toggleFullscreen}>
+                      {isFullscreen ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>{isFullscreen ? "Exit Fullscreen" : "Fullscreen"}</p>
+                  </TooltipContent>
+                </Tooltip>
+              </div>
+            </header>
+
+            <main className="flex-1 a4-page-container">
+              {renderContent()}
+            </main>
+          </SidebarInset>
+        </div>
+      </TooltipProvider>
     </SidebarProvider>
   );
 }

@@ -10,9 +10,9 @@ interface PaperViewProps {
     onNoteLinkClick: (noteId: string) => void;
 }
 
-const MCQQuestionView = ({ question, index }: { question: MCQQuestion, index: number, onNoteLinkClick: (noteId: string) => void; }) => {
+const MCQQuestionView = ({ question, index, onNoteLinkClick }: { question: MCQQuestion, index: number, onNoteLinkClick: (noteId: string) => void; }) => {
     return (
-        <div id={question.id} className="mb-6 content-container">
+        <div id={question.id} className="mb-6">
             <div className="flex justify-between items-start">
                  <div className="flex items-start">
                     <span className="font-bold mr-4">{question.questionNumber}.</span>
@@ -36,7 +36,7 @@ const MCQQuestionView = ({ question, index }: { question: MCQQuestion, index: nu
 
 const StructuredQuestionView = ({ question, onNoteLinkClick }: { question: StructuredQuestion, onNoteLinkClick: (noteId: string) => void; }) => {
     return (
-        <div id={question.id} className="mb-8 content-container break-inside-avoid">
+        <div id={question.id} className="mb-8 break-inside-avoid">
              <div className="flex justify-between items-start">
                 <p className="font-semibold mb-2 flex-grow">{question.questionNumber}</p>
                  {question.relatedNote && (
