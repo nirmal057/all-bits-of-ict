@@ -11,6 +11,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "./ui/card";
 import { DataVsInfoQuiz } from "./activities/data-vs-info-quiz";
 import { DataProcessingAnimation } from "./activities/data-processing-animation";
 import { ValuableInfoQuiz } from "./activities/valuable-info-quiz";
+import { QualitativeVsQuantitativeQuiz } from "./activities/qualitative-vs-quantitative-quiz";
 
 interface PrintPreviewProps {
   notes: Note[];
@@ -64,6 +65,8 @@ const ActivityRenderer = ({ activity, isPrintView }: { activity: Activity, isPri
             return <DataProcessingAnimation isPrintView={isPrintView} />;
         case 'activity-valuable-info-quiz':
             return <ValuableInfoQuiz isPrintView={isPrintView} />;
+        case 'activity-qual-vs-quan-quiz':
+            return <QualitativeVsQuantitativeQuiz isPrintView={isPrintView} />;
         default:
             return null;
     }
@@ -139,5 +142,3 @@ export function PrintPreview({ notes, printSettings }: PrintPreviewProps) {
     </div>
   );
 }
-
-    

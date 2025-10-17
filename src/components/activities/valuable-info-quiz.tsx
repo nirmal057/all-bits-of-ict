@@ -164,5 +164,3 @@ export const ValuableInfoQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
     </TooltipProvider>
   );
 };
-
-    

@@ -1,6 +1,5 @@
 
 
-
 export type Activity =
   | 'activity-data-vs-info-quiz'
   | 'activity-data-processing-animation'
@@ -38,7 +37,7 @@ export interface MCQQuestion {
 }
 
 export interface MarkingComponent {
-  id: string;
+  id:string;
   description: string;
   marks: number;
   notes?: string;
@@ -90,5 +89,3 @@ export interface DataStructure {
   modelPapers: Note[];
   tools: Note[];
 }
-
-    
