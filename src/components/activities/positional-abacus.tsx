@@ -105,7 +105,10 @@ export const PositionalAbacus = ({ isPrintView, base, places }: { isPrintView: b
         </div>
         <div className="mt-4 text-center">
             <h3 className="text-lg font-semibold">Decimal Value</h3>
-            <p className="text-sm text-muted-foreground break-all">{calculationString || "0"}</p>
+            <p 
+                className="text-sm text-muted-foreground break-all"
+                dangerouslySetInnerHTML={{ __html: calculationString || "0" }}
+            />
             <p className="text-3xl font-bold font-mono mt-2">{totalValue}</p>
         </div>
       </CardContent>
