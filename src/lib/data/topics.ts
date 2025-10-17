@@ -264,6 +264,10 @@ export const topics: Topic[] = [
                 <p><b>ජංගම පරිගණනය (Mobile Computing):</b> ගමන් කරමින් සිටින අතරතුර, රැහැන් රහිතව දත්ත සම්ප්‍රේෂණය කරමින් පරිගණක උපාංග (ස්මාර්ට් ෆෝන්, ටැබ්ලට්, ලැප්ටොප්) භාවිත කිරීමයි. මෙය අපට ඕනෑම තැනක සිට වැඩ කිරීමට, ඉගෙනීමට සහ විනෝදාස්වාදය ලැබීමට ඉඩ සලසා ඇත.</p>
                 <h3>වලාකුළු පරිගණනය (Cloud Computing)</h3>
                 <p>මෙය අන්තර්ජාලය හරහා පරිගණක සම්පත් (ගබඩා ඉඩ, දත්ත සමුදායන්, මෘදුකාංග) සේවාවක් ලෙස ලබා දීමයි. අපගේ පරිගණකයේ දත්ත ගබඩා කරනවා වෙනුවට, අන්තර්ජාලය හරහා දුරස්ථ සේවාදායකයක (Server) එම දත්ත ගබඩා කිරීම මීට සරලම උදාහරණයකි.</p>
+                 <div class="p-4 my-4 bg-muted/50 border-l-4 border-primary">
+                    <h4 class="font-bold">Why "Cloud"?</h4>
+                    <p>The remote servers are not physically known to the user, and they can be accessed from anywhere via the internet, so it is symbolically called a "cloud".</p>
+                </div>
                 <p><b>ප්‍රධාන සේවා ආකෘති තුන:</b></p>
                 <ul>
                     <li><b>යටිතල පහසුකම් සේවාවක් ලෙස (IaaS - Infrastructure as a Service):</b> සේවාදායක, ජාලකරණ උපාංග වැනි මූලික පරිගණක යටිතල පහසුකම් කුලියට දීම. <i>(උදා: Amazon Web Services, Microsoft Azure)</i></li>
@@ -316,28 +320,190 @@ export const topics: Topic[] = [
         },
         {
           id: "sub-topic-1-3",
-          title: "ICT Components and Roles",
+          title: "පරිගණක පද්ධතියේ මූලික සංරචක",
           notes: [
             {
               id: "note-1-3-1",
-              title: "Hardware and Software",
+              title: "දෘඪාංග (Hardware)",
               type: "html",
-              content: "<h2>Hardware and Software Components</h2><p>Definition and classification of hardware and software components.</p>",
-              tags: ["ict", "hardware", "software"],
+              content: `
+                <h2>දෘඪාංග (Hardware)</h2>
+                <p>පරිගණක පද්ධතියක ඇති, භෞතිකව ස්පර්ශ කළ හැකි සහ ඇසට පෙනෙන සියලුම උපාංග සහ කොටස් දෘඪාංග ලෙස හැඳින්වේ. මේවා විද්‍යුත්, ඉලෙක්ට්‍රොනික සහ යාන්ත්‍රික කොටස් වලින් සමන්විත වේ.</p>
+                
+                <h3>දෘඪාංග වර්ගීකරණය (ක්‍රියාකාරීත්වය අනුව)</h3>
+
+                <h4>1. ආදාන උපාංග (Input Devices)</h4>
+                <p>පරිගණකය වෙත දත්ත සහ උපදෙස් ඇතුළත් කිරීමට භාවිතා කරන උපාංග වේ.</p>
+                <ul>
+                  <li><b>යතුරුපුවරුව (Keyboard):</b> අක්ෂර, අංක සහ සංකේත ඇතුළත් කිරීමට භාවිතා කරන ප්‍රධානතම උපාංගයයි.</li>
+                  <li><b>දැක්වීමේ උපාංග (Pointing Devices):</b>
+                    <ul>
+                      <li><b>මූසිකය (Mouse):</b> තිරය මත කර්සරය පාලනය කිරීමට භාවිතා කරයි.</li>
+                      <li><b>ස්පර්ශ පෑඩය (Touchpad):</b> ලැප්ටොප් පරිගණක වල මූසිකය වෙනුවට භාවිතා වේ.</li>
+                      <li><b>ස්පර්ශ තිරය (Touchscreen):</b> ඇඟිල්ලේ ස්පර්ශයෙන් කෙළින්ම ආදානයන් ලබා දිය හැක.</li>
+                    </ul>
+                  </li>
+                  <li><b>සුපිරික්සනය (Scanner):</b> කඩදාසියක ඇති ඡායාරූප හෝ ලේඛන ඩිජිටල් දත්ත බවට පරිවර්තනය කරයි.</li>
+                  <li><b>මයික්‍රොෆෝනය (Microphone):</b> ශබ්දය ඩිජිටල් දත්ත ලෙස පරිගණකයට ඇතුළත් කරයි.</li>
+                  <li><b>විශේෂිත ආදාන උපාංග:</b> MICR (Magnetic Ink Character Reader), OCR (Optical Character Reader), BCR (Barcode Reader).</li>
+                </ul>
+
+                <h4>2. සැකසුම් උපාංග (Processing Devices)</h4>
+                <p>පරිගණකයේ "මොළය" ලෙස ක්‍රියා කරන අතර, ආදානය කරන ලද දත්ත සකසා තොරතුරු බවට පත් කිරීමේ කාර්යය සිදු කරයි.</p>
+                <ul>
+                  <li><b>මධ්‍ය සැකසුම් ඒකකය (CPU - Central Processing Unit):</b> පරිගණකයේ සියලුම ගණිතමය සහ තර්කමය ක්‍රියාවන් සිදු කරන, සහ අනෙකුත් සියලුම කොටස් පාලනය කරන ප්‍රධානතම උපාංගයයි.</li>
+                  <li><b>චිත්‍රක සැකසුම් ඒකකය (GPU - Graphics Processing Unit):</b> සංකීර්ණ රූප, වීඩියෝ සහ සජීවීකරණ නිර්මාණය කිරීමේ ක්‍රියාවලිය වේගවත් කිරීමට විශේෂයෙන්ම නිර්මාණය කර ඇත.</li>
+                </ul>
+
+                <h4>3. ගබඩා උපාංග (Storage Devices)</h4>
+                <p>දත්ත සහ උපදෙස් තාවකාලිකව හෝ ස්ථිරව ගබඩා කර තබා ගැනීමට භාවිතා කරයි.</p>
+                <table class="w-full my-4 border">
+                  <thead>
+                    <tr class="bg-muted">
+                      <th class="p-2 border">මතක වර්ගය</th>
+                      <th class="p-2 border">ලක්ෂණ</th>
+                      <th class="p-2 border">උදාහරණ</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="p-2 border font-semibold">ප්‍රාථමික මතකය (Primary)</td>
+                      <td class="p-2 border">- CPU මගින් සෘජුවම ප්‍රවේශ වේ.<br>- ඉතා වේගවත්ය.<br>- විදුලිය විසන්ධි වූ විට දත්ත මැකී යයි (Volatile).<br>- පරිගණකය ක්‍රියාත්මක වන විට අවශ්‍ය දත්ත ගබඩා කරයි.</td>
+                      <td class="p-2 border">RAM (Random Access Memory), කාරක මතකය (Cache)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border font-semibold">ද්විතීයික මතකය (Secondary)</td>
+                      <td class="p-2 border">- දත්ත ස්ථිරව ගබඩා කරයි.<br>- විදුලිය විසන්ධි වූ විට දත්ත නොමැකේ (Non-volatile).<br>- ප්‍රාථමික මතකයට වඩා වේගය අඩුය.<br>- විශාල දත්ත ප්‍රමාණයක් ගබඩා කළ හැක.</td>
+                      <td class="p-2 border">දෘඪ තැටි (HDD), SSD (Solid State Drive), USB Flash Drives, CD/DVD</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <h4>4. ප්‍රතිදාන උපාංග (Output Devices)</h4>
+                <p>සැකසූ තොරතුරු පරිශීලකයාට ලබා දීමට භාවිතා කරන උපාංග වේ.</p>
+                <ul>
+                  <li><b>මොනිටරය (Monitor/VDU):</b> තොරතුරු දෘශ්‍යමය වශයෙන් පෙන්වන ප්‍රධාන ප්‍රතිදාන උපාංගයයි.</li>
+                  <li><b>මුද්‍රණ යන්ත්‍රය (Printer):</b> ඩිජිටල් තොරතුරු කඩදාසියක් මත මුද්‍රණය කරයි.</li>
+                  <li><b>ස්පීකර් (Speakers):</b> ඩිජිටල් ශබ්ද දත්ත, ශ්‍රවණය කළ හැකි ශබ්ද බවට පත් කරයි.</li>
+                  <li><b>බහුමාධ්‍ය ප්‍රක්ෂේපකය (Multimedia Projector):</b> පරිගණක තිරයේ ඇති රූපය විශාල කර තිරයක් මතට ප්‍රක්ෂේපණය කරයි.</li>
+                </ul>
+                
+                <h4>5. සන්නිවේදන උපාංග (Communication Devices)</h4>
+                <p>පරිගණකයක් වෙනත් පරිගणක හෝ ජාල සමඟ සම්බන්ධ කිරීමට භාවිතා කරයි.</p>
+                <ul>
+                    <li><b>ජාල අතුරුමුහුණත් පත (NIC - Network Interface Card)</b></li>
+                    <li><b>රවුටරය (Router)</b></li>
+                    <li><b>ස්විචය (Switch)</b></li>
+                </ul>
+
+                <h4>මවු පුවරුව (Motherboard)</h4>
+                <p>පරිගණකයේ ඇති ඉහත සඳහන් සියලුම දෘඪාංග සංරචක එකිනෙකට සම්බන්ධ කරන ප්‍රධාන පරිපථ පුවරුවයි. එය පරිගණකයේ "කොඳු නාරටිය" ලෙස ක්‍රියා කරයි.</p>
+              `,
+              tags: ["ict", "hardware", "input", "output", "processing", "storage"],
+              activities: ["activity-hardware-software-sorter"]
             },
             {
               id: "note-1-3-2",
-              title: "Proprietary vs. Open Source",
+              title: "මෘදුකාංග (Software)",
               type: "html",
-              content: "<h2>Proprietary vs. Open Source Software</h2><p>Advantages and disadvantages of each.</p>",
-              tags: ["software", "proprietary", "open source"],
+              content: `
+                <h2>මෘදුකාංග (Software)</h2>
+                <p>දෘඪාංග වලට කුමක් කළ යුතුද සහ එය කරන්නේ කෙසේද යන්න පවසන උපදෙස් මාලාවක් හෝ වැඩසටහන් සමූහයකි. මෙය ස්පර්ශ කළ නොහැකි, අභෞතික කොටසකි.</p>
+                
+                <h3>මෘදුකාංග වර්ගීකරණය</h3>
+
+                <h4>1. පද්ධති මෘදුකාංග (System Software)</h4>
+                <p>පරිගණක දෘඪාංග කළමනාකරණය කරන සහ යෙදුම් මෘදුකාංග ක්‍රියාත්මක වීමට අවශ්‍ය වේදිකාව සපයන මෘදුකාංග වේ.</p>
+                <ul>
+                  <li><b>මෙහෙයුම් පද්ධති (Operating Systems - OS):</b> පරිගණකයේ සියලුම මූලික ක්‍රියාවන් (මතක කළමනාකරණය, ගොනු කළමනාකරණය, ආදාන/ප්‍රතිදාන පාලනය) සිදු කරන ප්‍රධානතම මෘදුකාංගයයි. (උදා: Windows, macOS, Linux, Android)</li>
+                  <li><b>උපයෝගීතා මෘදුකාංග (Utility Software):</b> පරිගණකය නඩත්තු කිරීමට, විශ්ලේෂණය කිරීමට සහ ප්‍රශස්ත කිරීමට උදව් වන මෘදුකාංග වේ. (උදා: ප්‍රති-වයිරස වැඩසටහන්, Device Drivers, Disk Cleanup)</li>
+                  <li><b>භාෂා පරිවර්තක (Language Translators):</b> ක්‍රමලේඛන භාෂාවකින් ලියන ලද කේත, පරිගණකයට තේරුම් ගත හැකි යන්ත්‍ර භාෂාවට පරිවර්තනය කරයි. (උදා: Compiler, Interpreter)</li>
+                </ul>
+
+                <h4>2. යෙදුම් මෘදුකාංග (Application Software)</h4>
+                <p>පරිශීලකයාගේ නිශ්චිත කාර්යයක් ඉටු කර ගැනීම සඳහා නිර්මාණය කර ඇති මෘදුකාංග වේ.</p>
+                <ul>
+                  <li><b>වදන් සැකසුම් (Word Processing):</b> Microsoft Word, Google Docs</li>
+                  <li><b>පැතුරුම්පත් (Spreadsheets):</b> Microsoft Excel, Google Sheets</li>
+                  <li><b>වෙබ් ගවේශක (Web Browsers):</b> Google Chrome, Mozilla Firefox</li>
+                  <li><b>චිත්‍රක සහ සැලසුම් (Graphics and Design):</b> Adobe Photoshop, GIMP</li>
+                  <li><b>වෙනත්:</b> ක්‍රීඩා (Games), විද්‍යුත් තැපැල් සේවාලාභීන් (Email Clients) යනාදිය.</li>
+                </ul>
+              `,
+              tags: ["software", "system software", "application software"],
+              activities: ["activity-hardware-software-sorter"]
             },
             {
               id: "note-1-3-3",
-              title: "Role of Human Operators",
+              title: "හිමිකාරී සහ විවෘත මූලාශ්‍ර මෘදුකාංග",
               type: "html",
-              content: "<h2>Role of Human Operators</h2><p>The human activities within ICT systems.</p>",
-              tags: ["ict", "human role"],
+              content: `
+                <h2>හිමිකාරී මෘදුකාංග (Proprietary) vs. විවෘත මූලාශ්‍ර මෘදුකාංග (Open-Source)</h2>
+                <table class="w-full my-4 border">
+                  <thead>
+                    <tr class="bg-muted">
+                      <th class="p-2 border">ගුණාංගය</th>
+                      <th class="p-2 border">හිමිකාරී මෘදුකාංග (Proprietary)</th>
+                      <th class="p-2 border">විවෘත මූලාශ්‍ර මෘදුකාංග (Open-Source)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="p-2 border font-semibold">නිර්වචනය</td>
+                      <td class="p-2 border">මූලාශ්‍ර කේතය (Source Code) රහසිගතය. භාවිතයට බලපත්‍රයක් (License) මිලදී ගත යුතුය.</td>
+                      <td class="p-2 border">මූලාශ්‍ර කේතය පොදුවේ ලබා ගත හැක. ඕනෑම කෙනෙකුට භාවිත කිරීමට, වෙනස් කිරීමට සහ බෙදාහැරීමට නිදහස ඇත.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border font-semibold">පිරිවැය</td>
+                      <td class="p-2 border">සාමාන්‍යයෙන් මුදල් ගෙවිය යුතුය.</td>
+                      <td class="p-2 border">බොහෝ විට නොමිලේ වේ.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border font-semibold">මූලාශ්‍ර කේතය</td>
+                      <td class="p-2 border">ලබා ගත නොහැක.</td>
+                      <td class="p-2 border">ලබා ගත හැක.</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border font-semibold">වෙනස් කිරීම</td>
+                      <td class="p-2 border">අවසර නැත.</td>
+                      <td class="p-2 border">අවසර ඇත.</td>
+                    </tr>
+                     <tr>
+                      <td class="p-2 border font-semibold">සහයෝගය</td>
+                      <td class="p-2 border">නිෂ්පාදකයා විසින් වෘත්තීය සහයෝගය ලබා දේ.</td>
+                      <td class="p-2 border">ප්‍රජාව (Community) මගින් සහයෝගය ලබා දේ (Forums, Blogs).</td>
+                    </tr>
+                     <tr>
+                      <td class="p-2 border font-semibold">වාසි</td>
+                      <td class="p-2 border">• වෘත්තීය සහයෝගය<br>• බොහෝ විට වඩාත් පරිශීලක-හිතකාමී වීම<br>• ස්ථාවරත්වය සහ විශ්වසනීයත්වය වැඩිය.</td>
+                      <td class="p-2 border">• නොමිලේ වීම<br>• ඉහළ නම්‍යශීලී බව සහ වෙනස්කම් කිරීමේ හැකියාව<br>• විනිවිදභාවය</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border font-semibold">අවාසි</td>
+                      <td class="p-2 border">• මිල අධික වීම<br>• පරිශීලකයාට වෙනස්කම් කළ නොහැකි වීම<br>• නිෂ්පාදකයා මත සම්පූර්ණයෙන්ම රඳා පැවතීම</td>
+                      <td class="p-2 border">• වෘත්තීය සහයෝගය අඩු වීම<br>• ඇතැම් විට භාවිතය සංකීර්ණ වීම<br>• ගැළපීම් පිළිබඳ ගැටලු ඇතිවිය හැක.</td>
+                    </tr>
+                     <tr>
+                      <td class="p-2 border font-semibold">උදාහරණ</td>
+                      <td class="p-2 border">Microsoft Windows, Microsoft Office, Adobe Photoshop</td>
+                      <td class="p-2 border">Linux, LibreOffice, GIMP, Android OS</td>
+                    </tr>
+                  </tbody>
+                </table>
+              `,
+              tags: ["software", "proprietary", "open source", "foss"],
+              activities: ["activity-proprietary-foss-sorter"],
+            },
+             {
+              id: "note-1-3-4",
+              title: "ජීවාංග (Liveware)",
+              type: "html",
+              content: `
+                <h2>ජීවාංග (Liveware) / මිනිස් ක්‍රියාකරුවන්</h2>
+                <p>පරිගණක පද්ධතිය සමඟ අන්තර් ක්‍රියා කරන, එය ක්‍රියාත්මක කරවන සහ එහි ප්‍රතිඵල භාවිතා කරන මිනිස් පරිශීලකයා වේ.</p>
+                <p>පරිගණක පද්ධතියක ඇති බලවත්ම දෘඪාංග සහ දියුණුම මෘදුකාංග පවා මිනිස් ක්‍රියාකරුවෙකු නොමැතිව නිශ්ඵල වේ. පරිශීලකයා විසින් පද්ධතියට අරමුණක් ලබා දෙන අතර, දත්ත ආදානය කර, ප්‍රතිදානය වන තොරතුරු තේරුම් ගෙන තීරණ ගැනීම සිදු කරයි.</p>
+              `,
+              tags: ["liveware", "humanware", "user"],
             },
           ]
         },

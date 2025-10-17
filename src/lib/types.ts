@@ -7,7 +7,9 @@ export type Activity =
   | 'activity-qual-vs-quan-quiz'
   | 'activity-ergonomics-quiz'
   | 'activity-cloud-service-sorter'
-  | 'activity-www-deconstructed';
+  | 'activity-www-deconstructed'
+  | 'activity-hardware-software-sorter'
+  | 'activity-proprietary-foss-sorter';
 
 
 export interface Note {

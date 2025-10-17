@@ -15,6 +15,8 @@ import { QualitativeVsQuantitativeQuiz } from "./activities/qualitative-vs-quant
 import { ErgonomicsQuiz } from "./activities/ergonomics-quiz";
 import { CloudServiceSorter } from "./activities/cloud-service-sorter";
 import { WwwDeconstructed } from "./activities/www-deconstructed";
+import { HardwareSoftwareSorter } from "./activities/hardware-software-sorter";
+import { ProprietaryFossSorter } from "./activities/proprietary-foss-sorter";
 
 interface PrintPreviewProps {
   notes: Note[];
@@ -42,7 +44,7 @@ const RelatedQuestionsPrint = ({ questionIds }: { questionIds?: string[] }) => {
     if(questions.length === 0) return null;
 
     return (
-        <div className="my-8 print:my-4">
+        <div class="my-8 print:my-4">
             <div className="pt-4">
                 <h3 className="font-headline text-xl font-semibold mb-4 border-b pb-2">Related Past Paper Questions</h3>
                  <div className="space-y-4 pt-2">
@@ -76,6 +78,10 @@ const ActivityRenderer = ({ activity, isPrintView }: { activity: Activity, isPri
             return <CloudServiceSorter isPrintView={isPrintView} />;
         case 'activity-www-deconstructed':
             return <WwwDeconstructed isPrintView={isPrintView} />;
+        case 'activity-hardware-software-sorter':
+            return <HardwareSoftwareSorter isPrintView={isPrintView} />;
+        case 'activity-proprietary-foss-sorter':
+            return <ProprietaryFossSorter isPrintView={isPrintView} />;
         default:
             return null;
     }
@@ -85,7 +91,7 @@ const ActivitiesPrint = ({ activities }: { activities?: Activity[] }) => {
     if (!activities || activities.length === 0) return null;
 
     return (
-        <div className="my-8 print:my-4 break-before-page">
+        <div class="my-8 print:my-4 break-before-page">
              <h3 className="font-headline text-xl font-semibold mb-4 border-b pb-2">Activities</h3>
             <div className="space-y-6">
                 {activities.map(activity => (
@@ -131,7 +137,7 @@ export function PrintPreview({ notes, printSettings }: PrintPreviewProps) {
                 )}
 
                 {diagramImage && (
-                    <div className="my-8">
+                    <div class="my-8">
                         <h3 className="font-headline text-xl font-semibold mb-4">Diagram</h3>
                         <Image
                             src={diagramImage.imageUrl}
@@ -151,5 +157,3 @@ export function PrintPreview({ notes, printSettings }: PrintPreviewProps) {
     </div>
   );
 }
-
-    
