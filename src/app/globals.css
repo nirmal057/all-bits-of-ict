@@ -101,52 +101,82 @@
     @apply text-foreground;
   }
 
-  /* Official Paper Styling */
-  .paper-view {
+  /* New Authentic Paper Styling */
+  .paper-container {
     font-family: 'Times New Roman', Times, serif;
-    @apply bg-white text-black p-4 text-sm border-2 border-black;
+    @apply w-full border-2 border-black rounded-lg p-2 text-black bg-white;
   }
-  .dark .paper-view {
-    @apply bg-gray-900 text-gray-100 border-gray-400;
+  .dark .paper-container {
+     @apply border-gray-400 text-gray-100 bg-gray-950;
   }
+  
+  .paper-main-header {
+      @apply border-2 border-black rounded-lg mb-2;
+  }
+  .dark .paper-main-header {
+      @apply border-gray-500;
+  }
+
+  .paper-top-strip {
+      @apply flex justify-between items-center px-2 py-1 border-b-2 border-black;
+  }
+  .dark .paper-top-strip {
+      @apply border-gray-500;
+  }
+
+  .paper-title-section {
+      @apply flex items-center justify-between p-2 border-b-2 border-black;
+  }
+  .dark .paper-title-section {
+      @apply border-gray-500;
+  }
+
+  .logo-placeholder {
+     @apply w-12 h-12 flex items-center justify-center text-xs text-gray-500 border border-dashed rounded;
+  }
+
+  .paper-info-section {
+      @apply flex justify-between items-stretch p-2 gap-2;
+  }
+
+  .paper-info-box {
+      @apply border-2 border-black rounded-md p-2 text-center text-sm flex-1 flex flex-col justify-center;
+  }
+  .dark .paper-info-box {
+    @apply border-gray-400;
+  }
+
+  .paper-info-code-boxes {
+      @apply flex gap-2 items-center justify-center;
+  }
+  
+  .paper-info-box-small {
+      @apply border-2 border-black rounded-md p-2 w-12 h-12 flex items-center justify-center font-bold text-lg;
+  }
+  .dark .paper-info-box-small {
+    @apply border-gray-400;
+  }
+
+  .paper-instructions-section {
+      @apply border-2 border-black rounded-lg p-3 text-sm;
+  }
+  .dark .paper-instructions-section {
+      @apply border-gray-500;
+  }
+
+  .paper-content-section {
+      @apply pt-4;
+  }
+
+  .paper-footer {
+      @apply pt-4;
+  }
+
   .paper-hr {
     @apply border-t border-black my-1;
   }
   .dark .paper-hr {
     @apply border-gray-600;
-  }
-  .logo-placeholder {
-     @apply w-12 h-12 flex items-center justify-center text-xs text-gray-500;
-  }
-  .paper-subject-block {
-    @apply flex justify-between items-center my-2 p-2 border-y-2 border-black;
-  }
-  .dark .paper-subject-block {
-    @apply border-gray-600;
-  }
-  .paper-code-box {
-    @apply border-2 border-black p-2 font-bold text-lg flex items-center gap-1 mx-4;
-  }
-  .dark .paper-code-box {
-    @apply border-gray-400;
-  }
-  .paper-instructions {
-    @apply border-y-2 border-black py-2 my-4 px-2;
-  }
-  .dark .paper-instructions {
-    @apply border-gray-600;
-  }
-
-  .paper-header {
-      @apply pb-2;
-  }
-
-  .paper-body {
-      @apply pt-2;
-  }
-
-  .paper-footer {
-      @apply pt-4;
   }
 }
 
@@ -171,7 +201,7 @@
     page-break-after: always;
     @apply p-0 m-0;
   }
-  .paper-view {
-    @apply p-0 border-0;
+  .paper-container {
+    @apply p-0 border-0 rounded-none;
   }
 }
