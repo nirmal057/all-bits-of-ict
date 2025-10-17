@@ -48,7 +48,7 @@ const toDecimal = (num: string, fromBase: Base): { value: number; steps: string[
     intSteps.push(`(${digit} × ${from}<sup>${i}</sup>)`);
   }
   if(integerPart) {
-    steps.push(`<b>Integer Part (${integerPart}):</b> ${intSteps.reverse().join(' + ')} = ${intValue}`);
+    steps.push(`<b>Integer Part (${integerPart}):</b><br/> ${intSteps.reverse().join(' + ')} = ${intValue}`);
   }
   decimalValue += intValue;
 
@@ -62,12 +62,12 @@ const toDecimal = (num: string, fromBase: Base): { value: number; steps: string[
       fracValue += digit * positionalValue;
       fracSteps.push(`(${digit} × ${from}<sup>-${i + 1}</sup>)`);
     }
-    steps.push(`<b>Fractional Part (0.${fractionalPart}):</b> ${fracSteps.join(' + ')} = ${fracValue}`);
+    steps.push(`<b>Fractional Part (0.${fractionalPart}):</b><br/> ${fracSteps.join(' + ')} = ${fracValue.toFixed(4)}`);
     decimalValue += fracValue;
   }
   
   if (fractionalPart) {
-    steps.push(`<b>Total Decimal Value:</b> ${intValue} + ${fracValue} = ${decimalValue}`);
+    steps.push(`<b>Total Decimal Value:</b> ${intValue} + ${fracValue.toFixed(4)} = ${decimalValue}`);
   } else {
     steps.push(`<b>Final Decimal Value:</b> ${decimalValue}`);
   }
@@ -87,35 +87,40 @@ const fromDecimal = (num: number, toBase: Base): { value: string; steps: string[
   if (integerPart === 0) {
     integerResult = '0';
   } else {
-    const intSteps: string[] = [];
+    const intStepsRows = [];
     let tempInt = integerPart;
+    let remainders = '';
     while (tempInt > 0) {
       const remainder = tempInt % to;
-      intSteps.push(`${tempInt} ÷ ${to} = ${Math.floor(tempInt / to)} remainder <b>${remainder.toString(to).toUpperCase()}</b>`);
-      tempInt = Math.floor(tempInt / to);
-      integerResult = remainder.toString(to).toUpperCase() + integerResult;
+      const quotient = Math.floor(tempInt / to);
+      intStepsRows.push(`<tr><td class="text-center p-1 border">${to}</td><td class="text-center p-1 border">${tempInt}</td><td class="text-center p-1 border"><b>${remainder.toString(to).toUpperCase()}</b></td></tr>`);
+      tempInt = quotient;
+      remainders = remainder.toString(to).toUpperCase() + remainders;
     }
-    steps.push(`<b>Integer Part (${integerPart}):</b><br/>` + intSteps.join('<br/>') + `<br/>Reading remainders from bottom to top: ${integerResult}`);
+    integerResult = remainders;
+    const table = `<table class="w-full my-2"><thead><tr><th class="p-1 border">Base</th><th class="p-1 border">Number</th><th class="p-1 border">Remainder</th></tr></thead><tbody>${intStepsRows.join('')}</tbody></table>`;
+    steps.push(`<b>Integer Part (${integerPart}):</b><br/>Divide the number by ${to} repeatedly and record the remainders.<br/>${table}<br/>Reading remainders from bottom to top: <b>${integerResult}</b>`);
   }
 
   // Fractional part
   let fractionalResult = '';
   if (fractionalPart > 0) {
     const fracSteps: string[] = [];
+    let tempFrac = fractionalPart;
     let maxPrecision = 10; 
-    while (fractionalPart > 0 && maxPrecision > 0) {
-      const product = fractionalPart * to;
+    while (tempFrac > 0 && maxPrecision > 0) {
+      const product = tempFrac * to;
       const digit = Math.floor(product);
-      fracSteps.push(`${fractionalPart.toFixed(4)} × ${to} = ${product.toFixed(4)} → Integer part is <b>${digit.toString(to).toUpperCase()}</b>`);
+      fracSteps.push(`${tempFrac.toFixed(4)} × ${to} = ${product.toFixed(4)} → Integer part is <b>${digit.toString(to).toUpperCase()}</b>`);
       fractionalResult += digit.toString(to).toUpperCase();
-      fractionalPart = product - digit;
+      tempFrac = product - digit;
       maxPrecision--;
     }
-    steps.push(`<b>Fractional Part (${(num-integerPart).toFixed(4)}):</b><br/>` + fracSteps.join('<br/>') + `<br/>Reading integer parts from top to bottom: ${fractionalResult}`);
+    steps.push(`<b>Fractional Part (${(num-integerPart).toFixed(4)}):</b><br/>Multiply the fractional part by ${to} repeatedly and record the integer part of the product.<br/>` + fracSteps.join('<br/>') + `<br/>Reading integer parts from top to bottom: <b>${fractionalResult}</b>`);
   }
 
-  const finalResult = fractionalPart > 0 ? `${integerResult}.${fractionalResult}` : integerResult;
-  steps.push(`<b>Final Result:</b> ${finalResult}`);
+  const finalResult = fractionalPart > 0 ? `${integerResult || '0'}.${fractionalResult}` : integerResult;
+  steps.push(`<b>Final Result:</b> Combining the integer and fractional parts, we get <b>${finalResult}</b>.`);
   
   return { value: finalResult, steps };
 };
@@ -128,28 +133,32 @@ const convertShortcut = (num: string, fromBase: Base, toBase: Base): {value: str
         const numBits = base === 8 ? 3 : 4;
         return parseInt(digit, base).toString(2).padStart(numBits, '0');
     }
-    let binary = num.split('').map(digit => toBinary(digit, parseInt(fromBase))).join('');
-    steps.push(`1. Convert each digit of ${num}<sub>${fromBase}</sub> to its binary equivalent:<br/>${num.split('').map(d => `${d} → ${toBinary(d, parseInt(fromBase))}`).join(', ')}<br/>Combined: <b>${binary}</b>`);
+    let binary = num.split('').map(digit => toBinary(digit, parseInt(fromBase))).join(' ');
+    steps.push(`1. Convert each ${getBaseName(fromBase)} digit to its binary equivalent:<br/><div class="font-mono my-2 p-2 bg-muted rounded">${num.split('').map(d => `${d}<sub>${fromBase}</sub> → ${toBinary(d, parseInt(fromBase))}<sub>2</sub>`).join('<br/>')}</div>Combined: <b>${binary.replace(/\s/g, '')}</b>`);
 
     // From Binary to Target
     const bitsPerDigit = toBase === '8' ? 3 : 4;
+    let binaryUnspaced = binary.replace(/\s/g, '');
+    
+    // Pad binary string
+    while(binaryUnspaced.length % bitsPerDigit !== 0) {
+        binaryUnspaced = '0' + binaryUnspaced;
+    }
+    const groupedBinary = binaryUnspaced.match(new RegExp(`.{1,${bitsPerDigit}}`, 'g'))?.join(' | ');
+    steps.push(`2. Group the binary string into ${bitsPerDigit}-bit chunks (from right to left):<br/><div class="font-mono my-2 p-2 bg-muted rounded"><b>${groupedBinary}</b></div>`);
+    
     const fromBinary = (binaryString: string) => {
         let result = '';
-        for (let i = 0; i < binaryString.length; i += bitsPerDigit) {
-            const chunk = binaryString.substring(i, i + bitsPerDigit);
+        const chunks = binaryString.match(new RegExp(`.{1,${bitsPerDigit}}`, 'g')) || [];
+        for (const chunk of chunks) {
             result += parseInt(chunk, 2).toString(parseInt(toBase)).toUpperCase();
         }
         return result;
     }
+    const result = fromBinary(binaryUnspaced);
+    const conversionSteps = (binaryUnspaced.match(new RegExp(`.{1,${bitsPerDigit}}`, 'g')) || []).map(chunk => `${chunk}<sub>2</sub> → ${parseInt(chunk, 2).toString(parseInt(toBase)).toUpperCase()}<sub>${toBase}</sub>`).join('<br/>');
 
-    // Pad binary string
-    while(binary.length % bitsPerDigit !== 0) {
-        binary = '0' + binary;
-    }
-    steps.push(`2. Group binary string into ${bitsPerDigit}-bit chunks (padding with leading zeros if necessary):<br/><b>${binary.match(new RegExp(`.{1,${bitsPerdigit}}`, 'g'))?.join(' | ')}</b>`);
-
-    const result = fromBinary(binary);
-     steps.push(`3. Convert each chunk back to a ${getBaseName(toBase)} digit:<br/>${binary.match(new RegExp(`.{1,${bitsPerDigit}}`, 'g'))?.map(chunk => `${chunk} → ${parseInt(chunk, 2).toString(parseInt(toBase)).toUpperCase()}`).join(', ')}<br/>Final Result: <b>${result}</b>`);
+    steps.push(`3. Convert each chunk to a ${getBaseName(toBase)} digit:<br/><div class="font-mono my-2 p-2 bg-muted rounded">${conversionSteps}</div>Final Result: <b>${result}</b>`);
 
     return { value: result, steps };
 }
@@ -186,10 +195,10 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
             const decimalConversion = toDecimal(inputValue, fromBase);
             const finalConversion = fromDecimal(decimalConversion.value, toBase);
             const combinedSteps = [
-                `<b>Step 1: Convert from ${getBaseName(fromBase)} to Decimal</b>`,
+                `<h3>Step 1: Convert from ${getBaseName(fromBase)} to Decimal</h3>`,
                 ...decimalConversion.steps,
-                `---`,
-                `<b>Step 2: Convert from Decimal to ${getBaseName(toBase)}</b>`,
+                `<hr class="my-4"/>`,
+                `<h3>Step 2: Convert from Decimal to ${getBaseName(toBase)}</h3>`,
                 ...finalConversion.steps
             ];
             conversionResult = { value: finalConversion.value, steps: combinedSteps };
@@ -279,13 +288,13 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
           </CardHeader>
           <CardContent>
             <p className="text-2xl font-bold font-mono text-center p-4 bg-muted rounded-md mb-6">
-                {result.value} <span className="text-sm font-sans text-muted-foreground"> (Base {toBase})</span>
+                {inputValue}<sub>{fromBase}</sub> = {result.value}<sub>{toBase}</sub>
             </p>
             <div className="space-y-4">
               <h5 className="font-semibold">Step-by-step Explanation:</h5>
-              <div className="prose prose-sm max-w-none p-4 border rounded-md bg-background">
+              <div className="text-sm space-y-4 p-4 border rounded-md bg-background/50">
                 {result.steps.map((step, index) => (
-                  <p key={index} dangerouslySetInnerHTML={{ __html: step }} />
+                  <div key={index} dangerouslySetInnerHTML={{ __html: step }} />
                 ))}
               </div>
             </div>
@@ -295,3 +304,4 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
     </div>
   );
 };
+
