@@ -261,7 +261,7 @@ const SectionMenuItem = ({
   onPrintSelect: (id:string, checked: boolean) => void;
   itemsToPrint: Set<string>;
 }) => {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(title !== 'Tools');
 
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
@@ -687,4 +687,5 @@ export default function ICTNotePage() {
   );
 }
 
+    
     
