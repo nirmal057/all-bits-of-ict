@@ -92,7 +92,7 @@
   .a4-page {
     width: 21cm;
     min-height: 29.7cm;
-    @apply p-8 m-4 mx-auto bg-card text-card-foreground shadow-lg rounded-sm;
+    @apply p-4 m-4 mx-auto bg-card text-card-foreground shadow-lg rounded-sm;
   }
   .a4-page .prose {
     @apply text-foreground;
@@ -104,10 +104,10 @@
   /* Official Paper Styling */
   .paper-view {
     font-family: 'Times New Roman', Times, serif;
-    @apply bg-white text-black p-4 text-sm;
+    @apply bg-white text-black p-4 text-sm border-2 border-black;
   }
   .dark .paper-view {
-    @apply bg-gray-900 text-gray-100;
+    @apply bg-gray-900 text-gray-100 border-gray-400;
   }
   .paper-hr {
     @apply border-t border-black my-1;
@@ -116,10 +116,10 @@
     @apply border-gray-600;
   }
   .logo-placeholder {
-     @apply w-12 h-12 border border-dashed border-gray-400 flex items-center justify-center text-xs text-gray-500;
+     @apply w-12 h-12 flex items-center justify-center text-xs text-gray-500;
   }
   .paper-subject-block {
-    @apply flex justify-between items-center my-2 p-2 border border-black rounded-lg;
+    @apply flex justify-between items-center my-2 p-2 border-y-2 border-black;
   }
   .dark .paper-subject-block {
     @apply border-gray-600;
@@ -131,10 +131,22 @@
     @apply border-gray-400;
   }
   .paper-instructions {
-    @apply border-t border-b border-black py-2 my-4;
+    @apply border-y-2 border-black py-2 my-4 px-2;
   }
   .dark .paper-instructions {
     @apply border-gray-600;
+  }
+
+  .paper-header {
+      @apply pb-2;
+  }
+
+  .paper-body {
+      @apply pt-2;
+  }
+
+  .paper-footer {
+      @apply pt-4;
   }
 }
 
@@ -160,8 +172,6 @@
     @apply p-0 m-0;
   }
   .paper-view {
-    @apply p-0;
+    @apply p-0 border-0;
   }
 }
-
-    

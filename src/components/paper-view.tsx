@@ -71,13 +71,12 @@ const PaperIView = ({ content, onNoteLinkClick }: { content: PaperI, onNoteLinkC
                     <li>This paper consists of 50 questions.</li>
                     <li>For each question, select the <b>correct</b> or <b>most appropriate</b> answer from the options (1), (2), (3), (4), (5).</li>
                     <li>Mark your answer on the answer sheet provided with a <b>Cross (X)</b> in accordance with the instructions.</li>
+                     <li>Use of calculators is not allowed.</li>
                 </ul>
             </div>
-            <div className="text-center my-4">
-                <h2 className="font-headline text-lg font-bold">{content.title}</h2>
-                <p className="italic text-sm mt-1">{content.instructions}</p>
+            <div className="mt-4">
+                {content.questions.map((q, index) => <MCQQuestionView key={q.id} index={index} question={q} onNoteLinkClick={onNoteLinkClick} />)}
             </div>
-            {content.questions.map((q, index) => <MCQQuestionView key={q.id} index={index} question={q} onNoteLinkClick={onNoteLinkClick} />)}
         </div>
     );
 };
@@ -105,66 +104,67 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
 
 
     return (
-        <div className="a4-page paper-view">
-            <div className="paper-header">
-                <div className="flex justify-between items-center text-xs font-mono">
-                    <span>AL/{paper.year}({paper.year+1})/{paper.subjectCode}/E-{paperType}</span>
-                    <span className="text-center text-xs font-sans">මුළුමනින් ම අයිතිය සුරැකේ/முழுப் பதிப்புரிமையுடையது/All Rights Reserved</span>
-                    <span className="font-bold">1228</span>
-                </div>
-                <hr className="paper-hr !my-0" />
-                 <div className="text-center my-1">
-                    <div className="flex justify-between items-center">
-                        <div className="logo-placeholder"></div>
-                        <div className="flex flex-col text-xs leading-tight">
-                            <span className="font-bold">ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව</span>
-                            <span className="font-bold">இலங்கைப் பரீட்சைத் திணைக்களம்</span>
-                            <span className="font-bold">Department of Examinations, Sri Lanka</span>
+        <div className="a4-page">
+            <div className="paper-view">
+                <div className="paper-header">
+                    <div className="flex justify-between items-center text-xs font-mono">
+                        <span>AL/{paper.year}({paper.year+1})/{paper.subjectCode}/E-{paperType}</span>
+                        <span className="text-center text-xs font-sans">මුළුමනින් ම අයිතිය සුරැකේ/முழுப் பதிப்புரிமையுடையது/All Rights Reserved</span>
+                        <span className="font-bold">1228</span>
+                    </div>
+                    <hr className="paper-hr" />
+                    <div className="text-center my-1">
+                        <div className="flex justify-between items-center">
+                            <div className="logo-placeholder"></div>
+                            <div className="flex flex-col text-xs leading-tight">
+                                <span className="font-bold">ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව</span>
+                                <span className="font-bold">இலங்கைப் பரீட்சைத் திணைக்களம்</span>
+                                <span className="font-bold">Department of Examinations, Sri Lanka</span>
+                            </div>
+                            <div className="logo-placeholder"></div>
                         </div>
-                        <div className="logo-placeholder"></div>
+                    </div>
+                    <div className="text-center font-bold my-1 space-y-0 leading-tight">
+                        <p>අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය, {paper.year}({paper.year+1})</p>
+                        <p>கல்விப் பொதுத் தராதரப் பத்திர (உயர் தர)ப் பரீட்சை, {paper.year}({paper.year+1})</p>
+                        <p>General Certificate of Education (Adv. Level) Examination, {paper.year}({paper.year+1})</p>
                     </div>
                 </div>
-                <div className="text-center font-bold my-1 space-y-0 leading-tight">
-                    <p>අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය, {paper.year}({paper.year+1})</p>
-                    <p>கல்விப் பொதுத் தராதரப் பத்திர (உயர் தர)ப் பரீட்சை, {paper.year}({paper.year+1})</p>
-                    <p>General Certificate of Education (Adv. Level) Examination, {paper.year}({paper.year+1})</p>
-                </div>
-            </div>
 
-            <div className="paper-subject-block">
-                <div className="text-xs flex-1 space-y-1">
-                    <p className="font-bold">තොරතුරු හා සන්නිවේදන තාක්ෂණය I</p>
-                    <p className="font-bold">தகவல், தொடர்பாடல் தொழினுட்பவியல் I</p>
-                    <p className="font-bold text-sm">Information & Communication Technology I</p>
+                <div className="paper-body">
+                    <div className="paper-subject-block">
+                        <div className="text-xs flex-1 space-y-1">
+                            <p className="font-bold">තොරතුරු හා සන්නිවේදන තාක්ෂණය I</p>
+                            <p className="font-bold">தகவல், தொடர்பாடல் தொழினுட்பவியல் I</p>
+                            <p className="font-bold text-sm">Information & Communication Technology I</p>
+                        </div>
+                        <div className="paper-code-box">
+                            <span>{paperCode}</span>
+                            <span className="border-l-2 border-black pl-1">E</span>
+                            <span className="border-l-2 border-black pl-1">{paperType}</span>
+                        </div>
+                        <div className="text-xs text-right flex-1 space-y-1">
+                            <p className="font-bold">පැය දෙකයි</p>
+                            <p className="font-bold">இரண்டு மணித்தியாலம்</p>
+                            <p className="font-bold text-sm">Two hours</p>
+                        </div>
+                    </div>
+                    
+                    <div className="paper-content">
+                        {isPaperI(paper.content) 
+                            ? <PaperIView content={paper.content} onNoteLinkClick={onNoteLinkClick} /> 
+                            : <PaperIIView content={paper.content as PaperII} onNoteLinkClick={onNoteLinkClick} />}
+                    </div>
                 </div>
-                <div className="paper-code-box">
-                    <span>{paperCode}</span>
-                    <span className="border-l-2 border-black pl-1">E</span>
-                    <span className="border-l-2 border-black pl-1">{paperType}</span>
-                </div>
-                <div className="text-xs text-right flex-1 space-y-1">
-                    <p className="font-bold">පැය දෙකයි</p>
-                    <p className="font-bold">இரண்டு மணித்தியாலம்</p>
-                    <p className="font-bold text-sm">Two hours</p>
-                </div>
-            </div>
-            
-            <div className="paper-content">
-                {isPaperI(paper.content) 
-                    ? <PaperIView content={paper.content} onNoteLinkClick={onNoteLinkClick} /> 
-                    : <PaperIIView content={paper.content as PaperII} onNoteLinkClick={onNoteLinkClick} />}
-            </div>
 
-            <div className="paper-footer">
-                <hr className="paper-hr" />
-                <div className="flex justify-between items-center text-xs font-mono">
-                    <span>- {paper.subjectCode} -</span>
-                     <span>[Page Number]</span>
+                <div className="paper-footer">
+                    <hr className="paper-hr" />
+                    <div className="flex justify-between items-center text-xs font-mono">
+                        <span>- {paper.subjectCode} -</span>
+                        <span>[See page two]</span>
+                    </div>
                 </div>
             </div>
-
         </div>
     );
 }
-
-    
