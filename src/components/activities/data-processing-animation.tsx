@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '../ui/button';
 import { ArrowRight, Cpu, Database, FileText, Play } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 const steps = [
   { name: 'Input', text: 'ශිෂ්‍යයාගේ නම: "සමන්", ලකුණු: 85, 72, 91', icon: Database },
@@ -88,6 +89,3 @@ export function DataProcessingAnimation({ isPrintView }: { isPrintView: boolean 
     </div>
   );
 }
-
-
-    
