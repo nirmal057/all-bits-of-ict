@@ -217,7 +217,7 @@ const TopicMenuItem = ({
              <ContentMenuItem 
                 key={note.id}
                 item={note}
-                selectedItemId={selectedItemId}
+                selectedItemId={selectedItemId_}
                 isPrintMode={isPrintMode}
                 onItemSelect={onItemSelect}
                 onPrintSelect={onPrintSelect}
@@ -647,33 +647,35 @@ export default function ICTNotePage() {
           </Sidebar>
 
           <SidebarInset>
-            <header className="flex items-center justify-between p-2 border-b no-print bg-background/80 backdrop-blur-sm sticky top-0 z-10">
-              <SidebarTrigger />
-              <div className="flex items-center gap-2">
-                {isPrintMode && (
-                  <>
-                  <Button variant="outline" onClick={() => setPrintMode(false)} size="sm">
-                    <X className="mr-2 h-4 w-4" />
-                    Exit Print Mode
-                  </Button>
-                  <Button onClick={handlePrint} size="sm" disabled={itemsForPreview.length === 0}>
-                    <Printer className="mr-2 h-4 w-4" />
-                    Print ({itemsForPreview.length})
-                  </Button>
-                  </>
-                )}
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button variant="ghost" size="icon" onClick={toggleFullscreen}>
-                      {isFullscreen ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}
-                    </Button>                  
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    <p>{isFullscreen ? "Exit Fullscreen" : "Fullscreen"}</p>
-                  </TooltipContent>
-                </Tooltip>
-              </div>
-            </header>
+            <div className="h-[53px] no-print">
+              <header className="flex items-center justify-between p-2 border-b no-print bg-background/80 backdrop-blur-sm fixed top-0 w-[calc(100%-16rem)] group-data-[collapsible=icon]/sidebar-wrapper:w-[calc(100%-3rem)] z-10 transition-[width]">
+                <SidebarTrigger />
+                <div className="flex items-center gap-2">
+                  {isPrintMode && (
+                    <>
+                    <Button variant="outline" onClick={() => setPrintMode(false)} size="sm">
+                      <X className="mr-2 h-4 w-4" />
+                      Exit Print Mode
+                    </Button>
+                    <Button onClick={handlePrint} size="sm" disabled={itemsForPreview.length === 0}>
+                      <Printer className="mr-2 h-4 w-4" />
+                      Print ({itemsForPreview.length})
+                    </Button>
+                    </>
+                  )}
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button variant="ghost" size="icon" onClick={toggleFullscreen}>
+                        {isFullscreen ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}
+                      </Button>                  
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>{isFullscreen ? "Exit Fullscreen" : "Fullscreen"}</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </div>
+              </header>
+            </div>
 
             <main className="flex-1 a4-page-container">
               {renderContent()}
@@ -684,5 +686,3 @@ export default function ICTNotePage() {
     </SidebarProvider>
   );
 }
-
-    
