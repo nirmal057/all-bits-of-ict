@@ -1,16 +1,58 @@
+
 "use client"
 
-import type { Note } from "@/lib/types";
+import type { Note, Paper, MCQQuestion, StructuredQuestion } from "@/lib/types";
 import { Badge } from "./ui/badge";
 import { Tag, BookOpen } from 'lucide-react';
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { allPapers } from "@/lib/data";
 
 interface PrintPreviewProps {
   notes: Note[];
+  printSettings: { includeQuestions: boolean };
 }
 
-export function PrintPreview({ notes }: PrintPreviewProps) {
+const getQuestionById = (questionId: string): { question: MCQQuestion | StructuredQuestion, paper: Paper } | null => {
+    for (const paper of allPapers) {
+        const questions = paper.content.hasOwnProperty('questions')
+            ? (paper.content as any).questions
+            : [...(paper.content as any).partA.questions, ...(paper.content as any).partB.questions];
+        
+        const foundQuestion = questions.find((q: any) => q.id === questionId);
+        if (foundQuestion) {
+            return { question: foundQuestion, paper };
+        }
+    }
+    return null;
+}
+
+const RelatedQuestionsPrint = ({ questionIds }: { questionIds?: string[] }) => {
+    if (!questionIds || questionIds.length === 0) return null;
+
+    const questions = questionIds.map(getQuestionById).filter(Boolean) as { question: MCQQuestion | StructuredQuestion, paper: Paper }[];
+    if(questions.length === 0) return null;
+
+    return (
+        <div className="my-8 print:my-4">
+            <div className="pt-4">
+                <h3 className="font-headline text-xl font-semibold mb-4 border-b pb-2">Related Past Paper Questions</h3>
+                 <div className="space-y-4 pt-2">
+                    {questions.map(({ question, paper }) => (
+                        <div key={question.id} className="p-4 border rounded-lg bg-slate-50 break-inside-avoid">
+                            <p className="font-semibold text-sm mb-2">
+                                {paper.title} - Q{typeof question.questionNumber === 'string' ? question.questionNumber : question.questionNumber}
+                            </p>
+                            <div className="prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: question.content }} />
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export function PrintPreview({ notes, printSettings }: PrintPreviewProps) {
   if (notes.length === 0) {
     return (
         <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground p-8">
@@ -54,9 +96,12 @@ export function PrintPreview({ notes }: PrintPreviewProps) {
                         />
                     </div>
                 )}
+                {printSettings.includeQuestions && <RelatedQuestionsPrint questionIds={note.relatedQuestions} />}
             </div>
         );
       })}
     </div>
   );
 }
+
+    

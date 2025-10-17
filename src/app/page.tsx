@@ -31,8 +31,9 @@ import {
   FileClock,
   Clipboard,
   Wrench,
+  Link,
 } from "lucide-react";
-import { data, allContent } from "@/lib/data";
+import { data, allContent, allNotes, allPapers } from "@/lib/data";
 import type { Note, Topic, Paper } from "@/lib/types";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -66,7 +67,7 @@ const ContentMenuItem = ({
   item: Note | Paper;
   selectedItemId: string | null;
   isPrintMode: boolean;
-  onItemSelect: (id: string) => void;
+  onItemSelect: (id: string, type: 'note' | 'paper' | 'question') => void;
   onPrintSelect: (id: string, checked: boolean) => void;
   itemsToPrint: Set<string>;
 }) => {
@@ -84,7 +85,7 @@ const ContentMenuItem = ({
           </div>
         )}
         <SidebarMenuButton
-          onClick={() => onItemSelect(item.id)}
+          onClick={() => onItemSelect(item.id, isPaper(item) ? 'paper' : 'note')}
           isActive={!isPrintMode && selectedItemId === item.id}
           className="w-full"
         >
@@ -107,7 +108,7 @@ const SubTopicMenu = ({
   topic: Topic;
   selectedItemId: string | null;
   isPrintMode: boolean;
-  onItemSelect: (id: string) => void;
+  onItemSelect: (id: string, type: 'note' | 'paper' | 'question') => void;
   onPrintSelect: (id: string, checked: boolean) => void;
   itemsToPrint: Set<string>;
 }) => {
@@ -169,7 +170,7 @@ const TopicMenuItem = ({
   topic: Topic;
   selectedItemId: string | null;
   isPrintMode: boolean;
-  onItemSelect: (id: string) => void;
+  onItemSelect: (id: string, type: 'note' | 'paper' | 'question') => void;
   onPrintSelect: (id: string, checked: boolean) => void;
   itemsToPrint: Set<string>;
 }) => {
@@ -261,7 +262,7 @@ const SectionMenuItem = ({
   items: (Note | Paper)[],
   selectedItemId: string | null;
   isPrintMode: boolean;
-  onItemSelect: (id: string) => void;
+  onItemSelect: (id: string, type: 'note' | 'paper' | 'question') => void;
   onPrintSelect: (id:string, checked: boolean) => void;
   itemsToPrint: Set<string>;
 }) => {
@@ -312,6 +313,7 @@ export default function ICTNotePage() {
   const [selectedItemId, setSelectedItemId] = useState<string | null>(data.topics[0]?.subTopics?.[0]?.notes?.[0]?.id || data.topics[0]?.notes?.[0]?.id || null);
   const [isPrintMode, setPrintMode] = useState(false);
   const [itemsToPrint, setItemsToPrint] = useState<Set<string>>(new Set());
+  const [printSettings, setPrintSettings] = useState({ includeQuestions: true });
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
   const observer = useRef<IntersectionObserver | null>(null);
@@ -340,13 +342,36 @@ export default function ICTNotePage() {
     return allContent.find(item => item.id === selectedItemId);
   }, [selectedItemId]);
 
-  const handleItemSelect = (id: string) => {
+  const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question') => {
     isScrolling.current = true;
     setSelectedItemId(id);
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    
+    let elementId = id;
+    if (type === 'question') {
+      // Find the paper this question belongs to
+      const paper = allPapers.find(p => 
+        (p.content.hasOwnProperty('questions') ? (p.content as any).questions : [...(p.content as any).partA.questions, ...(p.content as any).partB.questions])
+        .some((q: any) => q.id === id)
+      );
+      if (paper) {
+        // If we are not on that paper view, we need to switch to it
+        if(currentSelectedItem?.id !== paper.id) {
+           setSelectedItemId(paper.id);
+           // DOM update might take a cycle, so scroll after a timeout
+           setTimeout(() => {
+              document.getElementById(elementId)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+           }, 100);
+           return;
+        }
+      }
+    }
+    
+    document.getElementById(elementId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
     setTimeout(() => {
       isScrolling.current = false;
     }, 1000); // Prevent observer from firing while scrolling
+    
     if(isPrintMode) setPrintMode(false);
   }
 
@@ -400,21 +425,36 @@ export default function ICTNotePage() {
   }, []);
 
   useEffect(() => {
+    const scrollableContainer = document.querySelector('.a4-page-container');
+    if (!scrollableContainer) return;
+    
+    const contentElements = scrollableContainer.querySelectorAll('.content-container');
+    if(contentElements.length === 0) return;
+
     observer.current = new IntersectionObserver((entries) => {
         if (isScrolling.current) return;
-        const visibleEntry = entries.find(entry => entry.isIntersecting);
-        if (visibleEntry) {
-            setSelectedItemId(visibleEntry.target.id);
+        
+        // Find the entry that is most visible in the viewport
+        let maxRatio = 0;
+        let mostVisibleEntry: IntersectionObserverEntry | null = null;
+        for (const entry of entries) {
+            if (entry.intersectionRatio > maxRatio) {
+                maxRatio = entry.intersectionRatio;
+                mostVisibleEntry = entry;
+            }
         }
-    }, { threshold: 0.5 });
+        
+        if (mostVisibleEntry && mostVisibleEntry.isIntersecting) {
+            setSelectedItemId(mostVisibleEntry.target.id);
+        }
+    }, { root: scrollableContainer, threshold: [0.1, 0.5, 0.9] });
 
-    const contentElements = document.querySelectorAll('.content-container');
     contentElements.forEach(el => observer.current?.observe(el));
 
     return () => {
         contentElements.forEach(el => observer.current?.unobserve(el));
     };
-  }, [filteredContent, isMounted]);
+  }, [filteredContent, isMounted, currentSelectedItem]); // Re-run when view mode changes
   
   if (!isMounted) return null;
 
@@ -483,7 +523,7 @@ export default function ICTNotePage() {
   
   const renderContent = () => {
     if (isPrintMode) {
-      return <PrintPreview notes={itemsForPreview} />;
+      return <PrintPreview notes={itemsForPreview} printSettings={printSettings} />;
     }
 
     if (filteredContent.length === 0) {
@@ -500,7 +540,7 @@ export default function ICTNotePage() {
     if (!searchTerm && currentSelectedItem && isPaper(currentSelectedItem)) {
       return (
         <div id={currentSelectedItem.id} className="content-container">
-          <PaperView paper={currentSelectedItem} />
+          <PaperView paper={currentSelectedItem} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
         </div>
       );
     }
@@ -511,8 +551,8 @@ export default function ICTNotePage() {
         {filteredContent.map(item => (
           <div id={item.id} key={item.id} className="content-container">
             {isPaper(item) 
-              ? <PaperView paper={item} />
-              : <LazyNoteView note={item} />}
+              ? <PaperView paper={item} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
+              : <LazyNoteView note={item} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />}
           </div>
         ))}
       </div>
@@ -540,12 +580,13 @@ export default function ICTNotePage() {
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
-            <ScrollArea className="h-[calc(100vh-220px)]">
+            <ScrollArea className="h-[calc(100vh-250px)]">
               {searchTerm ? renderSearchResults() : renderStructuredMenu()}
             </ScrollArea>
           </SidebarContent>
           <SidebarFooter className="p-2 border-t border-sidebar-border mt-auto">
              {isPrintMode && (
+                <>
                 <div className="flex items-center space-x-2 p-2">
                   <Checkbox 
                     id="select-all" 
@@ -559,6 +600,20 @@ export default function ICTNotePage() {
                     Select all notes
                   </label>
                 </div>
+                <div className="flex items-center space-x-2 p-2">
+                  <Checkbox 
+                    id="include-questions" 
+                    checked={printSettings.includeQuestions}
+                    onCheckedChange={(checked) => setPrintSettings(prev => ({...prev, includeQuestions: !!checked}))}
+                    />
+                  <label
+                    htmlFor="include-questions"
+                    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                  >
+                    Include past paper questions
+                  </label>
+                </div>
+                </>
               )}
             <div className="flex items-center justify-between p-2">
               <Label htmlFor="print-mode" className="flex items-center gap-2 cursor-pointer">
@@ -614,3 +669,5 @@ export default function ICTNotePage() {
     </SidebarProvider>
   );
 }
+
+    
