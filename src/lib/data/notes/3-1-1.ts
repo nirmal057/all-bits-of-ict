@@ -1,3 +1,4 @@
+
 import type { Note } from "../../types";
 
 export const note_3_1_1: Note = {
@@ -14,7 +15,40 @@ export const note_3_1_1: Note = {
       </ul>
       <p>පරිගණකය තුළ ඇති සියලුම දත්ත—සංඛ්‍යා, අකුරු, පින්තූර, ශබ්ද—අවසානයේදී මෙම 0 සහ 1 බිටු (Bits) අනුක්‍රමයක් ලෙස ගබඩා වේ. මෙම ඒකකයෙන් අප ඉගෙන ගන්නේ පරිගණකය මෙම බිටු භාවිතා කර සංඛ්‍යා නිරූපණය කරන ආකාරයයි.</p>
       
-      <h2>සංඛ්‍යා පද්ධති (Number Systems)</h2>
+      <h3 class="mt-8 font-bold text-lg">ස්ථානීය අගය (Positional Value) යනු කුමක්ද?</h3>
+      <p>ඕනෑම සංඛ්‍යා පද්ධතියක, ඉලක්කමක වටිනාකම තීරණය වන්නේ එය පිහිටන 'ස්ථානය' මතයි. අපි එදිනෙදා භාවිතා කරන දශම ක්‍රමය (පාදය 10) සලකා බලමු. 472 යන සංඛ්‍යාව ගනිමු.</p>
+      <div class="my-6 p-4 border rounded-lg bg-muted/30 text-center">
+          <div class="grid grid-cols-3 gap-2 font-mono text-2xl font-bold">
+              <div>4</div>
+              <div>7</div>
+              <div>2</div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-sm mt-1">
+              <div class="flex justify-center items-end">
+                  <span class="text-xs">10</span>
+                  <span class="text-[0.6rem] -translate-y-1">2</span>
+                  <span class="mx-1">=</span>
+                  <span>100</span>
+              </div>
+              <div class="flex justify-center items-end">
+                  <span class="text-xs">10</span>
+                  <span class="text-[0.6rem] -translate-y-1">1</span>
+                  <span class="mx-1">=</span>
+                  <span>10</span>
+              </div>
+              <div class="flex justify-center items-end">
+                  <span class="text-xs">10</span>
+                  <span class="text-[0.6rem] -translate-y-1">0</span>
+                  <span class="mx-1">=</span>
+                  <span>1</span>
+              </div>
+          </div>
+           <div class="mt-4 text-sm">= (4 × 100) + (7 × 10) + (2 × 1)</div>
+           <div class="mt-1 text-lg font-bold">= 400 + 70 + 2 = 472</div>
+      </div>
+      <p>මෙහිදී '2' යනු 'එක ඒවා' 2ක්, '7' යනු 'දස ඒවා' 7ක්, এবং '4' යනු 'සිය ඒවා' 4කි. මෙම සංකල්පය සියලුම සංඛ්‍යා පද්ධති සඳහා පොදු වේ. වෙනසකට ඇත්තේ පාදය පමණි. උදාහරණයක් ලෙස, ද්විමය පද්ධතියේ ස්ථානීය අගයන් 2 හි බලයන් වේ (..., 8, 4, 2, 1).</p>
+      
+      <h2 class="mt-8">සංඛ්‍යා පද්ධති (Number Systems)</h2>
       <p>මිනිසුන් වන අපට දත්ත කියවීමට සහ තේරුම් ගැනීමට පහසු වන ලෙස ද්විමය ක්‍රමයට අමතරව තවත් සංඛ්‍යා පද්ධති කිහිපයක් පරිගණක විද්‍යාවේදී භාවිතා වේ.</p>
       <table class="w-full my-4 border">
         <thead>
@@ -53,6 +87,6 @@ export const note_3_1_1: Note = {
         </tbody>
       </table>
     `,
-    tags: ["number systems", "binary", "decimal", "octal", "hexadecimal"],
+    tags: ["number systems", "binary", "decimal", "octal", "hexadecimal", "positional value"],
     activities: ["activity-color-picker-tool"]
 };
