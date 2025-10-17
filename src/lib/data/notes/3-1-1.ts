@@ -17,36 +17,52 @@ export const note_3_1_1: Note = {
       
       <h3 class="mt-8 font-bold text-lg">ස්ථානීය අගය (Positional Value) යනු කුමක්ද?</h3>
       <p>ඕනෑම සංඛ්‍යා පද්ධතියක, ඉලක්කමක වටිනාකම තීරණය වන්නේ එය පිහිටන 'ස්ථානය' මතයි. අපි එදිනෙදා භාවිතා කරන දශම ක්‍රමය (පාදය 10) සලකා බලමු. 472 යන සංඛ්‍යාව ගනිමු.</p>
-      <div class="my-6 p-4 border rounded-lg bg-muted/30 text-center">
-          <div class="grid grid-cols-3 gap-2 font-mono text-2xl font-bold">
+      <div class="my-6 p-4 border rounded-lg bg-muted/30">
+          <p class="text-center font-semibold mb-2">උදාහරණය: දශම (Decimal)</p>
+          <div class="grid grid-cols-3 gap-2 font-mono text-2xl font-bold text-center">
               <div>4</div>
               <div>7</div>
               <div>2</div>
           </div>
-          <div class="grid grid-cols-3 gap-2 text-sm mt-1">
-              <div class="flex justify-center items-end">
-                  <span class="text-xs">10</span>
-                  <span class="text-[0.6rem] -translate-y-1">2</span>
-                  <span class="mx-1">=</span>
-                  <span>100</span>
-              </div>
-              <div class="flex justify-center items-end">
-                  <span class="text-xs">10</span>
-                  <span class="text-[0.6rem] -translate-y-1">1</span>
-                  <span class="mx-1">=</span>
-                  <span>10</span>
-              </div>
-              <div class="flex justify-center items-end">
-                  <span class="text-xs">10</span>
-                  <span class="text-[0.6rem] -translate-y-1">0</span>
-                  <span class="mx-1">=</span>
-                  <span>1</span>
-              </div>
+          <div class="grid grid-cols-3 gap-2 text-sm mt-1 text-center text-muted-foreground">
+              <div>10²=100</div>
+              <div>10¹=10</div>
+              <div>10⁰=1</div>
           </div>
            <div class="mt-4 text-sm">= (4 × 100) + (7 × 10) + (2 × 1)</div>
            <div class="mt-1 text-lg font-bold">= 400 + 70 + 2 = 472</div>
       </div>
-      <p>මෙහිදී '2' යනු 'එක ඒවා' 2ක්, '7' යනු 'දස ඒවා' 7ක්, এবং '4' යනු 'සිය ඒවා' 4කි. මෙම සංකල්පය සියලුම සංඛ්‍යා පද්ධති සඳහා පොදු වේ. වෙනසකට ඇත්තේ පාදය පමණි. උදාහරණයක් ලෙස, ද්විමය පද්ධතියේ ස්ථානීය අගයන් 2 හි බලයන් වේ (..., 8, 4, 2, 1).</p>
+      <p>මෙහිදී '2' යනු 'එක ඒවා' 2ක්, '7' යනු 'දස ඒවා' 7ක්, සහ '4' යනු 'සිය ඒවා' 4කි. මෙම සංකල්පය සියලුම සංඛ්‍යා පද්ධති සඳහා පොදු වේ. වෙනසකට ඇත්තේ පාදය පමණි.</p>
+
+      <div class="my-8 grid md:grid-cols-3 gap-4">
+        <div class="p-4 border rounded-lg bg-muted/30">
+            <p class="text-center font-semibold mb-2">උදාහරණය: ද්විමය (Binary)</p>
+            <p class="text-center font-mono text-lg font-bold">10110₂</p>
+             <div class="mt-4 text-sm text-center">
+              = (1×2⁴) + (0×2³) + (1×2²) + (1×2¹) + (0×2⁰)<br/>
+              = (1×16) + (0×8) + (1×4) + (1×2) + (0×1)<br/>
+              = 16 + 0 + 4 + 2 + 0 = <b>22₁₀</b>
+            </div>
+        </div>
+        <div class="p-4 border rounded-lg bg-muted/30">
+            <p class="text-center font-semibold mb-2">උදාහරණය: අෂ්ටම (Octal)</p>
+            <p class="text-center font-mono text-lg font-bold">27₈</p>
+             <div class="mt-4 text-sm text-center">
+              = (2 × 8¹) + (7 × 8⁰)<br/>
+              = (2 × 8) + (7 × 1)<br/>
+              = 16 + 7 = <b>23₁₀</b>
+            </div>
+        </div>
+        <div class="p-4 border rounded-lg bg-muted/30">
+            <p class="text-center font-semibold mb-2">උදාහරණය: ෂඩ් දශම (Hex)</p>
+            <p class="text-center font-mono text-lg font-bold">1A3₁₆</p>
+             <div class="mt-4 text-sm text-center">
+              = (1×16²) + (10×16¹) + (3×16⁰)<br/>
+              = (1×256) + (10×16) + (3×1)<br/>
+              = 256 + 160 + 3 = <b>419₁₀</b>
+            </div>
+        </div>
+      </div>
       
       <h2 class="mt-8">සංඛ්‍යා පද්ධති (Number Systems)</h2>
       <p>මිනිසුන් වන අපට දත්ත කියවීමට සහ තේරුම් ගැනීමට පහසු වන ලෙස ද්විමය ක්‍රමයට අමතරව තවත් සංඛ්‍යා පද්ධති කිහිපයක් පරිගණක විද්‍යාවේදී භාවිතා වේ.</p>
@@ -90,3 +106,5 @@ export const note_3_1_1: Note = {
     tags: ["number systems", "binary", "decimal", "octal", "hexadecimal", "positional value"],
     activities: ["activity-color-picker-tool"]
 };
+
+    
