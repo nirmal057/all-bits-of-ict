@@ -1,9 +1,11 @@
 
 
+
 export type Activity =
   | 'activity-data-vs-info-quiz'
   | 'activity-data-processing-animation'
-  | 'activity-valuable-info-quiz';
+  | 'activity-valuable-info-quiz'
+  | 'activity-qual-vs-quan-quiz';
 
 
 export interface Note {
