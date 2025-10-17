@@ -12,7 +12,7 @@ const initialItems = [
   { id: 'item-2', text: 'Microsoft Word', type: 'software' },
   { id: 'item-3', text: 'CPU', type: 'hardware' },
   { id: 'item-4', text: 'Linux Operating System', type: 'software' },
-  { id: 'item-5', text: 'Monitor', type 'hardware' },
+  { id: 'item-5', text: 'Monitor', type: 'hardware' },
   { id: 'item-6', text: 'Google Chrome', type: 'software' },
   { id: 'item-7', text: 'RAM', type: 'hardware' },
 ];
