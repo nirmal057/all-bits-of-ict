@@ -4,19 +4,19 @@ import type { Topic } from "../types";
 export const topics: Topic[] = [
     {
       id: "topic-1",
-      title: "Fundamental Concepts of ICT",
+      title: "තොරතුරු හා සන්නිවේදන තාක්ෂණයේ මූලික සංකල්ප",
       notes: [],
       subTopics: [
         {
           id: "sub-topic-1-1",
-          title: "Data and Information",
+          title: "දත්ත සහ තොරතුරු",
           notes: [
             {
               id: "note-1-1-1",
-              title: "Data vs. Information",
+              title: "දත්ත සහ තොරතුරු වෙන් කර හඳුනා ගැනීම",
               type: "html",
               content: `
-                <p>තොරතුරු තාක්ෂණයේ දී, 'දත්ත' සහ 'තොරතුරු' යනු මූලික සංකල්ප දෙකකි. මේවා බොහෝ විට එකම අරුතින් භාවිතා කළ ද, ඒ දෙක අතර පැහැදිලි වෙනසක් පවතී.</p>
+                <p>මෙම අධ්‍යයන සටහන, තොරතුරු හා සන්නිවේදන තාක්ෂණ විෂය නිර්දේශයේ 1.1 නිපුණතා මට්ටම යටතේ ආවරණය වන සියලුම විෂය කරුණු විස්තරාත්මකව සහ උදාහරණ සහිතව පැහැදිලි කිරීම සඳහා සකස් කර ඇත. මෙම ඒකකය සඳහා නිර්දේශිත ඉගැන්වීම් කාලය පැය 06 කි.</p>
                 <h3>දත්ත (Data)</h3>
                 <p>දත්ත යනු කිසිදු සැකසීමකට ලක් නොකළ, අමු, සංවිධානය නොවූ කරුණු, සංඛ්‍යා, සංකේත හෝ නිරීක්ෂණ වේ. දත්ත වලට තනිවම පැහැදිලි අර්ථයක් හෝ සන්දර්භයක් නොමැත.</p>
                 <p><b>උදාහරණ:</b></p>
@@ -39,7 +39,7 @@ export const topics: Topic[] = [
             },
             {
               id: "note-1-1-2",
-              title: "Data Processing Cycle",
+              title: "දත්ත සැකසීමේ චක්‍රය",
               type: "html",
               content: `
                 <p>දත්ත, තොරතුරු බවට පත්වන්නේ සැකසීමේ ක්‍රියාවලියක් හරහාය. මෙය <b>ආදානය → සැකසීම → ප්‍රතිදානය (Input → Process → Output)</b> යන මූලික ආකෘතිය මගින් පැහැදිලි කළ හැකිය.</p>
@@ -76,7 +76,7 @@ export const topics: Topic[] = [
             },
             {
               id: "note-1-1-3",
-              title: "Types of Data",
+              title: "දත්ත වර්ග",
               type: "html",
               content: `
                 <h2>දත්ත වර්ග (Types of Data)</h2>
@@ -101,7 +101,7 @@ export const topics: Topic[] = [
             },
              {
               id: "note-1-1-4",
-              title: "Data Life Cycle",
+              title: "දත්ත ජීවන චක්‍රය",
               type: "html",
               content: `
                 <h2>දත්ත ජීවන චක්‍රය (Life Cycle of Data)</h2>
@@ -117,7 +117,7 @@ export const topics: Topic[] = [
             },
             {
               id: "note-1-1-5",
-              title: "Value and Characteristics of Information",
+              title: "තොරතුරුවල වටිනාකම සහ ගති ලක්ෂණ",
               type: "html",
               content: `
                 <h2>තොරතුරුවල වටිනාකම සහ ගති ලක්ෂණ</h2>
@@ -140,7 +140,7 @@ export const topics: Topic[] = [
             },
             {
               id: "note-1-1-6",
-              title: "Big Data",
+              title: "මහා දත්ත (Big Data)",
               type: "html",
               content: `
                 <h2>මහා දත්ත (Big Data)</h2>
