@@ -125,10 +125,10 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                     </div>
                 </div>
                  <hr className="paper-hr" />
-                <div className="text-center font-bold text-xl my-4 space-y-1">
+                <div className="text-center font-bold text-lg my-2 space-y-1">
                     <p>General Certificate of Education (Adv. Level) Examination, August {paper.year}</p>
-                    <p className="text-lg">[Sinhala Title]</p>
-                    <p className="text-lg">[Tamil Title]</p>
+                    <p className="text-base">[Sinhala Title]</p>
+                    <p className="text-base">[Tamil Title]</p>
                 </div>
             </div>
 
@@ -168,5 +168,6 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         </div>
     );
 }
+
 
     
