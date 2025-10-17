@@ -19,6 +19,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "./ui/card";
 import { Checkbox } from "./ui/checkbox";
 import { Label } from "./ui/label";
 import { useState } from "react";
+import { WwwDeconstructed } from "./activities/www-deconstructed";
 
 interface NoteViewProps {
   note: Note;
@@ -105,6 +106,8 @@ const ActivityRenderer = ({ activity, isPrintView }: { activity: Activity, isPri
             return <ErgonomicsQuiz isPrintView={isPrintView} />;
         case 'activity-cloud-service-sorter':
             return <CloudServiceSorter isPrintView={isPrintView} />;
+        case 'activity-www-deconstructed':
+            return <WwwDeconstructed isPrintView={isPrintView} />;
         default:
             return null;
     }
@@ -179,3 +182,5 @@ export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQ
         </div>
     );
 }
+
+    

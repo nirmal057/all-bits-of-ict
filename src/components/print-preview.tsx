@@ -14,6 +14,7 @@ import { ValuableInfoQuiz } from "./activities/valuable-info-quiz";
 import { QualitativeVsQuantitativeQuiz } from "./activities/qualitative-vs-quantitative-quiz";
 import { ErgonomicsQuiz } from "./activities/ergonomics-quiz";
 import { CloudServiceSorter } from "./activities/cloud-service-sorter";
+import { WwwDeconstructed } from "./activities/www-deconstructed";
 
 interface PrintPreviewProps {
   notes: Note[];
@@ -73,6 +74,8 @@ const ActivityRenderer = ({ activity, isPrintView }: { activity: Activity, isPri
             return <ErgonomicsQuiz isPrintView={isPrintView} />;
         case 'activity-cloud-service-sorter':
             return <CloudServiceSorter isPrintView={isPrintView} />;
+        case 'activity-www-deconstructed':
+            return <WwwDeconstructed isPrintView={isPrintView} />;
         default:
             return null;
     }
@@ -148,3 +151,5 @@ export function PrintPreview({ notes, printSettings }: PrintPreviewProps) {
     </div>
   );
 }
+
+    

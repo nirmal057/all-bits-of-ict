@@ -6,7 +6,8 @@ export type Activity =
   | 'activity-valuable-info-quiz'
   | 'activity-qual-vs-quan-quiz'
   | 'activity-ergonomics-quiz'
-  | 'activity-cloud-service-sorter';
+  | 'activity-cloud-service-sorter'
+  | 'activity-www-deconstructed';
 
 
 export interface Note {
@@ -91,3 +92,5 @@ export interface DataStructure {
   modelPapers: Note[];
   tools: Note[];
 }
+
+    

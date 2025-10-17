@@ -204,7 +204,7 @@ export const topics: Topic[] = [
         },
         {
           id: "sub-topic-1-2",
-          title: "දත්ත කළමනාකරණයට තාක්ෂණයේ අවශ්‍යතාව",
+          title: "දත්ත සහ තොරතුරු කළමනාකරණයට තාක්ෂණයේ අවශ්‍යතාව",
           notes: [
              {
               id: "note-1-2-1",
@@ -250,13 +250,13 @@ export const topics: Topic[] = [
                 <p><b>පරිගණක ජාල:</b> පරිගණක දෙකක් හෝ වැඩි ගණනක් සම්පත් (දත්ත, මුද්‍රණ යන්ත්‍ර) හුවමාරු කරගැනීම සඳහා එකිනෙක සම්බන්ධ කිරීමයි.</p>
                 <p><b>අන්තර්ජාලය (The Internet):</b> මෙය "ජාලයන්ගේ ජාලය" (Network of Networks) ලෙස හැඳින්වේ. ලොව පුරා විසිරී ඇති කුඩා සහ විශාල පරිගණක ජාල මිලියන ගණනක් එකිනෙකට සම්බන්ධ කිරීමෙන් සෑදුනු මහා ගෝලීය ජාලයයි.</p>
                 <div class="p-4 my-4 bg-muted/50 border-l-4 border-primary">
-                    <h4 class="font-bold">සිත්ගන්නා කරුණක්</h4>
-                    <p>අන්තර්ජාලයේ මූලාරම්භය 1960 දශකයේදී ඇමරිකානු ආරක්ෂක දෙපාර්තමේන්තුව විසින් නිර්මාණය කළ <b>ARPANET</b> නම් ව්‍යාපෘතියයි. එහි මූලික අරමුණ වූයේ න්‍යෂ්ටික ප්‍රහාරයක් වැනි මහා විනාශයකදී පවා සන්නිवेදන ජාලය නොනැසී පවත්වා ගැනීමයි.</p>
+                    <h4 class="font-bold">Did you know?</h4>
+                    <p>අන්තර්ජාලයේ මූලාරම්භය 1960 දශකයේදී ඇමරිකානු ආරක්ෂක දෙපාර්තමේන්තුව විසින් නිර්මාණය කළ <b>ARPANET</b> නම් ව්‍යාපෘතියයි. එහි මූලික අරමුණ වූයේ න්‍යෂ්ටික ප්‍රහාරයක් වැනි මහා විනාශයකදී පවා සන්නිවේදන ජාලය නොනැසී පවත්වා ගැනීමයි.</p>
                 </div>
                 <h3>ලෝක ව්‍යාප්ත වියමන (World Wide Web - WWW)</h3>
                 <p>බොහෝ දෙනෙක් අන්තර්ජාලය සහ WWW යනු එකක් ලෙස වරදවා වටහා ගනී. <b>වෙනස:</b> අන්තර්ජාලය යනු මහා මාර්ග පද්ධතිය වැනි යටිතල පහසුකමයි. WWW යනු එම මාර්ග පද්ධතිය මත ගමන් කරන වෙබ් පිටු, පින්තූර, වීඩියෝ වැනි තොරතුරු සමූහයයි.</p>
                  <div class="p-4 my-4 bg-muted/50 border-l-4 border-primary">
-                    <h4 class="font-bold">ඉතිහාසයේ සන්ධිස්ථානයක්</h4>
+                    <h4 class="font-bold">From History</h4>
                     <p>1991 දී <b>ටิม බර්නර්ස්-ලී (Tim Berners-Lee)</b> විසින් WWW නිර්මාණය කරන ලදී. ඔහු විසින් හඳුන්වාදුන් URL (වෙබ් ලිපිනය), HTTP (දත්ත හුවමාරු නියමාවලිය) සහ HTML (වෙබ් පිටු නිර්මාණය කරන භාෂාව) යන තාක්ෂණයන් අදටත් වෙබ් අඩවි ක්‍රියාත්මක වීමේ පදනමයි.</p>
                 </div>
                 <h3>ජංගම සන්නිවේදනය සහ පරිගණනය</h3>
@@ -272,7 +272,7 @@ export const topics: Topic[] = [
                 </ul>
               `,
               tags: ["internet", "www", "mobile computing", "cloud computing"],
-              activities: ["activity-cloud-service-sorter"]
+              activities: ["activity-cloud-service-sorter", "activity-www-deconstructed"]
             },
             {
               id: "note-1-2-4",
@@ -289,7 +289,8 @@ export const topics: Topic[] = [
                   <li><b>ආරක්ෂාව:</b> CCTV කැමරා පද්ධති, ස්වයංක්‍රීය අනතුරු ඇඟවීමේ පද්ධති, අයහපත් කාලගුණික තත්ත්ව පිළිබඳ අනතුරු ඇඟවීම්.</li>
                 </ul>
               `,
-              tags: ["ict applications", "education", "health", "business"]
+              tags: ["ict applications", "education", "health", "business"],
+              relatedQuestions: ["pq-2023-p1-2"]
             },
             {
               id: "note-1-2-5",
@@ -436,19 +437,7 @@ Example: The hexadecimal number 2B is equivalent to:
         },
       ]
     },
-    {
-      id: "topic-5",
-      title: "Computer Operating Systems",
-      notes: [
-        {
-          id: "note-5-1",
-          title: "What is an OS?",
-          type: "markdown",
-          content: "An operating system (OS) is system software that manages computer hardware and software resources and provides common services for computer programs.",
-          tags: ["os", "basics"],
-        },
-      ]
-    },
+    { id: "topic-5", title: "Computer Operating Systems", notes: [] },
     {
       id: "topic-6",
       title: "Data Communication and Networking",
@@ -484,3 +473,5 @@ Example: The hexadecimal number 2B is equivalent to:
     { id: "topic-12", title: "ICT in Business", notes: [] },
     { id: "topic-13", title: "New Trends and Future Directions of ICT", notes: [] },
   ];
+
+    
