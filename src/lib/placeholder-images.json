@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "osi-model-diagram",
+      "description": "A diagram illustrating the 7 layers of the OSI model.",
+      "imageUrl": "https://picsum.photos/seed/101/600/400",
+      "imageHint": "osi model"
+    }
+  ]
 }
