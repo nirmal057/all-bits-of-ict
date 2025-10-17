@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
@@ -31,8 +32,8 @@ import {
   Clipboard,
   Wrench,
 } from "lucide-react";
-import { data, allNotes } from "@/lib/data";
-import type { Note, Topic } from "@/lib/types";
+import { data, allContent } from "@/lib/data";
+import type { Note, Topic, Paper } from "@/lib/types";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -40,6 +41,7 @@ import { Switch } from "@/components/ui/switch";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LazyNoteView } from "@/components/lazy-note-view";
 import { PrintPreview } from "@/components/print-preview";
+import { PaperView } from "@/components/paper-view";
 import { Logo } from "@/components/icons";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -48,40 +50,46 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { cn } from "@/lib/utils";
 
-const NoteMenuItem = ({
-  note,
-  selectedNoteId,
+// Helper to check if an item is a Paper
+function isPaper(item: Note | Paper): item is Paper {
+  return 'year' in item && 'content' in item && 'subject' in item;
+}
+
+const ContentMenuItem = ({
+  item,
+  selectedItemId,
   isPrintMode,
-  onNoteSelect,
+  onItemSelect,
   onPrintSelect,
-  notesToPrint,
+  itemsToPrint,
 }: {
-  note: Note;
-  selectedNoteId: string | null;
+  item: Note | Paper;
+  selectedItemId: string | null;
   isPrintMode: boolean;
-  onNoteSelect: (id: string) => void;
+  onItemSelect: (id: string) => void;
   onPrintSelect: (id: string, checked: boolean) => void;
-  notesToPrint: Set<string>;
+  itemsToPrint: Set<string>;
 }) => {
+  const icon = isPaper(item) ? FileClock : FileText;
   return (
      <SidebarMenuItem>
       <div className="flex items-center w-full py-0.5">
-        {isPrintMode && (
+        {isPrintMode && !isPaper(item) && (
           <div className="pl-2 pr-2">
             <Checkbox
-              id={`print-${note.id}`}
-              checked={notesToPrint.has(note.id)}
-              onCheckedChange={(checked) => onPrintSelect(note.id, !!checked)}
+              id={`print-${item.id}`}
+              checked={itemsToPrint.has(item.id)}
+              onCheckedChange={(checked) => onPrintSelect(item.id, !!checked)}
             />
           </div>
         )}
         <SidebarMenuButton
-          onClick={() => onNoteSelect(note.id)}
-          isActive={!isPrintMode && selectedNoteId === note.id}
+          onClick={() => onItemSelect(item.id)}
+          isActive={!isPrintMode && selectedItemId === item.id}
           className="w-full"
         >
-          <FileText className="h-4 w-4" />
-          <span className="flex-grow text-left">{note.title}</span>
+          {React.createElement(icon, { className: "h-4 w-4" })}
+          <span className="flex-grow text-left">{item.title}</span>
         </SidebarMenuButton>
       </div>
     </SidebarMenuItem>
@@ -90,18 +98,18 @@ const NoteMenuItem = ({
 
 const SubTopicMenu = ({
   topic,
-  selectedNoteId,
+  selectedItemId,
   isPrintMode,
-  onNoteSelect,
+  onItemSelect,
   onPrintSelect,
-  notesToPrint,
+  itemsToPrint,
 }: {
   topic: Topic;
-  selectedNoteId: string | null;
+  selectedItemId: string | null;
   isPrintMode: boolean;
-  onNoteSelect: (id: string) => void;
+  onItemSelect: (id: string) => void;
   onPrintSelect: (id: string, checked: boolean) => void;
-  notesToPrint: Set<string>;
+  itemsToPrint: Set<string>;
 }) => {
   const [isOpen, setIsOpen] = useState(true);
   const hasNotes = topic.notes && topic.notes.length > 0;
@@ -112,7 +120,7 @@ const SubTopicMenu = ({
         <CollapsibleTrigger asChild>
           <button className="flex items-center w-full group">
             <SidebarMenuButton
-              isActive={!isPrintMode && topic.notes?.some(n => n.id === selectedNoteId)}
+              isActive={!isPrintMode && topic.notes?.some(n => n.id === selectedItemId)}
               className="w-full"
               asChild={false}
               disabled={!hasNotes}
@@ -132,14 +140,14 @@ const SubTopicMenu = ({
         <CollapsibleContent>
           <div className="pl-4 border-l border-sidebar-border ml-3.5">
             {topic.notes?.map((note) => (
-              <NoteMenuItem 
+              <ContentMenuItem 
                 key={note.id}
-                note={note}
-                selectedNoteId={selectedNoteId}
+                item={note}
+                selectedItemId={selectedItemId}
                 isPrintMode={isPrintMode}
-                onNoteSelect={onNoteSelect}
+                onItemSelect={onItemSelect}
                 onPrintSelect={onPrintSelect}
-                notesToPrint={notesToPrint}
+                itemsToPrint={itemsToPrint}
               />
             ))}
           </div>
@@ -152,23 +160,23 @@ const SubTopicMenu = ({
 
 const TopicMenuItem = ({
   topic,
-  selectedNoteId,
+  selectedItemId,
   isPrintMode,
-  onNoteSelect,
+  onItemSelect,
   onPrintSelect,
-  notesToPrint,
+  itemsToPrint,
 }: {
   topic: Topic;
-  selectedNoteId: string | null;
+  selectedItemId: string | null;
   isPrintMode: boolean;
-  onNoteSelect: (id: string) => void;
+  onItemSelect: (id: string) => void;
   onPrintSelect: (id: string, checked: boolean) => void;
-  notesToPrint: Set<string>;
+  itemsToPrint: Set<string>;
 }) => {
   const hasContent = (topic.notes && topic.notes.length > 0) || (topic.subTopics && topic.subTopics.length > 0);
   const [isOpen, setIsOpen] = useState(true);
 
-  const isNoteSelected = (notes: Note[] | undefined) => notes?.some(n => n.id === selectedNoteId);
+  const isNoteSelected = (notes: Note[] | undefined) => notes?.some(n => n.id === selectedItemId);
   
   const isSubTopicNoteSelected = (subTopics: Topic[] | undefined): boolean => {
     if (!subTopics) return false;
@@ -210,25 +218,25 @@ const TopicMenuItem = ({
       <CollapsibleContent>
         <div className="pl-4 border-l border-sidebar-border ml-3.5">
           {topic.notes?.map((note) => (
-             <NoteMenuItem 
+             <ContentMenuItem 
                 key={note.id}
-                note={note}
-                selectedNoteId={selectedNoteId}
+                item={note}
+                selectedItemId={selectedItemId}
                 isPrintMode={isPrintMode}
-                onNoteSelect={onNoteSelect}
+                onItemSelect={onItemSelect}
                 onPrintSelect={onPrintSelect}
-                notesToPrint={notesToPrint}
+                itemsToPrint={itemsToPrint}
               />
           ))}
           {topic.subTopics?.map((subTopic) => (
             <SubTopicMenu
               key={subTopic.id}
               topic={subTopic}
-              selectedNoteId={selectedNoteId}
+              selectedItemId={selectedItemId}
               isPrintMode={isPrintMode}
-              onNoteSelect={onNoteSelect}
+              onItemSelect={onItemSelect}
               onPrintSelect={onPrintSelect}
-              notesToPrint={notesToPrint}
+              itemsToPrint={itemsToPrint}
             />
           ))}
         </div>
@@ -241,21 +249,21 @@ const TopicMenuItem = ({
 const SectionMenuItem = ({
   title,
   icon: Icon,
-  notes,
-  selectedNoteId,
+  items,
+  selectedItemId,
   isPrintMode,
-  onNoteSelect,
+  onItemSelect,
   onPrintSelect,
-  notesToPrint,
+  itemsToPrint,
 }: {
   title: string,
   icon: React.ElementType,
-  notes: Note[],
-  selectedNoteId: string | null;
+  items: (Note | Paper)[],
+  selectedItemId: string | null;
   isPrintMode: boolean;
-  onNoteSelect: (id: string) => void;
-  onPrintSelect: (id: string, checked: boolean) => void;
-  notesToPrint: Set<string>;
+  onItemSelect: (id: string) => void;
+  onPrintSelect: (id:string, checked: boolean) => void;
+  itemsToPrint: Set<string>;
 }) => {
   const [isOpen, setIsOpen] = useState(true);
 
@@ -265,7 +273,7 @@ const SectionMenuItem = ({
         <CollapsibleTrigger asChild>
           <button className="flex items-center w-full group">
             <SidebarMenuButton
-              isActive={!isPrintMode && notes.some(n => n.id === selectedNoteId)}
+              isActive={!isPrintMode && items.some(n => n.id === selectedItemId)}
               className="w-full"
               asChild={false}
             >
@@ -280,15 +288,15 @@ const SectionMenuItem = ({
       </SidebarMenuItem>
       <CollapsibleContent>
         <div className="pl-4 border-l border-sidebar-border ml-3.5">
-          {notes?.map((note) => (
-            <NoteMenuItem
-              key={note.id}
-              note={note}
-              selectedNoteId={selectedNoteId}
+          {items?.map((item) => (
+            <ContentMenuItem
+              key={item.id}
+              item={item}
+              selectedItemId={selectedItemId}
               isPrintMode={isPrintMode}
-              onNoteSelect={onNoteSelect}
+              onItemSelect={onItemSelect}
               onPrintSelect={onPrintSelect}
-              notesToPrint={notesToPrint}
+              itemsToPrint={itemsToPrint}
             />
           ))}
         </div>
@@ -299,11 +307,11 @@ const SectionMenuItem = ({
 
 
 export default function ICTNotePage() {
-  const [notes, setNotes] = useState<Note[]>(allNotes);
+  const [content, setContent] = useState<(Note | Paper)[]>(allContent);
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedNoteId, setSelectedNoteId] = useState<string | null>(data.topics[0]?.subTopics?.[0]?.notes?.[0]?.id || data.topics[0]?.notes?.[0]?.id || null);
+  const [selectedItemId, setSelectedItemId] = useState<string | null>(data.topics[0]?.subTopics?.[0]?.notes?.[0]?.id || data.topics[0]?.notes?.[0]?.id || null);
   const [isPrintMode, setPrintMode] = useState(false);
-  const [notesToPrint, setNotesToPrint] = useState<Set<string>>(new Set());
+  const [itemsToPrint, setItemsToPrint] = useState<Set<string>>(new Set());
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
   const observer = useRef<IntersectionObserver | null>(null);
@@ -313,19 +321,28 @@ export default function ICTNotePage() {
     setIsMounted(true);
   }, []);
 
-  const filteredNotes = useMemo(() => {
-    if (!searchTerm) return allNotes;
-    return allNotes.filter(
-      (note) =>
-        note.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        (note.content && note.content.toLowerCase().includes(searchTerm.toLowerCase())) ||
-        (note.tags && note.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase())))
-    );
+  const { filteredContent, notes, papers } = useMemo(() => {
+    const allItems = searchTerm
+      ? allContent.filter(item =>
+          item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          (!isPaper(item) && item.content && item.content.toLowerCase().includes(searchTerm.toLowerCase())) ||
+          (!isPaper(item) && item.tags && item.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase())))
+        )
+      : allContent;
+
+    const notes = allItems.filter(item => !isPaper(item)) as Note[];
+    const papers = allItems.filter(item => isPaper(item)) as Paper[];
+    return { filteredContent: allItems, notes, papers };
   }, [searchTerm]);
-  
-  const handleNoteSelect = (id: string) => {
+
+  const currentSelectedItem = useMemo(() => {
+    if (!selectedItemId) return null;
+    return allContent.find(item => item.id === selectedItemId);
+  }, [selectedItemId]);
+
+  const handleItemSelect = (id: string) => {
     isScrolling.current = true;
-    setSelectedNoteId(id);
+    setSelectedItemId(id);
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
     setTimeout(() => {
       isScrolling.current = false;
@@ -334,7 +351,7 @@ export default function ICTNotePage() {
   }
 
   const handlePrintSelect = (noteId: string, checked: boolean) => {
-    setNotesToPrint((prev) => {
+    setItemsToPrint((prev) => {
       const newSet = new Set(prev);
       if (checked) {
         newSet.add(noteId);
@@ -347,16 +364,16 @@ export default function ICTNotePage() {
 
   const handleSelectAllForPrint = (checked: boolean) => {
     if (checked) {
-      const allNoteIds = new Set(filteredNotes.map(note => note.id));
-      setNotesToPrint(allNoteIds);
+      const allNoteIds = new Set(notes.map(note => note.id));
+      setItemsToPrint(allNoteIds);
     } else {
-      setNotesToPrint(new Set());
+      setItemsToPrint(new Set());
     }
   }
 
-  const notesForPreview = useMemo(() => {
-    return Array.from(notesToPrint).map(id => notes.find(n => n.id === id)).filter(Boolean) as Note[];
-  }, [notesToPrint, notes]);
+  const itemsForPreview = useMemo(() => {
+    return Array.from(itemsToPrint).map(id => notes.find(n => n.id === id)).filter(Boolean) as Note[];
+  }, [itemsToPrint, notes]);
 
   const handlePrint = () => {
     window.print();
@@ -387,31 +404,31 @@ export default function ICTNotePage() {
         if (isScrolling.current) return;
         const visibleEntry = entries.find(entry => entry.isIntersecting);
         if (visibleEntry) {
-            setSelectedNoteId(visibleEntry.target.id);
+            setSelectedItemId(visibleEntry.target.id);
         }
     }, { threshold: 0.5 });
 
-    const noteElements = document.querySelectorAll('.note-page-container');
-    noteElements.forEach(el => observer.current?.observe(el));
+    const contentElements = document.querySelectorAll('.content-container');
+    contentElements.forEach(el => observer.current?.observe(el));
 
     return () => {
-        noteElements.forEach(el => observer.current?.unobserve(el));
+        contentElements.forEach(el => observer.current?.unobserve(el));
     };
-  }, [filteredNotes, isMounted]);
+  }, [filteredContent, isMounted]);
   
   if (!isMounted) return null;
 
   const renderSearchResults = () => (
      <SidebarMenu>
-      {filteredNotes.map((note) => (
-        <NoteMenuItem 
-          key={note.id}
-          note={note}
-          selectedNoteId={selectedNoteId}
+      {filteredContent.map((item) => (
+        <ContentMenuItem 
+          key={item.id}
+          item={item}
+          selectedItemId={selectedItemId}
           isPrintMode={isPrintMode}
-          onNoteSelect={handleNoteSelect}
+          onItemSelect={handleItemSelect}
           onPrintSelect={handlePrintSelect}
-          notesToPrint={notesToPrint}
+          itemsToPrint={itemsToPrint}
         />
       ))}
     </SidebarMenu>
@@ -423,46 +440,85 @@ export default function ICTNotePage() {
         <TopicMenuItem 
           key={topic.id}
           topic={topic}
-          selectedNoteId={selectedNoteId}
+          selectedItemId={selectedItemId}
           isPrintMode={isPrintMode}
-          onNoteSelect={handleNoteSelect}
+          onItemSelect={handleItemSelect}
           onPrintSelect={handlePrintSelect}
-          notesToPrint={notesToPrint}
+          itemsToPrint={itemsToPrint}
         />
       ))}
       <SidebarSeparator />
        <SectionMenuItem
         title="Past Papers"
         icon={FileClock}
-        notes={data.pastPapers}
-        selectedNoteId={selectedNoteId}
+        items={data.pastPapers}
+        selectedItemId={selectedItemId}
         isPrintMode={isPrintMode}
-        onNoteSelect={handleNoteSelect}
+        onItemSelect={handleItemSelect}
         onPrintSelect={handlePrintSelect}
-        notesToPrint={notesToPrint}
+        itemsToPrint={itemsToPrint}
       />
       <SectionMenuItem
         title="Model Papers"
         icon={Clipboard}
-        notes={data.modelPapers}
-        selectedNoteId={selectedNoteId}
+        items={data.modelPapers}
+        selectedItemId={selectedItemId}
         isPrintMode={isPrintMode}
-        onNoteSelect={handleNoteSelect}
+        onItemSelect={handleItemSelect}
         onPrintSelect={handlePrintSelect}
-        notesToPrint={notesToPrint}
+        itemsToPrint={itemsToPrint}
       />
       <SectionMenuItem
         title="Tools"
         icon={Wrench}
-        notes={data.tools}
-        selectedNoteId={selectedNoteId}
+        items={data.tools}
+        selectedItemId={selectedItemId}
         isPrintMode={isPrintMode}
-        onNoteSelect={handleNoteSelect}
+        onItemSelect={handleItemSelect}
         onPrintSelect={handlePrintSelect}
-        notesToPrint={notesToPrint}
+        itemsToPrint={itemsToPrint}
       />
     </SidebarMenu>
   );
+  
+  const renderContent = () => {
+    if (isPrintMode) {
+      return <PrintPreview notes={itemsForPreview} />;
+    }
+
+    if (filteredContent.length === 0) {
+      return (
+         <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
+          <BookOpen className="h-16 w-16 mb-4" />
+          <h2 className="text-2xl font-semibold font-headline">No Results Found</h2>
+          <p>Try adjusting your search term.</p>
+        </div>
+      );
+    }
+    
+    // If a single paper is selected (not in search mode), show only that paper.
+    if (!searchTerm && currentSelectedItem && isPaper(currentSelectedItem)) {
+      return (
+        <div id={currentSelectedItem.id} className="content-container">
+          <PaperView paper={currentSelectedItem} />
+        </div>
+      );
+    }
+
+    // If a single note is selected or we are in search mode, show the list.
+    return (
+      <div>
+        {filteredContent.map(item => (
+          <div id={item.id} key={item.id} className="content-container">
+            {isPaper(item) 
+              ? <PaperView paper={item} />
+              : <LazyNoteView note={item} />}
+          </div>
+        ))}
+      </div>
+    );
+  };
+
 
   return (
     <SidebarProvider>
@@ -478,7 +534,7 @@ export default function ICTNotePage() {
             <div className="relative mb-2">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder="Search notes..."
+                placeholder="Search..."
                 className="pl-9"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -494,13 +550,13 @@ export default function ICTNotePage() {
                   <Checkbox 
                     id="select-all" 
                     onCheckedChange={handleSelectAllForPrint}
-                    checked={notesToPrint.size === filteredNotes.length && filteredNotes.length > 0}
+                    checked={itemsToPrint.size === notes.length && notes.length > 0}
                     />
                   <label
                     htmlFor="select-all"
                     className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                   >
-                    Select all
+                    Select all notes
                   </label>
                 </div>
               )}
@@ -531,9 +587,9 @@ export default function ICTNotePage() {
                   <X className="mr-2 h-4 w-4" />
                   Exit Print Mode
                 </Button>
-                <Button onClick={handlePrint} size="sm" disabled={notesForPreview.length === 0}>
+                <Button onClick={handlePrint} size="sm" disabled={itemsForPreview.length === 0}>
                   <Printer className="mr-2 h-4 w-4" />
-                  Print ({notesForPreview.length})
+                  Print ({itemsForPreview.length})
                 </Button>
                 </>
               )}
@@ -551,23 +607,7 @@ export default function ICTNotePage() {
           </header>
 
           <main className="flex-1 a4-page-container">
-            {isPrintMode ? (
-              <PrintPreview notes={notesForPreview} />
-            ) : filteredNotes.length > 0 ? (
-               <div>
-                  {filteredNotes.map(note => (
-                    <div id={note.id} key={note.id} className="note-page-container">
-                       <LazyNoteView note={note} />
-                    </div>
-                  ))}
-               </div>
-            ) : (
-              <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
-                <BookOpen className="h-16 w-16 mb-4" />
-                <h2 className="text-2xl font-semibold font-headline">Welcome to ICTNote</h2>
-                <p>Select a note from the sidebar to start reading.</p>
-              </div>
-            )}
+            {renderContent()}
           </main>
         </SidebarInset>
       </div>

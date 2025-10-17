@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useEffect, useRef, useState } from "react";
@@ -51,13 +52,14 @@ export function LazyNoteView({ note }: LazyNoteViewProps) {
 
         return () => {
             if (ref.current) {
+                // Check if ref.current is not null before calling unobserve
                 observer.unobserve(ref.current);
             }
         };
     }, []);
 
     return (
-        <div ref={ref}>
+        <div ref={ref} className="min-h-[29.7cm]">
             {isVisible ? <NoteView note={note} /> : <NoteSkeleton />}
         </div>
     );

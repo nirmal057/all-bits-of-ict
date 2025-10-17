@@ -1,3 +1,4 @@
+
 export interface Note {
   id: string;
   title: string;
@@ -5,6 +6,7 @@ export interface Note {
   type: 'markdown' | 'html';
   tags: string[];
   diagram?: string;
+  relatedQuestions?: string[];
 }
 
 export interface Topic {
@@ -14,9 +16,66 @@ export interface Topic {
   subTopics?: Topic[];
 }
 
+// --- Paper Mode Types ---
+
+export interface MCQQuestion {
+  id: string;
+  questionNumber: number;
+  content: string;
+  options: string[];
+  correctAnswer: number;
+  relatedNote?: string;
+}
+
+export interface MarkingComponent {
+  id: string;
+  description: string;
+  marks: number;
+  notes?: string;
+  dependency?: string; // e.g., "A"
+}
+
+export interface StructuredQuestion {
+  id: string;
+  questionNumber: string; // e.g., "2(a)(i)"
+  content: string;
+  totalMarks: number;
+  markingScheme?: MarkingComponent[];
+  relatedNote?: string;
+}
+
+export interface PaperPart {
+  title: string;
+  instructions: string;
+  questions: StructuredQuestion[];
+}
+
+export interface PaperI {
+  title: string;
+  instructions: string;
+  questions: MCQQuestion[];
+}
+
+export interface PaperII {
+  title: string;
+  partA: PaperPart;
+  partB: PaperPart;
+}
+
+export interface Paper {
+  id: string;
+  title: string;
+  year: number;
+  subject: string;
+  time: string;
+  confidentiality: string;
+  content: PaperI | PaperII;
+}
+
+
 export interface DataStructure {
   topics: Topic[];
-  pastPapers: Note[];
+  pastPapers: Paper[];
   modelPapers: Note[];
   tools: Note[];
 }

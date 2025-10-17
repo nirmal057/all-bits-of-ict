@@ -1,4 +1,5 @@
-import type { DataStructure } from "./types";
+
+import type { DataStructure, Note, Topic, Paper } from "./types";
 
 export const data: DataStructure = {
   topics: [
@@ -17,6 +18,7 @@ export const data: DataStructure = {
               type: "html",
               content: "<h2>Life Cycle of Data</h2><p>This includes data creation, management, and the removal of obsolete data.</p>",
               tags: ["data", "lifecycle"],
+              relatedQuestions: ["pq-2023-p2-2a"],
             },
             {
               id: "note-1-1-2",
@@ -29,8 +31,9 @@ export const data: DataStructure = {
               id: "note-1-1-3",
               title: "Characteristics of Valuable Information",
               type: "html",
-              content: "<h2>Characteristics of Valuable Information</h2><p>Covers timeliness, accuracy, presentation, enhanced understanding, and reduced uncertainty.</p>",
+              content: "<h2>Characteristics of Valuable Information</h2><p>Covers timeliness, accuracy, presentation, enhanced understanding, and reduced uncertainty.</p><p>The 'Golden Rule of Information' states that the value of information decreases over time. This is often represented by a graph where value is highest at the moment of creation and then decays.</p>",
               tags: ["information", "value"],
+              relatedQuestions: ["pq-2015-p1-35"],
             },
             {
               id: "note-1-1-4",
@@ -49,8 +52,9 @@ export const data: DataStructure = {
               id: "note-1-2-1",
               title: "Data Processing Steps",
               type: "html",
-              content: "<h2>Data Processing Steps</h2><p>Gathering, validation, processing, output, and storage.</p>",
+              content: "<h2>Data Processing Steps</h2><p>Gathering, validation, processing, output, and storage. Also known as the Input-Process-Output cycle.</p>",
               tags: ["data processing", "steps"],
+              relatedQuestions: ["pq-2024-p2-2a-i", "pq-2012-p2-4a"],
             },
             {
               id: "note-1-2-2",
@@ -65,6 +69,7 @@ export const data: DataStructure = {
               type: "html",
               content: "<h2>Data Gathering Devices (Tools)</h2><p>OMR, OCR, MICR, card/strip readers, light-pen, magnetic stripe reader, sensors, and loggers.</p>",
               tags: ["data processing", "devices"],
+              relatedQuestions: ["pq-2018-p1-39"],
             },
             {
               id: "note-1-2-4",
@@ -72,6 +77,7 @@ export const data: DataStructure = {
               type: "html",
               content: "<h2>Data Validation Methods</h2><p>Type check, presence check, range check.</p>",
               tags: ["data processing", "validation"],
+               relatedQuestions: ["pq-2023-p1-2"],
             },
              {
               id: "note-1-2-5",
@@ -115,6 +121,28 @@ export const data: DataStructure = {
               tags: ["ict", "human role"],
             },
           ]
+        },
+        {
+            id: "sub-topic-1-4",
+            title: "Societal Impact of ICT",
+            notes: [
+                {
+                    id: "note-1-4-1",
+                    title: "Negative Impacts of ICT",
+                    type: "html",
+                    content: "<h2>Negative Impacts of ICT</h2><p>Includes issues like increased energy consumption leading to global warming, and data privacy violations.</p>",
+                    tags: ["ict", "society", "impact"],
+                    relatedQuestions: ["pq-2024-p2-2d", "pq-2024-p2-2e"],
+                },
+                 {
+                    id: "note-1-4-2",
+                    title: "Digital Divide",
+                    type: "html",
+                    content: "<h2>Digital Divide</h2><p>The gap between demographics and regions that have access to modern information and communications technology and those that don't or have restricted access.</p>",
+                    tags: ["ict", "society", "digital divide"],
+                    relatedQuestions: ["pq-2023-p2-2d-i"],
+                }
+            ]
         }
       ]
     },
@@ -126,9 +154,18 @@ export const data: DataStructure = {
           id: "note-2-1",
           title: "History of Computers",
           type: "markdown",
-          content: "### First Generation\nThe first generation of computers used vacuum tubes.",
+          content: "### First Generation\nThe first generation of computers used vacuum tubes. The stored program concept was first proposed by Von Neumann.",
           tags: ["history", "computers"],
+          relatedQuestions: ["pq-2017-p1-1"],
         },
+        {
+          id: "note-2-2",
+          title: "Computer Memory",
+          type: "html",
+          content: "<h2>Computer Memory Hierarchy</h2><p>The speed of access to data depends on where it is stored. The general order from fastest to slowest is: Registers > Cache Memory > Main Memory (RAM) > Secondary Storage (Hard Disk, SSD).</p><p><b>Volatile memory</b> is computer storage that only maintains its data while the device is powered. Examples include Registers, Cache, and RAM. <b>Non-volatile memory</b> retains data even when power is off, like ROM and hard disks.</p>",
+          tags: ["memory", "hardware", "volatile"],
+          relatedQuestions: ["pq-2020-p1-1", "pq-2020-p1-2", "pq-2018-p1-12", "pq-2018-p1-13"],
+        }
       ],
     },
     {
@@ -207,7 +244,7 @@ Example: The hexadecimal number 2B is equivalent to:
             <p>The Open Systems Interconnection (OSI) model is a conceptual framework used to describe the functions of a networking system. The OSI model characterizes computing functions into a universal set of rules and requirements in order to support interoperability between different products and software. </p>
             <ol>
               <li><b>Physical Layer:</b> Responsible for the physical connection between devices.</li>
-              <li><b>Data Link Layer:</b> Responsible for reliable node-to-node data transfer.</li>
+              <li><b>Data Link Layer:</b> Responsible for reliable node-to-node data transfer. For error detection, a parity bit can be added to a binary string.</li>
               <li><b>Network Layer:</b> Responsible for routing packets.</li>
               <li><b>Transport Layer:</b> Provides reliable message delivery from process to process.</li>
               <li><b>Session Layer:</b> Establishes, manages, and terminates connections between applications.</li>
@@ -216,7 +253,8 @@ Example: The hexadecimal number 2B is equivalent to:
             </ol>
           `,
           tags: ["osi model", "networking", "layers"],
-          diagram: "osi-model-diagram"
+          diagram: "osi-model-diagram",
+          relatedQuestions: ["pq-2019-p2-3b-v"],
         },
       ]
     },
@@ -230,12 +268,76 @@ Example: The hexadecimal number 2B is equivalent to:
   ],
   pastPapers: [
     {
-      id: "past-paper-1",
-      title: "2023 A/L ICT Past Paper",
-      type: "markdown",
-      content: "# 2023 A/L ICT Paper\n\nContent for the 2023 past paper will be available here.",
-      tags: ["past paper", "2023"],
+      id: "past-paper-2024",
+      title: "2024 A/L ICT Paper",
+      year: 2024,
+      subject: "Information and Communication Technology",
+      time: "Three hours",
+      confidentiality: "Confidential",
+      content: {
+        title: "Paper II",
+        partA: {
+          title: "Part A - Structured Essay",
+          instructions: "Answer all questions on this paper itself.",
+          questions: [
+            {
+              id: "pq-2024-p2-2a-i",
+              questionNumber: "2(a)(i)",
+              content: "<p>The input given by the user to an ICT system is processed and the required output is generated. In this Input-Process-Output cycle, the steps are referred to as A, B, and C. Identify the missing terms.</p><p><b>A:</b> .......................</p><p><b>B:</b> .......................</p><p><b>C:</b> .......................</p>",
+              totalMarks: 3,
+              relatedNote: "note-1-2-1"
+            },
+            {
+              id: "pq-2024-p2-2d",
+              questionNumber: "2(d)",
+              content: "<p>The ICT sector has a high energy demand. Production of electronic devices and their use requires energy. Most energy production in the world still results in CO2 emissions, adding to global warming. Thus, there is a significant contribution of ICT to global warming. Identify a significant contribution of the ICT sector to global warming.</p>",
+              totalMarks: 1,
+              relatedNote: "note-1-4-1"
+            },
+            {
+              id: "pq-2024-p2-2e",
+              questionNumber: "2(e)",
+              content: "<p>Collected data could be used for targeted advertising/given to third parties, resulting in privacy violation/breach. Provide an example of a negative contribution of ICT related to data usage.</p>",
+              totalMarks: 1,
+              relatedNote: "note-1-4-1"
+            }
+          ]
+        },
+        partB: {
+          title: "Part B - Essay",
+          instructions: "Answer any four questions only.",
+          questions: []
+        }
+      }
     },
+    {
+      id: "past-paper-2023",
+      title: "2023 A/L ICT Paper",
+      year: 2023,
+      subject: "Information and Communication Technology",
+      time: "Three hours",
+      confidentiality: "Confidential",
+      content: {
+        title: "Paper I",
+        instructions: "Answer all questions.",
+        questions: [
+           {
+              id: "pq-2023-p1-2",
+              questionNumber: 2,
+              content: "<p>Personal information of students and their exam marks are input to a Student Information System. Marks for a subject range from 0 to 100. A student has to study a collection of compulsory and optional subjects and sit for the relevant examinations.</p><p>Which of the following are suitable data validations for the above system?</p><p>A - A presence check for the marks of all subjects taken/not taken by the student</p><p>B - A range check to check whether an input exam mark is within the range 0 and 100</p><p>C - A data type check to ensure that the input made for the telephone number of the student contains only digits</p>",
+              options: [
+                "A only",
+                "B only",
+                "A and B only",
+                "A and C only",
+                "B and C only"
+              ],
+              correctAnswer: 5,
+              relatedNote: "note-1-2-4"
+            }
+        ]
+      }
+    }
   ],
   modelPapers: [
     {
@@ -270,7 +372,16 @@ const getAllNotes = (topics: Topic[]): Note[] => {
   return notes;
 };
 
-export const allNotes = [
+// This flattens all content into a single array for searching.
+// Note: Papers are not included here as they have a different structure.
+export const allNotes: Note[] = [
+  ...getAllNotes(data.topics),
+  ...data.modelPapers,
+  ...data.tools,
+];
+
+// We create a combined list for the sidebar that includes notes and papers.
+export const allContent = [
   ...getAllNotes(data.topics),
   ...data.pastPapers,
   ...data.modelPapers,
