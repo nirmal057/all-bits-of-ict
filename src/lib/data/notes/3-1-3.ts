@@ -1,4 +1,6 @@
+
 import type { Note } from "../../types";
+import { NumberDisplay } from "@/components/number-display";
 
 export const note_3_1_3: Note = {
     id: "note-3-1-3",

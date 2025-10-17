@@ -24,6 +24,7 @@ import { HardwareSoftwareSorter } from "./activities/hardware-software-sorter";
 import { ProprietaryFossSorter } from "./activities/proprietary-foss-sorter";
 import { NumberSystemConverter } from "./activities/number-system-converter";
 import { SignedNumberConverter } from "./activities/signed-number-converter";
+import { NumberDisplay } from "./number-display";
 
 interface NoteViewProps {
   note: Note;
@@ -155,6 +156,21 @@ const Activities = ({ activities, printSettings }: { activities: Activity[], pri
 export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQuestions: true, includeActivities: true } }: NoteViewProps) {
     const diagramImage = PlaceHolderImages.find(img => img.id === note.diagram);
 
+    // A simple parser to replace <NumberDisplay> placeholders with the actual component
+    const parseAndRenderContent = (htmlContent: string) => {
+        const parts = htmlContent.split(/<NumberDisplay\s+value="([^"]+)"\s+base={(\d+)}\s*\/>/g);
+        return parts.map((part, index) => {
+            if (index % 3 === 1) {
+                const value = parts[index];
+                const base = parseInt(parts[index + 1], 10) as 2 | 8 | 10 | 16;
+                return <NumberDisplay key={index} value={value} base={base} />;
+            } else if (index % 3 === 0) {
+                return <div key={index} dangerouslySetInnerHTML={{ __html: part }} />;
+            }
+            return null;
+        });
+    };
+
     return (
         <div className="a4-page">
             
@@ -167,7 +183,7 @@ export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQ
             </div>
 
             {note.type === 'html' ? (
-                <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: note.content }} />
+                <div className="prose max-w-none">{parseAndRenderContent(note.content)}</div>
             ) : (
                 <pre className="whitespace-pre-wrap font-body text-base">{note.content}</pre>
             )}

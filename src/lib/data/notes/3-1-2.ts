@@ -1,4 +1,7 @@
+
 import type { Note } from "../../types";
+import { NumberDisplay } from "@/components/number-display";
+import React from 'react';
 
 export const note_3_1_2: Note = {
     id: "note-3-1-2",
@@ -63,10 +66,16 @@ Answer: 0.001₂
       <h3>ii. අනෙක් පාද වලින් දශම (Decimal) වලට</h3>
       <p>සංඛ්‍යාවේ එක් එක් ඉලක්කම, එහි ස්ථානීය අගයෙන් (Positional Value) ගුණ කර ලැබෙන අගයන්ගේ එකතුව ගනු ලැබේ.</p>
       <p><i>උදාහරණය: 101011₂ දශමයට හරවමු.</i></p>
+      <div class="font-mono text-sm p-2 bg-muted rounded my-2 flex items-center gap-2">
+      = <NumberDisplay value="101011" base={2} />
+      </div>
       <p class="font-mono text-sm p-2 bg-muted rounded my-2">= (1 × 2⁵) + (0 × 2⁴) + (1 × 2³) + (0 × 2²) + (1 × 2¹) + (1 × 2⁰)<br>
       = (1 × 32) + (0 × 16) + (1 × 8) + (0 × 4) + (1 × 2) + (1 × 1)<br>
       = 32 + 0 + 8 + 0 + 2 + 1 = 43₁₀</p>
       <p><i>උදාහරණය: 2B₁₆ දශමයට හරවමු. (B = 11)</i></p>
+      <div class="font-mono text-sm p-2 bg-muted rounded my-2 flex items-center gap-2">
+      = <NumberDisplay value="2B" base={16} />
+      </div>
       <p class="font-mono text-sm p-2 bg-muted rounded my-2">= (2 × 16¹) + (11 × 16⁰)<br>
       = (2 × 16) + (11 × 1)<br>
       = 32 + 11 = 43₁₀</p>
@@ -81,15 +90,15 @@ Answer: 0.001₂
       <div class="grid md:grid-cols-2 gap-4 my-4">
         <div class="p-2 border rounded"><b>අෂ්ටමයට:</b>
         <p class="text-sm mt-2">දකුණේ සිට 3 බැගින් කාණ්ඩ කරන්න:</p>
-        <p class="font-mono text-lg my-2"><u>011</u> | <u>101</u> | <u>001</u></p>
-        <p class="font-mono text-lg"> 3  |  5  |  1 </p>
-        <p class="mt-2"><b>Answer: 351₈</b></p>
+        <p class="font-mono text-lg my-2"><NumberDisplay value="011" base={2}/> | <NumberDisplay value="101" base={2}/> | <NumberDisplay value="001" base={2}/></p>
+        <p class="font-mono text-lg text-center"> 3  |  5  |  1 </p>
+        <p class="mt-2"><b>Answer: <NumberDisplay value="351" base={8}/></b></p>
         </div>
         <div class="p-2 border rounded"><b>ෂඩ් දශමයට:</b>
         <p class="text-sm mt-2">දකුණේ සිට 4 බැගින් කාණ්ඩ කරන්න:</p>
-        <p class="font-mono text-lg my-2"><u>1110</u> | <u>1001</u></p>
-        <p class="font-mono text-lg">14 (E) |  9 </p>
-        <p class="mt-2"><b>Answer: E9₁₆</b></p>
+        <p class="font-mono text-lg my-2"><NumberDisplay value="1110" base={2}/> | <NumberDisplay value="1001" base={2}/></p>
+        <p class="font-mono text-lg text-center">14 (E) |  9 </p>
+        <p class="mt-2"><b>Answer: <NumberDisplay value="E9" base={16}/></b></p>
         </div>
       </div>
     `,

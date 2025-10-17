@@ -19,6 +19,7 @@ import { HardwareSoftwareSorter } from "./activities/hardware-software-sorter";
 import { ProprietaryFossSorter } from "./activities/proprietary-foss-sorter";
 import { NumberSystemConverter } from "./activities/number-system-converter";
 import { SignedNumberConverter } from "./activities/signed-number-converter";
+import { NumberDisplay } from "./number-display";
 
 interface PrintPreviewProps {
   notes: Note[];
@@ -121,6 +122,19 @@ export function PrintPreview({ notes, printSettings }: PrintPreviewProps) {
         </div>
     );
   }
+    
+  // A simple parser to replace <NumberDisplay> placeholders with the actual component
+  // For print view, we just render the value without interactivity.
+  const parseAndRenderContentForPrint = (htmlContent: string) => {
+      const contentWithRenderedNumbers = htmlContent.replace(
+          /<NumberDisplay\s+value="([^"]+)"\s+base={(\d+)}\s*\/>/g,
+          (match, value, base) => {
+              return `<span class="font-mono bg-gray-200 px-1 rounded">${value}<sub>${base}</sub></span>`;
+          }
+      );
+      return <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: contentWithRenderedNumbers }} />;
+  };
+
 
   return (
     <div>
@@ -137,7 +151,7 @@ export function PrintPreview({ notes, printSettings }: PrintPreviewProps) {
                 </div>
 
                 {note.type === 'html' ? (
-                    <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: note.content }} />
+                    parseAndRenderContentForPrint(note.content)
                 ) : (
                     <pre className="whitespace-pre-wrap font-body text-base">{note.content}</pre>
                 )}
