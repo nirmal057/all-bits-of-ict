@@ -10,7 +10,8 @@ export type Activity =
   | 'activity-www-deconstructed'
   | 'activity-hardware-software-sorter'
   | 'activity-proprietary-foss-sorter'
-  | 'activity-number-system-converter';
+  | 'activity-number-system-converter'
+  | 'activity-signed-number-converter';
 
 
 export interface Note {

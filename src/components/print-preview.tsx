@@ -18,6 +18,7 @@ import { WwwDeconstructed } from "./activities/www-deconstructed";
 import { HardwareSoftwareSorter } from "./activities/hardware-software-sorter";
 import { ProprietaryFossSorter } from "./activities/proprietary-foss-sorter";
 import { NumberSystemConverter } from "./activities/number-system-converter";
+import { SignedNumberConverter } from "./activities/signed-number-converter";
 
 interface PrintPreviewProps {
   notes: Note[];
@@ -85,6 +86,8 @@ const ActivityRenderer = ({ activity, isPrintView }: { activity: Activity, isPri
             return <ProprietaryFossSorter isPrintView={isPrintView} />;
         case 'activity-number-system-converter':
             return <NumberSystemConverter isPrintView={isPrintView} />;
+        case 'activity-signed-number-converter':
+            return <SignedNumberConverter isPrintView={isPrintView} />;
         default:
             return null;
     }
