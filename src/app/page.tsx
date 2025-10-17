@@ -38,7 +38,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { NoteView } from "@/components/note-view";
+import { LazyNoteView } from "@/components/lazy-note-view";
 import { PrintPreview } from "@/components/print-preview";
 import { Logo } from "@/components/icons";
 import { Badge } from "@/components/ui/badge";
@@ -557,7 +557,7 @@ export default function ICTNotePage() {
                <div>
                   {filteredNotes.map(note => (
                     <div id={note.id} key={note.id} className="note-page-container">
-                      <NoteView note={note} />
+                       <LazyNoteView note={note} />
                     </div>
                   ))}
                </div>
