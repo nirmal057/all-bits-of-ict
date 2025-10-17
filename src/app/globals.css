@@ -125,7 +125,7 @@
   }
 
   .paper-title-section {
-      @apply flex items-center justify-between p-2 border-b border-black;
+      @apply flex items-center justify-between p-1 border-b border-black;
   }
   .dark .paper-title-section {
       @apply border-gray-500;
@@ -136,11 +136,11 @@
   }
 
   .paper-info-section {
-      @apply flex justify-between items-stretch p-2 gap-2;
+      @apply flex justify-between items-stretch p-1 gap-2;
   }
 
   .paper-info-box {
-      @apply border border-black rounded-md p-2 text-left text-sm flex-1 flex flex-col justify-center;
+      @apply border border-black rounded-md p-1 text-left text-sm flex-1 flex flex-col justify-center;
   }
   .dark .paper-info-box {
     @apply border-gray-400;
@@ -151,7 +151,7 @@
   }
   
   .paper-info-box-small {
-      @apply border border-black p-2 w-12 h-12 flex items-center justify-center font-bold text-lg;
+      @apply border border-black p-1 w-10 h-10 flex items-center justify-center font-bold text-base;
   }
   .dark .paper-info-box-small {
     @apply border-gray-400;
@@ -168,7 +168,7 @@
 
 
   .paper-instructions-section {
-      @apply border border-black rounded-lg p-3 text-sm;
+      @apply border border-black rounded-lg p-2 text-sm;
   }
   .dark .paper-instructions-section {
       @apply border-gray-500;

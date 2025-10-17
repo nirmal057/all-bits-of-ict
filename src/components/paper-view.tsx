@@ -102,28 +102,28 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                 <div className="paper-main-header">
                     <div className="paper-title-section">
                         <div className="logo-placeholder" />
-                        <div className="text-center">
-                            <p className="font-bold">இலங்கைப் பரீட்சைத் திணைக்களம்</p>
-                            <p className="font-bold"> දෙපාර්තමේන්තුව, ශ්‍රී ලංකා</p>
-                            <p className="font-bold">Department of Examinations, Sri Lanka</p>
+                        <div className="text-center leading-tight">
+                            <p className="font-bold text-sm">இலங்கைப் பரீட்சைத் திணைக்களம்</p>
+                            <p className="font-bold text-sm"> දෙපාර්තමේන්තුව, ශ්‍රී ලංකා</p>
+                            <p className="font-bold text-sm">Department of Examinations, Sri Lanka</p>
                         </div>
                         <div className="logo-placeholder" />
                     </div>
 
                      <div className="paper-title-section text-center justify-center">
-                        <div className="text-center">
-                             <p className="text-lg font-bold">கல்விப் பொதுத் தராதரப் பத்திர (உயர் தர)ப் பரீட்சை, ஓகஸ்ட் {paper.year}</p>
-                             <p className="text-lg font-bold">අ.පො.ස (උසස් පෙළ) විභාගය, අගෝස්තු {paper.year}</p>
-                             <p className="text-lg font-bold">General Certificate of Education (Adv. Level) Examination, August {paper.year}</p>
+                        <div className="text-center leading-tight">
+                             <p className="font-bold">கல்விப் பொதுத் தராதரப் பத்திர (உயர் தர)ப் பரீட்சை, ஓகஸ்ட் {paper.year}</p>
+                             <p className="font-bold">අ.පො.ස (උසස් පෙළ) විභාගය, අගෝස්තු {paper.year}</p>
+                             <p className="font-bold">General Certificate of Education (Adv. Level) Examination, August {paper.year}</p>
                         </div>
                     </div>
 
 
                     <div className="paper-info-section">
                         <div className="paper-info-box">
-                             <p>தகவல், தொடர்பாடல் தொழினுட்பவியல்</p>
-                             <p>තොරතුරු හා සන්නිවේදන තාක්ෂණය</p>
-                            <p className="font-bold">Information & Communication Technology</p>
+                             <p className="leading-tight">தகவல், தொடர்பாடல் தொழினுட்பவியல்</p>
+                             <p className="leading-tight">තොරතුරු හා සන්නිවේදන තාක්ෂණය</p>
+                            <p className="font-bold leading-tight">Information & Communication Technology</p>
                         </div>
                          <div className="paper-info-code-boxes">
                             <div className="paper-info-box-small">{paper.subjectCode}</div>
@@ -131,9 +131,9 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                             <div className="paper-info-box-small">{paperType}</div>
                         </div>
                         <div className="paper-info-box">
-                             <p className="italic">மணித்தியாலம் மூன்று</p>
-                             <p className="italic">පැය තුනයි</p>
-                             <p className="font-bold italic">Three hours</p>
+                             <p className="italic leading-tight">மணித்தியாலம் மூன்று</p>
+                             <p className="italic leading-tight">පැය තුනයි</p>
+                             <p className="font-bold italic leading-tight">Three hours</p>
                         </div>
                     </div>
                 </div>
