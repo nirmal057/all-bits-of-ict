@@ -93,10 +93,9 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
 
     return (
         <div className="a4-page">
-            <div className="text-xs font-mono flex justify-between">
+             <div className="text-xs font-mono flex justify-between">
                 <span>AL/{paper.year}/{paper.subjectCode}/S-{paperType}</span>
             </div>
-
             <div className="paper-container">
                  <div className="paper-main-header">
                     <div className="paper-top-strip">
@@ -125,7 +124,7 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                             <p className="font-bold leading-tight">Information & Communication Technology</p>
                         </div>
                          <div className="paper-info-code-boxes">
-                            <div className="paper-info-box-small">{paper.subjectCode}</div>
+                            <div className="paper-info-box-small">{paper.year.toString().slice(-2)}</div>
                             <div className="paper-info-box-small">S</div>
                             <div className="paper-info-box-small">{paperType}</div>
                         </div>
@@ -138,13 +137,14 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                 </div>
 
                 <div className="paper-instructions-section mt-2">
-                    <p className="font-bold mb-2">Important:</p>
-                    <ul className="list-disc list-inside text-sm space-y-1">
-                        <li>This paper consists of 50 questions.</li>
-                        <li>Answer all the questions.</li>
-                        <li>For each question, select the correct or most appropriate answer from the options (1), (2), (3), (4), (5).</li>
-                        <li>Mark your answer on the answer sheet provided with a Cross (X).</li>
-                    </ul>
+                    <p className="font-bold mb-2">Instructions:</p>
+                    <div className="italic text-sm space-y-1">
+                        <p>Answer all the questions.</p>
+                        <p>Write your Index Number in the space provided in the answer sheet.</p>
+                        <p>Instructions are also given on the back of the answer sheet. Follow those carefully.</p>
+                        <p>In each of the questions 1 to 50, pick one of the alternatives from (1), (2), (3), (4), (5) which is correct or most appropriate and mark your response on the answer sheet with a cross (x) in accordance with the instructions given on the back of the answer sheet.</p>
+                        <p>Use of calculators is not allowed.</p>
+                    </div>
                 </div>
 
                 <div className="paper-content-section">
