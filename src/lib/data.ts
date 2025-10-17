@@ -1,5 +1,5 @@
 
-import type { DataStructure, Note, Topic, Paper, MCQQuestion, StructuredQuestion } from "./types";
+import type { DataStructure, Note, Topic, Paper, MCQQuestion, StructuredQuestion, PaperI, PaperII } from "./types";
 
 export const data: DataStructure = {
   topics: [
@@ -16,31 +16,61 @@ export const data: DataStructure = {
               id: "note-1-1-1",
               title: "Life Cycle of Data",
               type: "html",
-              content: "<h2>Life Cycle of Data</h2><p>This includes data creation, management, and the removal of obsolete data.</p>",
-              tags: ["data", "lifecycle"],
+              content: `
+                <h2>දත්ත ජීවන චක්‍රය (Life Cycle of Data)</h2>
+                <p>දත්ත ජීවන චක්‍රය ප්‍රධාන අදියර තුනකින් සමන්විත වේ:</p>
+                <ul>
+                  <li><b>දත්ත නිර්මාණය (Data Creation):</b> පද්ධතියට අවශ්‍ය මූලික සාධක ඇතුළත් කිරීම.</li>
+                  <li><b>දත්ත කළමනාකරණය (Data Management):</b> දත්ත සුරක්ෂිතව තබා ගැනීම සහ අවශ්‍ය අවස්ථාවකදී පහසුවෙන් ප්‍රවේශ වීමට සැලැස්වීම.</li>
+                  <li><b>අභාවිත දත්ත ඉවත් කිරීම (Data Disposal):</b> තවදුරටත් අනවශ්‍ය යැයි හැඟෙන දත්ත පද්ධතියෙන් ඉවත් කිරීම.</li>
+                </ul>
+              `,
+              tags: ["data", "lifecycle", "දත්ත", "ජීවන චක්‍රය"],
               relatedQuestions: ["pq-2023-p2-2a"],
             },
             {
               id: "note-1-1-2",
               title: "Data vs. Information",
               type: "html",
-              content: "<h2>Data vs. Information</h2><p>Defining data and the interpretation of data as information.</p>",
-              tags: ["data", "information"],
+              content: `
+                <h2>දත්ත සහ තොරතුරු (Data vs. Information)</h2>
+                <p>දත්ත යනු සංඛ්‍යා, වචන, ශබ්ද සහ රූප වැනි අමු කරුණු වන අතර, ඒවා තනිවම අර්ථවත් තීරණ ගැනීම සඳහා සකස් වී නොමැත. අර්ථවත් තොරතුරු නිර්මාණය කිරීම සඳහා දත්ත සැකසීමකට (ක්‍රියාවලියකට) ලක් කළ යුතුය.</p>
+                <p><b>දත්ත -> සැකසීම -> තොරතුරු</b></p>
+                <p>මෙම අන්තර් සම්බන්ධතාවය පැහැදිලිව හඳුනා ගැනීම වැදගත් වේ. එක් ක්‍රියාවලියක ප්‍රතිදානය වන තොරතුර, තවත් ක්‍රියාවලියක් සඳහා දත්තයක් ලෙස යෙදවිය හැකිය.</p>
+                <p>දත්ත ප්‍රමාණාත්මක (quantitative) සහ ගුණාත්මක (qualitative) ලෙස වර්ග කළ හැක. ප්‍රමාණාත්මක දත්ත සංඛ්‍යාත්මකව නිරූපණය කළ හැකි අතර, ගුණාත්මක දත්ත ගුණාංග මත පදනම් වේ.</p>
+              `,
+              tags: ["data", "information", "දත්ත", "තොරතුරු"],
             },
             {
               id: "note-1-1-3",
               title: "Characteristics of Valuable Information",
               type: "html",
-              content: "<h2>Characteristics of Valuable Information</h2><p>Covers timeliness, accuracy, presentation, enhanced understanding, and reduced uncertainty.</p><p>The 'Golden Rule of Information' states that the value of information decreases over time. This is often represented by a graph where value is highest at the moment of creation and then decays.</p>",
-              tags: ["information", "value"],
+              content: `
+                <h2>වටිනා තොරතුරක ගුණාංග</h2>
+                <p>ගුණාත්මක තොරතුරක් മികച്ച තීරණ ගැනීමට උපකාරී වේ. ප්‍රයෝජනවත් තොරතුරක තිබිය යුතු ගුණාංග පහත පරිදි වේ:</p>
+                <ul>
+                  <li><b>අදාළතාව (Relevance):</b> තොරතුරුවල වටිනාකම අදාළ පුද්ගලයාට ඇති වැදගත්කම මත රඳා පවතී.</li>
+                  <li><b>කාලීන බව (Timeliness):</b> සියලු තොරතුරු යාවත්කාලීන විය යුතුය. කාලෝචිත තොරතුරු සාර්ථක තීරණ ගැනීම සඳහා ඉතා වැදගත් වේ.</li>
+                  <li><b>නිරවද්‍යතාව (Accuracy):</b> නිවැරදි තොරතුරු නිසි තීරණ ගැනීමට උපකාරී වේ.</li>
+                  <li><b>සම්පූර්ණත්වය (Completeness):</b> අසම්පූර්ණ තොරතුරු නිවැරදි තීරණ ගැනීමට ප්‍රමාණවත් නොවේ.</li>
+                  <li><b>තේරුම් ගැනීමේ හැකියාව (Understandability):</b> තොරතුරු නිරවුල් සහ පැහැදිලි විය යුතුය.</li>
+                </ul>
+                <h3>තොරතුරු පිළිබඳ ස්වර්ණමය නීතිය (Golden Rule of Information)</h3>
+                <p>මෙම නීතියට අනුව, තොරතුරක් නිර්මාණය වූ මොහොතේ (කාලය=0) එහි වටිනාකම උපරිම වන අතර, කාලයත් සමඟ එහි වටිනාකම ක්‍රමයෙන් අඩු වේ.</p>
+              `,
+              tags: ["information", "value", "quality", "තොරතුරු", "ගුණාංග"],
               relatedQuestions: ["pq-2015-p1-35"],
             },
             {
               id: "note-1-1-4",
               title: "Big Data",
               type: "html",
-              content: "<h2>Big Data</h2><p>Handling data with large volumes and complexity.</p>",
-              tags: ["data", "big data"],
+              content: `
+                <h2>මහා දත්ත (Big Data)</h2>
+                <p>සම්ප්‍රදායික දත්ත සැකසුම් මෘදුකාංගවලින් සැකසිය නොහැකි, ඉතා සංකීර්ණ සහ විශාල පරිමාවකින් යුතු දත්ත එකතුව "මහා දත්ත" ලෙස හැඳින්වේ.</p>
+                <p>මහා දත්ත විශ්ලේෂණයේදී මතුවන ප්‍රධාන අභියෝග නම් දත්ත ග්‍රහණය කර ගැනීම, ගබඩා කිරීම, විශ්ලේෂණය, සෙවීම, බෙදාගැනීම, දෘශ්‍යමාන කිරීම, සහ තොරතුරුවල පෞද්ගලිකත්වය රැකීමයි.</p>
+              `,
+              tags: ["data", "big data", "මහා දත්ත"],
             },
           ],
         },
@@ -521,7 +551,7 @@ Example: The hexadecimal number 2B is equivalent to:
     {
       id: "model-paper-1",
       title: "2024 Model Paper 1",
-      type: "markdown",
+      type: "html",
       content: "# 2024 Model Paper 1\n\nContent for the 2024 model paper will be available here.",
       tags: ["model paper", "2024"],
     },
@@ -530,7 +560,7 @@ Example: The hexadecimal number 2B is equivalent to:
      {
       id: "tool-1",
       title: "Binary to Decimal Converter",
-      type: "markdown",
+      type: "html",
       content: "# Binary to Decimal Converter\n\nTool to convert binary numbers to decimal will be available here.",
       tags: ["tool", "converter"],
     },
@@ -587,3 +617,5 @@ export const allContent: (Note | Paper)[] = [
   ...data.modelPapers,
   ...data.tools,
 ];
+
+    
