@@ -16,7 +16,7 @@ const MCQQuestionView = ({ question, index }: { question: MCQQuestion, index: nu
             <div className="flex justify-between items-start">
                  <div className="flex items-start">
                     <span className="font-bold mr-4">{question.questionNumber}.</span>
-                    <div className="flex-grow" dangerouslySetInnerHTML={{ __html: question.content }} />
+                    <div className="flex-grow prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: question.content }} />
                 </div>
                 {question.relatedNote && (
                     <Button variant="link" size="sm" onClick={() => onNoteLinkClick(question.relatedNote!)} className="no-print">
@@ -64,6 +64,15 @@ const PaperPartView = ({ part, onNoteLinkClick }: { part: PaperPart, onNoteLinkC
 const PaperIView = ({ content, onNoteLinkClick }: { content: PaperI, onNoteLinkClick: (noteId: string) => void; }) => {
     return (
         <div>
+             <div className="paper-instructions">
+                <p className="font-bold">Instructions:</p>
+                <ul className="list-disc list-inside text-sm space-y-1 mt-2">
+                    <li>Answer <b>all</b> questions.</li>
+                    <li>This paper consists of 50 questions.</li>
+                    <li>For each question, select the <b>correct</b> or <b>most appropriate</b> answer from the options (1), (2), (3), (4), (5).</li>
+                    <li>Mark your answer on the answer sheet provided with a <b>Cross (X)</b> in accordance with the instructions.</li>
+                </ul>
+            </div>
             <div className="text-center my-6">
                 <h2 className="font-headline text-2xl font-bold">{content.title}</h2>
                 <p className="italic text-sm mt-2">{content.instructions}</p>
@@ -106,21 +115,20 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                 </div>
                 <hr className="paper-hr" />
                 <div className="text-center my-2">
-                    {/* Placeholder for Logos */}
                     <div className="flex justify-between items-center">
                         <div className="logo-placeholder">[Gov Seal]</div>
-                        <div className="flex flex-col">
-                             <span className="font-bold text-lg">Department of Examinations, Sri Lanka</span>
+                        <div className="flex flex-col text-sm">
+                             <span className="font-bold">Department of Examinations, Sri Lanka</span>
                              <span>General Certificate of Education (Adv. Level) Examination, {paper.year}</span>
                         </div>
                         <div className="logo-placeholder">[Dept Seal]</div>
                     </div>
                 </div>
-                <div className="text-center font-bold text-xl my-4">
+                 <hr className="paper-hr" />
+                <div className="text-center font-bold text-xl my-4 space-y-1">
                     <p>General Certificate of Education (Adv. Level) Examination, August {paper.year}</p>
-                    {/* Placeholders for other languages */}
-                    <p>[Sinhala Title]</p>
-                    <p>[Tamil Title]</p>
+                    <p className="text-lg">[Sinhala Title]</p>
+                    <p className="text-lg">[Tamil Title]</p>
                 </div>
             </div>
 
@@ -141,20 +149,6 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                 </div>
             </div>
             
-            {/* -- Instructions -- */}
-            {isPaperI(paper.content) && (
-                <div className="paper-instructions">
-                    <p><b>Instructions:</b></p>
-                    <ul className="list-disc list-inside text-sm space-y-1 mt-2">
-                        <li>Answer <b>all</b> questions.</li>
-                        <li>This paper consists of 50 questions.</li>
-                        <li>For each question, select the <b>correct</b> or <b>most appropriate</b> answer from the options (1), (2), (3), (4), (5).</li>
-                        <li>Mark your answer on the answer sheet provided with a <b>Cross (X)</b> in accordance with the instructions.</li>
-                    </ul>
-                </div>
-            )}
-
-
             {/* -- Paper Content -- */}
             <div className="paper-content">
                 {isPaperI(paper.content) 
@@ -174,3 +168,5 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         </div>
     );
 }
+
+    
