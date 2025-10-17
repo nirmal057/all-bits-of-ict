@@ -99,7 +99,7 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
 
             <div className="paper-container">
                  <div className="paper-main-header">
-                    <div className="paper-title-section">
+                    <div className="paper-top-strip">
                         <div className="logo-placeholder" />
                         <div className="text-center leading-tight">
                             <p className="font-bold">ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව</p>
@@ -111,9 +111,9 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
 
                      <div className="paper-title-section text-center justify-center">
                         <div className="text-center leading-tight">
-                             <p className="font-bold">අ.පො.ස (උසස් පෙළ) විභාගය, අගෝස්තු {paper.year}</p>
-                             <p className="font-bold">கல்விப் பொதுத் தராதரப் பத்திர (உயர் தர)ப் பரீட்சை, ஓகஸ்ட் {paper.year}</p>
-                             <p className="font-bold">General Certificate of Education (Adv. Level) Examination, August {paper.year}</p>
+                             <p className="font-bold">අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය, 2023(2024)</p>
+                             <p className="font-bold">கல்விப் பொதுத் தராதரப் பத்திர (உயர் தரப்) பரீட்சை, 2023(2024)</p>
+                             <p className="font-bold">General Certificate of Education (Adv. Level) Examination, 2023(2024)</p>
                         </div>
                     </div>
 
@@ -131,7 +131,7 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                         </div>
                         <div className="paper-info-box text-left">
                              <p className="italic leading-tight">පැය තුනයි</p>
-                             <p className="italic leading-tight">மணித்தியாலம் மூன்று</p>
+                             <p className="italic leading-tight">மூன்று மணித்தியாலம்</p>
                              <p className="font-bold italic leading-tight">Three hours</p>
                         </div>
                     </div>
