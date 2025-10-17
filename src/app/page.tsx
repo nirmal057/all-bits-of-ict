@@ -120,22 +120,19 @@ const SubTopicMenu = ({
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
       <SidebarMenuItem>
         <CollapsibleTrigger asChild>
-          <button className="flex items-center w-full group">
-            <SidebarMenuButton
-              isActive={!isPrintMode && topic.notes?.some(n => n.id === selectedItemId)}
-              className="w-full"
-              asChild={false}
-              disabled={!hasNotes}
-            >
-              <BookOpen className="h-4 w-4" />
-              <span className="flex-grow text-left">{topic.title}</span>
-              {hasNotes && (
-                <ChevronDown
-                  className={cn("h-4 w-4 transform transition-transform duration-200", isOpen && "rotate-180")}
-                />
-              )}
-            </SidebarMenuButton>
-          </button>
+          <SidebarMenuButton
+            isActive={!isPrintMode && topic.notes?.some(n => n.id === selectedItemId)}
+            className="w-full"
+            disabled={!hasNotes}
+          >
+            <BookOpen className="h-4 w-4" />
+            <span className="flex-grow text-left">{topic.title}</span>
+            {hasNotes && (
+              <ChevronDown
+                className={cn("h-4 w-4 transform transition-transform duration-200", isOpen && "rotate-180")}
+              />
+            )}
+          </SidebarMenuButton>
         </CollapsibleTrigger>
       </SidebarMenuItem>
       {hasNotes && (
@@ -202,11 +199,9 @@ const TopicMenuItem = ({
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
       <SidebarMenuItem>
         <CollapsibleTrigger asChild>
-          <button className="flex items-center w-full group">
-            <SidebarMenuButton
+           <SidebarMenuButton
               isActive={isActive}
               className="w-full"
-              asChild={false}
             >
               <Book className="h-4 w-4" />
               <span className="flex-grow text-left">{topic.title}</span>
@@ -214,7 +209,6 @@ const TopicMenuItem = ({
                 className={cn("h-4 w-4 transform transition-transform duration-200", isOpen && "rotate-180")}
               />
             </SidebarMenuButton>
-          </button>
         </CollapsibleTrigger>
       </SidebarMenuItem>
       <CollapsibleContent>
@@ -273,19 +267,16 @@ const SectionMenuItem = ({
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
       <SidebarMenuItem>
         <CollapsibleTrigger asChild>
-          <button className="flex items-center w-full group">
-            <SidebarMenuButton
-              isActive={!isPrintMode && items.some(n => n.id === selectedItemId)}
-              className="w-full"
-              asChild={false}
-            >
-              <Icon className="h-4 w-4" />
-              <span className="flex-grow text-left">{title}</span>
-              <ChevronDown
-                className={cn("h-4 w-4 transform transition-transform duration-200", isOpen && "rotate-180")}
-              />
-            </SidebarMenuButton>
-          </button>
+          <SidebarMenuButton
+            isActive={!isPrintMode && items.some(n => n.id === selectedItemId)}
+            className="w-full"
+          >
+            <Icon className="h-4 w-4" />
+            <span className="flex-grow text-left">{title}</span>
+            <ChevronDown
+              className={cn("h-4 w-4 transform transition-transform duration-200", isOpen && "rotate-180")}
+            />
+          </SidebarMenuButton>
         </CollapsibleTrigger>
       </SidebarMenuItem>
       <CollapsibleContent>
