@@ -13,51 +13,94 @@ export const note_3_1_2: Note = {
       <p>මෙම ක්‍රියාවලිය කොටස් දෙකකට බෙදා ඇත: පූර්ණ සංඛ්‍යා (integers) සඳහා සහ භාග සංඛ්‍යා (fractions) සඳහා.</p>
       
       <h4 class="font-semibold mt-4">පූර්ණ සංඛ්‍යා සඳහා: නැවත නැවත බෙදීමේ ක්‍රමය</h4>
-      <p><b>මූලධර්මය:</b> දශම සංඛ්‍යාවක්, පරිවර්තනය කළ යුතු පාදයෙන් (උදා: 2, 8, හෝ 16) අඛණ්ඩව බෙදාගෙන යන විට ලැබෙන "ඉතිරි" (remainders) අගයන්, එම නව පාදයේ සංඛ්‍යාවේ ඉලක්කම් නිරූපණය කරයි. බෙදීමේ ක්‍රියාවලිය අවසානයේ සිට ආරම්භයට (පහළ සිට ඉහළට) ඉතිරි අගයන් කියවීමෙන් නිවැරදි පිළිතුර ලැබේ.</p>
+      <p>දශම සංඛ්‍යාවක් වෙනත් පාදයකට හැරවීමට, අපි එම දශම සංඛ්‍යාව පරිවර්තනය කළ යුතු පාදයෙන් අඛණ්ඩව බෙදිය යුතුය. එක් එක් බෙදීමෙන් ලැබෙන 'ඉතිරි' (remainder) අගය සටහන් කර ගනිමු. බෙදීම තවදුරටත් කළ නොහැකි වන තෙක් (එනම්, පිළිතුර 0 වන තෙක්) මෙම ක්‍රියාවලිය සිදු කරයි. අවසානයේ, සටහන් කරගත් ඉතිරි අගයන්, <b>අවසානයේ සිට ආරම්භයට (පහළ සිට ඉහළට)</b> පිළිවෙලට ලිවීමෙන් නව පාදයේ සංඛ්‍යාව ලැබේ.</p>
       <p><b>උදාහරණය: 43₁₀ ද්විමය, අෂ්ටම සහ ෂඩ් දශම වලට හරවමු.</b></p>
       
       <div class="grid md:grid-cols-3 gap-4 my-4">
         <div class="p-4 border rounded-lg bg-muted/30">
           <h4 class="font-bold mb-2">ද්විමයට (පාදය 2)</h4>
-          <table class="w-full text-center font-mono text-sm">
-            <tbody>
-              <tr><td class="w-1/4">2</td><td class="border-l-2 border-foreground w-1/2">43</td><td></td></tr>
-              <tr><td class="w-1/4">2</td><td class="border-l-2 border-foreground w-1/2">21</td><td class="pl-2 text-left text-primary font-bold">R 1 (LSB)</td></tr>
-              <tr><td class="w-1/4">2</td><td class="border-l-2 border-foreground w-1/2">10</td><td class="pl-2 text-left text-primary font-bold">R 1</td></tr>
-              <tr><td class="w-1/4">2</td><td class="border-l-2 border-foreground w-1/2">5</td><td class="pl-2 text-left text-primary font-bold">R 0</td></tr>
-              <tr><td class="w-1/4">2</td><td class="border-l-2 border-foreground w-1/2">2</td><td class="pl-2 text-left text-primary font-bold">R 1</td></tr>
-              <tr><td class="w-1/4">2</td><td class="border-l-2 border-foreground w-1/2">1</td><td class="pl-2 text-left text-primary font-bold">R 0</td></tr>
-              <tr><td class="w-1/4"></td><td class="border-l-2 border-foreground w-1/2">0</td><td class="pl-2 text-left text-primary font-bold">R 1 (MSB)</td></tr>
-            </tbody>
-          </table>
+          <div class="font-mono text-sm">
+            <div class="flex items-center">
+              <div class="text-right w-8">2</div>
+              <div class="border-l-2 border-b-2 border-foreground w-12 text-center">43</div>
+            </div>
+            <div class="flex items-center">
+              <div class="text-right w-8">2</div>
+              <div class="border-l-2 border-b-2 border-foreground w-12 text-center">21</div>
+              <div class="pl-2 text-primary font-bold">→ 1 <span class="text-xs text-muted-foreground">(LSB)</span></div>
+            </div>
+             <div class="flex items-center">
+              <div class="text-right w-8">2</div>
+              <div class="border-l-2 border-b-2 border-foreground w-12 text-center">10</div>
+              <div class="pl-2 text-primary font-bold">→ 1</div>
+            </div>
+             <div class="flex items-center">
+              <div class="text-right w-8">2</div>
+              <div class="border-l-2 border-b-2 border-foreground w-12 text-center">5</div>
+              <div class="pl-2 text-primary font-bold">→ 0</div>
+            </div>
+             <div class="flex items-center">
+              <div class="text-right w-8">2</div>
+              <div class="border-l-2 border-b-2 border-foreground w-12 text-center">2</div>
+              <div class="pl-2 text-primary font-bold">→ 1</div>
+            </div>
+             <div class="flex items-center">
+              <div class="text-right w-8">2</div>
+              <div class="border-l-2 border-b-2 border-foreground w-12 text-center">1</div>
+              <div class="pl-2 text-primary font-bold">→ 0</div>
+            </div>
+             <div class="flex items-center">
+              <div class="text-right w-8"></div>
+              <div class="w-12 text-center">0</div>
+              <div class="pl-2 text-primary font-bold">→ 1 <span class="text-xs text-muted-foreground">(MSB)</span></div>
+            </div>
+          </div>
           <p class="mt-2 text-center">පහළ සිට ඉහළට කියවන්න: <b class="font-mono">101011₂</b></p>
         </div>
         <div class="p-4 border rounded-lg bg-muted/30">
           <h4 class="font-bold mb-2">අෂ්ටමයට (පාදය 8)</h4>
-           <table class="w-full text-center font-mono text-sm">
-            <tbody>
-              <tr><td class="w-1/4">8</td><td class="border-l-2 border-foreground w-1/2">43</td><td></td></tr>
-              <tr><td class="w-1/4">8</td><td class="border-l-2 border-foreground w-1/2">5</td><td class="pl-2 text-left text-primary font-bold">R 3</td></tr>
-              <tr><td class="w-1/4"></td><td class="border-l-2 border-foreground w-1/2">0</td><td class="pl-2 text-left text-primary font-bold">R 5</td></tr>
-            </tbody>
-          </table>
+           <div class="font-mono text-sm">
+            <div class="flex items-center">
+              <div class="text-right w-8">8</div>
+              <div class="border-l-2 border-b-2 border-foreground w-12 text-center">43</div>
+            </div>
+            <div class="flex items-center">
+              <div class="text-right w-8">8</div>
+              <div class="border-l-2 border-b-2 border-foreground w-12 text-center">5</div>
+              <div class="pl-2 text-primary font-bold">→ 3</div>
+            </div>
+            <div class="flex items-center">
+              <div class="text-right w-8"></div>
+              <div class="w-12 text-center">0</div>
+              <div class="pl-2 text-primary font-bold">→ 5</div>
+            </div>
+          </div>
            <p class="mt-2 text-center">පහළ සිට ඉහළට කියවන්න: <b class="font-mono">53₈</b></p>
         </div>
         <div class="p-4 border rounded-lg bg-muted/30">
           <h4 class="font-bold mb-2">ෂඩ් දශමයට (පාදය 16)</h4>
-           <table class="w-full text-center font-mono text-sm">
-            <tbody>
-              <tr><td class="w-1/4">16</td><td class="border-l-2 border-foreground w-1/2">43</td><td></td></tr>
-              <tr><td class="w-1/4">16</td><td class="border-l-2 border-foreground w-1/2">2</td><td class="pl-2 text-left text-primary font-bold">R 11 (B)</td></tr>
-              <tr><td class="w-1/4"></td><td class="border-l-2 border-foreground w-1/2">0</td><td class="pl-2 text-left text-primary font-bold">R 2</td></tr>
-            </tbody>
-          </table>
+           <div class="font-mono text-sm">
+            <div class="flex items-center">
+              <div class="text-right w-8">16</div>
+              <div class="border-l-2 border-b-2 border-foreground w-12 text-center">43</div>
+            </div>
+            <div class="flex items-center">
+              <div class="text-right w-8">16</div>
+              <div class="border-l-2 border-b-2 border-foreground w-12 text-center">2</div>
+              <div class="pl-2 text-primary font-bold">→ 11 (B)</div>
+            </div>
+             <div class="flex items-center">
+              <div class="text-right w-8"></div>
+              <div class="w-12 text-center">0</div>
+              <div class="pl-2 text-primary font-bold">→ 2</div>
+            </div>
+          </div>
            <p class="mt-2 text-center">පහළ සිට ඉහළට කියවන්න: <b class="font-mono">2B₁₆</b></p>
         </div>
       </div>
       
       <h4 class="font-semibold mt-4">භාග සංඛ්‍යා සඳහා: නැවත නැවත ගුණ කිරීමේ ක්‍රමය</h4>
-      <p><b>මූලධර්මය:</b> දශම භාග කොටස, පරිවර්තනය කළ යුතු පාදයෙන් භාග කොටස 0 වන තුරු (හෝ අවශ්‍ය නිරවද්‍යතාව දක්වා) නැවත නැවත ගුණ කරනු ලැබේ. සෑම ගුණ කිරීමකින්ම ලැබෙන "පූර්ණ සංඛ්‍යා" කොටස, නව පාදයේ භාග සංඛ්‍යාවේ ඉලක්කම් වේ. පිළිතුර ඉහළ සිට පහළට ගනු ලැබේ.</p>
+      <p>දශම භාග කොටසක් පරිවර්තනය කිරීමට, අපි එම භාගය පරිවර්තනය කළ යුතු පාදයෙන් නැවත නැවත ගුණ කරමු. එක් එක් ගුණ කිරීමෙන් පසුව, ලැබෙන පිළිතුරේ 'පූර්ණ සංඛ්‍යා' කොටස (දශම ලක්ෂයට වම් පස ඇති කොටස) සටහන් කරගෙන, ඉතිරි භාග කොටස නැවත ගුණ කිරීම සඳහා යොදා ගනිමු. භාග කොටස 0 වන තුරු (හෝ අවශ්‍ය නිරවද්‍යතාව දක්වා) මෙය සිදු කරයි. අවසානයේ, සටහන් කරගත් පූර්ණ සංඛ්‍යා කොටස්, <b>ආරම්භයේ සිට අවසානයට (ඉහළ සිට පහළට)</b> පිළිවෙලට ලිවීමෙන් නව පාදයේ භාග සංඛ්‍යාව ලැබේ.</p>
       <div class="p-4 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300 rounded-md my-2 text-sm"><b>විභාග ඉලක්කය:</b> 2024 Paper I, Q7 වැනි ප්‍රශ්න සඳහා මෙම පරිවර්තන ක්‍රමය අත්‍යවශ්‍ය වේ.</div>
       <p><b>උදාහරණය: 0.125₁₀ ද්විමයට හරවමු.</b></p>
       <div class="font-mono text-sm p-4 bg-muted rounded-md my-2">
@@ -68,27 +111,34 @@ export const note_3_1_2: Note = {
       </div>
 
       <h3>ii. අනෙක් පාද වලින් දශම (Decimal) වලට</h3>
-      <p><b>මූලධර්මය:</b> ඕනෑම සංඛ්‍යා පද්ධතියක සංඛ්‍යාවක අගය තීරණය වන්නේ එහි ඇති ඉලක්කම් සහ ඒවායේ ස්ථානීය අගයන් (Positional Values) මගිනි. ස්ථානීය අගය යනු පාදයේ බලයක් ලෙස ලියනු ලැබේ. සංඛ්‍යාවේ එක් එක් ඉලක්කම, එහි ස්ථානීය අගයෙන් ගුණ කර ලැබෙන සියලුම අගයන්ගේ එකතුව ගැනීමෙන් දශම අගය ලැබේ.</p>
-      <p><b>උදාහරණය: <NumberDisplay value="101011" base={2} /> දශමයට හරවමු.</b></p>
+      <p>ඕනෑම සංඛ්‍යා පද්ධතියක ඇති සංඛ්‍යාවක් දශම බවට පරිවර්තනය කිරීමට, අපි එම සංඛ්‍යාවේ එක් එක් ඉලක්කම එහි 'ස්ථානීය අගය' (Positional Value) සමඟ ගුණ කර, ලැබෙන සියලුම ප්‍රතිඵල එකතු කළ යුතුය. ස්ථානීය අගය යනු, එම ඉලක්කම පිහිටි ස්ථානය මත රඳා පවතින, පාදයේ බලයකි. දශම ලක්ෂයට වම් පස ඇති පළමු ඉලක්කමේ ස්ථානීය අගය පාදයේ 0 වන බලයෙන් (base⁰) ආරම්භ වී වමට යනවිට බලය වැඩිවේ. දශම ලක්ෂයට දකුණු පස ඇති ඉලක්කම් සඳහා ස්ථානීය අගය පාදයේ සෘණ බලයන් (-1, -2...) ලෙස යෙදේ.</p>
+      
+      <p class="mt-2"><b>උදාහරණය: <NumberDisplay value="101011" base={2} /> දශමයට හරවමු.</b></p>
+      <p class="text-sm text-muted-foreground">මෙම ද්විමය සංඛ්‍යාවේ එක් එක් '1' හෝ '0' ඉලක්කම, එය පිහිටන ස්ථානය අනුව 2 හි බලයකින් ගුණ කරමු. දකුණුපසම ඉලක්කම 2⁰ ස්ථානයයි.</p>
       <div class="font-mono text-sm p-4 bg-muted rounded my-2">= (1 × 2⁵) + (0 × 2⁴) + (1 × 2³) + (0 × 2²) + (1 × 2¹) + (1 × 2⁰)<br>
       = (1 × 32) + (0 × 16) + (1 × 8) + (0 × 4) + (1 × 2) + (1 × 1)<br>
-      = 32 + 0 + 8 + 0 + 2 + 1 = 43₁₀</div>
-      <p><b>උදාහරණය: <NumberDisplay value="2B" base={16} /> දශමයට හරවමු. (B = 11)</b></p>
+      = 32 + 0 + 8 + 0 + 2 + 1 = <b>43₁₀</b></div>
+
+      <p class="mt-2"><b>උදාහරණය: <NumberDisplay value="2B" base={16} /> දශමයට හරවමු.</b></p>
+       <p class="text-sm text-muted-foreground">මෙහි B යනු දශම ක්‍රමයේ 11 ට සමාන වේ. ඉලක්කම් දෙක ඒවායේ ස්ථානීය අගයන් වන 16¹ සහ 16⁰ වලින් ගුණ කරමු.</p>
       <div class="font-mono text-sm p-4 bg-muted rounded my-2">= (2 × 16¹) + (11 × 16⁰)<br>
       = (2 × 16) + (11 × 1)<br>
-      = 32 + 11 = 43₁₀</div>
+      = 32 + 11 = <b>43₁₀</b></div>
 
       <h3>iii. කෙටි ක්‍රම: ද්විමය ↔ අෂ්ටම / ෂඩ් දශම</h3>
-      <p><b>මූලධර්මය:</b> අෂ්ටම (8 = 2³) සහ ෂඩ් දශම (16 = 2⁴) යන පාදයන් දෙකේ බලයන් වන නිසා, මෙම පරිවර්තන සඳහා කෙටි ක්‍රමයක් භාවිතා කළ හැක. ද්විමය සංඛ්‍යාවක් කෙලින්ම අෂ්ටම හෝ ෂඩ් දශම බවට පත් කිරීමට, ද්විමය ඉලක්කම් සුදුසු ලෙස කාණ්ඩ කිරීම ප්‍රමාණවත් වේ.</p>
-      <ul>
-          <li><b>ද්විමය ↔ අෂ්ටම:</b> ද්විමය ඉලක්කම් දකුණේ සිට වමට <b>තුන බැගින් (3-bit)</b> කාණ්ඩ කර, එක් එක් කාණ්ඩයට අදාළ අෂ්ටම ඉලක්කම ලියන්න.</li>
-          <li><b>ද්විමය ↔ ෂඩ් දශම:</b> ද්විමය ඉලක්කම් දකුණේ සිට වමට <b>හතර බැගින් (4-bit)</b> කාණ්ඩ කර, එක් එක් කාණ්ඩයට අදාළ ෂඩ් දශම ඉලක්කම ලියන්න.</li>
-      </ul>
-      <p><b>උදාහරණය: 11101001₂ අෂ්ටම සහ ෂඩ් දශම වලට හරවමු.</b></p>
+      <p>අෂ්ටම (8) සහ ෂඩ් දශම (16) යන පාදයන් දෙකේ බලයන් වන නිසා (8 = 2³ සහ 16 = 2⁴), මෙම පරිවර්තන සඳහා ඉතා පහසු කෙටි ක්‍රමයක් ඇත. දශම ක්‍රමයට පරිවර්තනය නොකර, ද්විමය සංඛ්‍යාවක් කෙලින්ම අෂ්ටම හෝ ෂඩ් දශම බවට පත් කිරීමට, ද්විමය ඉලක්කම් සුදුසු ලෙස කාණ්ඩ කිරීම ප්‍රමාණවත් වේ.</p>
+      
+      <p class="mt-2"><b>ද්විමය සිට අෂ්ටම (Binary → Octal)</b><br>
+      ද්විමය සංඛ්‍යාව, දශම ලක්ෂයේ සිට දකුණට සහ වමට, <b>ඉලක්කම් තුන බැගින් (3-bit)</b> කාණ්ඩ කරන්න. කාණ්ඩ සම්පූර්ණ කිරීමට අවශ්‍ය නම්, කෙළවරට '0' එකතු කරන්න. ඉන්පසු, එක් එක් 3-bit කාණ්ඩයට අදාළ අෂ්ටම ඉලක්කම ලියන්න.</p>
+      
+      <p class="mt-2"><b>ද්විමය සිට ෂඩ් දශම (Binary → Hexadecimal)</b><br>
+      ද්විමය සංඛ්‍යාව, දශම ලක්ෂයේ සිට දකුණට සහ වමට, <b>ඉලක්කම් හතර බැගින් (4-bit)</b> කාණ්ඩ කරන්න. අවශ්‍ය නම් කෙළවරට '0' එකතු කරන්න. ඉන්පසු, එක් එක් 4-bit කාණ්ඩයට අදාළ ෂඩ් දශම ඉලක්කම ලියන්න.</p>
+
+      <p class="mt-4"><b>උදාහරණය: 11101001₂ අෂ්ටම සහ ෂඩ් දශම වලට හරවමු.</b></p>
       <div class="grid md:grid-cols-2 gap-4 my-4">
         <div class="p-4 border rounded-lg bg-muted/30">
             <h4 class="font-bold mb-2">අෂ්ටමයට (Octal)</h4>
-            <p class="text-sm mb-2">දකුණේ සිට 3 බැගින් කාණ්ඩ කරන්න. වම්පසම කාණ්ඩය සම්පූර්ණ නැතිනම්, 0 එකතු කරන්න.</p>
+            <p class="text-sm mb-2">11101001 ද්විමය සංඛ්‍යාව දකුණේ සිට 3 බැගින් කාණ්ඩ කරමු. වම්පසම කාණ්ඩයට ඉලක්කම් දෙකක් පමණක් ඉතිරි වන බැවින්, එය 3-bit කාණ්ඩයක් කිරීමට ඉදිරියෙන් '0' එකක් එකතු කරමු.</p>
             <div class="p-2 bg-background rounded-md text-center font-mono tracking-widest text-lg">
                 <span class="text-muted-foreground">0</span>11 | 101 | 001
             </div>
@@ -110,7 +160,7 @@ export const note_3_1_2: Note = {
         </div>
         <div class="p-4 border rounded-lg bg-muted/30">
             <h4 class="font-bold mb-2">ෂඩ් දශමයට (Hexadecimal)</h4>
-            <p class="text-sm mb-2">දකුණේ සිට 4 බැගින් කාණ්ඩ කරන්න.</p>
+            <p class="text-sm mb-2">11101001 ද්විමය සංඛ්‍යාව දකුණේ සිට 4 බැගින් කාණ්ඩ කරමු. මෙහිදී කාණ්ඩ දෙකකට හරියටම බෙදේ.</p>
             <div class="p-2 bg-background rounded-md text-center font-mono tracking-widest text-lg">
                 1110 | 1001
             </div>
@@ -131,3 +181,5 @@ export const note_3_1_2: Note = {
     tags: ["number systems", "conversion", "decimal", "binary", "octal", "hexadecimal"],
     activities: ["activity-number-system-converter"],
 };
+
+    
