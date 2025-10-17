@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -99,6 +100,42 @@
   .a4-page .prose h1, .a4-page .prose h2, .a4-page .prose h3, .a4-page .prose h4, .a4-page .prose h5, .a4-page .prose h6 {
     @apply text-foreground;
   }
+
+  /* Official Paper Styling */
+  .paper-view {
+    font-family: 'Times New Roman', Times, serif;
+    @apply bg-white text-black p-12;
+  }
+  .dark .paper-view {
+    @apply bg-gray-900 text-gray-100;
+  }
+  .paper-hr {
+    @apply border-t border-black my-2;
+  }
+  .dark .paper-hr {
+    @apply border-gray-600;
+  }
+  .logo-placeholder {
+     @apply w-16 h-16 border border-dashed border-gray-400 flex items-center justify-center text-xs text-gray-500;
+  }
+  .paper-subject-block {
+    @apply flex justify-between items-center my-6 p-4 border border-black;
+  }
+  .dark .paper-subject-block {
+    @apply border-gray-600;
+  }
+  .paper-code-box {
+    @apply border-2 border-black p-4 font-bold text-2xl;
+  }
+  .dark .paper-code-box {
+    @apply border-gray-400;
+  }
+  .paper-instructions {
+    @apply border-t border-b border-black py-4 my-6;
+  }
+  .dark .paper-instructions {
+    @apply border-gray-600;
+  }
 }
 
 @media print {
@@ -121,5 +158,8 @@
     background: initial;
     page-break-after: always;
     @apply p-0 m-0;
+  }
+  .paper-view {
+    @apply p-0;
   }
 }

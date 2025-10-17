@@ -272,6 +272,7 @@ Example: The hexadecimal number 2B is equivalent to:
       title: "2024 A/L ICT Paper",
       year: 2024,
       subject: "Information and Communication Technology",
+      subjectCode: 20,
       time: "Three hours",
       confidentiality: "Confidential",
       content: {
@@ -315,35 +316,12 @@ Example: The hexadecimal number 2B is equivalent to:
       title: "2023 A/L ICT Paper",
       year: 2023,
       subject: "Information and Communication Technology",
+      subjectCode: 20,
       time: "Three hours",
       confidentiality: "Confidential",
       content: {
-        title: "Paper I & II",
-        partA: {
-          title: "Part A - Structured Essay",
-          instructions: "Answer all questions on this paper itself.",
-          questions: [
-            {
-                id: "pq-2023-p2-2a",
-                questionNumber: "2(a)",
-                content: "<p>A simple and high-level view of the data lifecycle consists of three steps. Write the 2<sup>nd</sup> and the 3<sup>rd</sup> steps of the data life cycle.</p><p>1st step is the creation of data</p><p>2nd step is ...................................</p><p>3rd step is ...................................</p>",
-                totalMarks: 2,
-                relatedNote: "note-1-1-1"
-            },
-            {
-              id: "pq-2023-p2-2d-i",
-              questionNumber: "2(d)(i)",
-              content: "<p>Your friend thinks the digital divide is a tool used for arithmetic division. Briefly explain to your friend what the digital divide is.</p>",
-              totalMarks: 2,
-              relatedNote: "note-1-4-2"
-            }
-          ]
-        },
-        partB: {
-          title: "Part B - Essay",
-          instructions: "Answer any four questions only.",
-          questions: []
-        },
+        title: "Paper I",
+        instructions: "Answer all questions.",
         questions: [
            {
               id: "pq-2023-p1-2",
@@ -367,6 +345,7 @@ Example: The hexadecimal number 2B is equivalent to:
       title: "2020 A/L ICT Paper",
       year: 2020,
       subject: "Information and Communication Technology",
+      subjectCode: 20,
       time: "Three hours",
       confidentiality: "Confidential",
       content: {
@@ -397,6 +376,7 @@ Example: The hexadecimal number 2B is equivalent to:
       title: "2019 A/L ICT Paper",
       year: 2019,
       subject: "Information and Communication Technology",
+      subjectCode: 20,
       time: "Three hours",
       confidentiality: "Confidential",
       content: {
@@ -426,6 +406,7 @@ Example: The hexadecimal number 2B is equivalent to:
       title: "2018 A/L ICT Paper",
       year: 2018,
       subject: "Information and Communication Technology",
+      subjectCode: 20,
       time: "Three hours",
       confidentiality: "Confidential",
       content: {
@@ -464,6 +445,7 @@ Example: The hexadecimal number 2B is equivalent to:
       title: "2017 A/L ICT Paper",
       year: 2017,
       subject: "Information and Communication Technology",
+      subjectCode: 20,
       time: "Three hours",
       confidentiality: "Confidential",
       content: {
@@ -486,6 +468,7 @@ Example: The hexadecimal number 2B is equivalent to:
       title: "2015 A/L ICT Paper",
       year: 2015,
       subject: "Information and Communication Technology",
+      subjectCode: 20,
       time: "Three hours",
       confidentiality: "Confidential",
       content: {
@@ -508,6 +491,7 @@ Example: The hexadecimal number 2B is equivalent to:
       title: "2012 A/L ICT Paper",
       year: 2012,
       subject: "Information and Communication Technology",
+      subjectCode: 20,
       time: "Three hours",
       confidentiality: "Confidential",
       content: {
@@ -568,6 +552,21 @@ const getAllNotes = (topics: Topic[]): Note[] => {
 
 export const allNotes: Note[] = getAllNotes(data.topics);
 
+const extractPaperContent = (paper: Paper): (MCQQuestion | StructuredQuestion)[] => {
+    if ('questions' in paper.content) { // Paper I
+        return paper.content.questions;
+    }
+    // Paper II
+    const paperII = paper.content as PaperII;
+    let allQuestions: StructuredQuestion[] = [];
+    if (paperII.partA && paperII.partA.questions) {
+        allQuestions = allQuestions.concat(paperII.partA.questions);
+    }
+    if (paperII.partB && paperII.partB.questions) {
+        allQuestions = allQuestions.concat(paperII.partB.questions);
+    }
+    return allQuestions;
+}
 export const allPapers: Paper[] = data.pastPapers;
 
 const extractQuestions = (paper: Paper): (MCQQuestion | StructuredQuestion)[] => {
@@ -588,5 +587,3 @@ export const allContent: (Note | Paper)[] = [
   ...data.modelPapers,
   ...data.tools,
 ];
-
-    

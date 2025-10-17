@@ -67,6 +67,7 @@ export interface Paper {
   title: string;
   year: number;
   subject: string;
+  subjectCode?: number;
   time: string;
   confidentiality: string;
   content: PaperI | PaperII;
