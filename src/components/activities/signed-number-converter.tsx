@@ -6,81 +6,114 @@ import { Card, CardHeader, CardTitle, CardContent } from '../ui/card';
 import { Input } from '../ui/input';
 import { Label } from '../ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
-import { AlertCircle, ArrowDown } from 'lucide-react';
+import { AlertCircle, ArrowDown, ArrowRight } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
+import { cn } from '@/lib/utils';
 
 type BitLength = '4' | '8' | '16';
 
 const toBinary = (num: number, bits: number): string => {
-  return (num >>> 0).toString(2).padStart(bits, '0');
+  // Handles the full range of numbers for the given bit length, including negatives for Two's Complement.
+  let binaryString = (num >>> 0).toString(2);
+  if (binaryString.length > bits) {
+    return binaryString.slice(binaryString.length - bits);
+  }
+  return binaryString.padStart(bits, '0');
 };
 
 const getSignedRepresentations = (num: number, bits: number) => {
-  if (num >= Math.pow(2, bits - 1) || num < -Math.pow(2, bits - 1)) {
-    return { error: `Number must be between ${-Math.pow(2, bits - 1)} and ${Math.pow(2, bits - 1) - 1} for ${bits} bits.` };
-  }
-
   const isNegative = num < 0;
   const absNum = Math.abs(num);
-  const binaryMagnitude = toBinary(absNum, bits);
+
+  const maxPositive = Math.pow(2, bits - 1) - 1;
+  const minNegative = -Math.pow(2, bits - 1);
+
+  if (num > maxPositive || num < minNegative) {
+    return { error: `Number must be between ${minNegative} and ${maxPositive} for ${bits} bits.` };
+  }
+  
+  const positiveBinary = toBinary(absNum, bits);
 
   // Sign-Magnitude
-  let signMagnitude = binaryMagnitude;
+  let signMagnitude = positiveBinary;
   if (isNegative) {
-    signMagnitude = '1' + binaryMagnitude.slice(1);
+    if (num < minNegative) { // -0 is not an issue, but values beyond range are
+        signMagnitude = "Error";
+    } else {
+        signMagnitude = '1' + positiveBinary.slice(1);
+    }
   }
 
+
   // One's Complement
-  let onesComplement = binaryMagnitude;
+  let onesComplement = positiveBinary;
+  let onesComplementSteps: string[] = [];
   if (isNegative) {
-    onesComplement = binaryMagnitude.split('').map(bit => (bit === '0' ? '1' : '0')).join('');
+    onesComplement = positiveBinary.split('').map(bit => (bit === '0' ? '1' : '0')).join('');
+    onesComplementSteps = [
+        `1. Start with positive binary: <b>${positiveBinary}</b>`,
+        `2. Invert all the bits: <b>${onesComplement}</b>`
+    ];
+  } else {
+     onesComplementSteps = [`Positive numbers are the same in all representations.`]
   }
 
   // Two's Complement
-  let twosComplement = binaryMagnitude;
+  let twosComplement = positiveBinary;
+  let twosComplementSteps: string[] = [];
   if (isNegative) {
-    const inverted = binaryMagnitude.split('').map(bit => (bit === '0' ? '1' : '0')).join('');
+    const inverted = positiveBinary.split('').map(bit => (bit === '0' ? '1' : '0')).join('');
+    // Use standard library for binary addition to handle carries correctly
     const decimalInverted = parseInt(inverted, 2);
     twosComplement = toBinary(decimalInverted + 1, bits);
+     twosComplementSteps = [
+        `1. Start with positive binary: <b>${positiveBinary}</b>`,
+        `2. Invert all bits (One's Complement): <b>${inverted}</b>`,
+        `3. Add 1 to the result: <b>${twosComplement}</b>`
+    ];
+  } else {
+      twosComplementSteps = [`Positive numbers are the same in all representations.`]
   }
   
-  if (isNegative && absNum > (Math.pow(2, bits - 1) -1) ) {
-      if (absNum === Math.pow(2, bits-1)) {
-         // Special case for the most negative number, e.g. -128 for 8 bits
-         signMagnitude = "Error";
-         onesComplement = "Error";
-         twosComplement = toBinary(num & (Math.pow(2, bits) - 1), bits);
-      } else {
-         return { error: `Number out of range for ${bits}-bit representation.`};
-      }
+  // Handle special case for the most negative number (e.g., -8 for 4-bit, -128 for 8-bit)
+  if (num === minNegative) {
+      signMagnitude = "Error";
+      onesComplement = "Error";
+      twosComplementSteps.push(`This is a special case for the most negative number in the range.`);
   }
 
 
-  return { signMagnitude, onesComplement, twosComplement, error: null };
+  return { signMagnitude, onesComplement, twosComplement, onesComplementSteps, twosComplementSteps, error: null };
 };
 
 const BinaryDisplay = ({ binaryString }: { binaryString: string }) => {
     if (binaryString === "Error") {
-        return <span className="text-destructive font-mono text-lg">Out of Range</span>
+        return <span className="text-destructive font-semibold text-base">Out of Range</span>
     }
 
   return (
-    <div className="flex flex-col items-center">
-      <div className="flex gap-1 font-mono text-lg p-2 bg-muted rounded-md">
+    <div className="flex flex-col items-center w-full">
+      <div className={cn(
+          "flex gap-1 font-mono text-lg p-2 bg-muted rounded-md",
+           binaryString.length > 8 && "text-sm gap-0.5"
+          )}>
         {binaryString.split('').map((bit, index) => (
           <span
             key={index}
-            className={`
-              w-6 h-8 flex items-center justify-center rounded
-              ${index === 0 ? 'font-bold text-primary' : ''}
-              ${index === binaryString.length - 1 ? 'font-bold text-accent-foreground' : ''}
-            `}
+            className={cn(
+              "w-6 h-8 flex items-center justify-center rounded",
+              index === 0 ? 'font-bold text-primary' : '',
+              binaryString.length > 8 && "w-4 text-xs"
+            )}
           >
             {bit}
           </span>
         ))}
       </div>
-      <div className="flex justify-between w-full px-1 mt-1 text-xs text-muted-foreground">
+      <div className={cn(
+          "flex justify-between w-full px-1 mt-1 text-xs text-muted-foreground",
+          binaryString.length > 8 && "text-[10px]"
+          )}>
         <div className="flex flex-col items-center">
           <ArrowDown className="h-3 w-3" />
           <span>MSB (Sign)</span>
@@ -94,11 +127,29 @@ const BinaryDisplay = ({ binaryString }: { binaryString: string }) => {
   );
 };
 
+
+const StepByStepView = ({title, steps}: {title: string, steps: string[]}) => {
+    if (!steps || steps.length === 0) return null;
+    return (
+        <div className="mt-4">
+            <h5 className="font-semibold text-sm mb-2">{title}:</h5>
+            <div className="space-y-1 text-sm text-muted-foreground">
+                {steps.map((step, index) => (
+                    <div key={index} className="flex items-start gap-2">
+                        <ArrowRight className="h-4 w-4 mt-0.5 shrink-0" />
+                        <p dangerouslySetInnerHTML={{ __html: step }} />
+                    </div>
+                ))}
+            </div>
+        </div>
+    )
+}
+
 export const SignedNumberConverter = ({ isPrintView }: { isPrintView: boolean }) => {
   const [inputValue, setInputValue] = useState('-5');
   const [bitLength, setBitLength] = useState<BitLength>('8');
 
-  const { signMagnitude, onesComplement, twosComplement, error } = useMemo(() => {
+  const { signMagnitude, onesComplement, twosComplement, onesComplementSteps, twosComplementSteps, error } = useMemo(() => {
     const num = parseInt(inputValue);
     if (isNaN(num)) {
       return { error: "Please enter a valid integer." };
@@ -124,66 +175,72 @@ export const SignedNumberConverter = ({ isPrintView }: { isPrintView: boolean })
   }
 
   return (
-    <div>
-      <h4 className="font-semibold mb-4">Activity: Signed Number Converter</h4>
-      <div className="grid grid-cols-2 gap-4 mb-6">
-        <div className="space-y-2">
-          <Label htmlFor="decimal-input">Decimal Number</Label>
-          <Input
-            id="decimal-input"
-            type="number"
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-            placeholder="e.g., -25"
-          />
+    <Card className="mt-4">
+      <CardHeader>
+        <CardTitle>Activity: Signed Number Converter</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div className="space-y-2">
+            <Label htmlFor="decimal-input">Decimal Number</Label>
+            <Input
+              id="decimal-input"
+              type="number"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              placeholder="e.g., -25"
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="bit-length-select">Bit Length</Label>
+            <Select value={bitLength} onValueChange={(v) => setBitLength(v as BitLength)}>
+              <SelectTrigger id="bit-length-select"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="4">4-bit</SelectItem>
+                <SelectItem value="8">8-bit</SelectItem>
+                <SelectItem value="16">16-bit</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
         </div>
-        <div className="space-y-2">
-          <Label htmlFor="bit-length-select">Bit Length</Label>
-          <Select value={bitLength} onValueChange={(v) => setBitLength(v as BitLength)}>
-            <SelectTrigger id="bit-length-select"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="4">4-bit</SelectItem>
-              <SelectItem value="8">8-bit</SelectItem>
-              <SelectItem value="16">16-bit</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-      </div>
-      
-      {error ? (
-        <Alert variant="destructive">
-          <AlertCircle className="h-4 w-4" />
-          <AlertTitle>Error</AlertTitle>
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
-      ) : (
-        <div className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">ලකුණුවත් පරමොණය (Sign-Magnitude)</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {signMagnitude && <BinaryDisplay binaryString={signMagnitude} />}
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">එකෙහි අනුපූරකය (One's Complement)</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {onesComplement && <BinaryDisplay binaryString={onesComplement} />}
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">දෙකෙහි අනුපූරකය (Two's Complement)</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {twosComplement && <BinaryDisplay binaryString={twosComplement} />}
-            </CardContent>
-          </Card>
-        </div>
-      )}
-    </div>
+        
+        {error ? (
+          <Alert variant="destructive">
+            <AlertCircle className="h-4 w-4" />
+            <AlertTitle>Error</AlertTitle>
+            <AlertDescription>{error}</AlertDescription>
+          </Alert>
+        ) : (
+          <div className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">ලකුණුවත් පරමොණය (Sign-Magnitude)</CardTitle>
+              </CardHeader>
+              <CardContent className="flex justify-center">
+                {signMagnitude && <BinaryDisplay binaryString={signMagnitude} />}
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">එකෙහි අනුපූරකය (One's Complement)</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {onesComplement && <BinaryDisplay binaryString={onesComplement} />}
+                {onesComplementSteps && <StepByStepView title="How it's calculated" steps={onesComplementSteps} />}
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">දෙකෙහි අනුපූරකය (Two's Complement)</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {twosComplement && <BinaryDisplay binaryString={twosComplement} />}
+                {twosComplementSteps && <StepByStepView title="How it's calculated" steps={twosComplementSteps} />}
+              </CardContent>
+            </Card>
+          </div>
+        )}
+      </CardContent>
+    </Card>
   );
 };
