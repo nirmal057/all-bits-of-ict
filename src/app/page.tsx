@@ -32,6 +32,7 @@ import {
   Clipboard,
   Wrench,
   Link,
+  ToyBrick,
 } from "lucide-react";
 import { data, allContent, allNotes, allPapers } from "@/lib/data";
 import type { Note, Topic, Paper } from "@/lib/types";
@@ -313,7 +314,7 @@ export default function ICTNotePage() {
   const [selectedItemId, setSelectedItemId] = useState<string | null>(data.topics[0]?.subTopics?.[0]?.notes?.[0]?.id || data.topics[0]?.notes?.[0]?.id || null);
   const [isPrintMode, setPrintMode] = useState(false);
   const [itemsToPrint, setItemsToPrint] = useState<Set<string>>(new Set());
-  const [printSettings, setPrintSettings] = useState({ includeQuestions: true });
+  const [printSettings, setPrintSettings] = useState({ includeQuestions: true, includeActivities: true });
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
   const observer = useRef<IntersectionObserver | null>(null);
@@ -560,7 +561,7 @@ export default function ICTNotePage() {
           <div id={item.id} key={item.id} className="content-container">
             {isPaper(item) 
               ? <PaperView paper={item} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
-              : <LazyNoteView note={item} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />}
+              : <LazyNoteView note={item} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} printSettings={printSettings} />}
           </div>
         ))}
       </div>
@@ -602,12 +603,12 @@ export default function ICTNotePage() {
                       onCheckedChange={handleSelectAllForPrint}
                       checked={itemsToPrint.size === notes.length && notes.length > 0}
                       />
-                    <label
+                    <Label
                       htmlFor="select-all"
                       className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                     >
                       Select all notes
-                    </label>
+                    </Label>
                   </div>
                   <div className="flex items-center space-x-2 p-2">
                     <Checkbox 
@@ -615,12 +616,25 @@ export default function ICTNotePage() {
                       checked={printSettings.includeQuestions}
                       onCheckedChange={(checked) => setPrintSettings(prev => ({...prev, includeQuestions: !!checked}))}
                       />
-                    <label
+                    <Label
                       htmlFor="include-questions"
                       className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                     >
                       Include past paper questions
-                    </label>
+                    </Label>
+                  </div>
+                  <div className="flex items-center space-x-2 p-2">
+                    <Checkbox
+                      id="include-activities"
+                      checked={printSettings.includeActivities}
+                      onCheckedChange={(checked) => setPrintSettings(prev => ({...prev, includeActivities: !!checked}))}
+                    />
+                    <Label
+                      htmlFor="include-activities"
+                      className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                    >
+                      Include activities
+                    </Label>
                   </div>
                   </>
                 )}
@@ -679,3 +693,5 @@ export default function ICTNotePage() {
     </SidebarProvider>
   );
 }
+
+    

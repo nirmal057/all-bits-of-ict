@@ -1,19 +1,26 @@
 
 "use client"
 
-import type { Note, Paper, MCQQuestion, StructuredQuestion } from "@/lib/types";
+import type { Note, Paper, MCQQuestion, StructuredQuestion, Activity } from "@/lib/types";
 import { Badge } from "./ui/badge";
-import { Tag, Link, FileClock } from 'lucide-react';
+import { Tag, Link } from 'lucide-react';
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
 import { allPapers } from "@/lib/data";
 import { Button } from "./ui/button";
+import { DataVsInfoQuiz } from "./activities/data-vs-info-quiz";
+import { DataProcessingAnimation } from "./activities/data-processing-animation";
+import { ValuableInfoQuiz } from "./activities/valuable-info-quiz";
+import { Card, CardHeader, CardTitle, CardContent } from "./ui/card";
+import { Checkbox } from "./ui/checkbox";
+import { Label } from "./ui/label";
+import { useState } from "react";
 
 interface NoteViewProps {
   note: Note;
   onQuestionLinkClick: (questionId: string) => void;
-  printSettings?: { includeQuestions: boolean };
+  printSettings?: { includeQuestions: boolean, includeActivities: boolean };
 }
 
 const getQuestionById = (questionId: string): { question: MCQQuestion | StructuredQuestion, paper: Paper } | null => {
@@ -81,11 +88,59 @@ const RelatedQuestions = ({ questionIds, onQuestionLinkClick }: { questionIds: s
     )
 }
 
-export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQuestions: true } }: NoteViewProps) {
+const ActivityRenderer = ({ activity, isPrintView }: { activity: Activity, isPrintView: boolean }) => {
+    switch (activity) {
+        case 'activity-data-vs-info-quiz':
+            return <DataVsInfoQuiz isPrintView={isPrintView} />;
+        case 'activity-data-processing-animation':
+            return <DataProcessingAnimation isPrintView={isPrintView} />;
+        case 'activity-valuable-info-quiz':
+            return <ValuableInfoQuiz isPrintView={isPrintView} />;
+        default:
+            return null;
+    }
+};
+
+const Activities = ({ activities, printSettings }: { activities: Activity[], printSettings: { includeActivities: boolean } }) => {
+    if (!activities || activities.length === 0) return null;
+
+    return (
+        <div className={printSettings.includeActivities ? 'my-8' : 'my-8 print:hidden'}>
+            <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline text-xl">Activities</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                    {activities.map(activity => (
+                      <div key={activity}>
+                        <div className="web-view">
+                          <ActivityRenderer activity={activity} isPrintView={false} />
+                        </div>
+                         <div className="print-view">
+                          <ActivityRenderer activity={activity} isPrintView={true} />
+                        </div>
+                      </div>
+                    ))}
+                </CardContent>
+            </Card>
+        </div>
+    );
+};
+
+
+export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQuestions: true, includeActivities: true } }: NoteViewProps) {
     const diagramImage = PlaceHolderImages.find(img => img.id === note.diagram);
 
     return (
         <div className="a4-page">
+            <style jsx>{`
+              .web-view { display: block; }
+              .print-view { display: none; }
+              @media print {
+                .web-view { display: none; }
+                .print-view { display: block; }
+              }
+            `}</style>
             <h1 className="font-headline text-4xl font-bold mb-2">{note.title}</h1>
             <div className="flex items-center gap-2 mb-8 text-muted-foreground">
                 <Tag className="h-4 w-4" />
@@ -114,9 +169,13 @@ export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQ
                 </div>
             )}
             
+            <Activities activities={note.activities || []} printSettings={printSettings} />
+
             <div className={printSettings.includeQuestions ? '' : 'print:hidden'}>
                 <RelatedQuestions questionIds={note.relatedQuestions || []} onQuestionLinkClick={onQuestionLinkClick} />
             </div>
         </div>
     );
 }
+
+    

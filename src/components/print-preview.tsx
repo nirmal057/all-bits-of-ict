@@ -1,16 +1,20 @@
 
 "use client"
 
-import type { Note, Paper, MCQQuestion, StructuredQuestion } from "@/lib/types";
+import type { Note, Paper, MCQQuestion, StructuredQuestion, Activity } from "@/lib/types";
 import { Badge } from "./ui/badge";
 import { Tag, BookOpen } from 'lucide-react';
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { allPapers } from "@/lib/data";
+import { Card, CardHeader, CardTitle, CardContent } from "./ui/card";
+import { DataVsInfoQuiz } from "./activities/data-vs-info-quiz";
+import { DataProcessingAnimation } from "./activities/data-processing-animation";
+import { ValuableInfoQuiz } from "./activities/valuable-info-quiz";
 
 interface PrintPreviewProps {
   notes: Note[];
-  printSettings: { includeQuestions: boolean };
+  printSettings: { includeQuestions: boolean; includeActivities: boolean };
 }
 
 const getQuestionById = (questionId: string): { question: MCQQuestion | StructuredQuestion, paper: Paper } | null => {
@@ -51,6 +55,37 @@ const RelatedQuestionsPrint = ({ questionIds }: { questionIds?: string[] }) => {
         </div>
     )
 }
+
+const ActivityRenderer = ({ activity, isPrintView }: { activity: Activity, isPrintView: boolean }) => {
+    switch (activity) {
+        case 'activity-data-vs-info-quiz':
+            return <DataVsInfoQuiz isPrintView={isPrintView} />;
+        case 'activity-data-processing-animation':
+            return <DataProcessingAnimation isPrintView={isPrintView} />;
+        case 'activity-valuable-info-quiz':
+            return <ValuableInfoQuiz isPrintView={isPrintView} />;
+        default:
+            return null;
+    }
+};
+
+const ActivitiesPrint = ({ activities }: { activities?: Activity[] }) => {
+    if (!activities || activities.length === 0) return null;
+
+    return (
+        <div className="my-8 print:my-4 break-before-page">
+             <h3 className="font-headline text-xl font-semibold mb-4 border-b pb-2">Activities</h3>
+            <div className="space-y-6">
+                {activities.map(activity => (
+                    <div key={activity} className="p-4 border rounded-lg bg-slate-50 break-inside-avoid">
+                        <ActivityRenderer activity={activity} isPrintView={true} />
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+};
+
 
 export function PrintPreview({ notes, printSettings }: PrintPreviewProps) {
   if (notes.length === 0) {
@@ -97,9 +132,12 @@ export function PrintPreview({ notes, printSettings }: PrintPreviewProps) {
                     </div>
                 )}
                 {printSettings.includeQuestions && <RelatedQuestionsPrint questionIds={note.relatedQuestions} />}
+                {printSettings.includeActivities && <ActivitiesPrint activities={note.activities} />}
             </div>
         );
       })}
     </div>
   );
 }
+
+    

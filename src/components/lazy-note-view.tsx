@@ -9,6 +9,7 @@ import { Skeleton } from "./ui/skeleton";
 interface LazyNoteViewProps {
   note: Note;
   onQuestionLinkClick: (questionId: string) => void;
+  printSettings: { includeQuestions: boolean, includeActivities: boolean };
 }
 
 const NoteSkeleton = () => (
@@ -30,7 +31,7 @@ const NoteSkeleton = () => (
 );
 
 
-export function LazyNoteView({ note, onQuestionLinkClick }: LazyNoteViewProps) {
+export function LazyNoteView({ note, onQuestionLinkClick, printSettings }: LazyNoteViewProps) {
     const [isVisible, setIsVisible] = useState(false);
     const ref = useRef<HTMLDivElement | null>(null);
 
@@ -61,7 +62,7 @@ export function LazyNoteView({ note, onQuestionLinkClick }: LazyNoteViewProps) {
 
     return (
         <div ref={ref} className="min-h-[29.7cm]">
-            {isVisible ? <NoteView note={note} onQuestionLinkClick={onQuestionLinkClick} /> : <NoteSkeleton />}
+            {isVisible ? <NoteView note={note} onQuestionLinkClick={onQuestionLinkClick} printSettings={printSettings} /> : <NoteSkeleton />}
         </div>
     );
 }

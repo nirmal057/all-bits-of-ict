@@ -1,4 +1,11 @@
 
+
+export type Activity =
+  | 'activity-data-vs-info-quiz'
+  | 'activity-data-processing-animation'
+  | 'activity-valuable-info-quiz';
+
+
 export interface Note {
   id: string;
   title: string;
@@ -7,6 +14,7 @@ export interface Note {
   tags: string[];
   diagram?: string;
   relatedQuestions?: string[];
+  activities?: Activity[];
 }
 
 export interface Topic {
