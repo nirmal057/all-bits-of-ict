@@ -133,14 +133,7 @@ export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQ
 
     return (
         <div className="a4-page">
-            <style jsx>{`
-              .web-view { display: block; }
-              .print-view { display: none; }
-              @media print {
-                .web-view { display: none; }
-                .print-view { display: block; }
-              }
-            `}</style>
+            
             <h1 className="font-headline text-4xl font-bold mb-2">{note.title}</h1>
             <div className="flex items-center gap-2 mb-8 text-muted-foreground">
                 <Tag className="h-4 w-4" />
