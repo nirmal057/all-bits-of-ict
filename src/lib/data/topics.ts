@@ -559,34 +559,101 @@ export const topics: Topic[] = [
       notes: [
         {
           id: "note-3-1",
-          title: "Binary and Hexadecimal",
-          type: "markdown",
+          title: "Number System Concepts",
+          type: "html",
           content: `
-# Number Systems
-
-Understanding different number systems is fundamental in ICT.
-
-## Binary (Base-2)
-Binary uses only two digits: 0 and 1. Each digit is called a bit.
-
-Example: The binary number 1011 is equivalent to:
-(1 * 2^3) + (0 * 2^2) + (1 * 2^1) + (1 * 2^0) = 8 + 0 + 2 + 1 = 11 in decimal.
-
-## Hexadecimal (Base-16)
-Hexadecimal uses 16 symbols: 0-9 and A-F.
-- A = 10
-- B = 11
-- C = 12
-- D = 13
-- E = 14
-- F = 15
-
-It's often used as a more human-friendly representation of binary-coded values. One hexadecimal digit can represent a four-digit binary number (a nibble).
-
-Example: The hexadecimal number 2B is equivalent to:
-(2 * 16^1) + (11 * 16^0) = 32 + 11 = 43 in decimal.
+            <h2>හැඳින්වීම: පරිගණකයේ රහස් භාෂාව</h2>
+            <p>අප චිත්‍රපට නරඹන විට, ගීත අසන විට, හෝ සරලව අකුරක් යතුරුලියනය කරන විට, පරිගණකය මේ සියල්ල තේරුම් ගන්නේ කෙසේද? පරිගණකය යනු විද්‍යුතයෙන් ක්‍රියා කරන ඉලෙක්ට්‍රොනික උපකරණයකි. එයට තේරුම් ගත හැක්කේ සංඥා දෙකක් පමණි: විදුලිය ඇත (ON) සහ විදුලිය නැත (OFF).</p>
+            <p>මෙම අවස්ථා දෙක නිරූපණය කිරීමට, පරිගණකය ද්විමය (Binary) නම් සංඛ්‍යා පද්ධතියක් භාවිතා කරයි.</p>
+            <ul>
+                <li>විදුලිය ඇත (ON) = 1</li>
+                <li>විදුලිය නැත (OFF) = 0</li>
+            </ul>
+            <p>පරිගණකය තුළ ඇති සියලුම දත්ත—සංඛ්‍යා, අකුරු, පින්තූර, ශබ්ද—අවසානයේදී මෙම 0 සහ 1 බිටු (Bits) අනුක්‍රමයක් ලෙස ගබඩා වේ. මෙම ඒකකයෙන් අප ඉගෙන ගන්නේ පරිගණකය මෙම බිටු භාවිතා කර සංඛ්‍යා නිරූපණය කරන ආකාරයයි.</p>
+            
+            <h2>සංඛ්‍යා පද්ධති (Number Systems)</h2>
+            <p>මිනිසුන් වන අපට දත්ත කියවීමට සහ තේරුම් ගැනීමට පහසු වන ලෙස ද්විමය ක්‍රමයට අමතරව තවත් සංඛ්‍යා පද්ධති කිහිපයක් පරිගණක විද්‍යාවේදී භාවිතා වේ.</p>
+            <table class="w-full my-4 border">
+              <thead>
+                <tr class="bg-muted">
+                  <th class="p-2 border">සංඛ්‍යා පද්ධතිය</th>
+                  <th class="p-2 border">පාදය (Base)</th>
+                  <th class="p-2 border">භාවිතා කරන ඉලක්කම්/සංකේත</th>
+                  <th class="p-2 border">භාවිතය</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="p-2 border font-semibold">දශම (Decimal)</td>
+                  <td class="p-2 border text-center">10</td>
+                  <td class="p-2 border">0, 1, 2, 3, 4, 5, 6, 7, 8, 9</td>
+                  <td class="p-2 border">මිනිසුන් එදිනෙදා ජීවිතයේදී භාවිතා කරයි.</td>
+                </tr>
+                <tr>
+                  <td class="p-2 border font-semibold">ද්විමය (Binary)</td>
+                  <td class="p-2 border text-center">2</td>
+                  <td class="p-2 border">0, 1</td>
+                  <td class="p-2 border">පරිගණකයේ දෘඪාංග මට්ටමින් දත්ත නිරූපණය කරයි.</td>
+                </tr>
+                <tr>
+                  <td class="p-2 border font-semibold">අෂ්ටම (Octal)</td>
+                  <td class="p-2 border text-center">8</td>
+                  <td class="p-2 border">0, 1, 2, 3, 4, 5, 6, 7</td>
+                  <td class="p-2 border">දිගු ද්විමය සංඛ්‍යා කෙටි කර දැක්වීමට (දැන් භාවිතය අඩුයි).</td>
+                </tr>
+                <tr>
+                  <td class="p-2 border font-semibold">ෂඩ් දශම (Hexadecimal)</td>
+                  <td class="p-2 border text-center">16</td>
+                  <td class="p-2 border">0-9, A, B, C, D, E, F</td>
+                  <td class="p-2 border">දිගු ද්විමය සංඛ්‍යා ඉතා කෙටියෙන් සහ පහසුවෙන් නිරූපණය කිරීමට. (මතක ලිපින, වර්ණ කේත සඳහා බහුලව යොදා ගනී).</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="p-4 my-4 bg-muted/50 border-l-4 border-primary">
+                <h4 class="font-bold">Did you know?</h4>
+                <p>ඔබ වෙබ් අඩවියක දකින වර්ණයක් (#FF0000 - රතු) යනු ෂඩ් දශම කේතයකි. එය පරිගණකය තුළ රතු, කොළ, සහ නිල් වර්ණ වල තීව්‍රතාව නිරූපණය කරන ද්විමය සංඛ්‍යා සමූහයක් නියෝජනය කරයි.</p>
+            </div>
+            
+            <h2>සංඛ්‍යා පද්ධති අතර පරිවර්තන (Conversions)</h2>
+            <p>විභාගයේදී අනිවාර්යයෙන්ම ප්‍රශ්න එන කොටසකි. ක්‍රමවේදය නිවැරදිව තේරුම් ගැනීම ඉතා වැදගත් වේ.</p>
+            
+            <h2>සෘණ සංඛ්‍යා නිරූපණය (Signed Number Representation)</h2>
+            <p>පරිගණකයකට "-" ලකුණ තේරුම් ගත නොහැක. එබැවින් ධන (+) සහ සෘණ (-) සංඛ්‍යා වෙන්කර දැක්වීමට විශේෂ ක්‍රමවේද භාවිතා කරයි. මේ සඳහා බිටු අනුක්‍රමයේ වම්පසම ඇති බිටුව, වැඩිම තැන්ගී බිටුව (Most Significant Bit - MSB), ලකුණ නිරූපණය කිරීමට යොදා ගනී.</p>
+            <ul>
+                <li>MSB = 0 නම්, සංඛ්‍යාව ධන (+) වේ.</li>
+                <li>MSB = 1 නම්, සංඛ්‍යාව සෘණ (-) වේ.</li>
+            </ul>
+            <h3>i. ලකුණුවත් පරමොණය (Sign-Magnitude)</h3>
+            <p>සරලම ක්‍රමයයි. MSB එක ලකුණ සඳහාත්, ඉතිරි බිටු සංඛ්‍යාවේ විශාලත්වය (Magnitude) සඳහාත් යොදා ගනී.</p>
+            <p><b>+5</b> (බිටු 8 කින්) = <code>0000 0101</code><br><b>-5</b> (බිටු 8 කින්) = <code>1000 0101</code> (MSB එක 1 බවට පත් කළා පමණි)</p>
+            <p><b>අවාසිය:</b> බිංදුව සඳහා නිරූපණ දෙකක් ඇත (+0 = 00000000, -0 = 10000000). මෙය ගණිත කර්ම සංකීර්ණ කරයි.</p>
+            
+            <h3>ii. එකෙහි අනුපූරකය (One's Complement)</h3>
+            <p>සෘණ සංඛ්‍යාවක් ලබා ගැනීමට, ඊට අදාළ ධන සංඛ්‍යාවේ සියලුම බිටු පෙරළනු ලැබේ (0, 1 බවටත්, 1, 0 බවටත්).</p>
+            <p><b>+5</b> = <code>0000 0101</code><br><b>-5</b> = <code>1111 1010</code> (සියලුම බිටු පෙරළීමෙන්)</p>
+            <p><b>අවාසිය:</b> තවමත් බිංදුව සඳහා නිරූපණ දෙකක් ඇත (+0 = 00000000, -0 = 11111111).</p>
+            
+            <h3>iii. දෙකෙහි අනුපූරකය (Two's Complement)</h3>
+            <p>වර්තමානයේ පරිගණක වල බහුලවම භාවිතා වන ක්‍රමයයි. මෙහිදී අඩු කිරීමේ ගණිත කර්මය, එකතු කිරීමක් ලෙසම සිදු කළ හැකි නිසා පරිගණකයේ සැකසුම් ඒකකයේ (CPU) පරිපථ සරල වේ.</p>
+            <p><b>සෘණ සංඛ්‍යාවක් ලබා ගන්නා ආකාරය:</b></p>
+            <ol>
+                <li>අදාළ ධන සංඛ්‍යාව ද්විමයෙන් ලියන්න.</li>
+                <li>එහි එකෙහි අනුපූරකය (සියලු බිටු පෙරළීම) ලබා ගන්න.</li>
+                <li>ලැබෙන පිළිතුරට 1ක් එකතු කරන්න.</li>
+            </ol>
+            <p><b>උදාහරණය: -49₁₀ බිටු 8ක දෙකෙහි අනුපූරකයෙන් නිරූපණය කරමු.</b></p>
+            <p><b>+49</b> ද්විමයෙන්: <code>0011 0001</code></p>
+            <p><b>එකෙහි අනුපූරකය:</b> <code>1100 1110</code></p>
+            <p><b>1ක් එකතු කරන්න:</b> <code>1100 1110 + 1 = 1100 1111</code></p>
+            <p><b>පිළිතුර: -49₁₀ = 11001111₂</b></p>
+            <p><b>දෙකෙහි අනුපූරකයේ වාසි:</b></p>
+            <ul>
+                <li>බිංදුව සඳහා ඇත්තේ එක් නිරූපණයක් පමණි (00000000).</li>
+                <li>අඩු කිරීම, එකතු කිරීමක් ලෙස සිදු කළ හැක. (උදා: 15 - 5 යනු 15 + (-5) ලෙස ගණනය කිරීම).</li>
+            </ul>
           `,
-          tags: ["number systems", "binary", "hexadecimal"],
+          tags: ["number systems", "binary", "hexadecimal", "conversion", "signed numbers"],
+          activities: ["activity-number-system-converter"]
         },
       ],
     },

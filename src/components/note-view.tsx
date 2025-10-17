@@ -22,6 +22,7 @@ import { useState } from "react";
 import { WwwDeconstructed } from "./activities/www-deconstructed";
 import { HardwareSoftwareSorter } from "./activities/hardware-software-sorter";
 import { ProprietaryFossSorter } from "./activities/proprietary-foss-sorter";
+import { NumberSystemConverter } from "./activities/number-system-converter";
 
 interface NoteViewProps {
   note: Note;
@@ -50,7 +51,7 @@ const RelatedQuestions = ({ questionIds, onQuestionLinkClick }: { questionIds: s
     const questions = questionIds.map(getQuestionById).filter(Boolean) as { question: MCQQuestion | StructuredQuestion, paper: Paper }[];
 
     return (
-        <div class="my-8 print:my-4">
+        <div className="my-8 print:my-4">
             <Accordion type="single" collapsible defaultValue="item-1">
                 <AccordionItem value="item-1">
                     <AccordionTrigger className="text-xl font-headline font-semibold no-print">
@@ -114,6 +115,8 @@ const ActivityRenderer = ({ activity, isPrintView }: { activity: Activity, isPri
             return <HardwareSoftwareSorter isPrintView={isPrintView} />;
         case 'activity-proprietary-foss-sorter':
             return <ProprietaryFossSorter isPrintView={isPrintView} />;
+        case 'activity-number-system-converter':
+            return <NumberSystemConverter isPrintView={isPrintView} />;
         default:
             return null;
     }

@@ -9,7 +9,8 @@ export type Activity =
   | 'activity-cloud-service-sorter'
   | 'activity-www-deconstructed'
   | 'activity-hardware-software-sorter'
-  | 'activity-proprietary-foss-sorter';
+  | 'activity-proprietary-foss-sorter'
+  | 'activity-number-system-converter';
 
 
 export interface Note {
