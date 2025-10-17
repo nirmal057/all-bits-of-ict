@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -22,10 +22,17 @@ const decimalToBinary = (dec: number) => {
     return (dec >>> 0).toString(2).padStart(8, '0');
 }
 
+const textToBinary = (text: string) => {
+  return text.split('').map(char => {
+    return char.charCodeAt(0).toString(2).padStart(8, '0');
+  }).join(' ');
+}
+
 
 export const ColorPickerTool = ({ isPrintView }: { isPrintView: boolean }) => {
   const [color, setColor] = useState('#a7d1ab');
-  const [showBinary, setShowBinary] = useState(false);
+  const [showColorBinary, setShowColorBinary] = useState(false);
+  const [showDescriptionAsBinary, setShowDescriptionAsBinary] = useState(false);
 
   const getTextColor = (hexcolor: string) => {
     hexcolor = hexcolor.replace("#", "");
@@ -37,6 +44,9 @@ export const ColorPickerTool = ({ isPrintView }: { isPrintView: boolean }) => {
   };
   
   const rgb = hexToRgb(color);
+  const descriptionText = `ඔබ වෙබ් අඩවියක දකින වර්ණයක් (${color.toUpperCase()}) යනු ෂඩ් දශම කේතයකි. එය පරිගණකය තුළ රතු, කොළ, සහ නිල් වර්ණ වල තීව්‍රතාව නිරූපණය කරන ද්විමය සංඛ්‍යා සමූහයක් නියෝජනය කරයි.`;
+  const descriptionBinary = useMemo(() => textToBinary(descriptionText), [descriptionText]);
+
 
   if (isPrintView) {
     return (
@@ -63,29 +73,44 @@ export const ColorPickerTool = ({ isPrintView }: { isPrintView: boolean }) => {
                 <Palette className="h-8 w-8" />
             </div>
             <div className="flex-grow">
-              {!showBinary ? (
-                <>
-                  <h4 className="font-bold">Did you know?</h4>
-                  <p className="text-sm">
-                    ඔබ වෙබ් අඩවියක දකින වර්ණයක් (<span className="font-mono">{color.toUpperCase()}</span>) යනු ෂඩ් දශම කේතයකි. එය පරිගණකය තුළ රතු, කොළ, සහ නිල් වර්ණ වල තීව්‍රතාව නිරූපණය කරන ද්විමය සංඛ්‍යා සමූහයක් නියෝජනය කරයි.
+              <div className='flex justify-between items-start'>
+                <h4 className="font-bold">Did you know?</h4>
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => setShowDescriptionAsBinary(!showDescriptionAsBinary)} style={{ color: getTextColor(color) }}>
+                            {showDescriptionAsBinary ? <Text className="h-4 w-4" /> : <Binary className="h-4 w-4" />}
+                        </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p>{showDescriptionAsBinary ? "Show Text" : "Convert Text to Binary"}</p>
+                    </TooltipContent>
+                </Tooltip>
+              </div>
+
+              {showDescriptionAsBinary ? (
+                  <p className="text-xs font-mono break-all mt-2 bg-background/20 p-2 rounded">
+                    {descriptionBinary}
                   </p>
-                </>
               ) : (
-                 <div>
-                    <h4 className="font-bold">Binary Breakdown of <span className="font-mono">{color.toUpperCase()}</span></h4>
-                     {rgb && (
-                         <div className="flex flex-col md:flex-row gap-4 mt-2 font-mono text-xs">
-                             <div className="p-2 bg-background/20 rounded">
-                                 <p>Red: <b>{rgb.r}</b> = <span className="font-bold text-red-500">{decimalToBinary(rgb.r)}</span></p>
-                             </div>
-                              <div className="p-2 bg-background/20 rounded">
-                                 <p>Green: <b>{rgb.g}</b> = <span className="font-bold text-green-500">{decimalToBinary(rgb.g)}</span></p>
-                             </div>
-                              <div className="p-2 bg-background/20 rounded">
-                                 <p>Blue: <b>{rgb.b}</b> = <span className="font-bold text-blue-500">{decimalToBinary(rgb.b)}</span></p>
-                             </div>
+                <p className="text-sm mt-2">
+                  {descriptionText}
+                </p>
+              )}
+
+              {showColorBinary && rgb && (
+                 <div className="mt-4">
+                    <h4 className="font-bold text-sm">Binary Breakdown of <span className="font-mono">{color.toUpperCase()}</span></h4>
+                     <div className="flex flex-col md:flex-row gap-4 mt-2 font-mono text-xs">
+                         <div className="p-2 bg-background/20 rounded">
+                             <p>Red: <b>{rgb.r}</b> = <span className="font-bold" style={{color: '#ef4444'}}>{decimalToBinary(rgb.r)}</span></p>
                          </div>
-                     )}
+                          <div className="p-2 bg-background/20 rounded">
+                             <p>Green: <b>{rgb.g}</b> = <span className="font-bold" style={{color: '#22c55e'}}>{decimalToBinary(rgb.g)}</span></p>
+                         </div>
+                          <div className="p-2 bg-background/20 rounded">
+                             <p>Blue: <b>{rgb.b}</b> = <span className="font-bold" style={{color: '#3b82f6'}}>{decimalToBinary(rgb.b)}</span></p>
+                         </div>
+                     </div>
                  </div>
               )}
             </div>
@@ -100,12 +125,12 @@ export const ColorPickerTool = ({ isPrintView }: { isPrintView: boolean }) => {
               />
               <Tooltip>
                 <TooltipTrigger asChild>
-                    <Button variant="ghost" size="icon" onClick={() => setShowBinary(!showBinary)} style={{ color: getTextColor(color) }}>
-                        {showBinary ? <Text className="h-5 w-5" /> : <Binary className="h-5 w-5" />}
+                    <Button variant="ghost" size="icon" onClick={() => setShowColorBinary(!showColorBinary)} style={{ color: getTextColor(color) }}>
+                       <Binary className="h-5 w-5" />
                     </Button>
                 </TooltipTrigger>
                 <TooltipContent>
-                    <p>{showBinary ? "Show Description" : "Convert to Binary"}</p>
+                    <p>{showColorBinary ? "Hide Color Binary" : "Show Color Binary"}</p>
                 </TooltipContent>
               </Tooltip>
             </div>
