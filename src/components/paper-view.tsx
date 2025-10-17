@@ -54,7 +54,7 @@ const StructuredQuestionView = ({ question, onNoteLinkClick }: { question: Struc
 const PaperPartView = ({ part, onNoteLinkClick }: { part: PaperPart, onNoteLinkClick: (noteId: string) => void; }) => {
     return (
         <div className="mb-8">
-            <h3 className="font-headline text-xl font-bold mb-2 text-center">{part.title}</h3>
+            <h3 className="font-headline text-lg font-bold mb-2 text-center">{part.title}</h3>
             <p className="text-center italic mb-6 text-sm">{part.instructions}</p>
             {part.questions.map(q => <StructuredQuestionView key={q.id} question={q} onNoteLinkClick={onNoteLinkClick} />)}
         </div>
@@ -65,7 +65,7 @@ const PaperIView = ({ content, onNoteLinkClick }: { content: PaperI, onNoteLinkC
     return (
         <div>
              <div className="paper-instructions">
-                <p className="font-bold">Instructions:</p>
+                <p className="font-bold text-base">Instructions:</p>
                 <ul className="list-disc list-inside text-sm space-y-1 mt-2">
                     <li>Answer <b>all</b> questions.</li>
                     <li>This paper consists of 50 questions.</li>
@@ -73,9 +73,9 @@ const PaperIView = ({ content, onNoteLinkClick }: { content: PaperI, onNoteLinkC
                     <li>Mark your answer on the answer sheet provided with a <b>Cross (X)</b> in accordance with the instructions.</li>
                 </ul>
             </div>
-            <div className="text-center my-6">
-                <h2 className="font-headline text-2xl font-bold">{content.title}</h2>
-                <p className="italic text-sm mt-2">{content.instructions}</p>
+            <div className="text-center my-4">
+                <h2 className="font-headline text-lg font-bold">{content.title}</h2>
+                <p className="italic text-sm mt-1">{content.instructions}</p>
             </div>
             {content.questions.map((q, index) => <MCQQuestionView key={q.id} index={index} question={q} onNoteLinkClick={onNoteLinkClick} />)}
         </div>
@@ -85,8 +85,8 @@ const PaperIView = ({ content, onNoteLinkClick }: { content: PaperI, onNoteLinkC
 const PaperIIView = ({ content, onNoteLinkClick }: { content: PaperII, onNoteLinkClick: (noteId: string) => void; }) => {
     return (
         <div>
-            <div className="text-center my-6">
-                 <h2 className="font-headline text-2xl font-bold">{content.title}</h2>
+            <div className="text-center my-4">
+                 <h2 className="font-headline text-lg font-bold">{content.title}</h2>
             </div>
             <PaperPartView part={content.partA} onNoteLinkClick={onNoteLinkClick} />
             {content.partB.questions.length > 0 && <PaperPartView part={content.partB} onNoteLinkClick={onNoteLinkClick} />}
@@ -100,8 +100,8 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
     const isPaperI = (content: PaperI | PaperII): content is PaperI => {
         return 'questions' in content && Array.isArray((content as PaperI).questions) && 'instructions' in content;
     }
-    const paperType = isPaperI(paper.content) ? "S-I" : "S-II";
-    const paperCode = paper.subjectCode ? `${paper.subjectCode} / ${paperType}` : paperType;
+    const paperType = isPaperI(paper.content) ? "E I" : "E II";
+    const paperCode = paper.subjectCode ? `${paper.subjectCode}` : ``;
 
 
     return (
@@ -109,43 +109,45 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
              {/* -- Page Header -- */}
             <div className="paper-header">
                 <div className="flex justify-between items-center text-xs font-mono">
-                    <span>AL/{paper.year}/{paper.subjectCode}/{paperType}</span>
-                    <span className="font-bold">| All Rights Reserved |</span>
-                    <span></span>
+                    <span>AL/{paper.year}({paper.year+1})/{paper.subjectCode}/E-I</span>
+                    <span className="font-bold text-center text-xs">[Sinhala / Tamil / English]<br />All Rights Reserved</span>
+                    <span className="font-bold">1228</span>
                 </div>
-                <hr className="paper-hr" />
-                <div className="text-center my-2">
+                <hr className="paper-hr !my-0" />
+                 <div className="text-center my-1">
                     <div className="flex justify-between items-center">
                         <div className="logo-placeholder">[Gov Seal]</div>
-                        <div className="flex flex-col text-sm">
+                        <div className="flex flex-col text-xs leading-tight">
+                             <span className="font-bold">[Sinhala Department Name]</span>
+                             <span className="font-bold">[Tamil Department Name]</span>
                              <span className="font-bold">Department of Examinations, Sri Lanka</span>
-                             <span>General Certificate of Education (Adv. Level) Examination, {paper.year}</span>
                         </div>
                         <div className="logo-placeholder">[Dept Seal]</div>
                     </div>
                 </div>
-                 <hr className="paper-hr" />
-                <div className="text-center font-bold text-lg my-2 space-y-1">
-                    <p>General Certificate of Education (Adv. Level) Examination, August {paper.year}</p>
-                    <p className="text-base">[Sinhala Title]</p>
-                    <p className="text-base">[Tamil Title]</p>
+                <div className="text-center font-bold my-1 space-y-0 leading-tight">
+                    <p className="text-sm">[Sinhala Title] {paper.year}({paper.year+1})</p>
+                    <p className="text-sm">[Tamil Title] {paper.year}({paper.year+1})</p>
+                    <p className="text-base">General Certificate of Education (Adv. Level) Examination, {paper.year}({paper.year+1})</p>
                 </div>
             </div>
 
             {/* -- Subject and Time Block -- */}
             <div className="paper-subject-block">
-                <div className="text-sm">
-                    <p className="font-bold">{paper.subject}</p>
+                <div className="text-xs flex-1">
                     <p>[Sinhala Subject]</p>
                     <p>[Tamil Subject]</p>
+                    <p className="font-bold text-sm">{paper.subject}</p>
                 </div>
                 <div className="paper-code-box">
                     <span>{paperCode}</span>
+                    <span className="border-l-2 border-black pl-1">{paperType.split(' ')[0]}</span>
+                    <span className="border-l-2 border-black pl-1">{paperType.split(' ')[1]}</span>
                 </div>
-                <div className="text-sm text-right">
-                    <p className="font-bold">{paper.time}</p>
+                <div className="text-xs text-right flex-1">
                     <p>[Sinhala Time]</p>
                     <p>[Tamil Time]</p>
+                    <p className="font-bold text-sm">{paper.time}</p>
                 </div>
             </div>
             
@@ -168,6 +170,3 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         </div>
     );
 }
-
-
-    

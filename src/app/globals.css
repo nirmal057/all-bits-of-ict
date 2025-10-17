@@ -104,7 +104,7 @@
   /* Official Paper Styling */
   .paper-view {
     font-family: 'Times New Roman', Times, serif;
-    @apply bg-white text-black p-8;
+    @apply bg-white text-black p-8 text-sm;
   }
   .dark .paper-view {
     @apply bg-gray-900 text-gray-100;
@@ -116,22 +116,22 @@
     @apply border-gray-600;
   }
   .logo-placeholder {
-     @apply w-16 h-16 border border-dashed border-gray-400 flex items-center justify-center text-xs text-gray-500;
+     @apply w-12 h-12 border border-dashed border-gray-400 flex items-center justify-center text-xs text-gray-500;
   }
   .paper-subject-block {
-    @apply flex justify-between items-center my-4 p-2 border border-black;
+    @apply flex justify-between items-center my-2 p-2 border border-black rounded-lg;
   }
   .dark .paper-subject-block {
     @apply border-gray-600;
   }
   .paper-code-box {
-    @apply border-2 border-black p-2 font-bold text-xl;
+    @apply border-2 border-black p-2 font-bold text-lg flex items-center gap-1;
   }
   .dark .paper-code-box {
     @apply border-gray-400;
   }
   .paper-instructions {
-    @apply border-t border-b border-black py-2 my-4 text-sm;
+    @apply border-t border-b border-black py-2 my-4;
   }
   .dark .paper-instructions {
     @apply border-gray-600;
@@ -163,7 +163,3 @@
     @apply p-0;
   }
 }
-
-    
-
-    
