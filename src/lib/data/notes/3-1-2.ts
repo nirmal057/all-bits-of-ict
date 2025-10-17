@@ -1,7 +1,5 @@
 
 import type { Note } from "../../types";
-import { NumberDisplay } from "@/components/number-display";
-import React from 'react';
 
 export const note_3_1_2: Note = {
     id: "note-3-1-2",
@@ -65,16 +63,14 @@ Answer: 0.001₂
 
       <h3>ii. අනෙක් පාද වලින් දශම (Decimal) වලට</h3>
       <p>සංඛ්‍යාවේ එක් එක් ඉලක්කම, එහි ස්ථානීය අගයෙන් (Positional Value) ගුණ කර ලැබෙන අගයන්ගේ එකතුව ගනු ලැබේ.</p>
-      <p><i>උදාහරණය: 101011₂ දශමයට හරවමු.</i></p>
-      <div><NumberDisplay value="101011" base={2} /></div>
-      <p class="font-mono text-sm p-2 bg-muted rounded my-2">= (1 × 2⁵) + (0 × 2⁴) + (1 × 2³) + (0 × 2²) + (1 × 2¹) + (1 × 2⁰)<br>
+      <p><i>උදාහරණය: <NumberDisplay value="101011" base={2} /> දශමයට හරවමු.</i></p>
+      <div class="font-mono text-sm p-2 bg-muted rounded my-2">= (1 × 2⁵) + (0 × 2⁴) + (1 × 2³) + (0 × 2²) + (1 × 2¹) + (1 × 2⁰)<br>
       = (1 × 32) + (0 × 16) + (1 × 8) + (0 × 4) + (1 × 2) + (1 × 1)<br>
-      = 32 + 0 + 8 + 0 + 2 + 1 = 43₁₀</p>
-      <p><i>උදාහරණය: 2B₁₆ දශමයට හරවමු. (B = 11)</i></p>
-      <div><NumberDisplay value="2B" base={16} /></div>
-      <p class="font-mono text-sm p-2 bg-muted rounded my-2">= (2 × 16¹) + (11 × 16⁰)<br>
+      = 32 + 0 + 8 + 0 + 2 + 1 = 43₁₀</div>
+      <p><i>උදාහරණය: <NumberDisplay value="2B" base={16} /> දශමයට හරවමු. (B = 11)</i></p>
+      <div class="font-mono text-sm p-2 bg-muted rounded my-2">= (2 × 16¹) + (11 × 16⁰)<br>
       = (2 × 16) + (11 × 1)<br>
-      = 32 + 11 = 43₁₀</p>
+      = 32 + 11 = 43₁₀</div>
 
       <h3>iii. කෙටි ක්‍රම: ද්විමය ↔ අෂ්ටම / ෂඩ් දශම</h3>
       <p>මෙම ක්‍රමය විභාගයේදී කාලය ඉතිරි කර ගැනීමට ඉතා ප්‍රයෝජනවත් වේ.</p>
@@ -84,22 +80,45 @@ Answer: 0.001₂
       </ul>
       <p><i>උදාහරණය: 11101001₂ අෂ්ටම සහ ෂඩ් දශම වලට හරවමු.</i></p>
       <div class="grid md:grid-cols-2 gap-4 my-4">
-        <div class="p-2 border rounded"><b>අෂ්ටමයට:</b>
-          <p class="text-sm mt-2">දකුණේ සිට 3 බැගින් කාණ්ඩ කරන්න: 011 | 101 | 001</p>
-          <div class="flex justify-around items-center font-mono text-lg my-2">
-            <div><NumberDisplay value="011" base={2} /><p class="text-center">3</p></div>
-            <div><NumberDisplay value="101" base={2} /><p class="text-center">5</p></div>
-            <div><NumberDisplay value="001" base={2} /><p class="text-center">1</p></div>
-          </div>
-          <p class="mt-2"><b>Answer: 351₈</b></p>
+        <div class="p-4 border rounded-lg bg-muted/30">
+            <h4 class="font-bold mb-2">අෂ්ටමයට (Octal)</h4>
+            <p class="text-sm mb-2">දකුණේ සිට 3 බැගින් කාණ්ඩ කරන්න:</p>
+            <div class="p-2 bg-background rounded-md text-center font-mono tracking-widest text-lg">
+                <span class="text-muted-foreground">0</span>11 | 101 | 001
+            </div>
+            <div class="flex justify-around mt-4 text-center">
+                <div>
+                    <p class="font-mono">011₂</p>
+                    <p class="text-2xl font-bold">3₈</p>
+                </div>
+                <div>
+                    <p class="font-mono">101₂</p>
+                    <p class="text-2xl font-bold">5₈</p>
+                </div>
+                <div>
+                    <p class="font-mono">001₂</p>
+                    <p class="text-2xl font-bold">1₈</p>
+                </div>
+            </div>
+            <p class="mt-4 text-center font-bold">පිළිතුර: 351₈</p>
         </div>
-        <div class="p-2 border rounded"><b>ෂඩ් දශමයට:</b>
-          <p class="text-sm mt-2">දකුණේ සිට 4 බැගින් කාණ්ඩ කරන්න:</p>
-          <div class="flex justify-around items-center font-mono text-lg my-2">
-            <div><NumberDisplay value="1110" base={2} /><p class="text-center">14 (E)</p></div>
-            <div><NumberDisplay value="1001" base={2} /><p class="text-center">9</p></div>
-          </div>
-          <p class="mt-2"><b>Answer: E9₁₆</b></p>
+        <div class="p-4 border rounded-lg bg-muted/30">
+            <h4 class="font-bold mb-2">ෂඩ් දශමයට (Hexadecimal)</h4>
+            <p class="text-sm mb-2">දකුණේ සිට 4 බැගින් කාණ්ඩ කරන්න:</p>
+            <div class="p-2 bg-background rounded-md text-center font-mono tracking-widest text-lg">
+                1110 | 1001
+            </div>
+            <div class="flex justify-around mt-4 text-center">
+                <div>
+                    <p class="font-mono">1110₂</p>
+                    <p class="text-2xl font-bold">E₁₆</p>
+                </div>
+                <div>
+                    <p class="font-mono">1001₂</p>
+                    <p class="text-2xl font-bold">9₁₆</p>
+                </div>
+            </div>
+            <p class="mt-4 text-center font-bold">පිළිතුර: E9₁₆</p>
         </div>
       </div>
     `,
