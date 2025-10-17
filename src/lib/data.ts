@@ -5,15 +5,118 @@ export const data: DataStructure = {
     {
       id: "topic-1",
       title: "Fundamental Concepts of ICT",
-      notes: [
+      notes: [],
+      subTopics: [
         {
-          id: "note-1-1",
-          title: "Introduction to ICT",
-          type: "html",
-          content: "<h2>What is ICT?</h2><p>Information and Communication Technology (ICT) refers to technologies that provide access to information through telecommunications.</p>",
-          tags: ["ICT", "fundamentals"],
+          id: "sub-topic-1-1",
+          title: "Data and Information",
+          notes: [
+            {
+              id: "note-1-1-1",
+              title: "Life Cycle of Data",
+              type: "html",
+              content: "<h2>Life Cycle of Data</h2><p>This includes data creation, management, and the removal of obsolete data.</p>",
+              tags: ["data", "lifecycle"],
+            },
+            {
+              id: "note-1-1-2",
+              title: "Data vs. Information",
+              type: "html",
+              content: "<h2>Data vs. Information</h2><p>Defining data and the interpretation of data as information.</p>",
+              tags: ["data", "information"],
+            },
+            {
+              id: "note-1-1-3",
+              title: "Characteristics of Valuable Information",
+              type: "html",
+              content: "<h2>Characteristics of Valuable Information</h2><p>Covers timeliness, accuracy, presentation, enhanced understanding, and reduced uncertainty.</p>",
+              tags: ["information", "value"],
+            },
+            {
+              id: "note-1-1-4",
+              title: "Big Data",
+              type: "html",
+              content: "<h2>Big Data</h2><p>Handling data with large volumes and complexity.</p>",
+              tags: ["data", "big data"],
+            },
+          ],
         },
-      ],
+        {
+          id: "sub-topic-1-2",
+          title: "Data Processing",
+          notes: [
+            {
+              id: "note-1-2-1",
+              title: "Data Processing Steps",
+              type: "html",
+              content: "<h2>Data Processing Steps</h2><p>Gathering, validation, processing, output, and storage.</p>",
+              tags: ["data processing", "steps"],
+            },
+            {
+              id: "note-1-2-2",
+              title: "Data Gathering Methods",
+              type: "html",
+              content: "<h2>Data Gathering Methods</h2><p>Manual, semi-automated, and automated methods.</p>",
+              tags: ["data processing", "gathering"],
+            },
+            {
+              id: "note-1-2-3",
+              title: "Data Gathering Devices",
+              type: "html",
+              content: "<h2>Data Gathering Devices (Tools)</h2><p>OMR, OCR, MICR, card/strip readers, light-pen, magnetic stripe reader, sensors, and loggers.</p>",
+              tags: ["data processing", "devices"],
+            },
+            {
+              id: "note-1-2-4",
+              title: "Data Validation Methods",
+              type: "html",
+              content: "<h2>Data Validation Methods</h2><p>Type check, presence check, range check.</p>",
+              tags: ["data processing", "validation"],
+            },
+             {
+              id: "note-1-2-5",
+              title: "Data Input Modes",
+              type: "html",
+              content: "<h2>Data Input Modes</h2><p>Direct and remote; online and offline.</p>",
+              tags: ["data processing", "input modes"],
+            },
+            {
+              id: "note-1-2-6",
+              title: "Data Processing Methods",
+              type: "html",
+              content: "<h2>Data Processing Methods</h2><p>Batch and real-time processing.</p>",
+              tags: ["data processing", "methods"],
+            },
+          ],
+        },
+        {
+          id: "sub-topic-1-3",
+          title: "ICT Components and Roles",
+          notes: [
+            {
+              id: "note-1-3-1",
+              title: "Hardware and Software",
+              type: "html",
+              content: "<h2>Hardware and Software Components</h2><p>Definition and classification of hardware and software components.</p>",
+              tags: ["ict", "hardware", "software"],
+            },
+            {
+              id: "note-1-3-2",
+              title: "Proprietary vs. Open Source",
+              type: "html",
+              content: "<h2>Proprietary vs. Open Source Software</h2><p>Advantages and disadvantages of each.</p>",
+              tags: ["software", "proprietary", "open source"],
+            },
+            {
+              id: "note-1-3-3",
+              title: "Role of Human Operators",
+              type: "html",
+              content: "<h2>Role of Human Operators</h2><p>The human activities within ICT systems.</p>",
+              tags: ["ict", "human role"],
+            },
+          ]
+        }
+      ]
     },
     {
       id: "topic-2",
@@ -154,8 +257,21 @@ Example: The hexadecimal number 2B is equivalent to:
   ],
 };
 
+const getAllNotes = (topics: Topic[]): Note[] => {
+  let notes: Note[] = [];
+  for (const topic of topics) {
+    if (topic.notes) {
+      notes = notes.concat(topic.notes);
+    }
+    if (topic.subTopics) {
+      notes = notes.concat(getAllNotes(topic.subTopics));
+    }
+  }
+  return notes;
+};
+
 export const allNotes = [
-  ...data.topics.flatMap(topic => topic.notes || []),
+  ...getAllNotes(data.topics),
   ...data.pastPapers,
   ...data.modelPapers,
   ...data.tools,
