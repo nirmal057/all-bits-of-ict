@@ -158,16 +158,18 @@ export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQ
 
     // A simple parser to replace <NumberDisplay> placeholders with the actual component
     const parseAndRenderContent = (htmlContent: string) => {
-        const parts = htmlContent.split(/<NumberDisplay\s+value="([^"]+)"\s+base={(\d+)}\s*\/>/g);
+        const parts = htmlContent.split(/(<NumberDisplay\s+value="[^"]+"\s+base=\{\d+\}\s*\/>)/g);
         return parts.map((part, index) => {
-            if (index % 3 === 1) {
-                const value = parts[index];
-                const base = parseInt(parts[index + 1], 10) as 2 | 8 | 10 | 16;
-                return <NumberDisplay key={index} value={value} base={base} />;
-            } else if (index % 3 === 0) {
-                return <div key={index} dangerouslySetInnerHTML={{ __html: part }} />;
+            if (part.startsWith('<NumberDisplay')) {
+                const valueMatch = part.match(/value="([^"]+)"/);
+                const baseMatch = part.match(/base=\{(\d+)\}/);
+                if(valueMatch && baseMatch) {
+                    const value = valueMatch[1];
+                    const base = parseInt(baseMatch[1], 10) as 2 | 8 | 10 | 16;
+                    return <NumberDisplay key={index} value={value} base={base} />;
+                }
             }
-            return null;
+            return <div key={index} className="prose max-w-none" dangerouslySetInnerHTML={{ __html: part }} />;
         });
     };
 
@@ -183,7 +185,7 @@ export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQ
             </div>
 
             {note.type === 'html' ? (
-                <div className="prose max-w-none">{parseAndRenderContent(note.content)}</div>
+                <div>{parseAndRenderContent(note.content)}</div>
             ) : (
                 <pre className="whitespace-pre-wrap font-body text-base">{note.content}</pre>
             )}
