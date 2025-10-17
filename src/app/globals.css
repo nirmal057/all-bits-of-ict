@@ -104,28 +104,28 @@
   /* New Authentic Paper Styling */
   .paper-container {
     font-family: 'Times New Roman', Times, serif;
-    @apply w-full border-2 border-black rounded-lg p-2 text-black bg-white;
+    @apply w-full border border-black rounded-lg p-2 text-black bg-white;
   }
   .dark .paper-container {
      @apply border-gray-400 text-gray-100 bg-gray-950;
   }
   
   .paper-main-header {
-      @apply border-2 border-black rounded-lg mb-2;
+      @apply border border-black rounded-lg mb-2;
   }
   .dark .paper-main-header {
       @apply border-gray-500;
   }
 
   .paper-top-strip {
-      @apply flex justify-between items-center px-2 py-1 border-b-2 border-black;
+      @apply flex justify-between items-center px-2 py-1 border-b border-black;
   }
   .dark .paper-top-strip {
       @apply border-gray-500;
   }
 
   .paper-title-section {
-      @apply flex items-center justify-between p-2 border-b-2 border-black;
+      @apply flex items-center justify-between p-2 border-b border-black;
   }
   .dark .paper-title-section {
       @apply border-gray-500;
@@ -140,25 +140,35 @@
   }
 
   .paper-info-box {
-      @apply border-2 border-black rounded-md p-2 text-center text-sm flex-1 flex flex-col justify-center;
+      @apply border border-black rounded-md p-2 text-left text-sm flex-1 flex flex-col justify-center;
   }
   .dark .paper-info-box {
     @apply border-gray-400;
   }
 
   .paper-info-code-boxes {
-      @apply flex gap-2 items-center justify-center;
+      @apply flex items-center justify-center;
   }
   
   .paper-info-box-small {
-      @apply border-2 border-black rounded-md p-2 w-12 h-12 flex items-center justify-center font-bold text-lg;
+      @apply border border-black p-2 w-12 h-12 flex items-center justify-center font-bold text-lg;
   }
   .dark .paper-info-box-small {
     @apply border-gray-400;
   }
+  .paper-info-box-small:first-child {
+    @apply rounded-l-md;
+  }
+  .paper-info-box-small:last-child {
+    @apply rounded-r-md;
+  }
+  .paper-info-box-small:not(:first-child) {
+    @apply border-l-0;
+  }
+
 
   .paper-instructions-section {
-      @apply border-2 border-black rounded-lg p-3 text-sm;
+      @apply border border-black rounded-lg p-3 text-sm;
   }
   .dark .paper-instructions-section {
       @apply border-gray-500;
