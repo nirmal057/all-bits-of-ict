@@ -52,10 +52,7 @@ export const note_3_1_1: Note = {
           </tr>
         </tbody>
       </table>
-      <div class="p-4 my-4 bg-muted/50 border-l-4 border-primary">
-          <h4 class="font-bold">Did you know?</h4>
-          <p>ඔබ වෙබ් අඩවියක දකින වර්ණයක් (#FF0000 - රතු) යනු ෂඩ් දශම කේතයකි. එය පරිගණකය තුළ රතු, කොළ, සහ නිල් වර්ණ වල තීව්‍රතාව නිරූපණය කරන ද්විමය සංඛ්‍යා සමූහයක් නියෝජනය කරයි.</p>
-      </div>
     `,
     tags: ["number systems", "binary", "decimal", "octal", "hexadecimal"],
+    activities: ["activity-color-picker-tool"]
 };

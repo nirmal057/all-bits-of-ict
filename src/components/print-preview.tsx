@@ -20,6 +20,7 @@ import { ProprietaryFossSorter } from "./activities/proprietary-foss-sorter";
 import { NumberSystemConverter } from "./activities/number-system-converter";
 import { SignedNumberConverter } from "./activities/signed-number-converter";
 import { NumberDisplay } from "./number-display";
+import { ColorPickerTool } from "./activities/color-picker-tool";
 
 interface PrintPreviewProps {
   notes: Note[];
@@ -89,6 +90,8 @@ const ActivityRenderer = ({ activity, isPrintView }: { activity: Activity, isPri
             return <NumberSystemConverter isPrintView={isPrintView} />;
         case 'activity-signed-number-converter':
             return <SignedNumberConverter isPrintView={isPrintView} />;
+        case 'activity-color-picker-tool':
+            return <ColorPickerTool isPrintView={isPrintView} />;
         default:
             return null;
     }

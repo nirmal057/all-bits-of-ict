@@ -25,6 +25,7 @@ import { ProprietaryFossSorter } from "./activities/proprietary-foss-sorter";
 import { NumberSystemConverter } from "./activities/number-system-converter";
 import { SignedNumberConverter } from "./activities/signed-number-converter";
 import { NumberDisplay } from "./number-display";
+import { ColorPickerTool } from "./activities/color-picker-tool";
 
 interface NoteViewProps {
   note: Note;
@@ -121,6 +122,8 @@ const ActivityRenderer = ({ activity, isPrintView }: { activity: Activity, isPri
             return <NumberSystemConverter isPrintView={isPrintView} />;
         case 'activity-signed-number-converter':
             return <SignedNumberConverter isPrintView={isPrintView} />;
+        case 'activity-color-picker-tool':
+            return <ColorPickerTool isPrintView={isPrintView} />;
         default:
             return null;
     }
@@ -169,7 +172,7 @@ export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQ
                     return <NumberDisplay key={index} value={value} base={base} />;
                 }
             }
-            return <div key={index} className="prose max-w-none" dangerouslySetInnerHTML={{ __html: part }} />;
+            return <div key={index} dangerouslySetInnerHTML={{ __html: part }} />;
         });
     };
 
@@ -185,7 +188,7 @@ export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQ
             </div>
 
             {note.type === 'html' ? (
-                <div>{parseAndRenderContent(note.content)}</div>
+                <div className="prose max-w-none">{parseAndRenderContent(note.content)}</div>
             ) : (
                 <pre className="whitespace-pre-wrap font-body text-base">{note.content}</pre>
             )}

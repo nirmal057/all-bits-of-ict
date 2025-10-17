@@ -11,7 +11,8 @@ export type Activity =
   | 'activity-hardware-software-sorter'
   | 'activity-proprietary-foss-sorter'
   | 'activity-number-system-converter'
-  | 'activity-signed-number-converter';
+  | 'activity-signed-number-converter'
+  | 'activity-color-picker-tool';
 
 
 export interface Note {
