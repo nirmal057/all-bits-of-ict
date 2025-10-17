@@ -61,7 +61,7 @@ const PaperPartView = ({ part, onNoteLinkClick }: { part: PaperPart, onNoteLinkC
     );
 }
 
-const PaperIView = ({ content, onNoteLinkClick }: { content: PaperI, onNoteLinkClick: (noteId: string) => void; }) => {
+const PaperIView = ({ content, onNoteLinkClick }: { content: PaperI; onNoteLinkClick: (noteId: string) => void; }) => {
     return (
         <div>
             <div className="mt-4">
@@ -139,11 +139,11 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                 <div className="paper-instructions-section mt-2">
                     <p className="font-bold mb-2">Instructions:</p>
                     <div className="italic text-sm space-y-1">
-                        <p>Answer all the questions.</p>
-                        <p>Write your Index Number in the space provided in the answer sheet.</p>
-                        <p>Instructions are also given on the back of the answer sheet. Follow those carefully.</p>
-                        <p>In each of the questions 1 to 50, pick one of the alternatives from (1), (2), (3), (4), (5) which is correct or most appropriate and mark your response on the answer sheet with a cross (x) in accordance with the instructions given on the back of the answer sheet.</p>
-                        <p>Use of calculators is not allowed.</p>
+                        <p>* Answer all the questions.</p>
+                        <p>* Write your Index Number in the space provided in the answer sheet.</p>
+                        <p>* Instructions are also given on the back of the answer sheet. Follow those carefully.</p>
+                        <p>* In each of the questions 1 to 50, pick one of the alternatives from (1), (2), (3), (4), (5) which is correct or most appropriate and mark your response on the answer sheet with a cross (x) in accordance with the instructions given on the back of the answer sheet.</p>
+                        <p>* Use of calculators is not allowed.</p>
                     </div>
                 </div>
 
