@@ -13,6 +13,8 @@ import { DataVsInfoQuiz } from "./activities/data-vs-info-quiz";
 import { DataProcessingAnimation } from "./activities/data-processing-animation";
 import { ValuableInfoQuiz } from "./activities/valuable-info-quiz";
 import { QualitativeVsQuantitativeQuiz } from "./activities/qualitative-vs-quantitative-quiz";
+import { ErgonomicsQuiz } from "./activities/ergonomics-quiz";
+import { CloudServiceSorter } from "./activities/cloud-service-sorter";
 import { Card, CardHeader, CardTitle, CardContent } from "./ui/card";
 import { Checkbox } from "./ui/checkbox";
 import { Label } from "./ui/label";
@@ -99,6 +101,10 @@ const ActivityRenderer = ({ activity, isPrintView }: { activity: Activity, isPri
             return <ValuableInfoQuiz isPrintView={isPrintView} />;
         case 'activity-qual-vs-quan-quiz':
             return <QualitativeVsQuantitativeQuiz isPrintView={isPrintView} />;
+        case 'activity-ergonomics-quiz':
+            return <ErgonomicsQuiz isPrintView={isPrintView} />;
+        case 'activity-cloud-service-sorter':
+            return <CloudServiceSorter isPrintView={isPrintView} />;
         default:
             return null;
     }
