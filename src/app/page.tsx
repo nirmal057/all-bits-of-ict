@@ -86,6 +86,17 @@ export default function ICTNotePage() {
     };
   }, [isMounted]);
 
+  useEffect(() => {
+      if(scrollTarget && contentRefs.current[scrollTarget]){
+          isScrollingRef.current = true;
+          contentRefs.current[scrollTarget]?.scrollIntoView({behavior: 'smooth', block: 'start'});
+          setTimeout(() => {
+              isScrollingRef.current = false;
+          }, 1000); // Prevent observer from firing while scrolling
+          setScrollTarget(null);
+      }
+  }, [scrollTarget]);
+
 
   const { currentSelectedItem, parentTopic } = useMemo(() => {
     if (!selectedItemId) return { currentSelectedItem: null, parentTopic: null };
@@ -115,7 +126,7 @@ export default function ICTNotePage() {
     }
     
     setSelectedItemId(elementId);
-    setScrollTarget(elementId); // Set the target for the self-scrolling component
+    setScrollTarget(elementId);
     setIsTocOpen(false);
   };
   
@@ -154,8 +165,6 @@ export default function ICTNotePage() {
                             component: <LazyNoteView 
                                 note={note} 
                                 onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} 
-                                scrollTargetId={scrollTarget}
-                                onScrollComplete={handleScrollComplete}
                             />
                         });
                     }

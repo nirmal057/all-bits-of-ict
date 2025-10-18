@@ -10,8 +10,6 @@ interface LazyNoteViewProps {
   note: Note;
   onQuestionLinkClick: (questionId: string) => void;
   printSettings?: { includeQuestions: boolean, includeActivities: boolean };
-  scrollTargetId?: string | null;
-  onScrollComplete?: () => void;
 }
 
 const NoteSkeleton = () => (
@@ -32,7 +30,7 @@ const NoteSkeleton = () => (
 );
 
 
-export function LazyNoteView({ note, onQuestionLinkClick, printSettings, scrollTargetId, onScrollComplete }: LazyNoteViewProps) {
+export function LazyNoteView({ note, onQuestionLinkClick, printSettings }: LazyNoteViewProps) {
     const [isVisible, setIsVisible] = useState(false);
     const ref = useRef<HTMLDivElement | null>(null);
 
@@ -60,17 +58,6 @@ export function LazyNoteView({ note, onQuestionLinkClick, printSettings, scrollT
             }
         };
     }, []);
-    
-    useEffect(() => {
-        if (isVisible && scrollTargetId === note.id && ref.current) {
-             requestAnimationFrame(() => {
-                if (ref.current) {
-                    ref.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    onScrollComplete?.();
-                }
-            });
-        }
-    }, [isVisible, scrollTargetId, note.id, onScrollComplete]);
 
 
     return (
