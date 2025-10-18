@@ -565,7 +565,7 @@ export default function ICTNotePage() {
       <TooltipProvider>
         <div className="flex h-screen bg-background font-body">
             <Sidebar className="no-print">
-              <SidebarHeader className="p-2 border-b-0">
+              <SidebarHeader>
                 {/* Search is now in the global header */}
               </SidebarHeader>
               <SidebarContent className="p-2">
@@ -677,5 +677,3 @@ export default function ICTNotePage() {
     </SidebarProvider>
   );
 }
-
-    
