@@ -10,7 +10,8 @@ interface LazyNoteViewProps {
   note: Note;
   onQuestionLinkClick: (questionId: string) => void;
   printSettings?: { includeQuestions: boolean, includeActivities: boolean };
-  forceVisible?: boolean;
+  scrollTargetId?: string | null;
+  onScrollComplete?: () => void;
 }
 
 const NoteSkeleton = () => (
@@ -27,21 +28,16 @@ const NoteSkeleton = () => (
         <Skeleton className="h-4 w-full mb-2" />
         <Skeleton className="h-4 w-full mb-2" />
         <Skeleton className="h-4 w-4/5 mb-2" />
-        {/* You can add a skeleton for the image as well if needed */}
     </div>
 );
 
 
-export function LazyNoteView({ note, onQuestionLinkClick, printSettings, forceVisible = false }: LazyNoteViewProps) {
-    const [isVisible, setIsVisible] = useState(forceVisible);
+export function LazyNoteView({ note, onQuestionLinkClick, printSettings, scrollTargetId, onScrollComplete }: LazyNoteViewProps) {
+    const [isVisible, setIsVisible] = useState(false);
     const ref = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
-        if(forceVisible) {
-            setIsVisible(true);
-            return;
-        }
-        
+        const currentRef = ref.current;
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
@@ -50,11 +46,10 @@ export function LazyNoteView({ note, onQuestionLinkClick, printSettings, forceVi
                 }
             },
             {
-                rootMargin: "200px 0px", // Load content when it's 200px away from the viewport
+                rootMargin: "200px 0px",
             }
         );
 
-        const currentRef = ref.current;
         if (currentRef) {
             observer.observe(currentRef);
         }
@@ -64,13 +59,19 @@ export function LazyNoteView({ note, onQuestionLinkClick, printSettings, forceVi
                 observer.unobserve(currentRef);
             }
         };
-    }, [forceVisible]);
+    }, []);
     
     useEffect(() => {
-        if (forceVisible) {
-            setIsVisible(true);
+        if (isVisible && scrollTargetId === note.id && ref.current) {
+             requestAnimationFrame(() => {
+                if (ref.current) {
+                    ref.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    onScrollComplete?.();
+                }
+            });
         }
-    }, [forceVisible]);
+    }, [isVisible, scrollTargetId, note.id, onScrollComplete]);
+
 
     return (
         <div ref={ref}>
@@ -78,3 +79,5 @@ export function LazyNoteView({ note, onQuestionLinkClick, printSettings, forceVi
         </div>
     );
 }
+
+    

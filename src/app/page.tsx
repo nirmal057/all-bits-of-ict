@@ -50,20 +50,20 @@ export default function ICTNotePage() {
   const [selectedItemId, setSelectedItemId] = useState<string | null>("cover-page");
   const [isMounted, setIsMounted] = useState(false);
   const [isTocOpen, setIsTocOpen] = useState(false);
-  const isScrolling = useRef(false);
+  const isScrollingRef = useRef(false);
   const contentRefs = useRef<Record<string, HTMLDivElement | null>>({});
-  const [activeNoteForForcedRender, setActiveNoteForForcedRender] = useState<string | null>(null);
-  
+  const [scrollTarget, setScrollTarget] = useState<string | null>(null);
+
   useEffect(() => {
     setIsMounted(true);
   }, []);
   
   useEffect(() => {
-    if (!isMounted || isScrolling.current) return;
+    if (!isMounted || isScrollingRef.current) return;
 
     const observer = new IntersectionObserver(
         (entries) => {
-            if (isScrolling.current) return;
+            if (isScrollingRef.current) return;
             for (const entry of entries) {
                 if (entry.isIntersecting) {
                    setSelectedItemId(entry.target.id);
@@ -102,9 +102,7 @@ export default function ICTNotePage() {
     return { currentSelectedItem: item, parentTopic: parent };
   }, [selectedItemId]);
 
-  const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question' | 'tool' | 'cover-page' | 'toc-page' | 'topic' | 'glossary') => {
-    isScrolling.current = true;
-    
+ const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question' | 'tool' | 'cover-page' | 'toc-page' | 'topic' | 'glossary') => {
     let elementId = id;
     if (type === 'question') {
       const paper = allPapers.find(p => 
@@ -117,24 +115,13 @@ export default function ICTNotePage() {
     }
     
     setSelectedItemId(elementId);
-    setActiveNoteForForcedRender(elementId);
+    setScrollTarget(elementId); // Set the target for the self-scrolling component
     setIsTocOpen(false);
-    
-    // Defer scroll until after the next render cycle
-    setTimeout(() => {
-      const targetElement = document.getElementById(elementId);
-      if (targetElement) {
-        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        // After the scroll animation finishes (or a reasonable delay), allow the observer to work again.
-        setTimeout(() => {
-          isScrolling.current = false;
-          setActiveNoteForForcedRender(null);
-        }, 1000);
-      } else {
-        isScrolling.current = false;
-      }
-    }, 0);
-  }
+  };
+  
+  const handleScrollComplete = () => {
+      setScrollTarget(null); // Reset the target after scrolling is complete
+  };
 
   const handleGoHome = () => {
       handleItemSelect("cover-page", 'cover-page');
@@ -167,7 +154,8 @@ export default function ICTNotePage() {
                             component: <LazyNoteView 
                                 note={note} 
                                 onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} 
-                                forceVisible={activeNoteForForcedRender === note.id}
+                                scrollTargetId={scrollTarget}
+                                onScrollComplete={handleScrollComplete}
                             />
                         });
                     }
@@ -202,14 +190,13 @@ export default function ICTNotePage() {
       );
     }
     
-    // De-duplicate items based on ID to handle cases where notes might appear in multiple topics
     const uniqueItems = allRenderableItems.filter((item, index, self) =>
         index === self.findIndex((t) => t.id === item.id)
     );
 
     return uniqueItems.map(({ id, component }) => (
         <div ref={el => { contentRefs.current[id] = el }} id={id} key={id} className="page-wrapper">
-            {component}
+            {React.cloneElement(component as React.ReactElement<any>, { scrollTargetId: scrollTarget, onScrollComplete: handleScrollComplete })}
         </div>
     ));
   };
@@ -270,3 +257,5 @@ export default function ICTNotePage() {
     </div>
   );
 }
+
+    
