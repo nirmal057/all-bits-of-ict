@@ -86,20 +86,18 @@
     @apply bg-background text-foreground;
   }
 
-  .a4-page-container {
+  .page-container {
     @apply w-full h-full overflow-y-auto;
   }
   .a4-page {
     width: 21cm;
-    height: 29.7cm;
-    overflow: hidden;
+    min-height: 29.7cm;
     @apply p-4 m-4 mx-auto bg-card text-card-foreground shadow-lg rounded-sm;
   }
 
   @media screen and (max-width: 768px) {
     .a4-page {
         @apply w-auto m-2 p-3;
-        height: auto;
         min-height: 90vh;
     }
   }
@@ -208,6 +206,10 @@
   .print-view {
       display: none;
   }
+
+  .page-container > .page-wrapper:not(:last-child) {
+    page-break-after: always;
+  }
 }
 
 @media print {
@@ -217,7 +219,7 @@
   .no-print {
     display: none !important;
   }
-  .a4-page-container {
+  .page-container {
     @apply overflow-visible;
   }
   .a4-page {
@@ -241,4 +243,6 @@
       display: block;
   }
 }
+    
+
     

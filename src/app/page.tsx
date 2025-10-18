@@ -162,7 +162,7 @@ export default function ICTNotePage() {
 
     if (currentSelectedItem && isPaper(currentSelectedItem as any)) {
       return (
-        <div ref={el => { if(el) contentRefs.current![currentSelectedItem.id] = el }} id={currentSelectedItem.id} className="content-container md:min-h-0 min-h-screen">
+        <div ref={el => { if(el) contentRefs.current![currentSelectedItem.id] = el }} id={currentSelectedItem.id} className="page-wrapper">
           <PaperView paper={currentSelectedItem as Paper} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
         </div>
       );
@@ -181,7 +181,7 @@ export default function ICTNotePage() {
     return (
       <div>
         {contentPages.map(({id, component}) => (
-          <div ref={el => { contentRefs.current[id] = el }} id={id} key={id} className="content-container md:min-h-0 min-h-screen">
+          <div ref={el => { contentRefs.current[id] = el }} id={id} key={id} className="page-wrapper">
              {component}
           </div>
         ))}
@@ -220,10 +220,12 @@ export default function ICTNotePage() {
             </div>
         </header>
         <main className="flex-1 overflow-y-auto">
-            <div className="a4-page-container">
+            <div className="page-container">
                 {renderContent()}
             </div>
         </main>
     </div>
   );
 }
+
+    
