@@ -33,6 +33,7 @@ export const topics_structure: Topic[] = [
         id: "topic-1-3",
         title: "පරිගණක පද්ධතියක සංරචක",
         notes: [
+          { id: "note-1-3-0" },
           { id: "note-1-3-1" },
           { id: "note-1-3-2" },
           { id: "note-1-3-3" },
@@ -74,6 +75,7 @@ export const topics_structure: Topic[] = [
         id: "topic-2-3",
         title: "වොන් නියුමාන් නිර්මිතය",
         notes: [
+          { id: "note-2-3-0" },
           { id: "note-2-2-1" },
           { id: "note-2-2-2" },
           { id: "note-2-2-3" },
@@ -83,7 +85,7 @@ export const topics_structure: Topic[] = [
       {
         id: "topic-2-4",
         title: "පරිගණක මතක පද්ධතිය",
-        notes: [{ id: "note-2-4-0" }, { id: "note-2-2" }],
+        notes: [{ id: "note-2-4-0" }],
       },
     ],
   },
@@ -119,7 +121,7 @@ export const topics_structure: Topic[] = [
       {
         id: "topic-4-1",
         title: "තාර්කික ද්වාර",
-        notes: [{ id: "note-4-1-0" }],
+        notes: [{ id: "note-4-1" }, { id: "note-4-1-0" }],
       },
       {
         id: "topic-4-2",
@@ -164,7 +166,7 @@ export const topics_structure: Topic[] = [
     id: "topic-6",
     title: "දත්ත සන්නිවේදනය සහ ජාලකරණය",
     subTopics: [
-      { id: "topic-6-1", title: "සංඥා සහ ඒවායේ ගුණ", notes: [] },
+      { id: "topic-6-1", title: "සංඥා සහ ඒවායේ ගුණ", notes: [{ id: "note-6-1" }] },
       { id: "topic-6-2", title: "සම්ප්‍රේෂණ මාධ්‍ය", notes: [{ id: "note-6-2-0" }] },
       { id: "topic-6-3", title: "අංකිත දත්ත ආකේතනය", notes: [{ id: "note-6-3-0" }] },
       { id: "topic-6-4", title: "PSTN භාවිතය", notes: [{ id: "note-6-4-0" }] },
@@ -256,3 +258,4 @@ export const topics_structure: Topic[] = [
     ]
   }
 ];
+    
