@@ -23,7 +23,7 @@ import { NumberSystemConverter } from "./activities/number-system-converter";
 import { SignedNumberConverter } from "./activities/signed-number-converter";
 import { ColorPickerTool } from "./activities/color-picker-tool";
 import { PositionalAbacus } from "./activities/positional-abacus";
-import { PythonSandboxLoader } from "./activities/python-sandbox-loader";
+import { PythonSandbox } from "./activities/python-sandbox";
 
 
 interface NoteViewProps {
@@ -132,7 +132,7 @@ const ActivityRenderer = ({ activity, code, isPrintView }: { activity: Activity,
               </div>
             );
         case 'python-sandbox':
-            return <PythonSandboxLoader initialCode={code || ''} isPrintView={isPrintView} />;
+            return <PythonSandbox initialCode={code || ''} isPrintView={isPrintView} />;
         default:
             return null;
     }
