@@ -6,12 +6,13 @@ import { data, allContent, allNotes, allPapers } from "@/lib/data";
 import type { Note, Paper } from "@/lib/types";
 import { LazyNoteView } from "@/components/lazy-note-view";
 import { PaperView } from "@/components/paper-view";
-import { BookOpen, Menu, Home, Book } from "lucide-react";
+import { BookOpen, Menu, Home } from "lucide-react";
 import { Logo } from "@/components/icons";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { TableOfContents } from "@/components/table-of-contents";
 import { Button } from "@/components/ui/button";
 import { CoverPage } from "@/components/cover-page";
+import { TableOfContentsPage } from "@/components/table-of-contents-page";
 
 // Helper to check if an item is a Paper
 function isPaper(item: Note | Paper): item is Paper {
@@ -61,10 +62,11 @@ export default function ICTNotePage() {
   const currentSelectedItem = useMemo(() => {
     if (!selectedItemId) return null;
     if (selectedItemId === 'cover-page') return { id: 'cover-page', title: 'Cover Page' };
+    if (selectedItemId === 'toc-page') return { id: 'toc-page', title: 'Table of Contents' };
     return allContent.find(item => item.id === selectedItemId);
   }, [selectedItemId]);
 
-  const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question' | 'tool' | 'cover-page') => {
+  const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question' | 'tool' | 'cover-page' | 'toc-page') => {
     isScrolling.current = true;
     
     let elementId = id;
@@ -78,12 +80,10 @@ export default function ICTNotePage() {
       }
     }
     
-    // If a paper is selected, we want to isolate its view.
-    // Otherwise, we just update the selected ID for scroll-spy.
     if(type === 'paper'){
        setSelectedItemId(elementId);
     } else {
-       setSelectedItemId(id); // Keep all content visible, just update highlight
+       setSelectedItemId(id);
     }
 
     setIsTocOpen(false);
@@ -117,7 +117,6 @@ export default function ICTNotePage() {
       );
     }
     
-    // If a paper is selected, show only that paper
     if (currentSelectedItem && isPaper(currentSelectedItem as any)) {
       return (
         <div ref={el => { if(el) contentRefs.current![currentSelectedItem.id] = el }} id={currentSelectedItem.id} className="content-container md:min-h-0 min-h-screen">
@@ -126,9 +125,9 @@ export default function ICTNotePage() {
       );
     }
 
-    // Otherwise, show the cover page and all notes in a single scrollable view
-    const notesAndCover = [
-      { id: "cover-page", component: <CoverPage onItemSelect={handleItemSelect} /> },
+    const contentPages = [
+      { id: "cover-page", component: <CoverPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} /> },
+      { id: "toc-page", component: <TableOfContentsPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} /> },
       ...allContent.filter(item => !isPaper(item) && item.type !== 'tool').map(item => ({
         id: item.id,
         component: <LazyNoteView note={item as Note} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />
@@ -137,7 +136,7 @@ export default function ICTNotePage() {
 
     return (
       <div>
-        {notesAndCover.map(({id, component}) => (
+        {contentPages.map(({id, component}) => (
           <div ref={el => { contentRefs.current[id] = el }} id={id} key={id} className="content-container md:min-h-0 min-h-screen">
              {component}
           </div>
@@ -152,7 +151,7 @@ export default function ICTNotePage() {
           data={data} 
           isOpen={isTocOpen} 
           onOpenChange={setIsTocOpen}
-          onItemSelect={handleItemSelect}
+          onItemSelect={(id, type) => handleItemSelect(id, type as any)}
           selectedItemId={selectedItemId}
         />
         <header className="sticky top-0 z-10 border-b bg-background">

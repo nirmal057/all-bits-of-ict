@@ -7,14 +7,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import type { DataStructure, Topic, Note, Paper } from "@/lib/types";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { FileText, Book, Construction, Home } from "lucide-react";
+import { FileText, Book, Construction, Home, BookOpen } from "lucide-react";
 import { cn } from '@/lib/utils';
 
 interface TableOfContentsProps {
   data: DataStructure;
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
-  onItemSelect: (id: string, type: 'note' | 'paper' | 'tool' | 'cover-page') => void;
+  onItemSelect: (id: string, type: 'note' | 'paper' | 'tool' | 'cover-page' | 'toc-page') => void;
   selectedItemId: string | null;
 }
 
@@ -115,7 +115,7 @@ export function TableOfContents({ data, isOpen, onOpenChange, onItemSelect, sele
   }, [selectedItemId, data.topics]);
   
   const selectedTab = useMemo(() => {
-    if (!selectedItemId || selectedItemId === 'cover-page') return 'notes';
+    if (!selectedItemId || selectedItemId === 'cover-page' || selectedItemId === 'toc-page') return 'notes';
     if (data.pastPapers.some(p => p.id === selectedItemId)) return 'papers';
     if (data.tools.some(t => t.id === selectedItemId)) return 'tools';
     return 'notes';
@@ -145,6 +145,15 @@ export function TableOfContents({ data, isOpen, onOpenChange, onItemSelect, sele
                         >
                             <Home className="h-4 w-4 flex-shrink-0" />
                             <span className="flex-grow">Cover Page</span>
+                        </button>
+                         <button 
+                          onClick={() => onItemSelect('toc-page', 'toc-page')} 
+                          className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-2 rounded hover:bg-muted font-semibold",
+                             selectedItemId === 'toc-page' && "bg-primary/10 text-primary"
+                          )}
+                        >
+                            <BookOpen className="h-4 w-4 flex-shrink-0" />
+                            <span className="flex-grow">Table of Contents</span>
                         </button>
                         <div className="my-2 border-b"></div>
                         <TopicMenu topics={data.topics} onItemSelect={onItemSelect} selectedItemId={selectedItemId} expandedTopics={expandedTopics} />
