@@ -42,5 +42,3 @@ export const VonNeumannArchitectureDiagram = () => (
         </svg>
     </div>
 );
-
-    

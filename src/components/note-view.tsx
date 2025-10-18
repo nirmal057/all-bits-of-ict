@@ -189,6 +189,7 @@ const parseAndRenderContent = (htmlContent: string) => {
 
 export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQuestions: true, includeActivities: true } }: NoteViewProps) {
     const diagramImage = PlaceHolderImages.find(img => img.id === note.diagram);
+    const relatedQuestionIds = note.relatedQuestions.map(q => q.id);
 
     return (
         <div className="page-wrapper" id={note.id}>
@@ -213,11 +214,9 @@ export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQ
                 )}
                 
                 <div className={printSettings.includeQuestions ? '' : 'print:hidden'}>
-                    <RelatedQuestions questionIds={note.relatedQuestions || []} onQuestionLinkClick={onQuestionLinkClick} />
+                    <RelatedQuestions questionIds={relatedQuestionIds || []} onQuestionLinkClick={onQuestionLinkClick} />
                 </div>
             </div>
         </div>
     );
 }
-
-    
