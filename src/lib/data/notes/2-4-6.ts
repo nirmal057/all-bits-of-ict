@@ -22,8 +22,10 @@ export const note_2_4_6: Note = {
         <li><b>උදාහරණ:</b> RAM, දෘඪ තැටි (HDD), SSD, CD/DVD/Blu-Ray තැටි.</li>
         <li><b>ලක්ෂණය:</b> මෙම ක්‍රමය, මෙහෙයුම් පද්ධති සහ යෙදුම් වැඩසටහන් සඳහා අත්‍යවශ්‍ය වේ, මන්ද ඒවාට නිරන්තරයෙන් මතකයේ විවිධ ස්ථානවල ඇති දත්ත ඉක්මනින් ලබා ගැනීමට අවශ්‍ය වන බැවිනි.</li>
       </ul>
+      
+      <Activity id="activity-memory-access-simulator" />
 
-      <div class="overflow-x-auto"><table class="w-full my-4 border">
+      <div class="overflow-x-auto my-6"><table class="w-full my-4 border">
         <thead>
           <tr class="bg-muted">
             <th class="p-2 border">ලක්ෂණය</th>

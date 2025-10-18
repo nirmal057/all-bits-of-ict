@@ -16,7 +16,8 @@ export type Activity =
   | 'python-sandbox'
   | 'html-sandbox'
   | 'activity-fetch-decode-execute-simulator'
-  | 'tool-sql-sandbox';
+  | 'tool-sql-sandbox'
+  | 'activity-memory-access-simulator';
 
 
 export interface Note {

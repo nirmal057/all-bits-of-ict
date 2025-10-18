@@ -85,7 +85,23 @@ export const topics_structure: Topic[] = [
       {
         id: "topic-2-4",
         title: "පරිගණක මතක පද්ධතිය",
-        notes: [{ id: "note-2-4-0" }, {id: "note-2-4-1"}, {id: "note-2-4-2"}, {id: "note-2-4-3"}, {id: "note-2-4-4"}, {id: "note-2-4-5"}, {id: "note-2-4-6"}],
+        notes: [{ id: "note-2-4-0" }, {id: "note-2-4-1"}, {id: "note-2-4-2"}],
+        subTopics: [
+          {
+            id: "topic-2-4-1",
+            title: "ද්විතීයික ආචයන වර්ග",
+            notes: [
+              { id: "note-2-4-3" },
+              { id: "note-2-4-4" },
+              { id: "note-2-4-5" },
+            ],
+          },
+           {
+            id: "topic-2-4-2",
+            title: "මතක ප්‍රවේශ ක්‍රම",
+            notes: [{ id: "note-2-4-6" }],
+          },
+        ]
       },
     ],
   },

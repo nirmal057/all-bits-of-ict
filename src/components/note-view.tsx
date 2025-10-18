@@ -27,6 +27,7 @@ import { PythonSandbox } from "./activities/python-sandbox";
 import { VonNeumannArchitectureDiagram } from "./diagrams/von-neumann-architecture";
 import { FetchDecodeExecuteCycleSimulator } from "./activities/fetch-decode-execute-simulator";
 import { HTMLSandbox } from "./activities/html-sandbox";
+import { MemoryAccessSimulator } from "./activities/memory-access-simulator";
 
 const SQLSandbox = dynamic(() => import('./activities/sql-sandbox').then(mod => mod.SQLSandbox), { ssr: false });
 
@@ -144,6 +145,8 @@ const ActivityRenderer = ({ activity, code, isPrintView }: { activity: Activity,
             return <FetchDecodeExecuteCycleSimulator isPrintView={isPrintView} />;
         case 'tool-sql-sandbox':
             return <SQLSandbox isPrintView={isPrintView} />;
+        case 'activity-memory-access-simulator':
+            return <MemoryAccessSimulator isPrintView={isPrintView} />;
         default:
             return null;
     }
