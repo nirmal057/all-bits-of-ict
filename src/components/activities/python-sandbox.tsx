@@ -101,6 +101,7 @@ export const PythonSandbox = ({ initialCode, isPrintView }: PythonSandboxProps) 
   const [currentStep, setCurrentStep] = useState(0);
   const [variables, setVariables] = useState({});
   const { theme } = useTheme();
+  const [currentExecutionMode, setCurrentExecutionMode] = useState<'run' | 'step' | null>(null);
 
   const {
     runPython,
@@ -149,25 +150,28 @@ export const PythonSandbox = ({ initialCode, isPrintView }: PythonSandboxProps) 
     }
   }, [currentStep, mode, history]);
 
-
-  const executeCode = async (executionMode: 'run' | 'step') => {
-      resetState();
-      const fullCode = `${tracingCode}\n${code}\n${getHistoryCode}`;
-      const result = await runPython(fullCode);
-      
-      if(result?.stdout?.includes("###EXECUTION_HISTORY###")) {
-        const historyJson = result.stdout.split("###EXECUTION_HISTORY###")[1];
-        try {
-            const parsedHistory = JSON.parse(historyJson);
-            setHistory(parsedHistory);
-            if (executionMode === 'step' && parsedHistory.length > 0) {
-                setMode('step');
-                setCurrentStep(0);
-            }
-        } catch (e) {
-            console.error("Failed to parse execution history:", e);
-        }
+  useEffect(() => {
+      if (!isRunning && stdout.includes("###EXECUTION_HISTORY###")) {
+          const historyJson = stdout.split("###EXECUTION_HISTORY###")[1];
+          try {
+              const parsedHistory = JSON.parse(historyJson);
+              setHistory(parsedHistory);
+              if (currentExecutionMode === 'step' && parsedHistory.length > 0) {
+                  setMode('step');
+                  setCurrentStep(0);
+              }
+          } catch (e) {
+              console.error("Failed to parse execution history:", e);
+          }
       }
+  }, [stdout, isRunning, currentExecutionMode]);
+
+
+  const executeCode = (executionMode: 'run' | 'step') => {
+      resetState();
+      setCurrentExecutionMode(executionMode);
+      const fullCode = `${tracingCode}\n${code}\n${getHistoryCode}`;
+      runPython(fullCode);
   };
 
   const resetState = () => {
