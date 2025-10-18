@@ -63,7 +63,7 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
                 }}
                 className={cn("text-left hover:no-underline py-2", 
                 (autoExpandedTopics.includes(topic.id)) && "font-bold",
-                 currentLevel === 0 ? "text-lg font-headline" : `ml-${currentLevel * 2}`,
+                 currentLevel === 0 ? "text-lg font-headline" : `pl-${currentLevel * 2}`,
                  currentLevel === 1 ? "text-base font-semibold" : "",
                  currentLevel > 1 ? "text-sm" : ""
                 )}
@@ -75,7 +75,7 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
                   </span>
               </AccordionTrigger>
               <AccordionContent className="pb-0 pl-2">
-                <div className={cn("border-l ml-4 pl-4", currentLevel > 0 && "ml-6")}>
+                <div className={cn("border-l ml-2 pl-4", currentLevel > 0 && "ml-4")}>
                     {topic.notes && topic.notes.map(noteRef => {
                         const note = getNoteById((noteRef as any).id);
                         if (!note) return null;
