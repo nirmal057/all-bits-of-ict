@@ -115,8 +115,8 @@ export const HardwareSoftwareSorter = ({ isPrintView }: { isPrintView: boolean }
       const correctSoftware = initialItems.filter(i => i.type === 'software');
       return (
         <div>
-            <h4 className="font-semibold mb-2">දෘඪාංග සහ මෘදුකාංග</h4>
-            <p className="text-sm text-muted-foreground mb-4">පහත අයිතම නිවැරදි කාණ්ඩවලට වර්ග කරන්න.</p>
+            <h4 className="font-semibold mb-2">Hardware and Software</h4>
+            <p className="text-sm text-muted-foreground mb-4">Sort the following items into the correct categories.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <h5 className="font-bold mb-2">දෘඪාංග (Hardware)</h5>
@@ -142,10 +142,10 @@ export const HardwareSoftwareSorter = ({ isPrintView }: { isPrintView: boolean }
           <CardTitle>දෘඪාංග සහ මෘදුකාංග</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <p className="text-sm text-muted-foreground">පහත අයිතම නිවැරදි කාණ්ඩවලට ඇද දමන්න. සමහර අයිතම උපක්‍රමශීලී විය හැක!</p>
+          <p className="text-sm text-muted-foreground">Drag and drop the items into the correct categories. Some items might be tricky!</p>
           <div className="p-4 border rounded-lg min-h-[80px] flex flex-wrap gap-2 items-center justify-center bg-background">
             {items.map(item => <Draggable key={item.id} id={item.id} isCorrect={null} isChecked={false} isPlaced={false}>{item.text}</Draggable>)}
-            {items.length === 0 && <p className="text-sm text-muted-foreground">සියලුම අයිතම ඇද දමා ඇත!</p>}
+            {items.length === 0 && <p className="text-sm text-muted-foreground">All items have been placed!</p>}
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Droppable id="droppable-hardware" title="දෘඪාංග (Hardware)">
@@ -156,13 +156,11 @@ export const HardwareSoftwareSorter = ({ isPrintView }: { isPrintView: boolean }
             </Droppable>
           </div>
           <div className="flex gap-2">
-              <Button onClick={checkAnswers} disabled={items.length > 0 || isChecked}>පිළිතුරු පරීක්ෂා කරන්න</Button>
-              <Button onClick={resetQuiz} variant="outline"><Shuffle className="mr-2 h-4 w-4" /> නැවත අරඹන්න</Button>
+              <Button onClick={checkAnswers} disabled={items.length > 0 || isChecked}>Check Answers</Button>
+              <Button onClick={resetQuiz} variant="outline"><Shuffle className="mr-2 h-4 w-4" /> Reset</Button>
           </div>
         </CardContent>
       </Card>
     </DndContext>
   );
 };
-
-    
