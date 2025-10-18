@@ -1,4 +1,3 @@
-
 import type { Note } from "../../types";
 
 export const note_2_3_0: Note = {
@@ -10,4 +9,5 @@ export const note_2_3_0: Note = {
       <p>Content for this topic will be available here.</p>
     `,
     tags: ["von neumann", "architecture"],
+    relatedQuestions: ["pq-2017-p1-1"],
 };

@@ -1,4 +1,3 @@
-
 import type { Note } from "../../types";
 
 export const note_6_7_0: Note = {
@@ -10,4 +9,5 @@ export const note_6_7_0: Note = {
       <p>Content for this topic will be available here.</p>
     `,
     tags: ["interconnection"],
+    relatedQuestions: ["pq-2022-p1-18", "pq-2022-p2-6b"],
 };

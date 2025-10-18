@@ -1,4 +1,3 @@
-
 import type { Note } from "../../types";
 
 export const note_5_2_0: Note = {
@@ -10,4 +9,5 @@ export const note_5_2_0: Note = {
       <p>Content for this topic will be available here.</p>
     `,
     tags: ["file management"],
+    relatedQuestions: ["pq-2022-p1-14"],
 };

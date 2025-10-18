@@ -1,4 +1,3 @@
-
 import type { Note } from "../../types";
 
 export const note_6_3_0: Note = {
@@ -10,4 +9,5 @@ export const note_6_3_0: Note = {
       <p>Content for this topic will be available here.</p>
     `,
     tags: ["data encoding"],
+    relatedQuestions: ["pq-2019-p2-3b-v"],
 };

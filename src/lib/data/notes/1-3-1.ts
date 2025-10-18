@@ -80,4 +80,5 @@ export const note_1_3_1: Note = {
       <Activity id="activity-hardware-software-sorter" />
     `,
     tags: ["ict", "hardware", "input", "output", "processing", "storage"],
+    relatedQuestions: ["pq-2018-p1-39"],
 };

@@ -37,5 +37,3 @@ export const note_1_1_2: Note = {
     tags: ["data processing", "input", "output"],
     relatedQuestions: ["pq-2024-p2-2a-i", "pq-2012-p2-4a"],
 };
-
-    

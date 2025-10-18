@@ -21,7 +21,7 @@ export const pastPapers: Paper[] = [
               questionNumber: "2(a)(i)",
               content: "<p>The input given by the user to an ICT system is processed and the required output is generated. In this Input-Process-Output cycle, the steps are referred to as A, B, and C. Identify the missing terms.</p><p><b>A:</b> .......................</p><p><b>B:</b> .......................</p><p><b>C:</b> .......................</p>",
               totalMarks: 3,
-              relatedNote: "note-1-2-1"
+              relatedNote: "note-1-1-2"
             },
             {
               id: "pq-2024-p2-2d",
@@ -109,7 +109,7 @@ export const pastPapers: Paper[] = [
             content: "<p>පරිගණක මතක ධූරාවලියක් ප්‍රවේශ වේගයේ අවරෝහණ පටිපාටියට සකසා ඇත්තේ පහත සඳහන් කවරක ද?</p>",
             options: ["දෘඪ ඩිස්කය, රෙජිස්තර, L2 නිහිත මතකය, L1 නිහිත මතකය, ප්‍රධාන මතකය", "ප්‍රධාන මතකය, L1 නිහිත මතකය, රෙජිස්තර, L2 නිහිත මතකය, දෘඪ ඩිස්කය", "රෙජිස්තර, ප්‍රධාන මතකය, දෘඪ ඩිස්කය, L1 නිහිත මතකය, L2 නිහිත මතකය", "රෙජිස්තර, L1 නිහිත මතකය, L2 නිහිත මතකය, ප්‍රධාන මතකය, දෘඪ ඩිස්කය", "L1 නිහිත මතකය, L2 නිහිත මතකය, රෙජිස්තර, ප්‍රධාන මතකය, දෘඪ ඩිස්කය"],
             correctAnswer: 4,
-            relatedNote: "note-2-2",
+            relatedNote: "note-2-4-0",
           },
           {
             id: "pq-2022-p1-4",
@@ -164,10 +164,10 @@ export const pastPapers: Paper[] = [
           {
             id: "pq-2022-p1-9",
             questionNumber: 9,
-            content: "<p>පහත තාර්කික පරිපථය සලකන්න.<br><img src='https://firebasestorage.googleapis.com/v0/b/firebase-studio-app-pro-p2.appspot.com/o/asset-mirror%2F0910b80f-7b75-47e9-a363-d1445763a82e?alt=media&token=d1f4b3df-b4a1-4355-89f4-5f50220da2c9' alt='Logic circuit diagram' width='400'/><br>B=1 වන විට, Q හි ප්‍රතිදානය නියත වශයෙන්ම වනුයේ කුමක් ද?</p>",
+            content: "<p>පහත තාර්කික පරිපථය සලකන්න.<br/><img src='https://firebasestorage.googleapis.com/v0/b/firebase-studio-app-pro-p2.appspot.com/o/asset-mirror%2F0910b80f-7b75-47e9-a363-d1445763a82e?alt=media&token=d1f4b3df-b4a1-4355-89f4-5f50220da2c9' alt='Logic circuit diagram' width='400'/><br/>B=1 වන විට, Q හි ප්‍රතිදානය නියත වශයෙන්ම වනුයේ කුමක් ද?</p>",
             options: ["A", "A̅", "B", "B̅", "0"],
             correctAnswer: 1,
-            relatedNote: "note-4-1",
+            relatedNote: "note-4-1-0",
           },
           {
             id: "pq-2022-p1-10",
@@ -519,7 +519,7 @@ export const pastPapers: Paper[] = [
               questionNumber: "1(a)",
               content: `<p>පහත සඳහන් HTML කේත ඛණ්ඩය වෙබ් අතරික්සුවක් (web browser) මගින් විදැහු (render) විට අපේක්ෂිත ප්‍රතිදානය අඳින්න.</p><pre><code>&lt;html&gt;\n&lt;body&gt;\n&lt;table border=1&gt;\n&lt;tr&gt; &lt;th&gt;Designation&lt;/th&gt; &lt;th&gt; Contact Telephone Numbers &lt;/th&gt; &lt;/tr&gt;\n&lt;tr&gt; &lt;td rowspan=2&gt; Principal&lt;/td&gt; &lt;td&gt; 061-2223211 &lt;/td&gt; &lt;/tr&gt;\n&lt;tr&gt; &lt;td&gt; 067-5557772&lt;/td&gt; &lt;/tr&gt;\n&lt;tr&gt; &lt;td&gt; Vice Principal&lt;/td&gt; &lt;td&gt; 061-5557771 &lt;/td&gt; &lt;/tr&gt;\n&lt;tr&gt; &lt;td colspan=2&gt; Common Phone Number: 019-2233445&lt;/td&gt; &lt;/tr&gt;\n&lt;/table&gt;\n&lt;/body&gt;\n&lt;/html&gt;</code></pre>`,
               totalMarks: 5,
-              relatedNote: "note-10-4-0",
+              relatedNote: "note-10-3-0",
             },
             {
               id: "pq-2022-p2-1b",
@@ -675,7 +675,7 @@ export const pastPapers: Paper[] = [
               content: "<p>A computer processor will operate fastest when the data that it wants is in the</p>",
               options: [ "cache memory.", "hard disk.", "magnetic tape.", "main memory.", "optical disk."],
               correctAnswer: 1,
-              relatedNote: "note-2-2"
+              relatedNote: "note-2-4-0"
             },
             {
               id: "pq-2020-p1-2",
@@ -683,7 +683,7 @@ export const pastPapers: Paper[] = [
               content: "<p>Which of the following hardware components will lose data when the power to a computer is switched off?</p><p>A - registers</p><p>B - cache memory</p><p>C - main memory</p><p>D - ROM</p><p>E - RAM</p><p>F - hard disk</p>",
               options: [ "A, B and C only", "A and C only", "A and B only", "A only", "All A, B, C, D, E, F" ],
               correctAnswer: 1,
-              relatedNote: "note-2-2"
+              relatedNote: "note-2-4-0"
             }
         ]
       }
@@ -707,7 +707,7 @@ export const pastPapers: Paper[] = [
               questionNumber: "3(b)(v)",
               content: "<p>In data transmission, for the process of error detection, a ....................... is added to a binary string to ensure that the total number of 1-bits in the string is either even or odd.</p>",
               totalMarks: 1,
-              relatedNote: "note-6-1"
+              relatedNote: "note-6-3-0"
             }
           ]
         },
@@ -736,7 +736,7 @@ export const pastPapers: Paper[] = [
               content: "<p>Which of the following correctly lists the given computer storage components in the descending order of access speed?</p>",
               options: [ "cache memory > main memory > magnetic disk > register", "magnetic disk > main memory > cache memory > register", "magnetic disk > main memory > register > cache memory", "register > cache memory > main memory > magnetic disk", "register > main memory > magnetic disk > cache memory"],
               correctAnswer: 4,
-              relatedNote: "note-2-2"
+              relatedNote: "note-2-4-0"
             },
             {
               id: "pq-2018-p1-13",
@@ -744,7 +744,7 @@ export const pastPapers: Paper[] = [
               content: "<p>Consider the following computer memory types.</p><p>A - CMOS memory</p><p>B - cache memory</p><p>C - flash memory</p><p>D - hard disk</p><p>E - RAM</p><p>F - registers</p><p>Which of the above are volatile memory types?</p>",
               options: [ "A, C and D only", "A and D only", "A, E and F only", "B, E and F only", "All A, B, C" ],
               correctAnswer: 4,
-              relatedNote: "note-2-2"
+              relatedNote: "note-2-4-0"
             },
             {
               id: "pq-2018-p1-39",
@@ -752,7 +752,7 @@ export const pastPapers: Paper[] = [
               content: "<p>Consider the following data input devices:</p><p>A - On screen keyboard (virtual keyboard)</p><p>B - Bar code reader</p><p>C - Magnetic card reader</p><p>Which of the above devices can be used to input data more efficiently?</p>",
               options: [ "A only", "B only", "C only", "A and B only", "B and C only" ],
               correctAnswer: 5,
-              relatedNote: "note-1-2-3"
+              relatedNote: "note-1-3-1"
             }
         ]
       }
@@ -775,7 +775,7 @@ export const pastPapers: Paper[] = [
               content: "<p>Who is considered to have proposed the stored program concept first?</p>",
               options: [ "Von Neumann", "Charles Babbage", "Alan Turing", "Bill Gates", "Dennis Ritchie"],
               correctAnswer: 1,
-              relatedNote: "note-2-1"
+              relatedNote: "note-2-3-0"
             }
         ]
       }

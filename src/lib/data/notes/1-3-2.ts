@@ -29,6 +29,5 @@ export const note_1_3_2: Note = {
       </ul>
     `,
     tags: ["software", "system software", "application software"],
+    relatedQuestions: ["pq-2022-p1-1"],
 };
-
-    
