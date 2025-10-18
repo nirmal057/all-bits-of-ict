@@ -91,14 +91,16 @@
   }
   .a4-page {
     width: 21cm;
-    min-height: 29.7cm;
+    height: 29.7cm;
+    overflow: hidden;
     @apply p-4 m-4 mx-auto bg-card text-card-foreground shadow-lg rounded-sm;
   }
 
   @media screen and (max-width: 768px) {
     .a4-page {
         @apply w-auto m-2 p-3;
-        min-height: initial;
+        height: auto;
+        min-height: 90vh;
     }
   }
 

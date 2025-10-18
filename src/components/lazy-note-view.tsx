@@ -61,7 +61,7 @@ export function LazyNoteView({ note, onQuestionLinkClick, printSettings }: LazyN
     }, []);
 
     return (
-        <div ref={ref} className="min-h-[29.7cm]">
+        <div ref={ref}>
             {isVisible ? <NoteView note={note} onQuestionLinkClick={onQuestionLinkClick} printSettings={printSettings} /> : <NoteSkeleton />}
         </div>
     );
