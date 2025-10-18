@@ -567,10 +567,13 @@ export default function ICTNotePage() {
         <div className="flex min-h-screen w-full bg-background font-body">
           <Sidebar className="no-print">
             <SidebarHeader className="border-b border-sidebar-border">
-              <div className="flex items-center gap-2 p-1">
-                <Logo className="h-8 w-8 text-primary" />
-                <h1 className="text-xl font-headline font-semibold">ICTNote</h1>
-              </div>
+                <div className="flex items-center justify-between p-2">
+                    <div className="flex items-center gap-2">
+                        <Logo className="h-8 w-8 text-primary" />
+                        <h1 className="text-xl font-headline font-semibold">ICTNote</h1>
+                    </div>
+                    <SidebarTrigger />
+                </div>
             </SidebarHeader>
             <SidebarContent className="p-2">
               <div className="relative mb-2">
@@ -582,54 +585,64 @@ export default function ICTNotePage() {
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
               </div>
-              <ScrollArea className="h-[calc(100vh-250px)]">
+              <ScrollArea className="h-[calc(100vh-340px)]">
                 {searchTerm ? renderSearchResults() : renderStructuredMenu()}
               </ScrollArea>
+                 {isPrintMode && (
+                  <div className="p-2 border-t border-sidebar-border mt-auto">
+                      <div className="flex items-center space-x-2 p-2">
+                        <Checkbox 
+                          id="select-all" 
+                          onCheckedChange={handleSelectAllForPrint}
+                          checked={itemsToPrint.size === notes.length && notes.length > 0}
+                          />
+                        <Label
+                          htmlFor="select-all"
+                          className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                        >
+                          Select all notes
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-2 p-2">
+                        <Checkbox 
+                          id="include-questions" 
+                          checked={printSettings.includeQuestions}
+                          onCheckedChange={(checked) => setPrintSettings(prev => ({...prev, includeQuestions: !!checked}))}
+                          />
+                        <Label
+                          htmlFor="include-questions"
+                          className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                        >
+                          Include past paper questions
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-2 p-2">
+                        <Checkbox
+                          id="include-activities"
+                          checked={printSettings.includeActivities}
+                          onCheckedChange={(checked) => setPrintSettings(prev => ({...prev, includeActivities: !!checked}))}
+                        />
+                        <Label
+                          htmlFor="include-activities"
+                          className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                        >
+                          Include activities
+                        </Label>
+                      </div>
+                     <div className="flex items-center gap-2 mt-2">
+                        <Button variant="outline" onClick={() => setPrintMode(false)} size="sm" className="w-full">
+                          <X className="mr-2 h-4 w-4" />
+                          Cancel
+                        </Button>
+                        <Button onClick={handlePrint} size="sm" disabled={itemsForPreview.length === 0} className="w-full">
+                          <Printer className="mr-2 h-4 w-4" />
+                          Print ({itemsForPreview.length})
+                        </Button>
+                    </div>
+                  </div>
+                )}
             </SidebarContent>
             <SidebarFooter className="p-2 border-t border-sidebar-border mt-auto">
-              {isPrintMode && (
-                  <>
-                  <div className="flex items-center space-x-2 p-2">
-                    <Checkbox 
-                      id="select-all" 
-                      onCheckedChange={handleSelectAllForPrint}
-                      checked={itemsToPrint.size === notes.length && notes.length > 0}
-                      />
-                    <Label
-                      htmlFor="select-all"
-                      className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                    >
-                      Select all notes
-                    </Label>
-                  </div>
-                  <div className="flex items-center space-x-2 p-2">
-                    <Checkbox 
-                      id="include-questions" 
-                      checked={printSettings.includeQuestions}
-                      onCheckedChange={(checked) => setPrintSettings(prev => ({...prev, includeQuestions: !!checked}))}
-                      />
-                    <Label
-                      htmlFor="include-questions"
-                      className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                    >
-                      Include past paper questions
-                    </Label>
-                  </div>
-                  <div className="flex items-center space-x-2 p-2">
-                    <Checkbox
-                      id="include-activities"
-                      checked={printSettings.includeActivities}
-                      onCheckedChange={(checked) => setPrintSettings(prev => ({...prev, includeActivities: !!checked}))}
-                    />
-                    <Label
-                      htmlFor="include-activities"
-                      className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                    >
-                      Include activities
-                    </Label>
-                  </div>
-                  </>
-                )}
               <div className="flex items-center justify-between p-2">
                 <Label htmlFor="print-mode" className="flex items-center gap-2 cursor-pointer">
                   <Printer className="h-4 w-4" />
@@ -638,47 +651,25 @@ export default function ICTNotePage() {
                 <Switch id="print-mode" checked={isPrintMode} onCheckedChange={setPrintMode} />
               </div>
               <div className="flex items-center justify-between p-2">
-                <Label className="flex items-center gap-2">
-                  <Settings className="h-4 w-4" />
-                  <span>Settings</span>
-                </Label>
+                 <Label className="flex items-center gap-2">
+                    <Tooltip>
+                        <TooltipTrigger asChild>
+                           <Button variant="ghost" size="icon" onClick={toggleFullscreen}>
+                                {isFullscreen ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}
+                            </Button>                  
+                        </TooltipTrigger>
+                        <TooltipContent side="right" align="center">
+                            <p>{isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}</p>
+                        </TooltipContent>
+                    </Tooltip>
+                 </Label>
                 <ThemeToggle />
               </div>
             </SidebarFooter>
           </Sidebar>
 
           <SidebarInset>
-            <div className="h-[53px] no-print">
-              <header className="flex items-center justify-between p-2 border-b no-print bg-background/80 backdrop-blur-sm fixed top-0 md:w-[calc(100%-var(--sidebar-width))] group-data-[state=collapsed]/sidebar-wrapper:md:w-full z-10 transition-[width]">
-                <SidebarTrigger />
-                <div className="flex items-center gap-2">
-                  {isPrintMode && (
-                    <>
-                    <Button variant="outline" onClick={() => setPrintMode(false)} size="sm">
-                      <X className="mr-2 h-4 w-4" />
-                      Cancel
-                    </Button>
-                    <Button onClick={handlePrint} size="sm" disabled={itemsForPreview.length === 0}>
-                      <Printer className="mr-2 h-4 w-4" />
-                      Print ({itemsForPreview.length})
-                    </Button>
-                    </>
-                  )}
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button variant="ghost" size="icon" onClick={toggleFullscreen}>
-                        {isFullscreen ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}
-                      </Button>                  
-                    </TooltipTrigger>
-                    <TooltipContent>
-                      <p>{isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}</p>
-                    </TooltipContent>
-                  </Tooltip>
-                </div>
-              </header>
-            </div>
-
-            <main className="flex-1 a4-page-container">
+            <main className="flex-1 a4-page-container pt-4 md:pt-0">
               {renderContent()}
             </main>
           </SidebarInset>
@@ -687,5 +678,3 @@ export default function ICTNotePage() {
     </SidebarProvider>
   );
 }
-
-    
