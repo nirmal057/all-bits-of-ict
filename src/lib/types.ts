@@ -25,6 +25,7 @@ export interface Note {
   tags: string[];
   diagram?: string;
   relatedQuestions?: string[];
+  relatedNoteId?: string;
 }
 
 export interface Topic {

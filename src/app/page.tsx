@@ -220,7 +220,15 @@ export default function ICTNotePage() {
             break;
         case 'tool':
             const toolNote = data.tools.find(n => n.id === id);
-            if(toolNote) contentToShow = [toolNote];
+            if (toolNote) {
+              contentToShow = [toolNote];
+              if (toolNote.relatedNoteId) {
+                const relatedNote = allNotes.find(n => n.id === toolNote.relatedNoteId);
+                if (relatedNote) {
+                  contentToShow.push(relatedNote);
+                }
+              }
+            }
             finalSelectedId = id;
             break;
         case 'question':
@@ -242,7 +250,7 @@ export default function ICTNotePage() {
     setActiveContent(contentToShow);
     setSelectedItemId(id); 
 
-    if (shouldScroll) {
+    if (shouldScroll && finalSelectedId !== 'cover-page' && finalSelectedId !== 'toc-page' && finalSelectedId !== 'glossary-page') {
       // Use a timeout to ensure content has rendered before trying to scroll
       setTimeout(() => setScrollTargetId(finalSelectedId), 50);
     }
@@ -255,7 +263,7 @@ export default function ICTNotePage() {
   }
 
   const renderContent = () => {
-    if (selectedItemId === 'cover-page' || activeContent.length === 0 && ['cover-page', 'toc-page', 'glossary-page'].includes(selectedItemId ?? '')) {
+    if (selectedItemId === 'cover-page' || (activeContent.length === 0 && ['cover-page', 'toc-page', 'glossary-page'].includes(selectedItemId ?? ''))) {
       if (selectedItemId === 'cover-page') {
         return (
           <div ref={el => { contentRefs.current['cover-page'] = el }} id="cover-page" className="page-wrapper">
