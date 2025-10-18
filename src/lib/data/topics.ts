@@ -40,11 +40,6 @@ export const topics_structure: Topic[] = [
           { id: "note-1-3-4" },
         ],
       },
-      {
-        id: "topic-1-4",
-        title: "සමාජය මත ICT හි බලපෑම",
-        notes: [{ id: "note-1-4-1" }, { id: "note-1-4-2" }],
-      },
        {
         id: "topic-1-5",
         title: "දත්ත සැකසීමේ ක්‍රියාකාරකම්",
@@ -54,7 +49,16 @@ export const topics_structure: Topic[] = [
         id: "topic-1-6",
         title: "විවිධ වසම් තුළ ICT යෙදවුම්",
         notes: [{id: "note-1-6-0"}]
-      }
+      },
+      {
+        id: "topic-1-7",
+        title: "සමාජය කෙරෙහි ICT හි බලපෑම",
+        notes: [
+          { id: "note-1-7-1" },
+          { id: "note-1-7-2" },
+          { id: "note-1-7-3" },
+        ],
+      },
     ],
   },
   {
