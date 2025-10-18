@@ -16,6 +16,26 @@ export const note_9_13_0: Note = {
         <li><b>වාසි:</b> ක්‍රියාත්මක කිරීමට පහසුය. දත්ත වර්ග කර (sorted) තිබීම අවශ්‍ය නොවේ.</li>
         <li><b>අවාසි:</b> විශාල දත්ත සමූහ සඳහා ඉතා මන්දගාමී වේ.</li>
       </ul>
+      <Activity id="python-sandbox" code={\`def sequential_search(item_list, search_item):
+    """
+    Performs a sequential search on a list.
+    Returns True if the item is found, False otherwise.
+    """
+    found = False
+    position = 0
+    while position < len(item_list) and not found:
+        if item_list[position] == search_item:
+            found = True
+        else:
+            position = position + 1
+    return found
+
+# Example Usage
+my_numbers = [1, 5, 8, 12, 19, 25, 30]
+print("List:", my_numbers)
+print("Is 12 in the list?", sequential_search(my_numbers, 12))
+print("Is 7 in the list?", sequential_search(my_numbers, 7))
+\`}/>
 
       <h3>තේරීම් ශිල්ප ක්‍රම (Sorting Techniques)</h3>
       <h4>බුබුළු තේරීම (Bubble Sort)</h4>
@@ -24,25 +44,24 @@ export const note_9_13_0: Note = {
         <li><b>වාසි:</b> තේරුම් ගැනීමට සහ ක්‍රියාත්මක කිරීමට පහසුය.</li>
         <li><b>අවාසි:</b> විශාල දත්ත සමූහ සඳහා ඉතා අකාර්යක්ෂම සහ මන්දගාමී වේ.</li>
       </ul>
-      <pre><code class="language-python">
-def bubble_sort(arr):
+      <Activity id="python-sandbox" code={\`def bubble_sort(arr):
     n = len(arr)
     # Traverse through all array elements
     for i in range(n):
-        # Last i elements are already in place
+        # Last i elements are already in place, so we don't need to check them
         for j in range(0, n-i-1):
-            # traverse the array from 0 to n-i-1
-            # Swap if the element found is greater
-            # than the next element
+            # Traverse the array from 0 to n-i-1
+            # Swap if the element found is greater than the next element
             if arr[j] > arr[j+1]:
                 arr[j], arr[j+1] = arr[j+1], arr[j]
 
 # Example usage:
 my_list = [64, 34, 25, 12, 22, 11, 90]
+print("Unsorted list:", my_list)
+
 bubble_sort(my_list)
-print("Sorted array is:", my_list)
-# Output: Sorted array is: [11, 12, 22, 25, 34, 64, 90]
-      </code></pre>
+
+print("Sorted list is:", my_list)\`}/>
     `,
     tags: ["searching", "sorting", "sequential search", "bubble sort", "algorithms"],
 };

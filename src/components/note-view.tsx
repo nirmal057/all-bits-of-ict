@@ -22,6 +22,7 @@ import { NumberSystemConverter } from "./activities/number-system-converter";
 import { SignedNumberConverter } from "./activities/signed-number-converter";
 import { ColorPickerTool } from "./activities/color-picker-tool";
 import { PositionalAbacus } from "./activities/positional-abacus";
+import { PythonSandbox } from "./activities/python-sandbox";
 
 interface NoteViewProps {
   note: Note;
@@ -94,7 +95,7 @@ const RelatedQuestions = ({ questionIds, onQuestionLinkClick }: { questionIds: s
     )
 }
 
-const ActivityRenderer = ({ activity, isPrintView }: { activity: Activity, isPrintView: boolean }) => {
+const ActivityRenderer = ({ activity, code, isPrintView }: { activity: Activity, code?: string, isPrintView: boolean }) => {
     switch (activity) {
         case 'activity-data-vs-info-quiz':
             return <DataVsInfoQuiz isPrintView={isPrintView} />;
@@ -128,6 +129,8 @@ const ActivityRenderer = ({ activity, isPrintView }: { activity: Activity, isPri
                 <PositionalAbacus isPrintView={isPrintView} base={16} places={6} />
               </div>
             );
+        case 'python-sandbox':
+            return <PythonSandbox initialCode={code || ''} isPrintView={isPrintView} />;
         default:
             return null;
     }
@@ -135,19 +138,21 @@ const ActivityRenderer = ({ activity, isPrintView }: { activity: Activity, isPri
 
 // This parser finds and replaces placeholders for interactive components.
 const parseAndRenderContent = (htmlContent: string) => {
-    const parts = htmlContent.split(/(<Activity\s+id="[^"]+"\s*\/>)/g);
+    const parts = htmlContent.split(/(<Activity\s+id="[^"]+"(?:\s+code={`[^`]*`})?\s*\/>)/g);
     return parts.map((part, index) => {
         if (part.startsWith('<Activity')) {
             const idMatch = part.match(/id="([^"]+)"/);
             const activityId = idMatch ? idMatch[1] as Activity : null;
+            const codeMatch = part.match(/code={`([^`]*)`}/s);
+            const code = codeMatch ? codeMatch[1] : undefined;
             if(activityId) {
                 return (
                   <div key={index} className="my-6">
                      <div className="web-view">
-                        <ActivityRenderer activity={activityId} isPrintView={false} />
+                        <ActivityRenderer activity={activityId} code={code} isPrintView={false} />
                      </div>
                       <div className="print-view p-4 border rounded-lg bg-slate-50 break-inside-avoid">
-                        <ActivityRenderer activity={activityId} isPrintView={true} />
+                        <ActivityRenderer activity={activityId} code={code} isPrintView={true} />
                      </div>
                   </div>
                 );
@@ -187,5 +192,3 @@ export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQ
         </div>
     );
 }
-
-    

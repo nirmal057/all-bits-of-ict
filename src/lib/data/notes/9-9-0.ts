@@ -17,15 +17,17 @@ export const note_9_9_0: Note = {
 
       <h3>ශ්‍රිතයක් නිර්වචනය කිරීම සහ කැඳවීම</h3>
       <p>Python හි, ශ්‍රිතයක් <code>def</code> මූල පදය භාවිතයෙන් නිර්වචනය කෙරේ.</p>
-      <pre><code class="language-python">
-# Defining a function
+      <Activity id="python-sandbox" code={\`# Defining a function
 def greet(name):
     """This function greets the person passed in as a parameter."""
     print("Hello, " + name + ". Good morning!")
 
 # Calling the function
+print("Calling the function for 'Nimal'")
 greet("Nimal")
-      </code></pre>
+
+print("Calling the function for 'Saman'")
+greet("Saman")\`}/>
       
       <h3>පරාමිතීන් සහ තර්ක (Parameters and Arguments)</h3>
       <ul>
@@ -35,13 +37,16 @@ greet("Nimal")
 
       <h3>ප්‍රතිලාභ අගයන් (Return Values)</h3>
       <p>ශ්‍රිතයකට, එය කැඳවූ ස්ථානයට ප්‍රතිඵලයක් ලෙස දත්ත ආපසු යැවිය හැක. මේ සඳහා <code>return</code> ප්‍රකාශය භාවිතා කරයි.</p>
-       <pre><code class="language-python">
+       <Activity id="python-sandbox" code={\`# This function takes two numbers and returns their sum
 def add(x, y):
     return x + y
 
+# Call the function and store the returned value in a variable
 sum_result = add(5, 3)
-print(sum_result)  # Output: 8
-      </code></pre>
+print("The sum is:", sum_result)
+
+another_sum = add(10, 20)
+print("Another sum is:", another_sum)\`}/>
 
       <h3>විචල්‍යයන්ගේ විෂය පථය (Scope of Variables)</h3>
       <p>විචල්‍යයක විෂය පථය යනු එම විචල්‍යයට ප්‍රවේශ විය හැකි වැඩසටහනේ කොටසයි.</p>
@@ -49,17 +54,21 @@ print(sum_result)  # Output: 8
         <li><b>දේශීය විචල්‍ය (Local Variables):</b> ශ්‍රිතයක් තුළ නිර්වචනය කරන ලද විචල්‍යයන් වේ. ඒවාට ප්‍රවේශ විය හැක්කේ එම ශ්‍රිතය තුළ සිට පමණි.</li>
         <li><b>ගෝලීය විචල්‍ය (Global Variables):</b> සියලුම ශ්‍රිත වලින් පිටත, වැඩසටහනේ ප්‍රධාන කොටසේ නිර්වචනය කරන ලද විචල්‍යයන් වේ. වැඩසටහන පුරාම ඕනෑම ශ්‍රිතයකට මෙම විචල්‍යයන්ට ප්‍රවේශ විය හැක.</li>
       </ul>
-      <pre><code class="language-python">
-global_var = "I am global"
+      <Activity id="python-sandbox" code={\`global_var = "I am global"
 
 def my_func():
     local_var = "I am local"
+    print("Inside the function:")
     print(global_var) # Can access global variable
     print(local_var)
 
+print("Outside the function:")
+print(global_var)
 my_func()
-# print(local_var) # This would cause an error as local_var is not accessible here
-      </code></pre>
+
+# The following line will cause an error because local_var is not accessible here.
+# Try uncommenting it to see the error!
+# print(local_var)\`}/>
 
     `,
     tags: ["functions", "procedures", "subprograms", "python", "scope"],

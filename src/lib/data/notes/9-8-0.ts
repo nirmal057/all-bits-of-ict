@@ -19,15 +19,17 @@ export const note_9_8_0: Note = {
         <li><b><code>if-else</code>:</b> කොන්දේසිය සත්‍ය නම් එක් කේත කොටසක් ද, අසත්‍ය නම් වෙනත් කේත කොටසක් ද ක්‍රියාත්මක කරයි.</li>
         <li><b><code>if-elif-else</code>:</b> කොන්දේසි කිහිපයක් එකින් එක පරීක්ෂා කිරීමට භාවිතා කරයි.</li>
       </ul>
-      <pre><code class="language-python">
-score = 75
+      <Activity id="python-sandbox" code={\`score = 75
+
+# Check the score and print the result
 if score >= 80:
     print("Distinction")
 elif score >= 50:
     print("Pass")
 else:
     print("Fail")
-      </code></pre>
+
+# Try changing the 'score' value to see different outputs!\`}/>
 
       <h3>3. පුනරාවර්තනය (Repetition / Looping)</h3>
       <p>මෙම ව්‍යුහය, යම් කේත කොටසක් කිහිප වතාවක් නැවත නැවත ක්‍රියාත්මක කිරීමට භාවිතා කරයි.</p>
@@ -35,17 +37,20 @@ else:
         <li><b><code>while</code> loop:</b> යම් කොන්දේසියක් සත්‍යව පවතින තාක් කල් කේත කොටසක් නැවත නැවත ක්‍රියාත්මක කරයි.</li>
         <li><b><code>for</code> loop:</b> අනුක්‍රමයක් (list, tuple, string වැනි) හරහා පුනරාවර්තනය වීමට භාවිතා කරයි.</li>
       </ul>
-      <pre><code class="language-python">
-# while loop
+      <Activity id="python-sandbox" code={\`# --- while loop example ---
+print("While loop:")
 count = 0
 while count < 5:
     print(count)
-    count += 1
+    count += 1 # This is important to avoid an infinite loop!
 
-# for loop
-for fruit in ["apple", "banana", "cherry"]:
-    print(fruit)
-      </code></pre>
+print("----------")
+
+# --- for loop example ---
+print("For loop:")
+fruits = ["apple", "banana", "cherry"]
+for fruit in fruits:
+    print(fruit)\`}/>
       
       <h3>හිඩැස් තැබීම (Indentation)</h3>
       <p>Python හිදී, <code>if</code>, <code>while</code>, <code>for</code> වැනි පාලන ව්‍යුහයන්ට අයත් කේත කුට්ටි (code blocks) හඳුනා ගන්නේ වරහන් වලින් නොව, පේළියේ ආරම්භයේ ඇති හිස්තැන් (indentation) මගිනි. එකම කුට්ටියකට අයත් සියලුම ප්‍රකාශ එකම මට්ටමකින් indent කළ යුතුය.</p>

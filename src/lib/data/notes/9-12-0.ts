@@ -28,29 +28,34 @@ export const note_9_12_0: Note = {
           <li>වෙනස්කම් ස්ථිර කිරීමට <code>connection.commit()</code> භාවිතා කිරීම.</li>
           <li>සම්බන්ධතාවය වසා දැමීම.</li>
       </ol>
-      <pre><code class="language-python">
-# Example using SQLite (built-in Python library)
+      <Activity id="python-sandbox" code={\`# Example using SQLite (which is built-in to Python)
 import sqlite3
 
-# 1. & 2. Connect to database (creates a new one if it doesn't exist)
+# 1. & 2. Connect to database. This creates a file 'example.db' if it does not exist.
 conn = sqlite3.connect('example.db')
 
-# 3. Create a cursor
+# 3. Create a cursor object to execute SQL commands
 c = conn.cursor()
 
-# 4. Execute a query (Create a table)
+# 4. Execute a query to create a table (if it doesn't already exist)
 c.execute('''CREATE TABLE IF NOT EXISTS stocks
-             (date text, trans text, symbol text, qty real, price real)''')
+             (date TEXT, trans TEXT, symbol TEXT, qty REAL, price REAL)''')
 
-# Execute another query (Insert a row of data)
+# Execute another query to insert a row of data
 c.execute("INSERT INTO stocks VALUES ('2024-01-05','BUY','MSFT',100,380.5)")
 
-# 5. Save (commit) the changes
+# 5. Save (commit) the changes to the database
 conn.commit()
 
-# 6. Close the connection
+# --- Now let's read the data back ---
+print("Data in stocks table:")
+# Execute a SELECT query
+for row in c.execute('SELECT * FROM stocks ORDER BY price'):
+        print(row)
+
+# 6. Close the connection to the database
 conn.close()
-      </code></pre>
+\`}/>
     `,
     tags: ["database management", "crud", "sql", "python"],
 };

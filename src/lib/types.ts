@@ -13,7 +13,8 @@ export type Activity =
   | 'activity-number-system-converter'
   | 'activity-signed-number-converter'
   | 'activity-color-picker-tool'
-  | 'activity-positional-abacus';
+  | 'activity-positional-abacus'
+  | 'python-sandbox';
 
 
 export interface Note {
@@ -29,7 +30,7 @@ export interface Note {
 export interface Topic {
   id: string;
   title: string;
-  notes?: Note[];
+  notes?: { id: string }[];
   subTopics?: Topic[];
 }
 
@@ -93,6 +94,7 @@ export interface Paper {
 
 export interface DataStructure {
   topics: Topic[];
+  notes: Note[];
   pastPapers: Paper[];
   modelPapers: Note[];
   tools: Note[];

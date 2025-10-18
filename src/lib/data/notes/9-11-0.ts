@@ -17,16 +17,23 @@ export const note_9_11_0: Note = {
         <li><b>එකතු කිරීම (Appending):</b> පවතින ගොනුවක අවසානයට නව දත්ත එකතු කිරීම.</li>
         <li><b>වසා දැමීම (Closing):</b> ගොනුව සමඟ වැඩ කිරීම අවසන් වූ පසු, එය <code>close()</code> ශ්‍රිතයෙන් වසා දැමීම හොඳ පුරුද්දකි. මෙය සම්පත් නිදහස් කිරීමට සහ දත්ත සුරක්ෂිතව ගබඩා වීම සහතික කිරීමට උපකාරී වේ. <code>with</code> ප්‍රකාශය භාවිතා කිරීමෙන් ගොනුව ස්වයංක්‍රීයව වැසී යයි.</li>
       </ul>
-      <pre><code class="language-python">
-# Writing to a file using 'with'
+      <Activity id="python-sandbox" code={\`# Writing to a file using 'with' statement (recommended)
+# 'w' mode creates the file if it does not exist, and overwrites it if it does.
 with open("myfile.txt", "w") as f:
-    f.write("Hello, World!")
+    f.write("Hello, World!\\n")
+    f.write("This is a new line.\\n")
+
+# Appending to the same file
+# 'a' mode adds content to the end of the file.
+with open("myfile.txt", "a") as f:
+    f.write("This line is appended.\\n")
 
 # Reading from a file
+print("Reading the content of myfile.txt:")
 with open("myfile.txt", "r") as f:
     content = f.read()
     print(content)
-      </code></pre>
+\`}/>
 
       <h3>දත්ත සමුදාය හැසිරවීම (Database Handling)</h3>
       <p>විශාල සහ ව්‍යුහගත දත්ත ප්‍රමාණයක් කළමනාකරණය සඳහා දත්ත සමුදායන් (Databases) භාවිතා වේ. Python, MySQL, SQLite, PostgreSQL වැනි විවිධ දත්ත සමුදායන් සමඟ සම්බන්ධ වීමට සහ දත්ත හැසිරවීමට පුස්තකාල (libraries) සපයයි.</p>
