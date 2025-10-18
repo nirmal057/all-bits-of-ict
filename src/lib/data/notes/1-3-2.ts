@@ -29,6 +29,8 @@ export const note_1_3_2: Note = {
         <li><b>වෙනත්:</b> ක්‍රීඩා (Games), විද්‍යුත් තැපැල් සේවාලාභීන් (Email Clients) යනාදිය.</li>
       </ul>
     `,
-    tags: ["software", "system software", "application software"],
+    tags: ["software", "system software", "application software", "මෘදුකාංග"],
     relatedQuestions: ["pq-2022-p1-1"],
 };
+
+    

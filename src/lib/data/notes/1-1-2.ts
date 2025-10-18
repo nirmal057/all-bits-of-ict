@@ -35,6 +35,9 @@ export const note_1_1_2: Note = {
       </table>
       <Activity id="activity-data-processing-animation" />
     `,
-    tags: ["data processing", "input", "output"],
+    tags: ["data processing", "input", "output", "දත්ත සැකසීම"],
     relatedQuestions: ["pq-2024-p2-2a-i", "pq-2012-p2-4a"],
 };
+
+
+    

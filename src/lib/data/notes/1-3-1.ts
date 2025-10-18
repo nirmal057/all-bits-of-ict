@@ -79,6 +79,8 @@ export const note_1_3_1: Note = {
       <p>පරිගණකයේ ඇති ඉහත සඳහන් සියලුම දෘඪාංග සංරචක එකිනෙකට සම්බන්ධ කරන ප්‍රධාන පරිපථ පුවරුවයි. එය පරිගණකයේ "කොඳු නාරටිය" ලෙස ක්‍රියා කරයි.</p>
       <Activity id="activity-hardware-software-sorter" />
     `,
-    tags: ["ict", "hardware", "input", "output", "processing", "storage"],
+    tags: ["ict", "hardware", "input", "output", "processing", "storage", "දෘඪාංග"],
     relatedQuestions: ["pq-2018-p1-39"],
 };
+
+    

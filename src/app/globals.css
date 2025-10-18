@@ -83,7 +83,7 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground leading-relaxed;
+    @apply bg-background text-foreground leading-normal;
   }
 
   .page-container {
@@ -259,3 +259,8 @@
 
     
 
+
+
+    
+
+    
