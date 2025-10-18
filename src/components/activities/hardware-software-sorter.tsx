@@ -6,7 +6,8 @@ import { DndContext, useDraggable, useDroppable, closestCenter } from '@dnd-kit/
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { CheckCircle, XCircle, Shuffle } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '../ui/card';
+import { Separator } from '../ui/separator';
 
 const initialItems = [
   { id: 'item-1', text: 'යතුරුපුවරුව', type: 'hardware' },
@@ -147,6 +148,7 @@ export const HardwareSoftwareSorter = ({ isPrintView }: { isPrintView: boolean }
             {items.map(item => <Draggable key={item.id} id={item.id} isCorrect={null} isChecked={false} isPlaced={false}>{item.text}</Draggable>)}
             {items.length === 0 && <p className="text-sm text-muted-foreground">All items have been placed!</p>}
           </div>
+          <Separator/>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Droppable id="droppable-hardware" title="දෘඪාංග (Hardware)">
               {hardwareItems.map(item => <Draggable key={item.id} id={item.id} isCorrect={isChecked ? item.type === 'hardware' : null} isChecked={isChecked} isPlaced={true}>{item.text}</Draggable>)}
@@ -155,11 +157,13 @@ export const HardwareSoftwareSorter = ({ isPrintView }: { isPrintView: boolean }
               {softwareItems.map(item => <Draggable key={item.id} id={item.id} isCorrect={isChecked ? item.type === 'software' : null} isChecked={isChecked} isPlaced={true}>{item.text}</Draggable>)}
             </Droppable>
           </div>
-          <div className="flex gap-2">
+        </CardContent>
+        <CardFooter>
+            <div className="flex gap-2">
               <Button onClick={checkAnswers} disabled={items.length > 0 || isChecked}>Check Answers</Button>
               <Button onClick={resetQuiz} variant="outline"><Shuffle className="mr-2 h-4 w-4" /> Reset</Button>
-          </div>
-        </CardContent>
+            </div>
+        </CardFooter>
       </Card>
     </DndContext>
   );

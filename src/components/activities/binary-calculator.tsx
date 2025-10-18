@@ -2,12 +2,14 @@
 "use client";
 
 import React, { useState, useMemo } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
+import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
+import { AlertCircle } from 'lucide-react';
 
 type Operation = 'add' | 'subtract' | 'and' | 'or' | 'xor';
 
@@ -128,14 +130,12 @@ export const BinaryCalculator = ({ isPrintView }: { isPrintView: boolean }) => {
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
-          {/* Inputs */}
-          <div className="flex flex-col sm:flex-row items-center gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-4">
             <div className="grid w-full gap-1.5">
               <Label htmlFor="valA">Binary Number A</Label>
               <Input id="valA" value={valA} onChange={e => setValA(validateInput(e.target.value))} className="font-mono text-lg" />
             </div>
-            <div className="grid w-full sm:w-auto gap-1.5">
-              <Label htmlFor="operation">Operation</Label>
+            <div className="grid w-full sm:w-auto gap-1.5 pt-6">
               <Select value={operation} onValueChange={(v) => setOperation(v as Operation)}>
                 <SelectTrigger id="operation" className="w-full sm:w-[120px]">
                   <SelectValue />
@@ -157,7 +157,6 @@ export const BinaryCalculator = ({ isPrintView }: { isPrintView: boolean }) => {
           
           <Separator />
           
-          {/* Result Display */}
           <div>
             <h3 className="font-semibold mb-2">Result</h3>
             <div className="p-4 bg-muted rounded-md font-mono text-lg text-right overflow-x-auto">
@@ -175,12 +174,13 @@ export const BinaryCalculator = ({ isPrintView }: { isPrintView: boolean }) => {
               <div className="font-bold">{finalResult}</div>
             </div>
           </div>
-
-          {/* Step-by-step Explanation */}
-          {steps.length > 0 &&
-            <div>
-              <h3 className="font-semibold mb-2 mt-4">Step-by-step Calculation</h3>
-              <div className="p-4 border rounded-md space-y-2 text-sm overflow-x-auto">
+        </div>
+      </CardContent>
+       {steps.length > 0 &&
+        <CardFooter className="flex-col items-start">
+             <Separator className="mb-4" />
+              <h3 className="font-semibold mb-2">Step-by-step Calculation</h3>
+              <div className="p-4 border rounded-md space-y-2 text-sm overflow-x-auto w-full">
                 <p className="text-muted-foreground">Calculation is done from right to left (Least Significant Bit to Most Significant Bit).</p>
                 {steps.map((step, index) => (
                   <div key={index} className="p-2 bg-background rounded-md">
@@ -192,10 +192,8 @@ export const BinaryCalculator = ({ isPrintView }: { isPrintView: boolean }) => {
                   </div>
                 ))}
               </div>
-            </div>
-          }
-        </div>
-      </CardContent>
+        </CardFooter>
+      }
     </Card>
   );
 };

@@ -7,7 +7,8 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { Shuffle, CheckCircle, XCircle } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '../ui/card';
+import { Separator } from '../ui/separator';
 
 const questions = [
   {
@@ -98,6 +99,7 @@ export const ErgonomicsQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
       </CardHeader>
       <CardContent>
         <p className="text-sm text-muted-foreground mb-4">Select the correct answer for each question.</p>
+        <Separator className="mb-6" />
         <div className="space-y-6">
           {shuffledQuestions.map(q => {
             const selectedAnswer = answers[q.id];
@@ -129,7 +131,9 @@ export const ErgonomicsQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
             );
           })}
         </div>
-        <div className="flex gap-2 mt-6">
+      </CardContent>
+       <CardFooter>
+        <div className="flex gap-2">
           <Button onClick={handleSubmit} disabled={Object.keys(answers).length !== questions.length || isSubmitted}>
             Check Answers
           </Button>
@@ -138,7 +142,7 @@ export const ErgonomicsQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
             Reset
           </Button>
         </div>
-      </CardContent>
+       </CardFooter>
     </Card>
   );
 };

@@ -6,7 +6,8 @@ import { DndContext, useDraggable, useDroppable, closestCenter } from '@dnd-kit/
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { CheckCircle, XCircle, Shuffle } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '../ui/card';
+import { Separator } from '../ui/separator';
 
 const initialItems = [
   { id: 'item-1', text: 'විභාග ලකුණු (85)', type: 'quantitative' },
@@ -143,6 +144,7 @@ export const QualitativeVsQuantitativeQuiz = ({ isPrintView }: { isPrintView: bo
             {items.map(item => <Draggable key={item.id} id={item.id} isCorrect={null} isChecked={false} isPlaced={false}>{item.text}</Draggable>)}
             {items.length === 0 && <p className="text-sm text-muted-foreground">All items placed!</p>}
           </div>
+           <Separator/>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Droppable id="droppable-quantitative" title="ප්‍රමාණාත්මක දත්ත (Quantitative)">
               {quantitativeItems.map(item => <Draggable key={item.id} id={item.id} isCorrect={isChecked ? item.type === 'quantitative' : null} isChecked={isChecked} isPlaced={true}>{item.text}</Draggable>)}
@@ -151,11 +153,13 @@ export const QualitativeVsQuantitativeQuiz = ({ isPrintView }: { isPrintView: bo
               {qualitativeItems.map(item => <Draggable key={item.id} id={item.id} isCorrect={isChecked ? item.type === 'qualitative' : null} isChecked={isChecked} isPlaced={true}>{item.text}</Draggable>)}
             </Droppable>
           </div>
-          <div className="flex gap-2">
+        </CardContent>
+         <CardFooter>
+            <div className="flex gap-2">
               <Button onClick={checkAnswers} disabled={items.length > 0 || isChecked}>Check Answers</Button>
               <Button onClick={resetQuiz} variant="outline"><Shuffle className="mr-2 h-4 w-4" /> Reset</Button>
-          </div>
-        </CardContent>
+            </div>
+         </CardFooter>
       </Card>
     </DndContext>
   );

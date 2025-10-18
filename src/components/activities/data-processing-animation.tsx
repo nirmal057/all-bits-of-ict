@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '../ui/button';
 import { ArrowRight, Cpu, Database, FileText, Play } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '../ui/card';
 
 const steps = [
   { name: 'Input', text: 'ශිෂ්‍යයාගේ නම: "සමන්", ලකුණු: 85, 72, 91', icon: Database },
@@ -85,12 +85,12 @@ export function DataProcessingAnimation({ isPrintView }: { isPrintView: boolean 
             )}
           </AnimatePresence>
         </div>
-        <div className="mt-4 flex justify-center">
-          <Button onClick={startAnimation} disabled={currentStep !== -1}>
-            <Play className="mr-2 h-4 w-4" /> Start Animation
-          </Button>
-        </div>
       </CardContent>
+      <CardFooter className="flex justify-center">
+        <Button onClick={startAnimation} disabled={currentStep !== -1}>
+            <Play className="mr-2 h-4 w-4" /> Start Animation
+        </Button>
+      </CardFooter>
     </Card>
   );
 }

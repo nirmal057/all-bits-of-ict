@@ -6,7 +6,8 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { Check, HelpCircle, Shuffle } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '../ui/card';
+import { Separator } from '../ui/separator';
 
 const scenarios = [
   {
@@ -104,6 +105,7 @@ export const ValuableInfoQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground mb-4">For each scenario, select the most relevant characteristic of valuable information that is either demonstrated or lacking.</p>
+          <Separator className="mb-6"/>
           <div className="space-y-6">
             {shuffledScenarios.map(item => {
               const selection = selections[item.id];
@@ -155,16 +157,18 @@ export const ValuableInfoQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
               );
             })}
           </div>
-          <div className="flex gap-2 mt-6">
-            <Button onClick={handleSubmit} disabled={Object.keys(selections).length !== scenarios.length || isSubmitted}>
-              Check Answers
-            </Button>
-            <Button onClick={handleReset} variant="outline">
-              <Shuffle className="mr-2 h-4 w-4" />
-              Reset
-            </Button>
-          </div>
         </CardContent>
+         <CardFooter>
+            <div className="flex gap-2">
+              <Button onClick={handleSubmit} disabled={Object.keys(selections).length !== scenarios.length || isSubmitted}>
+                Check Answers
+              </Button>
+              <Button onClick={handleReset} variant="outline">
+                <Shuffle className="mr-2 h-4 w-4" />
+                Reset
+              </Button>
+            </div>
+         </CardFooter>
       </Card>
     </TooltipProvider>
   );

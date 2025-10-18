@@ -4,10 +4,10 @@
 import { useState } from 'react';
 import { DndContext, useDraggable, useDroppable, closestCenter } from '@dnd-kit/core';
 import { Button } from '@/components/ui/button';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { CheckCircle, XCircle, Shuffle } from 'lucide-react';
+import { Separator } from '../ui/separator';
 
 const initialItems = [
   { id: 'item-1', text: '101, 102, 103, 105', type: 'data' },
@@ -147,6 +147,7 @@ export const DataVsInfoQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
             {items.map(item => <Draggable key={item.id} id={item.id} isCorrect={null} isChecked={false} isPlaced={false}>{item.text}</Draggable>)}
             {items.length === 0 && <p className="text-sm text-muted-foreground">All items have been placed!</p>}
           </div>
+          <Separator/>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Droppable id="droppable-data" title="දත්ත (Data)">
               {dataItems.map(item => <Draggable key={item.id} id={item.id} isCorrect={isChecked ? item.type === 'data' : null} isChecked={isChecked} isPlaced={true}>{item.text}</Draggable>)}
@@ -155,11 +156,13 @@ export const DataVsInfoQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
               {infoItems.map(item => <Draggable key={item.id} id={item.id} isCorrect={isChecked ? item.type === 'info' : null} isChecked={isChecked} isPlaced={true}>{item.text}</Draggable>)}
             </Droppable>
           </div>
-          <div className="flex gap-2">
+        </CardContent>
+         <CardFooter>
+            <div className="flex gap-2">
               <Button onClick={checkAnswers} disabled={items.length > 0 || isChecked}>Check Answers</Button>
               <Button onClick={resetQuiz} variant="outline"><Shuffle className="mr-2 h-4 w-4" /> Reset</Button>
-          </div>
-        </CardContent>
+            </div>
+         </CardFooter>
       </Card>
     </DndContext>
   );
