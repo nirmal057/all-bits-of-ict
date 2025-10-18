@@ -67,23 +67,21 @@ export const SQLSandbox = ({ isPrintView }: { isPrintView: boolean }) => {
       setIsLoading(true);
       setError(null);
       try {
-        const initSqlJs = window.initSqlJs || (async () => {
+        let initSqlJs = window.initSqlJs;
+        if (!initSqlJs) {
           const script = document.createElement('script');
           script.src = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js';
           document.head.appendChild(script);
-          
+
           await new Promise((resolve, reject) => {
             script.onload = resolve;
-            script.onerror = () => {
-              reject(new Error("Failed to load SQL.js script from CDN."));
-            };
+            script.onerror = () => reject(new Error("Failed to load SQL.js script from CDN."));
           });
-          
-          return window.initSqlJs;
-        })();
+          initSqlJs = window.initSqlJs;
+        }
 
         const SQL = await initSqlJs({
-            locateFile: (file: string) => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/${file}`
+          locateFile: (file: string) => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/${file}`
         });
 
         const database = new SQL.Database();
@@ -100,7 +98,7 @@ export const SQLSandbox = ({ isPrintView }: { isPrintView: boolean }) => {
   }, []);
 
   const executeCode = () => {
-    if (!db) {
+    if (isLoading || !db) {
       setError("Database is not ready.");
       return;
     }
