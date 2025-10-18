@@ -6,9 +6,11 @@ import { data, allContent, allNotes, allPapers } from "@/lib/data";
 import type { Note, Paper } from "@/lib/types";
 import { LazyNoteView } from "@/components/lazy-note-view";
 import { PaperView } from "@/components/paper-view";
-import { BookOpen } from "lucide-react";
+import { BookOpen, Menu } from "lucide-react";
 import { Logo } from "@/components/icons";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { TableOfContents } from "@/components/table-of-contents";
+import { Button } from "@/components/ui/button";
 
 // Helper to check if an item is a Paper
 function isPaper(item: Note | Paper): item is Paper {
@@ -18,6 +20,7 @@ function isPaper(item: Note | Paper): item is Paper {
 export default function ICTNotePage() {
   const [selectedItemId, setSelectedItemId] = useState<string | null>(data.topics[0]?.subTopics?.[0]?.notes?.[0]?.id || data.topics[0]?.notes?.[0]?.id || null);
   const [isMounted, setIsMounted] = useState(false);
+  const [isTocOpen, setIsTocOpen] = useState(false);
   const isScrolling = useRef(false);
 
   useEffect(() => {
@@ -29,7 +32,7 @@ export default function ICTNotePage() {
     return allContent.find(item => item.id === selectedItemId);
   }, [selectedItemId]);
 
-  const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question') => {
+  const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question' | 'tool') => {
     isScrolling.current = true;
     
     let elementId = id;
@@ -45,6 +48,7 @@ export default function ICTNotePage() {
     }
     
     setSelectedItemId(elementId);
+    setIsTocOpen(false);
     
     // DOM update might take a cycle, so scroll after a timeout
     setTimeout(() => {
@@ -95,13 +99,28 @@ export default function ICTNotePage() {
 
   return (
     <div className="flex flex-col h-screen">
+        <TableOfContents 
+          data={data} 
+          isOpen={isTocOpen} 
+          onOpenChange={setIsTocOpen}
+          onItemSelect={handleItemSelect}
+        />
         <header className="sticky top-0 z-10 border-b bg-background">
             <div className="container mx-auto flex h-16 items-center justify-between px-4">
                 <div className="flex items-center gap-2 font-semibold">
+                    <Button variant="ghost" size="icon" onClick={() => setIsTocOpen(true)} className="md:hidden">
+                        <Menu className="h-6 w-6" />
+                    </Button>
                     <Logo className="h-6 w-6" />
                     <span className="font-headline">ICTNote</span>
                 </div>
-                <ThemeToggle />
+                <div className="flex items-center gap-2">
+                    <Button variant="outline" onClick={() => setIsTocOpen(true)} className="hidden md:flex">
+                        <Menu className="mr-2 h-4 w-4" />
+                        Table of Contents
+                    </Button>
+                    <ThemeToggle />
+                </div>
             </div>
         </header>
         <main className="overflow-y-auto">
