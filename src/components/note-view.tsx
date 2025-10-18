@@ -163,13 +163,7 @@ export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQ
     return (
         <div className="a4-page">
             
-            <h1 className="font-headline text-4xl font-bold mb-2">{note.title}</h1>
-            <div className="flex items-center gap-2 mb-8 text-muted-foreground">
-                <Tag className="h-4 w-4" />
-                {note.tags.map((tag) => (
-                    <Badge key={tag} variant="secondary">{tag}</Badge>
-                ))}
-            </div>
+            <h1 className="font-headline text-4xl font-bold mb-8">{note.title}</h1>
 
             <div>{parseAndRenderContent(note.content)}</div>
 
@@ -193,3 +187,5 @@ export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQ
         </div>
     );
 }
+
+    

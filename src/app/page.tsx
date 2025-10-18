@@ -6,7 +6,7 @@ import { data, allContent, allNotes, allPapers } from "@/lib/data";
 import type { Note, Paper, Topic } from "@/lib/types";
 import { LazyNoteView } from "@/components/lazy-note-view";
 import { PaperView } from "@/components/paper-view";
-import { BookOpen, Menu, Home, BookCopy } from "lucide-react";
+import { BookOpen, Menu, Home, BookCopy, ChevronRight } from "lucide-react";
 import { Logo } from "@/components/icons";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { TableOfContents } from "@/components/table-of-contents";
@@ -21,6 +21,20 @@ function isPaper(item: Note | Paper | Topic): item is Paper {
 function isTopic(item: Note | Paper | Topic): item is Topic {
   return 'subTopics' in item || ('notes' in item && !('type' in item));
 }
+
+const findParentTopic = (topics: Topic[], itemId: string): Topic | null => {
+    for (const topic of topics) {
+        if (topic.notes?.some(note => note.id === itemId)) {
+            return topic;
+        }
+        if (topic.subTopics) {
+            const found = findParentTopic(topic.subTopics, itemId);
+            if (found) return found;
+        }
+    }
+    return null;
+}
+
 
 const ChapterPage = ({ topic, chapterNumber }: { topic: Topic, chapterNumber: number }) => (
     <div className="a4-page flex flex-col items-center justify-center text-center">
@@ -71,11 +85,18 @@ export default function ICTNotePage() {
   }, [isMounted]);
 
 
-  const currentSelectedItem = useMemo(() => {
-    if (!selectedItemId) return null;
-    if (selectedItemId === 'cover-page') return { id: 'cover-page', title: 'Cover Page' };
-    if (selectedItemId === 'toc-page') return { id: 'toc-page', title: 'Table of Contents' };
-    return allContent.find(item => item.id === selectedItemId);
+  const { currentSelectedItem, parentTopic } = useMemo(() => {
+    if (!selectedItemId) return { currentSelectedItem: null, parentTopic: null };
+    if (selectedItemId === 'cover-page') return { currentSelectedItem: { id: 'cover-page', title: 'Cover Page' }, parentTopic: null };
+    if (selectedItemId === 'toc-page') return { currentSelectedItem: { id: 'toc-page', title: 'Table of Contents' }, parentTopic: null };
+    
+    const item = allContent.find(i => i.id === selectedItemId);
+    let parent: Topic | null = null;
+    if(item && !isPaper(item) && !isTopic(item)) {
+        parent = findParentTopic(data.topics, item.id);
+    }
+    
+    return { currentSelectedItem: item, parentTopic: parent };
   }, [selectedItemId]);
 
   const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question' | 'tool' | 'cover-page' | 'toc-page' | 'topic') => {
@@ -185,6 +206,11 @@ export default function ICTNotePage() {
              {component}
           </div>
         ))}
+         {data.pastPapers.map(paper => (
+          <div ref={el => { contentRefs.current[paper.id] = el }} id={paper.id} key={paper.id} className="page-wrapper">
+             <PaperView paper={paper} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
+          </div>
+        ))}
       </div>
     );
   };
@@ -204,8 +230,20 @@ export default function ICTNotePage() {
                      <Button variant="ghost" size="icon" onClick={() => setIsTocOpen(true)} className="md:hidden">
                         <Menu className="h-6 w-6" />
                     </Button>
-                    <Logo className="h-6 w-6" />
-                    <span className="font-headline">ICTNote</span>
+                    <div className="flex items-center gap-1 md:gap-2 text-sm text-muted-foreground truncate">
+                        <Logo className="h-6 w-6 text-foreground" />
+                        {currentSelectedItem && parentTopic && (
+                            <>
+                                <ChevronRight className="h-4 w-4" />
+                                <span className="hidden sm:inline truncate">{parentTopic.title}</span>
+                                <span className="sm:hidden truncate">...</span>
+                                <ChevronRight className="h-4 w-4" />
+                            </>
+                        )}
+                         <span className="font-semibold text-foreground truncate">
+                            {currentSelectedItem ? currentSelectedItem.title : 'ICTNote'}
+                         </span>
+                    </div>
                 </div>
                 <div className="flex items-center gap-2">
                     <Button variant="ghost" size="icon" onClick={handleGoHome} aria-label="Go to Cover Page">
@@ -227,5 +265,7 @@ export default function ICTNotePage() {
     </div>
   );
 }
+
+    
 
     
