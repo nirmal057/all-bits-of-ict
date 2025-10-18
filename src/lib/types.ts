@@ -30,8 +30,8 @@ export interface Note {
 export interface Topic {
   id: string;
   title: string;
-  notes?: { id: string }[];
   subTopics?: Topic[];
+  notes?: { id: string }[];
 }
 
 // --- Paper Mode Types ---
