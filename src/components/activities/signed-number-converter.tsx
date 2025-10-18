@@ -1,7 +1,7 @@
 
 "use client"
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from '../ui/card';
 import { Input } from '../ui/input';
 import { Label } from '../ui/label';
@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { AlertCircle, ArrowDown, ArrowRight } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 import { cn } from '@/lib/utils';
+import { Button } from '../ui/button';
 
 type BitLength = '4' | '8' | '16';
 
@@ -148,10 +149,11 @@ const StepByStepView = ({title, steps}: {title: string, steps: string[]}) => {
 export const SignedNumberConverter = ({ isPrintView }: { isPrintView: boolean }) => {
   const [inputValue, setInputValue] = useState('-5');
   const [bitLength, setBitLength] = useState<BitLength>('8');
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const { signMagnitude, onesComplement, twosComplement, onesComplementSteps, twosComplementSteps, error } = useMemo(() => {
     const num = parseInt(inputValue);
-    if (isNaN(num)) {
+    if (isNaN(num) || inputValue.trim() === '' || inputValue === '-') {
       return { error: "Please enter a valid integer." };
     }
     return getSignedRepresentations(num, parseInt(bitLength));
@@ -180,27 +182,33 @@ export const SignedNumberConverter = ({ isPrintView }: { isPrintView: boolean })
         <CardTitle>Signed Number Converter</CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-          <div className="space-y-2">
-            <Label htmlFor="decimal-input">Decimal Number</Label>
-            <Input
-              id="decimal-input"
-              type="number"
-              value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              placeholder="e.g., -25"
-            />
+         <div className="shadow-lg border rounded-lg mb-6">
+          <div 
+              className="relative flex items-center justify-center h-20 text-4xl text-center font-mono tracking-wider bg-background rounded-t-lg cursor-text"
+              onClick={() => inputRef.current?.focus()}
+            >
+              <div className='absolute inset-0 w-full h-full'>
+                <input
+                    ref={inputRef}
+                    value={inputValue}
+                    type="number"
+                    onChange={(e) => setInputValue(e.target.value)}
+                    className="w-full h-full bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 p-4 text-transparent selection:text-transparent selection:bg-primary/30 caret-foreground text-center"
+                />
+              </div>
+              <span className="truncate px-4">{inputValue || '0'}</span>
+               <sub className="text-2xl text-muted-foreground font-mono self-end mb-3">10</sub>
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="bit-length-select">Bit Length</Label>
-            <Select value={bitLength} onValueChange={(v) => setBitLength(v as BitLength)}>
-              <SelectTrigger id="bit-length-select"><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="4">4-bit</SelectItem>
-                <SelectItem value="8">8-bit</SelectItem>
-                <SelectItem value="16">16-bit</SelectItem>
-              </SelectContent>
-            </Select>
+          <div className="flex justify-between items-center bg-background border-input border-t rounded-b-lg p-2">
+              <Label htmlFor="bit-length-select" className="text-sm font-medium pl-2">Bit Length:</Label>
+              <Select value={bitLength} onValueChange={(v) => setBitLength(v as BitLength)}>
+                <SelectTrigger id="bit-length-select" className="w-[120px] focus:ring-0 focus:ring-offset-0"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="4">4-bit</SelectItem>
+                  <SelectItem value="8">8-bit</SelectItem>
+                  <SelectItem value="16">16-bit</SelectItem>
+                </SelectContent>
+              </Select>
           </div>
         </div>
         
