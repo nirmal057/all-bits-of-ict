@@ -22,10 +22,42 @@ export default function ICTNotePage() {
   const [isMounted, setIsMounted] = useState(false);
   const [isTocOpen, setIsTocOpen] = useState(false);
   const isScrolling = useRef(false);
+  const contentRefs = useRef<Record<string, HTMLDivElement>>({});
 
   useEffect(() => {
     setIsMounted(true);
   }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+        (entries) => {
+            if (isScrolling.current) return;
+            for (const entry of entries) {
+                if (entry.isIntersecting) {
+                   setSelectedItemId(entry.target.id);
+                   break; 
+                }
+            }
+        },
+        { threshold: 0.2, rootMargin: "-40% 0px -60% 0px" } // Trigger when item is in the middle 20% of the viewport
+    );
+
+    const currentRefs = Object.values(contentRefs.current);
+    if (currentRefs.length > 0) {
+      currentRefs.forEach(ref => {
+        if(ref) observer.observe(ref);
+      });
+    }
+
+    return () => {
+       if (currentRefs.length > 0) {
+        currentRefs.forEach(ref => {
+          if(ref) observer.unobserve(ref);
+        });
+      }
+    };
+  }, [isMounted]);
+
 
   const currentSelectedItem = useMemo(() => {
     if (!selectedItemId) return null;
@@ -77,7 +109,7 @@ export default function ICTNotePage() {
     // If a single paper is selected, show only that paper.
     if (currentSelectedItem && isPaper(currentSelectedItem)) {
       return (
-        <div id={currentSelectedItem.id} className="content-container md:min-h-0 min-h-screen">
+        <div ref={el => { if(el) contentRefs.current[currentSelectedItem.id] = el }} id={currentSelectedItem.id} className="content-container md:min-h-0 min-h-screen">
           <PaperView paper={currentSelectedItem} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
         </div>
       );
@@ -87,7 +119,7 @@ export default function ICTNotePage() {
     return (
       <div>
         {allContent.map(item => (
-          <div id={item.id} key={item.id} className="content-container md:min-h-0 min-h-screen">
+          <div ref={el => { if(el) contentRefs.current[item.id] = el }} id={item.id} key={item.id} className="content-container md:min-h-0 min-h-screen">
             {isPaper(item) 
               ? <PaperView paper={item} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
               : <LazyNoteView note={item} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />}
@@ -104,6 +136,7 @@ export default function ICTNotePage() {
           isOpen={isTocOpen} 
           onOpenChange={setIsTocOpen}
           onItemSelect={handleItemSelect}
+          selectedItemId={selectedItemId}
         />
         <header className="sticky top-0 z-10 border-b bg-background">
             <div className="container mx-auto flex h-16 items-center justify-between px-4">
