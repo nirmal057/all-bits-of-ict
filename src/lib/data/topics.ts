@@ -208,5 +208,26 @@ export const topics_structure: Topic[] = [
         { id: "topic-10-5", title: "Style Sheets", notes: [{ id: "note-10-5-0" }] },
         { id: "topic-10-7", title: "Dynamic Web Pages", notes: [{ id: "note-10-7-0" }] },
     ]
+  },
+  {
+    id: "topic-11",
+    title: "Internet of Things (IoT)",
+    subTopics: [
+      { id: "topic-11-2", title: "IoT සහ සරල යෙදුම්", notes: [{ id: "note-11-2-0" }] },
+    ]
+  },
+  {
+    id: "topic-12",
+    title: "ICT in Business",
+    subTopics: [
+      { id: "topic-12-1", title: "වෙළඳ ලෝකය තුළ ICT", notes: [{ id: "note-12-1-0" }] },
+    ]
+  },
+  {
+    id: "topic-13",
+    title: "New Trends and Future Directions of ICT",
+    subTopics: [
+        { id: "topic-13-3", title: "නව පරිගණන මාදිලි", notes: [{ id: "note-13-3-0" }] },
+    ]
   }
 ];

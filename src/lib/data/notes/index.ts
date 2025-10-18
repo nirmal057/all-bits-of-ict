@@ -11,6 +11,7 @@ import { note_1_2_2 } from "./1-2-2";
 import { note_1_2_3 } from "./1-2-3";
 import { note_1_2_4 } from "./1-2-4";
 import { note_1_2_5 } from "./1-2-5";
+import { note_1_3_0 } from "./1-3-0";
 import { note_1_3_1 } from "./1-3-1";
 import { note_1_3_2 } from "./1-3-2";
 import { note_1_3_3 } from "./1-3-3";
@@ -81,11 +82,13 @@ import { note_10_3_0 } from "./10-3-0";
 import { note_10_4_0 } from "./10-4-0";
 import { note_10_5_0 } from "./10-5-0";
 import { note_10_7_0 } from "./10-7-0";
+import { note_11_2_0 } from "./11-2-0";
+import { note_12_1_0 } from "./12-1-0";
+import { note_13_3_0 } from "./13-3-0";
 
 
 // Placeholder notes for topics without content yet
 const placeholderNotes: Note[] = [
-  { id: "note-1-3-0", title: "තොරතුරු නිපැයුම් ආකෘතිය", type: "html", content: `<h2>තොරතුරු නිපැයුම් ආකෘතිය (Information Production Model)</h2><p>Content for this topic will be available here.</p>`, tags: ["information production", "model"], relatedQuestions: []},
   { id: "note-2-2", title: "Computer Memory", type: "html", content: "<h2>Computer Memory</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
   { id: "note-6-1-0", title: "සංඥා සහ ඒවායේ ගුණ", type: "html", content: "<h2>සංඥා සහ ඒවායේ ගුණ</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
   { id: "note-7-1-0", title: "පද්ධති සංකල්පය", type: "html", content: "<h2>පද්ධති සංකල්පය</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
@@ -108,6 +111,7 @@ export const notes: Note[] = [
     note_1_2_3,
     note_1_2_4,
     note_1_2_5,
+    note_1_3_0,
     note_1_3_1,
     note_1_3_2,
     note_1_3_3,
@@ -178,5 +182,8 @@ export const notes: Note[] = [
     note_10_4_0,
     note_10_5_0,
     note_10_7_0,
+    note_11_2_0,
+    note_12_1_0,
+    note_13_3_0,
     ...placeholderNotes,
 ];
