@@ -251,37 +251,27 @@ export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView:
     return (
         <TooltipProvider>
         <Card className="w-full mx-auto my-6 overflow-hidden not-prose">
-            <CardHeader className='pb-2'>
+            <CardHeader className='flex flex-row items-center justify-between pb-4'>
                 <CardTitle className="flex items-center gap-2 font-headline">
                     <Cpu className="h-6 w-6" />
                     Fetch-Decode-Execute Cycle Simulator
                 </CardTitle>
-            </CardHeader>
-            <CardContent className="p-4 pt-2 space-y-4">
-                {/* Controls */}
-                <div className='border rounded-lg shadow-sm'>
-                    <div className="p-4 flex flex-wrap items-center justify-between gap-4">
-                        <div className="flex items-center gap-2">
-                            <Button onClick={() => dispatch({ type: 'STEP' })} disabled={running} size="sm"><SkipForward /> Step</Button>
-                            {running ? (
-                                <Button onClick={() => dispatch({ type: 'PAUSE' })} variant="destructive" size="sm"><Pause /> Pause</Button>
-                            ) : (
-                                <Button onClick={() => dispatch({ type: 'RUN' })} size="sm"><Play /> Run</Button>
-                            )}
-                            <Button onClick={() => dispatch({ type: 'RESET' })} variant="outline" size="sm"><RefreshCcw /> Reset</Button>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <Label htmlFor="speed" className="text-sm">Speed</Label>
-                            <Slider id="speed" min={50} max={2000} step={50} value={[2050 - speed]} onValueChange={(v) => dispatch({ type: 'SET_SPEED', payload: 2050 - v[0]})} className="w-32" />
-                        </div>
-                    </div>
-                     <Separator />
-                    <div className="p-4 text-sm bg-muted/50 rounded-b-lg">
-                        <p><b>Current Stage:</b> <span className="font-semibold text-primary">{stage.replace(/_/g, ' ')}</span></p>
-                        <p><b>Operation:</b> {message}</p>
+                <div className="flex items-center gap-2">
+                    <Button onClick={() => dispatch({ type: 'STEP' })} disabled={running} size="sm"><SkipForward /> Step</Button>
+                    {running ? (
+                        <Button onClick={() => dispatch({ type: 'PAUSE' })} variant="destructive" size="sm"><Pause /> Pause</Button>
+                    ) : (
+                        <Button onClick={() => dispatch({ type: 'RUN' })} size="sm"><Play /> Run</Button>
+                    )}
+                    <Button onClick={() => dispatch({ type: 'RESET' })} variant="outline" size="sm"><RefreshCcw /> Reset</Button>
+                    <div className="flex items-center gap-2 ml-4">
+                        <Label htmlFor="speed" className="text-sm">Speed</Label>
+                        <Slider id="speed" min={50} max={2000} step={50} value={[2050 - speed]} onValueChange={(v) => dispatch({ type: 'SET_SPEED', payload: 2050 - v[0]})} className="w-32" />
                     </div>
                 </div>
-
+            </CardHeader>
+            
+            <CardContent className="p-4 pt-0 space-y-4">
                 {/* Main View */}
                 <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr_2fr] gap-4 items-start">
                     {/* CPU */}
@@ -351,9 +341,15 @@ export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView:
                     </Card>
                 </div>
             </CardContent>
+            <CardFooter className="p-4 text-sm bg-muted/50 rounded-b-lg border-t">
+                 <p><b>Current Stage:</b> <span className="font-semibold text-primary">{stage.replace(/_/g, ' ')}</span></p>
+                 <p className="ml-4"><b>Operation:</b> {message}</p>
+            </CardFooter>
         </Card>
         </TooltipProvider>
     );
 }
+
+    
 
     
