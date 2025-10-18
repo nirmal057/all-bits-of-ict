@@ -17,6 +17,7 @@ interface TableOfContentsProps {
   onOpenChange: (isOpen: boolean) => void;
   onItemSelect: (id: string, type: 'note' | 'paper' | 'tool' | 'cover-page' | 'toc-page' | 'topic' | 'glossary') => void;
   selectedItemId: string | null;
+  isSheet?: boolean;
 }
 
 const findTopicPath = (topics: Topic[], itemId: string): string[] => {
@@ -49,15 +50,25 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
         onValueChange={onManualExpand}
       >
         {topics.map(topic => {
+          const hasContent = (topic.notes && topic.notes.length > 0) || (topic.subTopics && topic.subTopics.length > 0);
           return (
             <AccordionItem value={topic.id} key={topic.id} className="border-b-0">
               <AccordionTrigger 
+                onClick={(e) => {
+                  if(!hasContent) {
+                    e.preventDefault();
+                    onItemSelect(topic.id, 'topic');
+                  }
+                }}
                 className={cn("text-left hover:no-underline py-2", 
                 (autoExpandedTopics.includes(topic.id)) && "font-bold",
                 level === 0 ? "text-base" : "text-sm",
                 `ml-${level * 2}`
                 )}
-              >{topic.title}</AccordionTrigger>
+                hideChevron={!hasContent}
+              >
+                  <span onClick={(e) => { e.stopPropagation(); onItemSelect(topic.id, 'topic')}}>{topic.title}</span>
+              </AccordionTrigger>
               <AccordionContent className="pb-0">
                 <div className="pl-4 border-l">
                     {topic.notes && topic.notes.map(noteRef => {
@@ -131,8 +142,7 @@ const ToolsMenu = ({ tools, onItemSelect, selectedItemId }: { tools: Note[], onI
 );
 
 
-export function TableOfContents({ data, isOpen, onOpenChange, onItemSelect, selectedItemId }: TableOfContentsProps) {
-  
+const TableOfContentsInner = ({ data, onItemSelect, selectedItemId, isSheet }: Omit<TableOfContentsProps, 'isOpen' | 'onOpenChange'>) => {
   const [manualExpandedTopics, setManualExpandedTopics] = useState<string[]>([]);
   
   const autoExpandedTopics = useMemo(() => {
@@ -145,8 +155,6 @@ export function TableOfContents({ data, isOpen, onOpenChange, onItemSelect, sele
   }, [autoExpandedTopics, manualExpandedTopics]);
 
   useEffect(() => {
-    // When the auto-expanded topics change (due to scrolling), 
-    // we can merge them into the manual state to keep them open.
     setManualExpandedTopics(prev => [...new Set([...prev, ...autoExpandedTopics])]);
   }, [autoExpandedTopics]);
 
@@ -165,67 +173,95 @@ export function TableOfContents({ data, isOpen, onOpenChange, onItemSelect, sele
   }, [selectedTabValue]);
 
   return (
-    <Sheet open={isOpen} onOpenChange={onOpenChange}>
-      <SheetContent side="left" className="w-full max-w-sm sm:max-w-md p-0">
+    <>
+      {isSheet && (
         <SheetHeader className="p-6 pb-2">
           <SheetTitle>Table of Contents</SheetTitle>
           <SheetDescription>Browse and navigate to notes, papers, and tools.</SheetDescription>
         </SheetHeader>
-        <div className="px-6">
-            <Tabs value={activeTab} onValueChange={setActiveTab}>
-                <TabsList className="grid w-full grid-cols-3">
-                    <TabsTrigger value="notes">Notes</TabsTrigger>
-                    <TabsTrigger value="papers">Papers</TabsTrigger>
-                    <TabsTrigger value="tools">Tools</TabsTrigger>
-                </TabsList>
-                <ScrollArea className="h-[calc(100vh-150px)] mt-4">
-                    <TabsContent value="notes" className="pr-4">
-                        <button 
-                          onClick={() => onItemSelect('cover-page', 'cover-page')} 
-                          className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-2 rounded hover:bg-muted font-semibold",
-                             selectedItemId === 'cover-page' && "bg-primary/10 text-primary"
-                          )}
-                        >
-                            <Home className="h-4 w-4 flex-shrink-0" />
-                            <span className="flex-grow">Cover Page</span>
-                        </button>
-                         <button 
-                          onClick={() => onItemSelect('toc-page', 'toc-page')} 
-                          className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-2 rounded hover:bg-muted font-semibold",
-                             selectedItemId === 'toc-page' && "bg-primary/10 text-primary"
-                          )}
-                        >
-                            <BookOpen className="h-4 w-4 flex-shrink-0" />
-                            <span className="flex-grow">Table of Contents</span>
-                        </button>
-                         <button 
-                          onClick={() => onItemSelect('glossary-page', 'glossary')} 
-                          className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-2 rounded hover:bg-muted font-semibold",
-                             selectedItemId === 'glossary-page' && "bg-primary/10 text-primary"
-                          )}
-                        >
-                            <BookText className="h-4 w-4 flex-shrink-0" />
-                            <span className="flex-grow">Glossary</span>
-                        </button>
-                        <div className="my-2 border-b"></div>
-                        <TopicMenu 
-                            topics={data.topics} 
-                            onItemSelect={onItemSelect as any} 
-                            selectedItemId={selectedItemId} 
-                            autoExpandedTopics={combinedExpandedTopics}
-                            onManualExpand={setManualExpandedTopics}
-                        />
-                    </TabsContent>
-                    <TabsContent value="papers" className="pr-4">
-                        <PapersMenu papers={data.pastPapers} onItemSelect={onItemSelect as any} selectedItemId={selectedItemId} />
-                    </TabsContent>
-                    <TabsContent value="tools" className="pr-4">
-                         <ToolsMenu tools={data.tools} onItemSelect={onItemSelect as any} selectedItemId={selectedItemId} />
-                    </TabsContent>
-                </ScrollArea>
-            </Tabs>
-        </div>
-      </SheetContent>
-    </Sheet>
+      )}
+      <div className="px-6">
+        <Tabs value={activeTab} onValueChange={setActiveTab}>
+          <TabsList className="grid w-full grid-cols-3">
+            <TabsTrigger value="notes">Notes</TabsTrigger>
+            <TabsTrigger value="papers">Papers</TabsTrigger>
+            <TabsTrigger value="tools">Tools</TabsTrigger>
+          </TabsList>
+          <ScrollArea className="h-[calc(100vh-150px)] mt-4">
+            <TabsContent value="notes" className="pr-4">
+              <button 
+                onClick={() => onItemSelect('cover-page', 'cover-page')} 
+                className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-2 rounded hover:bg-muted font-semibold",
+                   selectedItemId === 'cover-page' && "bg-primary/10 text-primary"
+                )}
+              >
+                <Home className="h-4 w-4 flex-shrink-0" />
+                <span className="flex-grow">Cover Page</span>
+              </button>
+               <button 
+                onClick={() => onItemSelect('toc-page', 'toc-page')} 
+                className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-2 rounded hover:bg-muted font-semibold",
+                   selectedItemId === 'toc-page' && "bg-primary/10 text-primary"
+                )}
+              >
+                <BookOpen className="h-4 w-4 flex-shrink-0" />
+                <span className="flex-grow">Table of Contents</span>
+              </button>
+               <button 
+                onClick={() => onItemSelect('glossary-page', 'glossary')} 
+                className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-2 rounded hover:bg-muted font-semibold",
+                   selectedItemId === 'glossary-page' && "bg-primary/10 text-primary"
+                )}
+              >
+                <BookText className="h-4 w-4 flex-shrink-0" />
+                <span className="flex-grow">Glossary</span>
+              </button>
+              <div className="my-2 border-b"></div>
+              <TopicMenu 
+                  topics={data.topics} 
+                  onItemSelect={onItemSelect as any} 
+                  selectedItemId={selectedItemId} 
+                  autoExpandedTopics={combinedExpandedTopics}
+                  onManualExpand={setManualExpandedTopics}
+              />
+            </TabsContent>
+            <TabsContent value="papers" className="pr-4">
+              <PapersMenu papers={data.pastPapers} onItemSelect={onItemSelect as any} selectedItemId={selectedItemId} />
+            </TabsContent>
+            <TabsContent value="tools" className="pr-4">
+               <ToolsMenu tools={data.tools} onItemSelect={onItemSelect as any} selectedItemId={selectedItemId} />
+            </TabsContent>
+          </ScrollArea>
+        </Tabs>
+      </div>
+    </>
+  )
+}
+
+export function TableOfContents({ data, isOpen, onOpenChange, onItemSelect, selectedItemId, isSheet = true }: TableOfContentsProps) {
+  if (isSheet) {
+    return (
+      <Sheet open={isOpen} onOpenChange={onOpenChange}>
+        <SheetContent side="left" className="w-full max-w-sm sm:max-w-md p-0">
+          <TableOfContentsInner 
+            data={data} 
+            onItemSelect={onItemSelect} 
+            selectedItemId={selectedItemId}
+            isSheet={true} 
+          />
+        </SheetContent>
+      </Sheet>
+    );
+  }
+
+  return (
+    <div className="h-full">
+      <TableOfContentsInner 
+        data={data} 
+        onItemSelect={onItemSelect} 
+        selectedItemId={selectedItemId}
+        isSheet={false} 
+      />
+    </div>
   );
 }

@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
-import { data, allContent, allNotes, allPapers } from "@/lib/data";
+import { data, allNotes, allPapers } from "@/lib/data";
 import type { Note, Paper, Topic } from "@/lib/types";
 import { LazyNoteView } from "@/components/lazy-note-view";
 import { PaperView } from "@/components/paper-view";
@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { CoverPage } from "@/components/cover-page";
 import { TableOfContentsPage } from "@/components/table-of-contents-page";
 import { GlossaryPage } from "@/components/glossary-page";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 // Helper to check if an item is a Paper
 function isPaper(item: Note | Paper | Topic): item is Paper {
@@ -36,6 +37,30 @@ const findParentTopic = (topics: Topic[], itemId: string): Topic | null => {
     return null;
 }
 
+const getNotesForTopic = (topic: Topic): Note[] => {
+    let notes: Note[] = [];
+    if (topic.notes) {
+        notes = notes.concat(topic.notes.map(noteRef => allNotes.find(n => n.id === noteRef.id)).filter(n => n) as Note[]);
+    }
+    if (topic.subTopics) {
+        topic.subTopics.forEach(subTopic => {
+            notes = notes.concat(getNotesForTopic(subTopic));
+        });
+    }
+    return notes;
+}
+
+const findTopicById = (topics: Topic[], id: string): Topic | null => {
+    for (const topic of topics) {
+        if (topic.id === id) return topic;
+        if (topic.subTopics) {
+            const found = findTopicById(topic.subTopics, id);
+            if (found) return found;
+        }
+    }
+    return null;
+}
+
 
 const ChapterPage = ({ topic, chapterNumber }: { topic: Topic, chapterNumber: number }) => (
     <div className="a4-page flex flex-col items-center justify-center text-center">
@@ -48,65 +73,37 @@ const ChapterPage = ({ topic, chapterNumber }: { topic: Topic, chapterNumber: nu
 
 export default function ICTNotePage() {
   const [selectedItemId, setSelectedItemId] = useState<string | null>("cover-page");
-  const [isMounted, setIsMounted] = useState(false);
+  const [activeContent, setActiveContent] = useState<(Note | Paper | Topic)[]>([]);
   const [isTocOpen, setIsTocOpen] = useState(false);
-  const isScrollingRef = useRef(false);
   const contentRefs = useRef<Record<string, HTMLDivElement | null>>({});
-  const [scrollTarget, setScrollTarget] = useState<string | null>(null);
+  const mainScrollAreaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setIsMounted(true);
+    // Initially show the cover page
+    handleItemSelect("cover-page", 'cover-page');
   }, []);
   
   useEffect(() => {
-    if (!isMounted || isScrollingRef.current) return;
-
-    const observer = new IntersectionObserver(
-        (entries) => {
-            if (isScrollingRef.current) return;
-            for (const entry of entries) {
-                if (entry.isIntersecting) {
-                   setSelectedItemId(entry.target.id);
-                   break; 
-                }
-            }
-        },
-        { threshold: 0.2, rootMargin: "-40% 0px -60% 0px" }
-    );
-
-    const currentRefs = Object.values(contentRefs.current);
-    currentRefs.forEach(ref => {
-      if(ref) observer.observe(ref);
-    });
-
-    return () => {
-      currentRefs.forEach(ref => {
-        if(ref) observer.unobserve(ref);
-      });
-    };
-  }, [isMounted]);
-
-  useEffect(() => {
-      if(scrollTarget && contentRefs.current[scrollTarget]){
-          isScrollingRef.current = true;
-          contentRefs.current[scrollTarget]?.scrollIntoView({behavior: 'smooth', block: 'start'});
-          setTimeout(() => {
-              isScrollingRef.current = false;
-          }, 1000); // Prevent observer from firing while scrolling
-          setScrollTarget(null);
-      }
-  }, [scrollTarget]);
+    if (selectedItemId && contentRefs.current[selectedItemId]) {
+      setTimeout(() => {
+        contentRefs.current[selectedItemId]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    } else {
+        mainScrollAreaRef.current?.scrollTo({ top: 0, behavior: 'smooth'});
+    }
+  }, [activeContent, selectedItemId]);
 
 
   const { currentSelectedItem, parentTopic } = useMemo(() => {
     if (!selectedItemId) return { currentSelectedItem: null, parentTopic: null };
+    
     if (selectedItemId === 'cover-page') return { currentSelectedItem: { id: 'cover-page', title: 'Cover Page' }, parentTopic: null };
     if (selectedItemId === 'toc-page') return { currentSelectedItem: { id: 'toc-page', title: 'Table of Contents' }, parentTopic: null };
     if (selectedItemId === 'glossary-page') return { currentSelectedItem: { id: 'glossary-page', title: 'Glossary' }, parentTopic: null };
     
-    const item = allNotes.find(i => i.id === selectedItemId) || allPapers.find(i => i.id === selectedItemId);
+    const item = allNotes.find(i => i.id === selectedItemId) || allPapers.find(i => i.id === selectedItemId) || findTopicById(data.topics, selectedItemId);
     let parent: Topic | null = null;
-    if(item && !isPaper(item)) { // It's a note
+    if(item && 'type' in item && item.type !== 'paper') { // It's a note
         parent = findParentTopic(data.topics, item.id);
     }
     
@@ -114,113 +111,118 @@ export default function ICTNotePage() {
   }, [selectedItemId]);
 
  const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question' | 'tool' | 'cover-page' | 'toc-page' | 'topic' | 'glossary') => {
-    let elementId = id;
-    if (type === 'question') {
-      const paper = allPapers.find(p => 
-        (p.content.hasOwnProperty('questions') ? (p.content as any).questions : [...(p.content as any).partA.questions, ...(p.content as any).partB.questions])
-        .some((q: any) => q.id === id)
-      );
-      if (paper) {
-        elementId = paper.id;
-      }
+    let contentToShow: (Note | Paper | Topic)[] = [];
+    let finalSelectedId = id;
+
+    switch(type) {
+        case 'note':
+            const noteParentTopic = findParentTopic(data.topics, id);
+            if (noteParentTopic) {
+                const topicWithNotes = findTopicById(data.topics, noteParentTopic.id);
+                if (topicWithNotes) {
+                     contentToShow = getNotesForTopic(topicWithNotes);
+                }
+            }
+            break;
+        case 'topic':
+            const topic = findTopicById(data.topics, id);
+            if (topic) {
+                contentToShow = getNotesForTopic(topic);
+                 // If topic is selected directly, scroll to the first note of that topic
+                if (contentToShow.length > 0) {
+                    finalSelectedId = contentToShow[0].id;
+                } else {
+                    finalSelectedId = id; // Fallback to topic id if no notes
+                }
+            }
+            break;
+        case 'paper':
+            const paper = allPapers.find(p => p.id === id);
+            if (paper) contentToShow = [paper];
+            break;
+        case 'cover-page':
+            contentToShow = [{ id: 'cover-page', title: 'Cover Page' } as Topic];
+            break;
+        case 'toc-page':
+            contentToShow = [{ id: 'toc-page', title: 'Table of Contents' } as Topic];
+            break;
+        case 'glossary':
+             contentToShow = [{ id: 'glossary-page', title: 'Glossary' } as Topic];
+            break;
+        case 'tool':
+            const toolNote = allNotes.find(n => n.id === id);
+            if(toolNote) contentToShow = [toolNote];
+            break;
+        case 'question':
+            const paperOfQuestion = allPapers.find(p => 
+                (p.content.hasOwnProperty('questions') ? (p.content as any).questions : [...(p.content as any).partA.questions, ...(p.content as any).partB.questions])
+                .some((q: any) => q.id === id)
+            );
+            if (paperOfQuestion) {
+                contentToShow = [paperOfQuestion];
+                finalSelectedId = id; // For scrolling to the specific question within the paper
+            }
+            break;
     }
     
-    setSelectedItemId(elementId);
-    setScrollTarget(elementId);
-    setIsTocOpen(false);
+    setActiveContent(contentToShow);
+    setSelectedItemId(finalSelectedId);
+    setIsTocOpen(false); // Close mobile TOC on selection
   };
   
-  const handleScrollComplete = () => {
-      setScrollTarget(null); // Reset the target after scrolling is complete
-  };
-
   const handleGoHome = () => {
       handleItemSelect("cover-page", 'cover-page');
   }
 
-  if (!isMounted) return null;
-
   const renderContent = () => {
-    const flattenedContent: { id: string; component: React.ReactNode }[] = [];
-
-    const flattenTopics = (topics: Topic[], parentNumber?: string) => {
-        topics.forEach((topic, index) => {
-            const currentNumber = parentNumber ? `${parentNumber}.${index + 1}` : (index + 1).toString();
-            
-            const singleNoteMatch = topic.notes && topic.notes.length === 1 && allNotes.find(n => n.id === (topic.notes?.[0] as any)?.id && n.title === topic.title);
-
-            if (!singleNoteMatch) {
-               flattenedContent.push({
-                    id: topic.id,
-                    component: <ChapterPage topic={topic} chapterNumber={index + 1} />
-                });
-            }
-
-            if (topic.notes) {
-                topic.notes.forEach(noteRef => {
-                    const note = allNotes.find(n => n.id === (noteRef as any).id);
-                    if(note) {
-                        flattenedContent.push({
-                            id: note.id,
-                            component: <LazyNoteView 
-                                note={note} 
-                                onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} 
-                            />
-                        });
-                    }
-                });
-            }
-            if (topic.subTopics) {
-                flattenTopics(topic.subTopics, currentNumber);
-            }
-        });
-    };
-
-    flattenTopics(data.topics);
-
-    const allRenderableItems = [
-      { id: "cover-page", component: <CoverPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} /> },
-      { id: "toc-page", component: <TableOfContentsPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} /> },
-      { id: "glossary-page", component: <GlossaryPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} /> },
-      ...flattenedContent,
-      ...data.pastPapers.map(paper => ({
-        id: paper.id,
-        component: <PaperView paper={paper} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
-      }))
-    ];
-
-    if (allContent.length === 0) {
+    if (activeContent.length === 0 && selectedItemId === 'cover-page') {
       return (
-         <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
-          <BookOpen className="h-16 w-16 mb-4" />
-          <h2 className="text-2xl font-semibold font-headline">No Content</h2>
-          <p>There are no notes or papers to display.</p>
+        <div ref={el => { contentRefs.current['cover-page'] = el }} id="cover-page" className="page-wrapper">
+          <CoverPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} />
         </div>
       );
     }
-    
-    const uniqueItems = allRenderableItems.filter((item, index, self) =>
-        index === self.findIndex((t) => t.id === item.id)
-    );
-
-    return uniqueItems.map(({ id, component }) => (
-        <div ref={el => { contentRefs.current[id] = el }} id={id} key={id} className="page-wrapper">
-            {React.cloneElement(component as React.ReactElement<any>, { scrollTargetId: scrollTarget, onScrollComplete: handleScrollComplete })}
+     if (activeContent.length === 0 && selectedItemId === 'toc-page') {
+      return (
+        <div ref={el => { contentRefs.current['toc-page'] = el }} id="toc-page" className="page-wrapper">
+          <TableOfContentsPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} />
         </div>
-    ));
+      );
+    }
+    if (activeContent.length === 0 && selectedItemId === 'glossary-page') {
+      return (
+        <div ref={el => { contentRefs.current['glossary-page'] = el }} id="glossary-page" className="page-wrapper">
+          <GlossaryPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} />
+        </div>
+      );
+    }
+     if (activeContent.length === 0) {
+      return (
+         <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
+          <BookOpen className="h-16 w-16 mb-4" />
+          <h2 className="text-2xl font-semibold font-headline">Select a topic</h2>
+          <p>Please select a topic from the table of contents.</p>
+        </div>
+      );
+    }
+
+    return activeContent.map((item) => {
+        const component = isPaper(item) 
+          ? <PaperView paper={item} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
+          : <LazyNoteView note={item as Note} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />;
+
+        return (
+            <div ref={el => { contentRefs.current[item.id] = el }} id={item.id} key={item.id} className="page-wrapper">
+                {component}
+            </div>
+        );
+    });
   };
 
 
   return (
-    <div className="flex flex-col h-screen">
-        <TableOfContents 
-          data={data} 
-          isOpen={isTocOpen} 
-          onOpenChange={setIsTocOpen}
-          onItemSelect={(id, type) => handleItemSelect(id, type as any)}
-          selectedItemId={selectedItemId}
-        />
-        <header className="sticky top-0 z-10 border-b bg-background">
+    <div className="flex flex-col h-screen bg-muted/30">
+        <header className="sticky top-0 z-20 border-b bg-background">
             <div className="container mx-auto flex h-16 items-center justify-between px-4">
                 <div className="flex items-center gap-2 font-semibold">
                      <Button variant="ghost" size="icon" onClick={() => setIsTocOpen(true)} className="md:hidden">
@@ -250,21 +252,36 @@ export default function ICTNotePage() {
                     <Button variant="ghost" size="icon" onClick={handleGoHome} aria-label="Go to Cover Page">
                         <Home className="h-5 w-5" />
                     </Button>
-                    <Button variant="outline" onClick={() => setIsTocOpen(true)} className="hidden md:flex">
-                        <Menu className="mr-2 h-4 w-4" />
-                        Table of Contents
-                    </Button>
                     <ThemeToggle />
                 </div>
             </div>
         </header>
-        <main className="flex-1 overflow-y-auto">
-            <div className="page-container">
-                {renderContent()}
-            </div>
-        </main>
+        <div className="flex-1 flex overflow-hidden">
+            <main className="flex-1 overflow-y-auto" ref={mainScrollAreaRef}>
+                <div className="page-container">
+                    {renderContent()}
+                </div>
+            </main>
+            <aside className="hidden md:block w-[350px] lg:w-[400px] border-l bg-background overflow-y-auto">
+                 <TableOfContents 
+                    data={data} 
+                    isOpen={true} 
+                    onOpenChange={() => {}}
+                    onItemSelect={(id, type) => handleItemSelect(id, type as any)}
+                    selectedItemId={selectedItemId}
+                    isSheet={false}
+                />
+            </aside>
+        </div>
+        {/* Mobile TOC Sheet */}
+        <TableOfContents 
+            data={data} 
+            isOpen={isTocOpen} 
+            onOpenChange={setIsTocOpen}
+            onItemSelect={(id, type) => handleItemSelect(id, type as any)}
+            selectedItemId={selectedItemId}
+            isSheet={true}
+        />
     </div>
   );
 }
-
-    
