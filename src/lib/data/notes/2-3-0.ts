@@ -22,8 +22,65 @@ export const note_2_3_0: Note = {
 
       <h3>2. වොන් නියුමාන් නිර්මිතයේ ප්‍රධාන සංරචක (The Main Components)</h3>
       <p>මෙම නිර්මිතය එකිනෙකට සම්බන්ධ වූ, පැහැදිලි කාර්යභාරයන් සහිත ප්‍රධාන කොටස් හතරකින් සමන්විත වේ.</p>
-      <img src="https://i.imgur.com/8Q5Yc4z.png" alt="Von Neumann Architecture Diagram" class="my-4 rounded-lg border shadow-sm" />
+      
+      <div class="my-6 flex justify-center">
+        <svg viewBox="0 0 400 280" class="max-w-full h-auto bg-background p-4 rounded-lg border">
+            <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" class="fill-current text-foreground" />
+                </marker>
+            </defs>
 
+            <!-- CPU Box -->
+            <rect x="100" y="20" width="200" height="120" rx="5" class="fill-card stroke-foreground" stroke-width="1"/>
+            <text x="200" y="40" text-anchor="middle" class="font-bold fill-current text-foreground">CPU</text>
+
+            <!-- CU and ALU Boxes -->
+            <rect x="110" y="55" width="80" height="75" rx="3" class="fill-background stroke-foreground" stroke-width="0.5"/>
+            <text x="150" y="90" text-anchor="middle" class="text-sm font-semibold fill-current text-foreground">Control Unit</text>
+            <text x="150" y="105" text-anchor="middle" class="text-sm font-semibold fill-current text-foreground">(CU)</text>
+
+            <rect x="210" y="55" width="80" height="75" rx="3" class="fill-background stroke-foreground" stroke-width="0.5"/>
+            <text x="250" y="85" text-anchor="middle" class="text-sm font-semibold fill-current text-foreground">Arithmetic/</text>
+            <text x="250" y="100" text-anchor="middle" class="text-sm font-semibold fill-current text-foreground">Logic Unit</text>
+            <text x="250" y="115" text-anchor="middle" class="text-sm font-semibold fill-current text-foreground">(ALU)</text>
+            
+            <!-- Memory Box -->
+            <rect x="100" y="200" width="200" height="60" rx="5" class="fill-card stroke-foreground" stroke-width="1"/>
+            <text x="200" y="235" text-anchor="middle" class="font-bold fill-current text-foreground">Memory Unit</text>
+
+            <!-- Input/Output Boxes -->
+            <rect x="10" y="80" width="60" height="40" rx="5" class="fill-card stroke-foreground" stroke-width="1"/>
+            <text x="40" y="105" text-anchor="middle" class="font-bold text-sm fill-current text-foreground">Input</text>
+
+            <rect x="330" y="80" width="60" height="40" rx="5" class="fill-card stroke-foreground" stroke-width="1"/>
+            <text x="360" y="105" text-anchor="middle" class="font-bold text-sm fill-current text-foreground">Output</text>
+
+            <!-- System Bus -->
+            <path d="M 100 165 L 300 165" class="stroke-current text-foreground" stroke-width="3"/>
+            <text x="200" y="158" text-anchor="middle" class="text-xs font-semibold fill-current text-foreground">System Bus</text>
+
+            <!-- Connections -->
+            <!-- CPU to Bus -->
+            <path d="M 200 140 L 200 165" class="stroke-current text-foreground" stroke-width="1" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+            <!-- Memory to Bus -->
+            <path d="M 200 200 L 200 165" class="stroke-current text-foreground" stroke-width="1" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+            
+            <!-- Input to Bus -->
+            <path d="M 70 100 L 150 100 L 150 165" class="stroke-current text-foreground" stroke-width="1" marker-end="url(#arrow)"/>
+            
+            <!-- Bus to Output -->
+             <path d="M 250 165 L 250 100 L 330 100" class="stroke-current text-foreground" stroke-width="1" marker-end="url(#arrow)"/>
+
+             <!-- Bus Arrows -->
+             <text x="180" y="180" text-anchor="middle" class="text-xs fill-current text-foreground" font-weight="bold">⇄ Data Bus</text>
+             <path d="M 230 170 L 230 175" class="stroke-current text-foreground" stroke-width="1"/>
+             <text x="250" y="172" text-anchor="start" class="text-xs fill-current text-foreground" font-weight="bold">→ Address Bus</text>
+             <path d="M 230 178 L 230 183" class="stroke-current text-foreground" stroke-width="1"/>
+             <text x="250" y="180" text-anchor="start" class="text-xs fill-current text-foreground" font-weight="bold">→ Control Bus</text>
+        </svg>
+      </div>
+      
       <h4>i. මධ්‍ය සැකසුම් ඒකකය (CPU - Central Processing Unit)</h4>
       <p>පරිගණකයේ "මොළය" ලෙස ක්‍රියා කරයි. මතකයෙන් උපදෙස් ලබාගෙන, ඒවා ක්‍රියාත්මක කර, සමස්ත පද්ධතියම පාලනය කිරීම මෙහි ප්‍රධාන කාර්යයයි. దీనికి ප්‍රධාන උප ඒකක තුනක් ඇත:</p>
       
@@ -90,5 +147,3 @@ export const note_2_3_0: Note = {
     tags: ["von neumann", "architecture", "cpu", "memory", "fetch-execute"],
     relatedQuestions: ["pq-2017-p1-1"],
 };
-
-    
