@@ -44,9 +44,9 @@ PI = 3.14159
       <ul>
         <li><b>ගණිතමය (Arithmetic):</b> <code>+</code> (එකතු කිරීම), <code>-</code> (අඩු කිරීම), <code>*</code> (ගුණ කිරීම), <code>/</code> (බෙදීම), <code>%</code> (මොඩියුලස් - ඉතිරිය), <code>**</code> (ඝාතනය), <code>//</code> (පූර්ණ සංඛ්‍යා බෙදීම).</li>
         <li><b>පැවරුම් (Assignment):</b> <code>=</code>, <code>+=</code>, <code>-=</code>, etc.</li>
-        <li><b>සම්බන්ධක (Relational/Comparison):</b> <code>==</code> (සමානද?), <code>!=</code> (අසමානද?), <code>></code>, <code><</code>, <code>>=</code>, <code><=</code>. මෙමගින් boolean අගයක් (True/False) ලැබේ.</li>
+        <li><b>සම්බන්ධක (Relational/Comparison):</b> <code>==</code> (සමානද?), <code>!=</code> (අසමානද?), <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>. මෙමගින් boolean අගයක් (True/False) ලැබේ.</li>
         <li><b>තාර්කික (Logical):</b> <code>and</code>, <code>or</code>, <code>not</code>. Boolean අගයන් සම්බන්ධ කිරීමට භාවිතා කරයි.</li>
-        <li><b>බිටු අනුසාරිත (Bitwise):</b> <code>&</code> (AND), <code>|</code> (OR), <code>^</code> (XOR), <code>~</code> (NOT). බිටු මට්ටමින් මෙහෙයුම් සිදු කරයි.</li>
+        <li><b>බිටු අනුසාරිත (Bitwise):</b> <code>&amp;</code> (AND), <code>|</code> (OR), <code>^</code> (XOR), <code>~</code> (NOT). බිටු මට්ටමින් මෙහෙයුම් සිදු කරයි.</li>
       </ul>
       <p><b>කාරක ප්‍රමුඛතාව (Operator Precedence):</b> ගණිතයේදී මෙන්, Python වලදී ද කාරක ක්‍රියාත්මක වීම සඳහා නිශ්චිත ප්‍රමුඛතා අනුපිළිවෙලක් ඇත (උදා: ගුණ කිරීම සහ බෙදීම, එකතු කිරීමට සහ අඩු කිරීමට පෙර සිදු වේ).</p>
       

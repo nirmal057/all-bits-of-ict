@@ -35,7 +35,7 @@ export const note_9_3_0: Note = {
       <pre><code class="language-plain">
 Begin
   Read age
-  If age < 18 then
+  If age &lt; 18 then
     Display "not eligible to vote"
   Else
     Display "eligible to vote"
