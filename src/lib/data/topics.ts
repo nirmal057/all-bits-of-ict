@@ -88,23 +88,15 @@ export const topics_structure: Topic[] = [
         notes: [{ id: "note-2-4-0" }],
         subTopics: [
            {
-            id: "topic-2-4-5",
+            id: "topic-2-4-1",
             title: "මතක වර්ග",
-            subTopics: [
-                {
-                    id: "topic-2-4-3",
-                    title: "නශ්‍ය මතකය (Volatile Memory)",
-                    notes: [{ id: "note-2-4-1" }],
-                },
-                {
-                    id: "topic-2-4-4",
-                    title: "නශ්‍ය නොවන මතකය (Non-Volatile Memory)",
-                    notes: [{ id: "note-2-4-2" }],
-                },
-            ]
+            notes: [
+                { id: "note-2-4-1" },
+                { id: "note-2-4-2" }
+            ],
            },
           {
-            id: "topic-2-4-1",
+            id: "topic-2-4-2",
             title: "ද්විතීයික ආචයන වර්ග",
             notes: [
               { id: "note-2-4-3" },
@@ -113,7 +105,7 @@ export const topics_structure: Topic[] = [
             ],
           },
            {
-            id: "topic-2-4-2",
+            id: "topic-2-4-6",
             title: "මතක ප්‍රවේශ ක්‍රම",
             notes: [{ id: "note-2-4-6" }],
           },
