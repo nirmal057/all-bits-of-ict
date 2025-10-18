@@ -6,7 +6,7 @@ import { data, allContent, allNotes, allPapers } from "@/lib/data";
 import type { Note, Paper } from "@/lib/types";
 import { LazyNoteView } from "@/components/lazy-note-view";
 import { PaperView } from "@/components/paper-view";
-import { BookOpen, Menu, Home } from "lucide-react";
+import { BookOpen, Menu, Home, Book } from "lucide-react";
 import { Logo } from "@/components/icons";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { TableOfContents } from "@/components/table-of-contents";
@@ -15,21 +15,23 @@ import { CoverPage } from "@/components/cover-page";
 
 // Helper to check if an item is a Paper
 function isPaper(item: Note | Paper): item is Paper {
-  return 'year' in item && 'content' in item && 'subject' in item;
+  return 'year' in item;
 }
 
 export default function ICTNotePage() {
-  const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
+  const [selectedItemId, setSelectedItemId] = useState<string | null>("cover-page");
   const [isMounted, setIsMounted] = useState(false);
   const [isTocOpen, setIsTocOpen] = useState(false);
   const isScrolling = useRef(false);
-  const contentRefs = useRef<Record<string, HTMLDivElement>>({});
+  const contentRefs = useRef<Record<string, HTMLDivElement | null>>({});
   
   useEffect(() => {
     setIsMounted(true);
   }, []);
 
   useEffect(() => {
+    if (!isMounted) return;
+
     const observer = new IntersectionObserver(
         (entries) => {
             if (isScrolling.current) return;
@@ -40,36 +42,32 @@ export default function ICTNotePage() {
                 }
             }
         },
-        { threshold: 0.2, rootMargin: "-40% 0px -60% 0px" } // Trigger when item is in the middle 20% of the viewport
+        { threshold: 0.2, rootMargin: "-40% 0px -60% 0px" }
     );
 
     const currentRefs = Object.values(contentRefs.current);
-    if (currentRefs.length > 0) {
-      currentRefs.forEach(ref => {
-        if(ref) observer.observe(ref);
-      });
-    }
+    currentRefs.forEach(ref => {
+      if(ref) observer.observe(ref);
+    });
 
     return () => {
-       if (currentRefs.length > 0) {
-        currentRefs.forEach(ref => {
-          if(ref) observer.unobserve(ref);
-        });
-      }
+      currentRefs.forEach(ref => {
+        if(ref) observer.unobserve(ref);
+      });
     };
-  }, [isMounted, selectedItemId]);
+  }, [isMounted]);
 
 
   const currentSelectedItem = useMemo(() => {
     if (!selectedItemId) return null;
+    if (selectedItemId === 'cover-page') return { id: 'cover-page', title: 'Cover Page' };
     return allContent.find(item => item.id === selectedItemId);
   }, [selectedItemId]);
 
-  const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question' | 'tool') => {
+  const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question' | 'tool' | 'cover-page') => {
     isScrolling.current = true;
     
     let elementId = id;
-    // If a question is clicked, we need to find its parent paper to display it
     if (type === 'question') {
       const paper = allPapers.find(p => 
         (p.content.hasOwnProperty('questions') ? (p.content as any).questions : [...(p.content as any).partA.questions, ...(p.content as any).partB.questions])
@@ -80,18 +78,22 @@ export default function ICTNotePage() {
       }
     }
     
-    setSelectedItemId(elementId);
+    // If a paper is selected, we want to isolate its view.
+    // Otherwise, we just update the selected ID for scroll-spy.
+    if(type === 'paper'){
+       setSelectedItemId(elementId);
+    } else {
+       setSelectedItemId(id); // Keep all content visible, just update highlight
+    }
+
     setIsTocOpen(false);
     
-    // After setting the item, scroll to it.
-    // The content needs a moment to render before we can scroll.
     setTimeout(() => {
-        const targetElement = document.getElementById(id); // Scroll to the specific question or note
+        const targetElement = document.getElementById(id);
         if (targetElement) {
             targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
         
-        // After scrolling animation finishes, allow observer to take over again.
         setTimeout(() => {
           isScrolling.current = false;
         }, 1000); 
@@ -99,16 +101,12 @@ export default function ICTNotePage() {
   }
 
   const handleGoHome = () => {
-      setSelectedItemId(null);
+      handleItemSelect("cover-page", 'cover-page');
   }
 
   if (!isMounted) return null;
 
   const renderContent = () => {
-    if (!selectedItemId) {
-      return <CoverPage onItemSelect={(id, type) => handleItemSelect(id, type)} />;
-    }
-    
     if (allContent.length === 0) {
       return (
          <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
@@ -120,20 +118,28 @@ export default function ICTNotePage() {
     }
     
     // If a paper is selected, show only that paper
-    if (currentSelectedItem && isPaper(currentSelectedItem)) {
+    if (currentSelectedItem && isPaper(currentSelectedItem as any)) {
       return (
-        <div ref={el => { if(el) contentRefs.current[currentSelectedItem.id] = el }} id={currentSelectedItem.id} className="content-container md:min-h-0 min-h-screen">
-          <PaperView paper={currentSelectedItem} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
+        <div ref={el => { if(el) contentRefs.current![currentSelectedItem.id] = el }} id={currentSelectedItem.id} className="content-container md:min-h-0 min-h-screen">
+          <PaperView paper={currentSelectedItem as Paper} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
         </div>
       );
     }
 
-    // Otherwise, show all notes in a single scrollable view
+    // Otherwise, show the cover page and all notes in a single scrollable view
+    const notesAndCover = [
+      { id: "cover-page", component: <CoverPage onItemSelect={handleItemSelect} /> },
+      ...allContent.filter(item => !isPaper(item) && item.type !== 'tool').map(item => ({
+        id: item.id,
+        component: <LazyNoteView note={item as Note} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />
+      }))
+    ];
+
     return (
       <div>
-        {allContent.filter(item => !isPaper(item)).map(item => (
-          <div ref={el => { if(el) contentRefs.current[item.id] = el }} id={item.id} key={item.id} className="content-container md:min-h-0 min-h-screen">
-             <LazyNoteView note={item as Note} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />
+        {notesAndCover.map(({id, component}) => (
+          <div ref={el => { contentRefs.current[id] = el }} id={id} key={id} className="content-container md:min-h-0 min-h-screen">
+             {component}
           </div>
         ))}
       </div>

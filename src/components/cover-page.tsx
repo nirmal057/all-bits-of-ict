@@ -10,7 +10,7 @@ import type { Topic, Note, Paper } from '@/lib/types';
 import { Progress } from './ui/progress';
 
 interface CoverPageProps {
-    onItemSelect: (id: string, type: 'note' | 'paper') => void;
+    onItemSelect: (id: string, type: 'note' | 'paper' | 'cover-page') => void;
 }
 
 const flattenTopics = (topics: Topic[]): Topic[] => {
