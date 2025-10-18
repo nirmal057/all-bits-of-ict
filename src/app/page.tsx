@@ -24,24 +24,10 @@ export default function ICTNotePage() {
   const [isTocOpen, setIsTocOpen] = useState(false);
   const isScrolling = useRef(false);
   const contentRefs = useRef<Record<string, HTMLDivElement>>({});
-  const [lastViewed, setLastViewed] = useState<string[]>([]);
   
   useEffect(() => {
     setIsMounted(true);
-    // Load initial last viewed from local storage if available
-    const storedLastViewed = localStorage.getItem('lastViewed');
-    if (storedLastViewed) {
-      setLastViewed(JSON.parse(storedLastViewed));
-    }
   }, []);
-
-  useEffect(() => {
-    if (selectedItemId && !lastViewed.includes(selectedItemId)) {
-      const newLastViewed = [selectedItemId, ...lastViewed].slice(0, 5); // Keep last 5
-      setLastViewed(newLastViewed);
-      localStorage.setItem('lastViewed', JSON.stringify(newLastViewed));
-    }
-  }, [selectedItemId]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -83,6 +69,7 @@ export default function ICTNotePage() {
     isScrolling.current = true;
     
     let elementId = id;
+    // If a question is clicked, we need to find its parent paper to display it
     if (type === 'question') {
       const paper = allPapers.find(p => 
         (p.content.hasOwnProperty('questions') ? (p.content as any).questions : [...(p.content as any).partA.questions, ...(p.content as any).partB.questions])
@@ -96,19 +83,19 @@ export default function ICTNotePage() {
     setSelectedItemId(elementId);
     setIsTocOpen(false);
     
-    // If not on a paper, we might need to scroll to the note
-    if(type !== 'paper' && elementId) {
+    // After setting the item, scroll to it.
+    // The content needs a moment to render before we can scroll.
+    setTimeout(() => {
+        const targetElement = document.getElementById(id); // Scroll to the specific question or note
+        if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        
+        // After scrolling animation finishes, allow observer to take over again.
         setTimeout(() => {
-            const targetElement = document.getElementById(type === 'question' ? id : elementId);
-            targetElement?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            
-            setTimeout(() => {
-              isScrolling.current = false;
-            }, 1000); // Prevent observer from firing while scrolling
-        }, 100);
-    } else {
-        isScrolling.current = false;
-    }
+          isScrolling.current = false;
+        }, 1000); 
+    }, 100);
   }
 
   const handleGoHome = () => {
@@ -119,10 +106,7 @@ export default function ICTNotePage() {
 
   const renderContent = () => {
     if (!selectedItemId) {
-      return <CoverPage 
-                lastViewedIds={lastViewed} 
-                onItemSelect={(id) => handleItemSelect(id, allPapers.some(p => p.id === id) ? 'paper' : 'note')} 
-            />;
+      return <CoverPage onItemSelect={(id, type) => handleItemSelect(id, type)} />;
     }
     
     if (allContent.length === 0) {
@@ -135,6 +119,7 @@ export default function ICTNotePage() {
       );
     }
     
+    // If a paper is selected, show only that paper
     if (currentSelectedItem && isPaper(currentSelectedItem)) {
       return (
         <div ref={el => { if(el) contentRefs.current[currentSelectedItem.id] = el }} id={currentSelectedItem.id} className="content-container md:min-h-0 min-h-screen">
@@ -143,6 +128,7 @@ export default function ICTNotePage() {
       );
     }
 
+    // Otherwise, show all notes in a single scrollable view
     return (
       <div>
         {allContent.filter(item => !isPaper(item)).map(item => (
@@ -184,7 +170,7 @@ export default function ICTNotePage() {
                 </div>
             </div>
         </header>
-        <main className="overflow-y-auto">
+        <main className="flex-1 overflow-y-auto">
             <div className="a4-page-container">
                 {renderContent()}
             </div>

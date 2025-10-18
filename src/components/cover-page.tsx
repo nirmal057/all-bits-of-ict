@@ -10,8 +10,7 @@ import type { Topic, Note, Paper } from '@/lib/types';
 import { Progress } from './ui/progress';
 
 interface CoverPageProps {
-    lastViewedIds: string[];
-    onItemSelect: (id: string) => void;
+    onItemSelect: (id: string, type: 'note' | 'paper') => void;
 }
 
 const flattenTopics = (topics: Topic[]): Topic[] => {
@@ -25,7 +24,7 @@ const flattenTopics = (topics: Topic[]): Topic[] => {
     return flat;
 };
 
-export const CoverPage = () => {
+export const CoverPage = ({ onItemSelect }: CoverPageProps) => {
     const [lastViewed, setLastViewed] = useState<string[]>([]);
     const [bookmarks, setBookmarks] = useState<string[]>([]);
     const [completedTopics, setCompletedTopics] = useState<string[]>([]);
@@ -39,27 +38,24 @@ export const CoverPage = () => {
         
         const storedCompleted = localStorage.getItem('completedTopics');
         if (storedCompleted) setCompletedTopics(JSON.parse(storedCompleted));
+
+        // Update last viewed on mount
+         const handleStorageChange = () => {
+            const stored = localStorage.getItem('lastViewed');
+            if (stored) {
+                setLastViewed(JSON.parse(stored));
+            }
+        };
+
+        window.addEventListener('storage', handleStorageChange);
+        return () => window.removeEventListener('storage', handleStorageChange);
+
     }, []);
-
-    const handleBookmarkToggle = (id: string) => {
-        const newBookmarks = bookmarks.includes(id)
-            ? bookmarks.filter(b => b !== id)
-            : [...bookmarks, id];
-        setBookmarks(newBookmarks);
-        localStorage.setItem('bookmarks', JSON.stringify(newBookmarks));
-    };
     
-    const handleTopicToggle = (id: string) => {
-        const newCompleted = completedTopics.includes(id)
-            ? completedTopics.filter(t => t !== id)
-            : [...completedTopics, id];
-        setCompletedTopics(newCompleted);
-        localStorage.setItem('completedTopics', JSON.stringify(newCompleted));
-    };
-
     const lastViewedItems = lastViewed
         .map(id => allContent.find(item => item.id === id))
-        .filter((item): item is Note | Paper => !!item);
+        .filter((item): item is Note | Paper => !!item)
+        .slice(0, 5); // Limit to 5 items
 
     const bookmarkedItems = bookmarks
         .map(id => allContent.find(item => item.id === id))
@@ -71,75 +67,67 @@ export const CoverPage = () => {
     const isPaper = (item: Note | Paper): item is Paper => 'year' in item;
 
     return (
-        <div className="a4-page">
-            <div className="border-4 border-foreground dark:border-muted-foreground p-2 min-h-full flex flex-col">
-                <div className="border-2 border-foreground dark:border-muted-foreground p-6 min-h-full text-center flex flex-col items-center justify-center">
-                    <h1 className="font-headline text-5xl font-bold tracking-tight">ICTNote</h1>
-                    <p className="text-muted-foreground mt-2 font-body text-lg">Your Digital Notebook for A/L ICT</p>
+        <div className="a4-page bg-transparent shadow-none">
+            <div className="text-center mb-12">
+                <h1 className="font-headline text-5xl font-bold tracking-tight">ICTNote</h1>
+                <p className="text-muted-foreground mt-2 font-body text-lg">Your Digital Notebook for A/L ICT</p>
+            </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 w-full text-left">
-                        <Card>
-                            <CardHeader>
-                                <CardTitle className="flex items-center gap-2"><Clock className="h-5 w-5" /> Recently Viewed</CardTitle>
-                            </CardHeader>
-                            <CardContent>
-                                {lastViewedItems.length > 0 ? (
-                                    <ul className="space-y-2">
-                                        {lastViewedItems.map(item => (
-                                            <li key={`recent-${item.id}`}>
-                                                <Button variant="link" className="p-0 h-auto" onClick={() => {
-                                                    const contentElement = document.getElementById(item.id);
-                                                    contentElement?.scrollIntoView({ behavior: 'smooth' });
-                                                }}>
-                                                    {isPaper(item) ? <Book className="mr-2 h-4 w-4" /> : <FileText className="mr-2 h-4 w-4" />}
-                                                    {item.title}
-                                                </Button>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                ) : (
-                                    <p className="text-sm text-muted-foreground">No recent items.</p>
-                                )}
-                            </CardContent>
-                        </Card>
-                        
-                        <Card>
-                            <CardHeader>
-                                <CardTitle className="flex items-center gap-2"><Bookmark className="h-5 w-5" /> Bookmarks</CardTitle>
-                            </CardHeader>
-                            <CardContent>
-                                 {bookmarkedItems.length > 0 ? (
-                                    <ul className="space-y-2">
-                                        {bookmarkedItems.map(item => (
-                                            <li key={`bookmark-${item.id}`}>
-                                                <Button variant="link" className="p-0 h-auto" onClick={() => {
-                                                     const contentElement = document.getElementById(item.id);
-                                                    contentElement?.scrollIntoView({ behavior: 'smooth' });
-                                                }}>
-                                                     {isPaper(item) ? <Book className="mr-2 h-4 w-4" /> : <FileText className="mr-2 h-4 w-4" />}
-                                                    {item.title}
-                                                </Button>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                ) : (
-                                    <p className="text-sm text-muted-foreground">You have no bookmarks yet.</p>
-                                )}
-                            </CardContent>
-                        </Card>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <Card className="lg:col-span-1">
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2"><Clock className="h-5 w-5" /> Recently Viewed</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        {lastViewedItems.length > 0 ? (
+                            <ul className="space-y-2">
+                                {lastViewedItems.map(item => (
+                                    <li key={`recent-${item.id}`}>
+                                        <Button variant="link" className="p-0 h-auto" onClick={() => onItemSelect(item.id, isPaper(item) ? 'paper' : 'note')}>
+                                            {isPaper(item) ? <Book className="mr-2 h-4 w-4" /> : <FileText className="mr-2 h-4 w-4" />}
+                                            {item.title}
+                                        </Button>
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : (
+                            <p className="text-sm text-muted-foreground">No recent items. Start reading to see them here.</p>
+                        )}
+                    </CardContent>
+                </Card>
+                
+                <Card className="lg:col-span-1">
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2"><Bookmark className="h-5 w-5" /> Bookmarks</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                         {bookmarkedItems.length > 0 ? (
+                            <ul className="space-y-2">
+                                {bookmarkedItems.map(item => (
+                                    <li key={`bookmark-${item.id}`}>
+                                        <Button variant="link" className="p-0 h-auto" onClick={() => onItemSelect(item.id, isPaper(item) ? 'paper' : 'note')}>
+                                             {isPaper(item) ? <Book className="mr-2 h-4 w-4" /> : <FileText className="mr-2 h-4 w-4" />}
+                                            {item.title}
+                                        </Button>
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : (
+                            <p className="text-sm text-muted-foreground">You have no bookmarks yet.</p>
+                        )}
+                    </CardContent>
+                </Card>
 
-                        <Card>
-                            <CardHeader>
-                                <CardTitle className="flex items-center gap-2"><CheckSquare className="h-5 w-5" /> Syllabus Progress</CardTitle>
-                                <CardDescription>{completedTopics.length} of {allTopics.length} topics completed.</CardDescription>
-                            </CardHeader>
-                            <CardContent>
-                                <Progress value={progress} className="w-full" />
-                                <p className="text-sm font-bold mt-2 text-right">{Math.round(progress)}%</p>
-                            </CardContent>
-                        </Card>
-                    </div>
-                </div>
+                <Card className="lg:col-span-1">
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2"><CheckSquare className="h-5 w-5" /> Syllabus Progress</CardTitle>
+                        <CardDescription>{completedTopics.length} of {allTopics.length} topics completed.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Progress value={progress} className="w-full" />
+                        <p className="text-sm font-bold mt-2 text-right">{Math.round(progress)}%</p>
+                    </CardContent>
+                </Card>
             </div>
         </div>
     );
