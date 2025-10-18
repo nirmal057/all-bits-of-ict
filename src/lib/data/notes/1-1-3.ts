@@ -27,5 +27,3 @@ export const note_1_1_3: Note = {
     `,
     tags: ["data types", "quantitative", "qualitative"],
 };
-
-    

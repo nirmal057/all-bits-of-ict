@@ -109,8 +109,9 @@
   .a4-page .prose {
     @apply text-foreground;
   }
+  
   .a4-page .prose h1, .a4-page .prose h2, .a4-page .prose h3, .a4-page .prose h4, .a4-page .prose h5, .a4-page .prose h6 {
-    @apply text-foreground;
+    @apply text-foreground mt-4 mb-1;
   }
 
   .a4-page .prose th {
@@ -233,6 +234,7 @@
   }
   .page-wrapper {
     min-height: auto;
+    page-break-after: always;
   }
   .a4-page {
     margin: 0;
@@ -242,7 +244,6 @@
     min-height: initial;
     box-shadow: initial;
     background: initial;
-    page-break-after: always;
     @apply p-0 m-0;
   }
   .paper-container {

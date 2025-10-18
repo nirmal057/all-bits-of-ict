@@ -44,6 +44,8 @@ const getNotesForTopic = (topic: Topic): (Note|Topic)[] => {
     }
     if (topic.subTopics) {
         topic.subTopics.forEach(subTopic => {
+            // Add the sub-topic itself as a chapter page
+            notes.push(subTopic);
             notes = notes.concat(getNotesForTopic(subTopic));
         });
     } else if (!topic.notes) {
