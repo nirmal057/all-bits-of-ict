@@ -41,7 +41,7 @@ export const note_3_2_2: Note = {
             </li>
         </ol>
         <p class="mt-2 text-sm">එබැවින්, 47₁₀ = <code>0100 0111</code> (BCD).</p>
-        <p class="text-sm text-muted-foreground mt-2"><b>සසඳා බැලීම:</b> 47₁₀ සාමාන්‍ය ද්විමය ක්‍රමයට හැරවූ විට <code>101111₂</code> වේ. BCD නිරූපණය වෙනස් බව පැහැදිලිය.</p>
+        <p class="text-sm text-muted-foreground mt-2"><b>සසඳා බැලීම:</b> 47₁₀ සාමාන්‍ය ද්විමය ක්‍රමයට හැරවූ විට <code>00101111₂</code> වේ. BCD නිරූපණය වෙනස් බව පැහැදිලිය.</p>
       </div>
       
       <h4>BCD භාවිතය සහ වාසි</h4>

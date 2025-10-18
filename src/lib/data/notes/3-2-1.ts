@@ -41,7 +41,7 @@ export const note_3_2_1: Note = {
 
       <div class="my-6 p-4 border rounded-lg bg-background">
         <h4 class="font-bold text-lg mb-2">විභාගය සඳහා: ASCII ද්විමය නැවත පෙළ බවට හැරවීම</h4>
-        <p><b>උදාහරණය:</b> <code>01000001 01102</code> ද්විමය කේතය අක්ෂර බවට හරවමු.</p>
+        <p><b>උදාහරණය:</b> <code>01000001 01100010</code> ද්විමය කේතය අක්ෂර බවට හරවමු.</p>
         <ol class="list-decimal pl-5 mt-4 space-y-2">
             <li><b>පියවර 1:</b> ද්විමය තන්තුව 8-bit කාණ්ඩ (bytes) වලට වෙන් කරන්න.
                  <p class="font-mono bg-muted p-2 rounded mt-1">01000001 සහ 01100010</p>
@@ -52,7 +52,7 @@ export const note_3_2_1: Note = {
                     <li>01100010₂ = (1 × 2⁶) + (1 × 2⁵) + (1 × 2¹) = 64 + 32 + 2 = 98₁₀</li>
                 </ul>
             </li>
-             <li><b>පියවර 3:</b> ASCII වගුව භාවිතයෙන් එක් එක් දශම අගයට අදාළ අක්ෂරය සොයාගන්න.
+             <li><b>පියවර 3:</b> ASCII වගුව භාවිතයෙන් එක් එක් දශම අගයට අදාළ අක්ෂරය සොයාගන්න. (විභාගයේදී අගයන් ලබා දෙනු ඇත).
                 <ul class="text-sm mt-2 space-y-1">
                     <li>65₁₀ → 'A'</li>
                     <li>98₁₀ → 'b'</li>
