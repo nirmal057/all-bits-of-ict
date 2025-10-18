@@ -34,5 +34,15 @@ export const tools: Note[] = [
     tags: ["tool", "converter", "binary"],
     relatedNoteId: "note-3-1-3",
   },
+  {
+    id: "tool-color-picker",
+    title: "Color Code Explorer",
+    type: "html",
+    content: `<Activity id="activity-color-picker-tool" />`,
+    tags: ["tool", "color", "hex", "binary"],
+    relatedNoteId: "note-3-1-1",
+  },
 ];
+    
+
     
