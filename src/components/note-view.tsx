@@ -24,6 +24,7 @@ import { SignedNumberConverter } from "./activities/signed-number-converter";
 import { ColorPickerTool } from "./activities/color-picker-tool";
 import { PositionalAbacus } from "./activities/positional-abacus";
 import { PythonSandbox } from "./activities/python-sandbox";
+import { VonNeumannArchitectureDiagram } from "./diagrams/von-neumann-architecture";
 
 
 interface NoteViewProps {
@@ -138,13 +139,21 @@ const ActivityRenderer = ({ activity, code, isPrintView }: { activity: Activity,
     }
 };
 
+const componentMap: Record<string, React.ComponentType<any>> = {
+    'diagram-von-neumann-architecture': VonNeumannArchitectureDiagram,
+};
+
 // This parser finds and replaces placeholders for interactive components.
 const parseAndRenderContent = (htmlContent: string) => {
     if (!htmlContent || typeof htmlContent !== 'string') {
         return null;
     }
-    const parts = htmlContent.split(/(<Activity\s+id="[^"]+"(?:\s+code={`[^`]*`})?\s*\/>)/g);
+    const regex = /(<Activity\s+id="[^"]+"(?:\s+code={`[^`]*`})?\s*\/>)|(<Component\s+id="[^"]+"\s*\/>)/g;
+    const parts = htmlContent.split(regex);
+
     return parts.map((part, index) => {
+        if (!part) return null;
+
         if (part.startsWith('<Activity')) {
             const idMatch = part.match(/id="([^"]+)"/);
             const activityId = idMatch ? idMatch[1] as Activity : null;
@@ -162,7 +171,15 @@ const parseAndRenderContent = (htmlContent: string) => {
                   </div>
                 );
             }
+        } else if (part.startsWith('<Component')) {
+             const idMatch = part.match(/id="([^"]+)"/);
+             const componentId = idMatch ? idMatch[1] : null;
+             if (componentId && componentMap[componentId]) {
+                 const ComponentToRender = componentMap[componentId];
+                 return <div key={index} className="my-6"><ComponentToRender /></div>;
+             }
         }
+
         return <div key={index} className="prose max-w-none" dangerouslySetInnerHTML={{ __html: part }} />;
     });
 };
@@ -171,29 +188,33 @@ export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQ
     const diagramImage = PlaceHolderImages.find(img => img.id === note.diagram);
 
     return (
-        <div className="a4-page">
-            
-            <h1 className="font-headline text-4xl font-bold mb-8">{note.title}</h1>
+        <div className="page-wrapper" id={note.id}>
+            <div className="a4-page">
+                
+                <h1 className="font-headline text-4xl font-bold mb-8">{note.title}</h1>
 
-            <div>{parseAndRenderContent(note.content)}</div>
+                <div>{parseAndRenderContent(note.content)}</div>
 
-            {diagramImage && (
-                <div className="my-8">
-                    <h3 className="font-headline text-xl font-semibold mb-4">Diagram</h3>
-                    <Image
-                        src={diagramImage.imageUrl}
-                        alt={diagramImage.description}
-                        width={600}
-                        height={400}
-                        className="rounded-lg border shadow-sm"
-                        data-ai-hint={diagramImage.imageHint}
-                    />
+                {diagramImage && (
+                    <div className="my-8">
+                        <h3 className="font-headline text-xl font-semibold mb-4">Diagram</h3>
+                        <Image
+                            src={diagramImage.imageUrl}
+                            alt={diagramImage.description}
+                            width={600}
+                            height={400}
+                            className="rounded-lg border shadow-sm"
+                            data-ai-hint={diagramImage.imageHint}
+                        />
+                    </div>
+                )}
+                
+                <div className={printSettings.includeQuestions ? '' : 'print:hidden'}>
+                    <RelatedQuestions questionIds={note.relatedQuestions || []} onQuestionLinkClick={onQuestionLinkClick} />
                 </div>
-            )}
-            
-            <div className={printSettings.includeQuestions ? '' : 'print:hidden'}>
-                <RelatedQuestions questionIds={note.relatedQuestions || []} onQuestionLinkClick={onQuestionLinkClick} />
             </div>
         </div>
     );
 }
+
+    

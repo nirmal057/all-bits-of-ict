@@ -22,45 +22,7 @@ export const note_2_3_0: Note = {
 
       <h3>2. වොන් නියුමාන් නිර්මිතයේ ප්‍රධාන සංරචක (The Main Components)</h3>
       <p>මෙම නිර්මිතය එකිනෙකට සම්බන්ධ වූ, පැහැදිලි කාර්යභාරයන් සහිත ප්‍රධාන කොටස් හතරකින් සමන්විත වේ.</p>
-       <div class="my-6">
-          <svg viewBox="0 0 800 500" class="w-full h-auto bg-background p-4 border rounded-lg text-foreground">
-            <defs>
-                <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="8" refY="3.5" orient="auto">
-                    <polygon points="0 0, 10 3.5, 0 7" class="fill-foreground" />
-                </marker>
-            </defs>
-            
-            <rect x="50" y="200" width="150" height="80" rx="5" ry="5" class="fill-card stroke-foreground" stroke-width="1.5" />
-            <text x="125" y="245" text-anchor="middle" class="font-semibold fill-foreground" font-size="20">ආදාන ඒකකය</text>
-
-            <rect x="600" y="200" width="150" height="80" rx="5" ry="5" class="fill-card stroke-foreground" stroke-width="1.5" />
-            <text x="675" y="245" text-anchor="middle" class="font-semibold fill-foreground" font-size="20">ප්‍රතිදාන ඒකකය</text>
-
-            <rect x="250" y="50" width="300" height="400" rx="10" ry="10" class="fill-muted/50 stroke-foreground" stroke-width="1.5" />
-            
-            <rect x="260" y="60" width="280" height="190" rx="5" ry="5" class="fill-card stroke-foreground" stroke-width="1.5" />
-            <text x="400" y="85" text-anchor="middle" class="font-bold fill-foreground" font-size="18">මධ්‍යම සැකසුම් ඒකකය</text>
-
-            <rect x="280" y="105" width="240" height="65" rx="5" ry="5" class="fill-background stroke-foreground" stroke-width="1" />
-            <text x="400" y="140" text-anchor="middle" class="font-semibold fill-foreground" font-size="18">පාලන ඒකකය</text>
-
-            <rect x="280" y="180" width="240" height="60" rx="5" ry="5" class="fill-background stroke-foreground" stroke-width="1" />
-            <text x="400" y="205" text-anchor="middle" class="font-semibold fill-foreground" font-size="16">අංක ගණිතමය සහ</text>
-            <text x="400" y="225" text-anchor="middle" class="font-semibold fill-foreground" font-size="16">තාර්කික ඒකකය</text>
-
-            <rect x="260" y="320" width="280" height="120" rx="5" ry="5" class="fill-card stroke-foreground" stroke-width="1.5" />
-            <text x="400" y="380" text-anchor="middle" class="font-semibold fill-foreground" font-size="22">මතක ඒකකය</text>
-            
-            <line x1="200" y1="240" x2="380" y2="175" class="stroke-foreground" stroke-width="2" marker-end="url(#arrowhead)" />
-            <text x="240" y="200" class="fill-foreground font-semibold" font-size="16">ආදානය</text>
-
-            <line x1="420" y1="175" x2="600" y2="240" class="stroke-foreground" stroke-width="2" marker-end="url(#arrowhead)" />
-            <text x="520" y="200" class="fill-foreground font-semibold" font-size="16">ප්‍රතිදානය</text>
-
-            <line x1="400" y1="250" x2="400" y2="310" class="stroke-foreground" stroke-width="2" marker-end="url(#arrowhead)" />
-            <line x1="400" y1="320" x2="400" y2="260" class="stroke-foreground" stroke-width="2" marker-end="url(#arrowhead)" />
-          </svg>
-      </div>
+      <Component id="diagram-von-neumann-architecture" />
 
       <h4>i. මධ්‍ය සැකසුම් ඒකකය (CPU - Central Processing Unit)</h4>
       <p>පරිගණකයේ "මොළය" ලෙස ක්‍රියා කරයි. මතකයෙන් උපදෙස් ලබාගෙන, ඒවා ක්‍රියාත්මක කර, සමස්ත පද්ධතියම පාලනය කිරීම මෙහි ප්‍රධාන කාර්යයයි. එයට ප්‍රධාන උප ඒකක තුනක් ඇත:</p>
@@ -129,3 +91,5 @@ export const note_2_3_0: Note = {
 };
 
   
+
+    
