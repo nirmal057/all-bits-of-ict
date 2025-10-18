@@ -20,5 +20,5 @@ export const note_1_2_5: Note = {
       <Activity id="activity-ergonomics-quiz" />
     `,
     tags: ["ergonomics", "health", "rsi", "eye strain"],
+    relatedQuestions: []
 };
-    

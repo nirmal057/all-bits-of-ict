@@ -48,5 +48,5 @@ export const note_1_6_0: Note = {
       </div>
     `,
     tags: ["ict applications", "domains", "education", "healthcare", "business"],
+    relatedQuestions: []
 };
-    

@@ -28,5 +28,3 @@ export const note_1_7_1: Note = {
     tags: ["ict", "society", "benefits", "social", "economic"],
     relatedQuestions: []
 };
-
-    

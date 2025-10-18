@@ -1,3 +1,4 @@
+
 import type { Note } from "../../types";
 
 export const note_1_2_4: Note = {

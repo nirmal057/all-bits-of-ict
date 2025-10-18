@@ -39,5 +39,3 @@ export const note_1_7_2: Note = {
     tags: ["ict", "society", "challenges", "digital divide", "privacy", "e-waste"],
     relatedQuestions: ["pq-2024-p2-2d", "pq-2024-p2-2e", "pq-2023-p2-2d-i"]
 };
-
-    

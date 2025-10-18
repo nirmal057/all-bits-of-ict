@@ -1,3 +1,4 @@
+
 import type { Note } from "../../types";
 
 export const note_1_2_1: Note = {
@@ -15,5 +16,6 @@ export const note_1_2_1: Note = {
         <li><b>ආරක්ෂාව පිළිබඳ ගැටලු:</b> ලිපිගොනු සහ කඩදාසි වලට භෞතික හානි (ගිනි ගැනීම්, ජල ගැලීම්) සිදුවිය හැකි අතර, ඒවා අනවසර පුද්ගලයන් අතට පත්වීමේ අවදානමද වැඩිය.</li>
       </ul>
     `,
-    tags: ["manual processing", "human error", "data management"]
+    tags: ["manual processing", "human error", "data management"],
+    relatedQuestions: []
 };

@@ -1,3 +1,4 @@
+
 import type { Note } from "../../types";
 
 export const note_1_2_2: Note = {
@@ -15,4 +16,5 @@ export const note_1_2_2: Note = {
       </ul>
     `,
     tags: ["decision making", "prediction", "policy"],
+    relatedQuestions: []
 };

@@ -35,5 +35,3 @@ export const note_1_7_3: Note = {
     tags: ["ict", "future", "sdg", "sustainability", "3r"],
     relatedQuestions: []
 };
-
-    

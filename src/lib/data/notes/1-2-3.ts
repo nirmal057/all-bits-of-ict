@@ -49,4 +49,5 @@ export const note_1_2_3: Note = {
       <Activity id="activity-cloud-service-sorter" />
     `,
     tags: ["internet", "www", "mobile computing", "cloud computing"],
+    relatedQuestions: []
 };
