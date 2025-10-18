@@ -193,4 +193,5 @@ export const note_3_1_2: Note = {
       <Activity id="activity-number-system-converter" />
     `,
     tags: ["number systems", "conversion", "decimal", "binary", "octal", "hexadecimal"],
+    relatedQuestions: ["pq-2022-p1-5", "pq-2022-p1-7"],
 };

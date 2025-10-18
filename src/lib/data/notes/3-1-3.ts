@@ -33,4 +33,5 @@ export const note_3_1_3: Note = {
       <Activity id="activity-signed-number-converter" />
     `,
     tags: ["signed numbers", "two's complement", "one's complement", "sign-magnitude"],
+    relatedQuestions: ["pq-2022-p1-6"],
 };
