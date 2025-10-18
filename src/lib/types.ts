@@ -24,7 +24,7 @@ export interface Note {
   type: 'markdown' | 'html';
   tags: string[];
   diagram?: string;
-  relatedQuestions?: string[];
+  relatedQuestions?: (MCQQuestion | StructuredQuestion)[]; // Will be added dynamically
   relatedNoteId?: string;
 }
 
@@ -43,7 +43,7 @@ export interface MCQQuestion {
   content: string;
   options: string[];
   correctAnswer: number;
-  relatedNote?: string;
+  relatedNoteId?: string;
 }
 
 export interface MarkingComponent {
@@ -60,7 +60,7 @@ export interface StructuredQuestion {
   content: string;
   totalMarks: number;
   markingScheme?: MarkingComponent[];
-  relatedNote?: string;
+  relatedNoteId?: string;
 }
 
 export interface PaperPart {
@@ -108,5 +108,3 @@ export interface DataStructure {
   tools: Note[];
   glossary: GlossaryTerm[];
 }
-
-    
