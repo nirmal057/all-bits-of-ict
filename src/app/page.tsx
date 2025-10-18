@@ -6,11 +6,12 @@ import { data, allContent, allNotes, allPapers } from "@/lib/data";
 import type { Note, Paper } from "@/lib/types";
 import { LazyNoteView } from "@/components/lazy-note-view";
 import { PaperView } from "@/components/paper-view";
-import { BookOpen, Menu } from "lucide-react";
+import { BookOpen, Menu, Home } from "lucide-react";
 import { Logo } from "@/components/icons";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { TableOfContents } from "@/components/table-of-contents";
 import { Button } from "@/components/ui/button";
+import { CoverPage } from "@/components/cover-page";
 
 // Helper to check if an item is a Paper
 function isPaper(item: Note | Paper): item is Paper {
@@ -18,15 +19,29 @@ function isPaper(item: Note | Paper): item is Paper {
 }
 
 export default function ICTNotePage() {
-  const [selectedItemId, setSelectedItemId] = useState<string | null>(data.topics[0]?.subTopics?.[0]?.notes?.[0]?.id || data.topics[0]?.notes?.[0]?.id || null);
+  const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
   const [isMounted, setIsMounted] = useState(false);
   const [isTocOpen, setIsTocOpen] = useState(false);
   const isScrolling = useRef(false);
   const contentRefs = useRef<Record<string, HTMLDivElement>>({});
-
+  const [lastViewed, setLastViewed] = useState<string[]>([]);
+  
   useEffect(() => {
     setIsMounted(true);
+    // Load initial last viewed from local storage if available
+    const storedLastViewed = localStorage.getItem('lastViewed');
+    if (storedLastViewed) {
+      setLastViewed(JSON.parse(storedLastViewed));
+    }
   }, []);
+
+  useEffect(() => {
+    if (selectedItemId && !lastViewed.includes(selectedItemId)) {
+      const newLastViewed = [selectedItemId, ...lastViewed].slice(0, 5); // Keep last 5
+      setLastViewed(newLastViewed);
+      localStorage.setItem('lastViewed', JSON.stringify(newLastViewed));
+    }
+  }, [selectedItemId]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -56,7 +71,7 @@ export default function ICTNotePage() {
         });
       }
     };
-  }, [isMounted]);
+  }, [isMounted, selectedItemId]);
 
 
   const currentSelectedItem = useMemo(() => {
@@ -69,7 +84,6 @@ export default function ICTNotePage() {
     
     let elementId = id;
     if (type === 'question') {
-      // Find the paper this question belongs to
       const paper = allPapers.find(p => 
         (p.content.hasOwnProperty('questions') ? (p.content as any).questions : [...(p.content as any).partA.questions, ...(p.content as any).partB.questions])
         .some((q: any) => q.id === id)
@@ -82,20 +96,35 @@ export default function ICTNotePage() {
     setSelectedItemId(elementId);
     setIsTocOpen(false);
     
-    // DOM update might take a cycle, so scroll after a timeout
-    setTimeout(() => {
-        const targetElement = document.getElementById(type === 'question' ? id : elementId);
-        targetElement?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        
+    // If not on a paper, we might need to scroll to the note
+    if(type !== 'paper' && elementId) {
         setTimeout(() => {
-          isScrolling.current = false;
-        }, 1000); // Prevent observer from firing while scrolling
-    }, 100);
+            const targetElement = document.getElementById(type === 'question' ? id : elementId);
+            targetElement?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            setTimeout(() => {
+              isScrolling.current = false;
+            }, 1000); // Prevent observer from firing while scrolling
+        }, 100);
+    } else {
+        isScrolling.current = false;
+    }
+  }
+
+  const handleGoHome = () => {
+      setSelectedItemId(null);
   }
 
   if (!isMounted) return null;
 
   const renderContent = () => {
+    if (!selectedItemId) {
+      return <CoverPage 
+                lastViewedIds={lastViewed} 
+                onItemSelect={(id) => handleItemSelect(id, allPapers.some(p => p.id === id) ? 'paper' : 'note')} 
+            />;
+    }
+    
     if (allContent.length === 0) {
       return (
          <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
@@ -106,7 +135,6 @@ export default function ICTNotePage() {
       );
     }
     
-    // If a single paper is selected, show only that paper.
     if (currentSelectedItem && isPaper(currentSelectedItem)) {
       return (
         <div ref={el => { if(el) contentRefs.current[currentSelectedItem.id] = el }} id={currentSelectedItem.id} className="content-container md:min-h-0 min-h-screen">
@@ -115,14 +143,11 @@ export default function ICTNotePage() {
       );
     }
 
-    // Show the list of all content.
     return (
       <div>
-        {allContent.map(item => (
+        {allContent.filter(item => !isPaper(item)).map(item => (
           <div ref={el => { if(el) contentRefs.current[item.id] = el }} id={item.id} key={item.id} className="content-container md:min-h-0 min-h-screen">
-            {isPaper(item) 
-              ? <PaperView paper={item} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
-              : <LazyNoteView note={item} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />}
+             <LazyNoteView note={item as Note} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />
           </div>
         ))}
       </div>
@@ -141,13 +166,16 @@ export default function ICTNotePage() {
         <header className="sticky top-0 z-10 border-b bg-background">
             <div className="container mx-auto flex h-16 items-center justify-between px-4">
                 <div className="flex items-center gap-2 font-semibold">
-                    <Button variant="ghost" size="icon" onClick={() => setIsTocOpen(true)} className="md:hidden">
+                     <Button variant="ghost" size="icon" onClick={() => setIsTocOpen(true)} className="md:hidden">
                         <Menu className="h-6 w-6" />
                     </Button>
                     <Logo className="h-6 w-6" />
                     <span className="font-headline">ICTNote</span>
                 </div>
                 <div className="flex items-center gap-2">
+                    <Button variant="ghost" size="icon" onClick={handleGoHome} aria-label="Go to Cover Page">
+                        <Home className="h-5 w-5" />
+                    </Button>
                     <Button variant="outline" onClick={() => setIsTocOpen(true)} className="hidden md:flex">
                         <Menu className="mr-2 h-4 w-4" />
                         Table of Contents
