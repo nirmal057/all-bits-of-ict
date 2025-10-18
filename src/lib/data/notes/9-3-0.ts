@@ -1,3 +1,4 @@
+
 import type { Note } from "../../types";
 
 export const note_9_3_0: Note = {
@@ -6,8 +7,45 @@ export const note_9_3_0: Note = {
     type: "html",
     content: `
       <h2>ඇල්ගොරිතමික ප්‍රවේශය (Algorithmic Approach)</h2>
-      <p>Content for this topic will be available here.</p>
+      <p>ඇල්ගොරිතමයක් යනු ගැටලුවක් විසඳීම සඳහා වූ, මනාව නිර්වචනය කරන ලද (පැහැදිලි සහ නොපැහැදිලි නොවන) උපදෙස් මාලාවක සීමිත අනුක්‍රමයකි. ඇල්ගොරිතම, විසඳුමක තාර්කික සැලැස්ම නිරූපණය කිරීමට භාවිතා කරයි.</p>
+
+      <h3>ඇල්ගොරිතම නිරූපණය කරන ආකාර</h3>
+      <p>ඇල්ගොරිතම ප්‍රධාන ආකාර දෙකකින් නිරූපණය කළ හැක:</p>
+      <ul>
+        <li><b>ප්‍රස්තාරිකව (Graphically):</b> ගැලීම් සටහන (Flowchart)</li>
+        <li><b>පෙළ ලෙස (Textually):</b> ව්‍යාජ කේතය (Pseudocode)</li>
+      </ul>
+
+      <h3 class="mt-4">ගැලීම් සටහන (Flowchart)</h3>
+      <p>ගැලීම් සටහනක් මගින් විසඳුමක පියවර සහ පාලන ප්‍රවාහය (control flow) දෘශ්‍යමය වශයෙන් නිරූපණය කිරීමට සම්මත සංකේත භාවිතා කරයි.</p>
+      <div class="overflow-x-auto my-4"><table class="border w-full">
+        <thead><tr class="bg-muted"><th class="border p-2">සංකේතය</th><th class="border p-2">විස්තරය</th></tr></thead>
+        <tbody>
+          <tr><td class="border p-2 text-center"><div class="w-24 h-12 border-2 border-foreground rounded-full mx-auto flex items-center justify-center">ඕවලාකාරය</div></td><td class="border p-2">ආරම්භය / අවසානය (Start / End)</td></tr>
+          <tr><td class="border p-2 text-center"><div class="w-28 h-12 border-2 border-foreground -skew-x-12 mx-auto flex items-center justify-center skew-x-12">සමාන්තරාස්‍රය</div></td><td class="border p-2">ආදානය / ප්‍රතිදානය (Input / Output)</td></tr>
+          <tr><td class="border p-2 text-center"><div class="w-20 h-20 border-2 border-foreground rotate-45 mx-auto flex items-center justify-center"><div class="-rotate-45">දියමන්තිය</div></div></td><td class="border p-2">තීරණ ගැනීම (Decision)</td></tr>
+          <tr><td class="border p-2 text-center"><div class="w-28 h-12 border-2 border-foreground mx-auto flex items-center justify-center">සෘජුකෝණාස්‍රය</div></td><td class="border p-2">ක්‍රියාවලිය (Process / Action)</td></tr>
+          <tr><td class="border p-2 text-center"><div class="text-3xl font-bold">→</div></td><td class="border p-2">ගැලීම් රේඛා (Flow Lines)</td></tr>
+          <tr><td class="border p-2 text-center"><div class="w-12 h-12 border-2 border-foreground rounded-full mx-auto flex items-center justify-center">වෘත්තය</div></td><td class="border p-2">සම්බන්ධකය (Connector)</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 class="mt-4">ව්‍යාජ කේතය (Pseudocode)</h3>
+      <p>ව්‍යාජ කේතය යනු ඉංග්‍රීසි භාෂාවට සමාන, නමුත් ක්‍රමලේඛන භාෂාවක ව්‍යුහයට අනුකූලව ලියන ලද, ඇල්ගොරිතමයක් විස්තර කරන ක්‍රමයකි. එයට නිශ්චිත වාක්‍ය වින්‍යාසයක් (syntax) නොමැති අතර, අදහස පැහැදිලිව සන්නිවේදනය කිරීම එහි මූලික අරමුණයි.</p>
+      <pre><code class="language-plain">
+Begin
+  Read age
+  If age < 18 then
+    Display "not eligible to vote"
+  Else
+    Display "eligible to vote"
+  Endif
+End
+      </code></pre>
+
+      <h3 class="mt-4">අත් අනුරේඛන (Hand Traces)</h3>
+      <p>ඇල්ගොරිතමයක් හෝ ව්‍යාජ කේතයක් ලියා අවසන් වූ පසු, එය නිවැරදිව ක්‍රියා කරන්නේ දැයි පරීක්ෂා කිරීමට අත් අනුරේඛනයක් භාවිතා කරයි. මෙහිදී, විවිධ ආදාන අගයන් සඳහා, වැඩසටහන පේළියෙන් පේළිය ක්‍රියාත්මක වන විට විචල්‍යයන්ගේ අගයන් වෙනස් වන ආකාරය වගුවක සටහන් කරනු ලැබේ. මෙමගින් ක්‍රමලේඛනය කිරීමට පෙරම ඇල්ගොරිතමයේ ඇති තාර්කික දෝෂ හඳුනාගත හැක.</p>
     `,
-    tags: ["algorithms", "flowcharts"],
+    tags: ["algorithms", "flowcharts", "pseudocode", "hand tracing"],
     relatedQuestions: ["pq-2022-p1-36", "pq-2022-p2-3a", "pq-2022-p2-8c"],
 };
