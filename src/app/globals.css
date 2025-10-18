@@ -112,6 +112,11 @@
   .a4-page .prose th {
     @apply text-foreground;
   }
+  
+  .a4-page .prose pre {
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
 
   /* New Authentic Paper Styling */
   .paper-container {
