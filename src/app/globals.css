@@ -109,6 +109,10 @@
     @apply text-foreground;
   }
 
+  .a4-page .prose th {
+    @apply text-foreground;
+  }
+
   /* New Authentic Paper Styling */
   .paper-container {
     font-family: 'Times New Roman', Times, serif;
@@ -235,4 +239,4 @@
       display: block;
   }
 }
-
+    
