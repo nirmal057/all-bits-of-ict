@@ -35,18 +35,11 @@ const MCQQuestionView = ({
     
     return (
         <div id={question.id} className={cn("p-4 rounded-lg border transition-colors", isSubmitted && (isCorrect ? 'border-green-500 bg-green-50 dark:bg-green-900/20' : isIncorrect ? 'border-red-500 bg-red-50 dark:bg-red-900/20' : ''))}>
-            <div className="flex justify-between items-start mb-4">
-                 <div className="flex items-start">
-                    <span className="font-bold mr-4">{question.questionNumber}.</span>
-                    <div className="flex-grow prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: question.content }} />
-                </div>
-                {question.relatedNote && (
-                    <Button variant="link" size="sm" onClick={() => onNoteLinkClick(question.relatedNote!)} className="no-print">
-                        <Link className="h-4 w-4 mr-1" />
-                        View Note
-                    </Button>
-                )}
+            <div className="flex items-start mb-4">
+                <span className="font-bold mr-4">{question.questionNumber}.</span>
+                <div className="flex-grow prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: question.content }} />
             </div>
+            
             <RadioGroup 
               value={selectedAnswer}
               onValueChange={(value) => onAnswerChange(question.id, value)}
@@ -78,6 +71,15 @@ const MCQQuestionView = ({
                     );
                 })}
             </RadioGroup>
+            
+            {question.relatedNote && (
+                <div className="mt-4 flex justify-end no-print">
+                    <Button variant="link" size="sm" onClick={() => onNoteLinkClick(question.relatedNote!)}>
+                        <Link className="h-4 w-4 mr-1" />
+                        View Related Note
+                    </Button>
+                </div>
+            )}
         </div>
     );
 };
@@ -101,33 +103,34 @@ const MarkingSchemeView = ({ scheme, totalMarks }: { scheme: MarkingComponent[],
 const StructuredQuestionView = ({ question, onNoteLinkClick }: { question: StructuredQuestion, onNoteLinkClick: (noteId: string) => void; }) => {
     return (
         <div id={question.id} className="mb-8 break-inside-avoid">
-             <div className="flex justify-between items-start mb-4">
-                <div className="flex items-start flex-grow">
-                    <span className="font-bold mr-4">{question.questionNumber}.</span>
-                    <div className="flex-grow prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: question.content }} />
-                </div>
+             <div className="flex items-start mb-4">
+                <span className="font-bold mr-4">{question.questionNumber}.</span>
+                <div className="flex-grow prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: question.content }} />
+            </div>
+
+            <div className="flex justify-end items-center gap-4 mt-4 no-print">
                  {question.relatedNote && (
-                    <Button variant="link" size="sm" onClick={() => onNoteLinkClick(question.relatedNote!)} className="no-print">
+                    <Button variant="link" size="sm" onClick={() => onNoteLinkClick(question.relatedNote!)}>
                         <Link className="h-4 w-4 mr-1" />
-                        View Note
+                        View Related Note
                     </Button>
                 )}
+                {question.markingScheme && (
+                    <Accordion type="single" collapsible className="w-auto">
+                        <AccordionItem value="item-1" className="border-b-0">
+                            <AccordionTrigger>
+                                <Button variant="outline" size="sm">
+                                    <Award className="mr-2 h-4 w-4" />
+                                    Show Marking Scheme
+                                </Button>
+                            </AccordionTrigger>
+                            <AccordionContent>
+                               <MarkingSchemeView scheme={question.markingScheme} totalMarks={question.totalMarks} />
+                            </AccordionContent>
+                        </AccordionItem>
+                    </Accordion>
+                )}
             </div>
-            {question.markingScheme && (
-                <Accordion type="single" collapsible className="no-print">
-                    <AccordionItem value="item-1">
-                        <AccordionTrigger>
-                            <Button variant="outline" size="sm">
-                                <Award className="mr-2 h-4 w-4" />
-                                Show Marking Scheme
-                            </Button>
-                        </AccordionTrigger>
-                        <AccordionContent>
-                           <MarkingSchemeView scheme={question.markingScheme} totalMarks={question.totalMarks} />
-                        </AccordionContent>
-                    </AccordionItem>
-                </Accordion>
-            )}
         </div>
     );
 };
@@ -284,7 +287,7 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                 <div className="paper-instructions-section mt-2">
                     <p className="font-bold mb-2">Instructions:</p>
                     <div className="italic text-sm space-y-1">
-                        {instructions.split('\n').map((line, index) => (
+                        {instructions.split('\\n').map((line, index) => (
                             <p key={index}>{line}</p>
                         ))}
                     </div>
@@ -306,3 +309,5 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         </div>
     );
 }
+
+    
