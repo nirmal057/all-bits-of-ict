@@ -15,14 +15,14 @@ import { cn } from '@/lib/utils';
 
 // --- Types and Constants ---
 
-type Stage = 'FETCH_1' | 'FETCH_2' | 'FETCH_3' | 'FETCH_4' | 'DECODE' | 'EXECUTE_LDA' | 'EXECUTE_STA_1' | 'EXECUTE_STA_2' | 'EXECUTE_ADD' | 'EXECUTE_SUB' | 'EXECUTE_JMP' | 'EXECUTE_HLT' | 'IDLE' | 'ERROR';
+type Stage = 'FETCH_1' | 'FETCH_2' | 'FETCH_3' | 'FETCH_4' | 'DECODE' | 'EXECUTE_LDA' | 'EXECUTE_STA' | 'EXECUTE_STA_2' | 'EXECUTE_ADD' | 'EXECUTE_SUB' | 'EXECUTE_JMP' | 'EXECUTE_HLT' | 'IDLE' | 'ERROR';
 
 const RAM_SIZE = 16;
-const INSTRUCTION_SET = {
+const INSTRUCTION_SET: Record<string, string> = {
     '0001': 'LDA', '0010': 'STA', '0011': 'ADD',
     '0100': 'SUB', '0101': 'JMP', '1111': 'HLT'
 };
-const OPCODES = Object.fromEntries(Object.entries(INSTRUCTION_SET).map(([k, v]) => [v, k]));
+const OPCODES: Record<string, string> = Object.fromEntries(Object.entries(INSTRUCTION_SET).map(([k, v]) => [v, k]));
 
 interface MachineState {
   pc: number; mar: number; mdr: number; cir: string; acc: number;
@@ -133,14 +133,14 @@ function machineReducer(state: MachineState, action: Action): MachineState {
                     nextState.acc = ram[operandAddr].value;
                     nextState.stage = 'FETCH_1';
                     nextState.message = `EXECUTE (LDA): Loaded value ${ram[operandAddr].value} from RAM[${operandAddr}] into ACC.`;
-                    activate('cu', 'mar', 'address-bus', 'ram', 'data-bus', 'mdr', 'acc');
+                    activate('cu', 'mar', 'address-bus', 'ram', 'data-bus', 'mdr', 'acc', 'alu');
                     break;
                 case 'EXECUTE_STA': // Multi-step
                     nextState.mar = operandAddr;
                     nextState.mdr = acc;
                     nextState.stage = 'EXECUTE_STA_2';
                     nextState.message = `EXECUTE (STA): ACC value (${acc}) moved to MDR. Address ${operandAddr} sent to MAR.`;
-                    activate('cu', 'acc', 'mdr', 'mar', 'address-bus');
+                    activate('cu', 'acc', 'mdr', 'mar', 'address-bus', 'control-bus');
                     break;
                 case 'EXECUTE_STA_2':
                     nextState.ram[operandAddr] = { ...nextState.ram[operandAddr], value: state.mdr };
@@ -152,13 +152,13 @@ function machineReducer(state: MachineState, action: Action): MachineState {
                     nextState.acc = acc + ram[operandAddr].value;
                     nextState.stage = 'FETCH_1';
                     nextState.message = `EXECUTE (ADD): Added value ${ram[operandAddr].value} from RAM[${operandAddr}] to ACC. New ACC value: ${nextState.acc}`;
-                    activate('cu', 'alu', 'acc', 'mdr', 'ram', 'data-bus');
+                    activate('cu', 'alu', 'acc', 'mdr', 'ram', 'data-bus', 'address-bus', 'mar');
                     break;
                 case 'EXECUTE_SUB':
                      nextState.acc = acc - ram[operandAddr].value;
                      nextState.stage = 'FETCH_1';
                      nextState.message = `EXECUTE (SUB): Subtracted value ${ram[operandAddr].value} from RAM[${operandAddr}] from ACC. New ACC value: ${nextState.acc}`;
-                     activate('cu', 'alu', 'acc', 'mdr', 'ram', 'data-bus');
+                     activate('cu', 'alu', 'acc', 'mdr', 'ram', 'data-bus', 'address-bus', 'mar');
                     break;
                 case 'EXECUTE_JMP':
                     nextState.pc = operandAddr;
@@ -199,7 +199,7 @@ function machineReducer(state: MachineState, action: Action): MachineState {
 // --- Components ---
 
 const Register = ({ name, value, bits, isActive }: { name: string, value: string | number, bits: number, isActive: boolean }) => (
-    <div className={cn("flex items-center justify-between p-1 border rounded-md transition-all", isActive ? 'bg-primary/20 border-primary shadow-md' : 'bg-muted/50')}>
+    <div className={cn("flex items-center justify-between p-1 border rounded-md transition-all duration-300", isActive ? 'bg-primary/20 border-primary shadow-md' : 'bg-muted/50')}>
         <Label htmlFor={name} className="text-xs font-semibold">{name}</Label>
         <Tooltip>
             <TooltipTrigger asChild>
@@ -216,7 +216,7 @@ const Register = ({ name, value, bits, isActive }: { name: string, value: string
 );
 
 const BusLine = ({ name, isActive }: { name: string, isActive: boolean }) => (
-    <div className={cn("absolute w-full h-1 transition-colors", isActive ? 'bg-primary/70 animate-pulse' : 'bg-muted-foreground/30')} />
+    <div className={cn("absolute w-full h-1 bg-muted-foreground/30 transition-colors duration-300", isActive && 'bg-primary/70 animate-[pulse_0.5s_ease-in-out_infinite]')} />
 );
 
 export function VonNeumannSimulator({ isPrintView }: { isPrintView: boolean }) {
@@ -271,7 +271,7 @@ export function VonNeumannSimulator({ isPrintView }: { isPrintView: boolean }) {
                         </div>
                         <div className="flex items-center gap-2">
                             <Label htmlFor="speed" className="text-sm">Speed</Label>
-                            <Slider id="speed" min={50} max={2000} step={50} value={[speed]} onValueChange={(v) => dispatch({ type: 'SET_SPEED', payload: v[0]})} className="w-32" />
+                            <Slider id="speed" min={50} max={2000} step={50} value={[2050 - speed]} onValueChange={(v) => dispatch({ type: 'SET_SPEED', payload: 2050 - v[0]})} className="w-32" />
                         </div>
                     </CardContent>
                 </Card>
@@ -279,20 +279,20 @@ export function VonNeumannSimulator({ isPrintView }: { isPrintView: boolean }) {
                 {/* Main View */}
                 <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr_2fr] gap-4 items-start">
                     {/* CPU */}
-                    <Card className={cn('p-4 space-y-2 transition-all', activeComponents.has('cpu') && 'border-primary ring-2 ring-primary/50')}>
+                    <Card className={cn('p-4 space-y-2 transition-all duration-300', activeComponents.has('cu') || activeComponents.has('alu') ? 'border-primary ring-2 ring-primary/50' : 'border-border')}>
                         <h4 className="font-semibold text-center mb-2">CPU</h4>
                         <div className="grid grid-cols-2 gap-2">
-                             <div className={cn("p-2 border rounded-md space-y-1 transition-all", activeComponents.has('cu') && 'bg-primary/10')}>
+                             <div className={cn("p-2 border rounded-md space-y-1 transition-all duration-300", activeComponents.has('cu') && 'bg-primary/10')}>
                                 <h5 className="text-xs font-bold text-center">Control Unit</h5>
                                 <Register name="PC" value={pc} bits={4} isActive={activeComponents.has('pc')} />
                                 <Register name="CIR" value={cir} bits={8} isActive={activeComponents.has('cir')} />
                              </div>
-                             <div className={cn("p-2 border rounded-md space-y-1 transition-all", activeComponents.has('alu') && 'bg-primary/10')}>
+                             <div className={cn("p-2 border rounded-md space-y-1 transition-all duration-300", activeComponents.has('alu') && 'bg-primary/10')}>
                                  <h5 className="text-xs font-bold text-center">ALU</h5>
                                  <Register name="ACC" value={acc} bits={8} isActive={activeComponents.has('acc')} />
                              </div>
                         </div>
-                        <div className={cn("p-2 border rounded-md space-y-1 transition-all", (activeComponents.has('mar') || activeComponents.has('mdr')) && 'bg-primary/10')}>
+                        <div className={cn("p-2 border rounded-md space-y-1 transition-all duration-300", (activeComponents.has('mar') || activeComponents.has('mdr')) && 'bg-primary/10')}>
                              <h5 className="text-xs font-bold text-center">Memory Interface</h5>
                              <Register name="MAR" value={mar} bits={4} isActive={activeComponents.has('mar')} />
                              <Register name="MDR" value={mdr} bits={8} isActive={activeComponents.has('mdr')} />
@@ -316,7 +316,7 @@ export function VonNeumannSimulator({ isPrintView }: { isPrintView: boolean }) {
                     </div>
 
                     {/* RAM */}
-                    <Card className={cn('p-4 transition-all', activeComponents.has('ram') && 'border-primary ring-2 ring-primary/50')}>
+                    <Card className={cn('p-4 transition-all duration-300', activeComponents.has('ram') && 'border-primary ring-2 ring-primary/50')}>
                          <h4 className="font-semibold text-center mb-2">RAM</h4>
                          <div className="h-80 overflow-y-auto pr-2">
                              <Table>
@@ -330,6 +330,7 @@ export function VonNeumannSimulator({ isPrintView }: { isPrintView: boolean }) {
                                  <TableBody>
                                      {ram.map((cell, index) => (
                                          <TableRow key={index} className={cn(
+                                             "transition-colors duration-300",
                                              pc === index && 'bg-yellow-200/50 dark:bg-yellow-800/30',
                                              mar === index && activeComponents.has('ram') && 'bg-primary/20'
                                          )}>
@@ -356,4 +357,3 @@ export function VonNeumannSimulator({ isPrintView }: { isPrintView: boolean }) {
         </TooltipProvider>
     );
 }
-
