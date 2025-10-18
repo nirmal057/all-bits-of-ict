@@ -13,7 +13,7 @@ export const note_9_12_0: Note = {
       <p>දත්ත සමුදා කළමනාකරණයේ මූලික මෙහෙයුම් හතර "CRUD" ලෙස හැඳින්වේ.</p>
       <ul>
           <li><b>Create (නිර්මාණය කිරීම):</b> දත්ත සමුදායට නව දත්ත ඇතුළත් කිරීම. (SQL: <code>INSERT</code>)</li>
-          <li><b>Read (කියවීම / සමුද්ධරණය):</b> දත්ත සමුදායෙන් දත්ත ලබා ගැනීම. (SQL: <code>SELECT</code>)</li>
+          <li><b>Read (කියවීම / ලබාගැනීම):</b> දත්ත සමුදායෙන් දත්ත ලබා ගැනීම. (SQL: <code>SELECT</code>)</li>
           <li><b>Update (යාවත්කාලීන කිරීම):</b> පවතින දත්ත වෙනස් කිරීම. (SQL: <code>UPDATE</code>)</li>
           <li><b>Delete (මකා දැමීම):</b> දත්ත සමුදායෙන් දත්ත ඉවත් කිරීම. (SQL: <code>DELETE</code>)</li>
       </ul>

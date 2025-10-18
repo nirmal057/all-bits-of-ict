@@ -37,19 +37,19 @@ export const note_1_3_3: Note = {
             <td class="p-2 border">අවසර ඇත.</td>
           </tr>
            <tr>
-            <td class="p-2 border font-semibold">සහයෝගය</td>
-            <td class="p-2 border">නිෂ්පාදකයා විසින් වෘත්තීය සහයෝගය ලබා දේ.</td>
-            <td class="p-2 border">ප්‍රජාව (Community) මගින් සහයෝගය ලබා දේ (Forums, Blogs).</td>
+            <td class="p-2 border font-semibold">සහය</td>
+            <td class="p-2 border">නිෂ්පාදකයා විසින් වෘත්තීය සහය ලබා දේ.</td>
+            <td class="p-2 border">ප්‍රජාව (Community) මගින් සහය ලබා දේ (Forums, Blogs).</td>
           </tr>
            <tr>
             <td class="p-2 border font-semibold">වාසි</td>
-            <td class="p-2 border">• වෘත්තීය සහයෝගය<br>• බොහෝ විට වඩාත් පරිශීලක-හිතකාමී වීම<br>• ස්ථාවරත්වය සහ විශ්වසනීයත්වය වැඩිය.</td>
+            <td class="p-2 border">• වෘත්තීය සහය<br>• බොහෝ විට වඩාත් පරිශීලක-හිතකාමී වීම<br>• ස්ථාවරත්වය සහ විශ්වසනීයත්වය වැඩිය.</td>
             <td class="p-2 border">• නොමිලේ වීම<br>• ඉහළ නම්‍යශීලී බව සහ වෙනස්කම් කිරීමේ හැකියාව<br>• විනිවිදභාවය</td>
           </tr>
           <tr>
             <td class="p-2 border font-semibold">අවාසි</td>
             <td class="p-2 border">• මිල අධික වීම<br>• පරිශීලකයාට වෙනස්කම් කළ නොහැකි වීම<br>• නිෂ්පාදකයා මත සම්පූර්ණයෙන්ම රඳා පැවතීම</td>
-            <td class="p-2 border">• වෘත්තීය සහයෝගය අඩු වීම<br>• ඇතැම් විට භාවිතය සංකීර්ණ වීම<br>• ගැළපීම් පිළිබඳ ගැටලු ඇතිවිය හැක.</td>
+            <td class="p-2 border">• වෘත්තීය සහය අඩු වීම<br>• ඇතැම් විට භාවිතය සංකීර්ණ වීම<br>• ගැළපීම් පිළිබඳ ගැටලු ඇතිවිය හැක.</td>
           </tr>
            <tr>
             <td class="p-2 border font-semibold">උදාහරණ</td>

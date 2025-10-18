@@ -18,12 +18,12 @@ export const note_1_3_1: Note = {
         <li><b>දැක්වීමේ උපාංග (Pointing Devices):</b>
           <ul>
             <li><b>මූසිකය (Mouse):</b> තිරය මත කර්සරය පාලනය කිරීමට භාවිතා කරයි.</li>
-            <li><b>ස්පර්ශ පෑඩය (Touchpad):</b> ලැප්ටොප් පරිගණක වල මූසිකය වෙනුවට භාවිතා වේ.</li>
+            <li><b>ස්පර්ශ පුවරුව (Touchpad):</b> ලැප්ටොප් පරිගණක වල මූසිකය වෙනුවට භාවිතා වේ.</li>
             <li><b>ස්පර්ශ තිරය (Touchscreen):</b> ඇඟිල්ලේ ස්පර්ශයෙන් කෙළින්ම ආදානයන් ලබා දිය හැක.</li>
           </ul>
         </li>
-        <li><b>සුපිරික්සනය (Scanner):</b> කඩදාසියක ඇති ඡායාරූප හෝ ලේඛන ඩිජිටල් දත්ත බවට පරිවර්තනය කරයි.</li>
-        <li><b>මයික්‍රොෆෝනය (Microphone):</b> ශබ්දය ඩිජිටල් දත්ත ලෙස පරිගණකයට ඇතුළත් කරයි.</li>
+        <li><b>සුපිරික්සකය (Scanner):</b> කඩදාසියක ඇති ඡායාරූප හෝ ලේඛන අංකිත දත්ත බවට පරිවර්තනය කරයි.</li>
+        <li><b>මයික්‍රොෆෝනය (Microphone):</b> ශබ්දය අංකිත දත්ත ලෙස පරිගණකයට ඇතුළත් කරයි.</li>
         <li><b>විශේෂිත ආදාන උපාංග:</b> MICR (Magnetic Ink Character Reader), OCR (Optical Character Reader), BCR (Barcode Reader).</li>
       </ul>
 
@@ -46,12 +46,12 @@ export const note_1_3_1: Note = {
         </thead>
         <tbody>
           <tr>
-            <td class="p-2 border font-semibold">ප්‍රාථමික මතකය (Primary)</td>
+            <td class="p-2 border font-semibold">ප්‍රාථමික මතකය (Primary Memory)</td>
             <td class="p-2 border">- CPU මගින් සෘජුවම ප්‍රවේශ වේ.<br>- ඉතා වේගවත්ය.<br>- විදුලිය විසන්ධි වූ විට දත්ත මැකී යයි (Volatile).<br>- පරිගණකය ක්‍රියාත්මක වන විට අවශ්‍ය දත්ත ගබඩා කරයි.</td>
-            <td class="p-2 border">RAM (Random Access Memory), කාරක මතකය (Cache)</td>
+            <td class="p-2 border">RAM (Random Access Memory), ක්‍ෂණික මතකය (Cache)</td>
           </tr>
           <tr>
-            <td class="p-2 border font-semibold">ද්විතීයික මතකය (Secondary)</td>
+            <td class="p-2 border font-semibold">ද්විතීයික මතකය (Secondary Memory)</td>
             <td class="p-2 border">- දත්ත ස්ථිරව ගබඩා කරයි.<br>- විදුලිය විසන්ධි වූ විට දත්ත නොමැකේ (Non-volatile).<br>- ප්‍රාථමික මතකයට වඩා වේගය අඩුය.<br>- විශාල දත්ත ප්‍රමාණයක් ගබඩා කළ හැක.</td>
             <td class="p-2 border">දෘඪ තැටි (HDD), SSD (Solid State Drive), USB Flash Drives, CD/DVD</td>
           </tr>
@@ -62,8 +62,8 @@ export const note_1_3_1: Note = {
       <p>සැකසූ තොරතුරු පරිශීලකයාට ලබා දීමට භාවිතා කරන උපාංග වේ.</p>
       <ul>
         <li><b>මොනිටරය (Monitor/VDU):</b> තොරතුරු දෘශ්‍යමය වශයෙන් පෙන්වන ප්‍රධාන ප්‍රතිදාන උපාංගයයි.</li>
-        <li><b>මුද්‍රණ යන්ත්‍රය (Printer):</b> ඩිජිටල් තොරතුරු කඩදාසියක් මත මුද්‍රණය කරයි.</li>
-        <li><b>ස්පීකර් (Speakers):</b> ඩිජිටල් ශබ්ද දත්ත, ශ්‍රවණය කළ හැකි ශබ්ද බවට පත් කරයි.</li>
+        <li><b>මුද්‍රණ යන්ත්‍රය (Printer):</b> අංකිත තොරතුරු කඩදාසියක් මත මුද්‍රණය කරයි.</li>
+        <li><b>ස්පීකර් (Speakers):</b> අංකිත ශබ්ද දත්ත, ශ්‍රවණය කළ හැකි ශබ්ද බවට පත් කරයි.</li>
         <li><b>බහුමාධ්‍ය ප්‍රක්ෂේපකය (Multimedia Projector):</b> පරිගණක තිරයේ ඇති රූපය විශාල කර තිරයක් මතට ප්‍රක්ෂේපණය කරයි.</li>
       </ul>
       

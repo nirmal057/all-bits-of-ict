@@ -119,7 +119,7 @@ export const ProprietaryFossSorter = ({ isPrintView }: { isPrintView: boolean })
             <p className="text-sm text-muted-foreground mb-4">Sort the following software into the correct categories.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <h5 className="font-bold mb-2">හිමිකාරී මෘදුකාංග (Proprietary)</h5>
+                    <h5 className="font-bold mb-2">හිමිකාර මෘදුකාංග (Proprietary)</h5>
                     <ul className="list-disc pl-5 space-y-1">
                         {correctProprietary.map(item => <li key={item.id} className="text-sm">{item.text}</li>)}
                     </ul>
@@ -139,7 +139,7 @@ export const ProprietaryFossSorter = ({ isPrintView }: { isPrintView: boolean })
     <DndContext onDragEnd={handleDragEnd} collisionDetection={closestCenter}>
       <Card>
         <CardHeader>
-          <CardTitle>හිමිකාරී සහ විවෘත මූලාශ්‍ර මෘදුකාංග</CardTitle>
+          <CardTitle>හිමිකාර සහ විවෘත මූලාශ්‍ර මෘදුකාංග</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm text-muted-foreground">Drag and drop the following software into the correct categories.</p>
@@ -148,7 +148,7 @@ export const ProprietaryFossSorter = ({ isPrintView }: { isPrintView: boolean })
             {items.length === 0 && <p className="text-sm text-muted-foreground">All items have been placed!</p>}
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <Droppable id="droppable-proprietary" title="හිමිකාරී මෘදුකාංග (Proprietary)">
+            <Droppable id="droppable-proprietary" title="හිමිකාර මෘදුකාංග (Proprietary)">
               {proprietaryItems.map(item => <Draggable key={item.id} id={item.id} isCorrect={isChecked ? item.type === 'proprietary' : null} isChecked={isChecked} isPlaced={true}>{item.text}</Draggable>)}
             </Droppable>
             <Droppable id="droppable-foss" title="විවෘත මූලාශ්‍ර (Open-Source)">

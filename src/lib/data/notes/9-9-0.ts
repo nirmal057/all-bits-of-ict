@@ -11,7 +11,7 @@ export const note_9_9_0: Note = {
 
       <h3>ශ්‍රිත වර්ග (Types of Functions)</h3>
       <ul>
-        <li><b>තළා ඇති ශ්‍රිත (Built-in Functions):</b> Python භාෂාව සමඟ පෙරනිමියෙන් එන ශ්‍රිත. උදා: <code>print()</code>, <code>len()</code>, <code>input()</code>.</li>
+        <li><b>තුළැති ශ්‍රිත (Built-in Functions):</b> Python භාෂාව සමඟ පෙරනිමියෙන් එන ශ්‍රිත. උදා: <code>print()</code>, <code>len()</code>, <code>input()</code>.</li>
         <li><b>පරිශීලක-නිර්වචිත ශ්‍රිත (User-defined Functions):</b> ක්‍රමලේඛකයා විසින් තම අවශ්‍යතාවය පරිදි නිර්මාණය කරන ශ්‍රිත.</li>
       </ul>
 
@@ -35,7 +35,7 @@ greet("Saman")\`}/>
         <li><b>තර්කය (Argument):</b> ශ්‍රිතය කැඳවීමේදී, එම පරාමිතියට ලබා දෙන සැබෑ අගයයි. (ඉහත උදාහරණයේ <code>"Nimal"</code>).</li>
       </ul>
 
-      <h3>ප්‍රතිලාභ අගයන් (Return Values)</h3>
+      <h3>ප්‍රත්‍යාගමන අගයන් (Return Values)</h3>
       <p>ශ්‍රිතයකට, එය කැඳවූ ස්ථානයට ප්‍රතිඵලයක් ලෙස දත්ත ආපසු යැවිය හැක. මේ සඳහා <code>return</code> ප්‍රකාශය භාවිතා කරයි.</p>
        <Activity id="python-sandbox" code={\`# This function takes two numbers and returns their sum
 def add(x, y):

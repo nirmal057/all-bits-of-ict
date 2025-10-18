@@ -1,3 +1,4 @@
+
 import type { Note } from "../../types";
 
 export const note_1_1_2: Note = {
@@ -5,7 +6,7 @@ export const note_1_1_2: Note = {
     title: "දත්ත සැකසීමේ චක්‍රය",
     type: "html",
     content: `
-      <p>දත්ත, තොරතුරු බවට පත්වන්නේ සැකසීමේ ක්‍රියාවලියක් හරහාය. මෙය <b>ආදානය → සැකසීම → ප්‍රතිදානය (Input → Process → Output)</b> යන මූලික ආකෘතිය මගින් පැහැදිලි කළ හැකිය.</p>
+      <p>දත්ත, තොරතුරු බවට පත්වන්නේ සැකසීමේ ක්‍රියාවලියක් හරහාය. මෙය <b>ආදානය → සැකසීම → ප්‍රතිදානය (Input → Process → Output)</b> යන මූලික චක්‍රය මගින් පැහැදිලි කළ හැකිය.</p>
       <table class="w-full my-4 border">
         <thead>
           <tr class="bg-muted">

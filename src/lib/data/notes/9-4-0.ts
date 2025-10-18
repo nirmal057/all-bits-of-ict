@@ -7,30 +7,30 @@ export const note_9_4_0: Note = {
     type: "html",
     content: `
       <h2>ක්‍රමලේඛන සුසමාදර්ශ (Programming Paradigms)</h2>
-      <p>ක්‍රමලේඛන සුසමාදර්ශයක් යනු පරිගණක ක්‍රමලේඛයක් ගොඩනැගීමේ මූලික ශෛලිය, දර්ශනය හෝ ක්‍රමයයි. එය ක්‍රමලේඛකයා ගැටළුවක් දෙස බලන ආකාරය සහ විසඳුම ව්‍යුහගත කරන ආකාරය තීරණය කරයි.</p>
+      <p>ක්‍රමලේඛන සුසමාදර්ශයක් යනු පරිගණක ක්‍රමලේඛයක් ගොඩනැගීමේ මූලික ශෛලිය, දර්ශනය හෝ ක්‍රමයයි. එය ක්‍රමලේඛකයා ගැටලුවක් දෙස බලන ආකාරය සහ විසඳුම ව්‍යුහගත කරන ආකාරය තීරණය කරයි.</p>
 
       <h3>පරිගණක භාෂාවන්ගේ පරිණාමය</h3>
       <p>පරිගණක භාෂා පරම්පරා කිහිපයක් හරහා විකාශනය වී ඇත. මුල් කාලීන යන්ත්‍ර භාෂා (1GL) සහ එක්රැස්වීම් භාෂා (2GL) වල සිට, මිනිස් භාෂාවට වඩාත් සමීප ඉහළ මට්ටමේ භාෂා (High-Level Languages) දක්වා මෙම පරිණාමය සිදු වී ඇත.</p>
       
       <div class="my-4 p-4 border rounded-lg bg-muted/50">
-        <h4 class="font-bold">Language Generations</h4>
+        <h4 class="font-bold">භාෂා පරම්පරා (Language Generations)</h4>
         <ul class="list-disc pl-5 mt-2 text-sm">
-          <li><b>1st Generation (1GL):</b> Machine Language (Binary code)</li>
-          <li><b>2nd Generation (2GL):</b> Assembly Language</li>
-          <li><b>3rd Generation (3GL):</b> High-Level Languages (e.g., C, COBOL, Fortran)</li>
-          <li><b>4th Generation (4GL):</b> Domain-Specific Languages (e.g., SQL for databases)</li>
-          <li><b>5th Generation (5GL):</b> Logic and constraint-based languages (e.g., Prolog)</li>
+          <li><b>1 වන පරම්පරාව (1GL):</b> යන්ත්‍ර භාෂාව (ද්විමය කේත)</li>
+          <li><b>2 වන පරම්පරාව (2GL):</b> එක්රැස්වීම් භාෂාව (Assembly Language)</li>
+          <li><b>3 වන පරම්පරාව (3GL):</b> ඉහළ මට්ටමේ භාෂා (උදා: C, COBOL, Fortran)</li>
+          <li><b>4 වන පරම්පරාව (4GL):</b> වසම්-විශේෂිත භාෂා (උදා: SQL)</li>
+          <li><b>5 වන පරම්පරාව (5GL):</b> තර්කනය සහ බාධක-පදනම් කරගත් භාෂා (උදා: Prolog)</li>
         </ul>
       </div>
 
       <h3>ප්‍රධාන ක්‍රමලේඛන සුසමාදර්ශ</h3>
       
       <h4>1. විධානාත්මක සුසමාදර්ශය (Imperative Paradigm)</h4>
-      <p>මෙම සුසමාදර්ශය "කෙසේද" ගැටළුව විසඳන්නේ යන්න පිළිබඳව අවධානය යොමු කරයි. වැඩසටහනේ තත්වය (state) වෙනස් කරන විධාන (commands) හෝ ප්‍රකාශ (statements) අනුක්‍රමයක් ලෙස වැඩසටහන ලියනු ලැබේ. බොහෝ ජනප්‍රිය භාෂා මෙම සුසමාදර්ශය මත පදනම් වේ.</p>
+      <p>මෙම සුසමාදර්ශය "කෙසේද" ගැටලුව විසඳන්නේ යන්න පිළිබඳව අවධානය යොමු කරයි. වැඩසටහනේ තත්වය (state) වෙනස් කරන විධාන (commands) හෝ ප්‍රකාශ (statements) අනුක්‍රමයක් ලෙස වැඩසටහන ලියනු ලැබේ.</p>
       <ul>
         <li><b>පටිපාටික ක්‍රමලේඛනය (Procedural Programming):</b> වැඩසටහන, ක්‍රියාපටිපාටි (procedures) හෝ ශ්‍රිත (functions) ලෙස හඳුන්වන කොටස් වලට බෙදා ඇත. <b>උදා:</b> C, Pascal, Python.</li>
         <li><b>වස්තු-නැඹුරු ක්‍රමලේඛනය (Object-Oriented Programming - OOP):</b> වැඩසටහන "වස්තූන්" (objects) එකතුවක් ලෙස සලකනු ලැබේ. සෑම වස්තුවක්ම දත්ත (attributes) සහ එම දත්ත මත ක්‍රියා කරන ශ්‍රිත (methods) වලින් සමන්විත වේ. <b>උදා:</b> Java, C++, Python.</li>
-        <li><b>සමාන්තර සැකසුම් (Parallel Processing):</b> ගැටලුවක් එකවර ක්‍රියාත්මක වන කොටස් වලට බෙදා විසඳීම. <b>උදා:</b> Java.</li>
+        <li><b>සමාන්තර සැකසුම් (Parallel Processing):</b> ගැටලුවක් එකවර ක්‍රියාත්මක වන කොටස් වලට බෙදා විසඳීම.</li>
       </ul>
 
       <h4>2. ප්‍රකාශාත්මක සුසමාදර්ශය (Declarative Paradigm)</h4>

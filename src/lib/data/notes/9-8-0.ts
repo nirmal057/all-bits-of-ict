@@ -9,7 +9,7 @@ export const note_9_8_0: Note = {
       <h2>පාලන ව්‍යුහ (Control Structures)</h2>
       <p>පාලන ව්‍යුහ යනු වැඩසටහනක ප්‍රකාශ (statements) ක්‍රියාත්මක වන අනුපිළිවෙල පාලනය කරන ක්‍රමලේඛන අංගයන් ය. සාමාන්‍යයෙන් කේතය ඉහළ සිට පහළට ක්‍රියාත්මක වුවද, පාලන ව්‍යුහ භාවිතයෙන් එම ප්‍රවාහය වෙනස් කළ හැක.</p>
 
-      <h3>1. අනුක්‍රමික (Sequential)</h3>
+      <h3>1. අනුක්‍රමය (Sequence)</h3>
       <p>මෙය සරලම පාලන ව්‍යුහයයි. මෙහිදී, කේතයේ ඇති ප්‍රකාශ එකින් එක, ඒවා ලියා ඇති අනුපිළිවෙලටම ක්‍රියාත්මක වේ.</p>
 
       <h3>2. තේරීම (Selection)</h3>
@@ -52,7 +52,7 @@ fruits = ["apple", "banana", "cherry"]
 for fruit in fruits:
     print(fruit)\`}/>
       
-      <h3>හිඩැස් තැබීම (Indentation)</h3>
+      <h3>හිස්තැන් තැබීම (Indentation)</h3>
       <p>Python හිදී, <code>if</code>, <code>while</code>, <code>for</code> වැනි පාලන ව්‍යුහයන්ට අයත් කේත කුට්ටි (code blocks) හඳුනා ගන්නේ වරහන් වලින් නොව, පේළියේ ආරම්භයේ ඇති හිස්තැන් (indentation) මගිනි. එකම කුට්ටියකට අයත් සියලුම ප්‍රකාශ එකම මට්ටමකින් indent කළ යුතුය.</p>
     `,
     tags: ["control structures", "if", "for", "while", "python", "selection", "repetition"],
