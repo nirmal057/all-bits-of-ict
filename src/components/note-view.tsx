@@ -26,7 +26,8 @@ import { PositionalAbacus } from "./activities/positional-abacus";
 import { PythonSandbox } from "./activities/python-sandbox";
 import { VonNeumannArchitectureDiagram } from "./diagrams/von-neumann-architecture";
 import { FetchDecodeExecuteCycleSimulator } from "./activities/fetch-decode-execute-simulator";
-import { SQLSandbox } from "./activities/sql-sandbox";
+
+const SQLSandbox = dynamic(() => import('./activities/sql-sandbox').then(mod => mod.SQLSandbox), { ssr: false });
 
 
 interface NoteViewProps {
@@ -192,7 +193,7 @@ const parseAndRenderContent = (htmlContent: string) => {
 
 export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQuestions: true, includeActivities: true } }: NoteViewProps) {
     const diagramImage = PlaceHolderImages.find(img => img.id === note.diagram);
-    const relatedQuestionIds = note.relatedQuestions.map(q => q.id);
+    const relatedQuestionIds = (note.relatedQuestions || []).map(q => q.id);
 
     return (
         <div className="page-wrapper" id={note.id}>
