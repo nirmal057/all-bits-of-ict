@@ -276,7 +276,7 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
                 </div>
             </div>
           </div>
-          <Button onClick={handleConvert} className="w-full mt-6">Convert</Button>
+          <Button onClick={handleConvert} className="w-full mt-1 rounded-t-none rounded-b-lg">Convert</Button>
        </div>
 
         {error && (
@@ -310,3 +310,5 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
     </div>
   );
 };
+
+    
