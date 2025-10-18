@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState, useEffect, useReducer, useRef } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -12,6 +12,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Play, Pause, RefreshCcw, SkipForward, Cpu, MemoryStick, HelpCircle, Save, FolderOpen, Trash2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Separator } from '../ui/separator';
 
 // --- Types and Constants ---
 
@@ -250,16 +251,16 @@ export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView:
     return (
         <TooltipProvider>
         <Card className="w-full mx-auto my-6 overflow-hidden not-prose">
-            <CardHeader>
+            <CardHeader className='pb-2'>
                 <CardTitle className="flex items-center gap-2 font-headline">
                     <Cpu className="h-6 w-6" />
                     Fetch-Decode-Execute Cycle Simulator
                 </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="p-4 pt-2 space-y-4">
                 {/* Controls */}
-                <Card>
-                    <CardContent className="p-4 flex flex-wrap items-center justify-between gap-4">
+                <div className='border rounded-lg shadow-sm'>
+                    <div className="p-4 flex flex-wrap items-center justify-between gap-4">
                         <div className="flex items-center gap-2">
                             <Button onClick={() => dispatch({ type: 'STEP' })} disabled={running} size="sm"><SkipForward /> Step</Button>
                             {running ? (
@@ -273,8 +274,13 @@ export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView:
                             <Label htmlFor="speed" className="text-sm">Speed</Label>
                             <Slider id="speed" min={50} max={2000} step={50} value={[2050 - speed]} onValueChange={(v) => dispatch({ type: 'SET_SPEED', payload: 2050 - v[0]})} className="w-32" />
                         </div>
-                    </CardContent>
-                </Card>
+                    </div>
+                     <Separator />
+                    <div className="p-4 text-sm bg-muted/50 rounded-b-lg">
+                        <p><b>Current Stage:</b> <span className="font-semibold text-primary">{stage.replace(/_/g, ' ')}</span></p>
+                        <p><b>Operation:</b> {message}</p>
+                    </div>
+                </div>
 
                 {/* Main View */}
                 <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr_2fr] gap-4 items-start">
@@ -344,16 +350,10 @@ export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView:
                          </div>
                     </Card>
                 </div>
-
-                {/* Info Panel */}
-                <Card>
-                    <CardContent className="p-4 text-sm">
-                        <p><b>Current Stage:</b> <span className="font-semibold text-primary">{stage.replace(/_/g, ' ')}</span></p>
-                        <p><b>Operation:</b> {message}</p>
-                    </CardContent>
-                </Card>
             </CardContent>
         </Card>
         </TooltipProvider>
     );
 }
+
+    

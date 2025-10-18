@@ -227,37 +227,35 @@ export const SignedNumberConverter = ({ isPrintView }: { isPrintView: boolean })
         <CardTitle>Signed Number Converter</CardTitle>
       </CardHeader>
       <CardContent>
-         <Card className="mb-6">
-            <CardContent className="p-4 space-y-4">
-             <div 
-                  className="relative flex items-center justify-center h-20 text-4xl text-center font-mono tracking-wider bg-background rounded-t-lg cursor-text border"
-                  onClick={() => inputRef.current?.focus()}
-                >
-                  <div className='absolute inset-0 w-full h-full'>
-                    <input
-                        ref={inputRef}
-                        value={inputValue}
-                        type="number"
-                        onChange={(e) => setInputValue(e.target.value)}
-                        className="w-full h-full bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 p-4 text-transparent selection:text-transparent selection:bg-primary/30 caret-foreground text-center"
-                    />
-                  </div>
-                  <span className="truncate px-4">{inputValue || '0'}</span>
-                   <sub className="text-2xl text-muted-foreground font-mono self-end mb-3">10</sub>
+         <div className="shadow-lg border rounded-lg mb-6">
+            <div 
+              className="relative flex items-center justify-center h-20 text-4xl text-center font-mono tracking-wider bg-background rounded-t-lg cursor-text"
+              onClick={() => inputRef.current?.focus()}
+            >
+              <div className='absolute inset-0 w-full h-full'>
+                <input
+                    ref={inputRef}
+                    value={inputValue}
+                    type="number"
+                    onChange={(e) => setInputValue(e.target.value)}
+                    className="w-full h-full bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 p-4 text-transparent selection:text-transparent selection:bg-primary/30 caret-foreground text-center"
+                />
               </div>
-              <div className="flex justify-between items-center bg-background border-input border rounded-b-lg p-2">
-                  <Label htmlFor="bit-length-select" className="text-sm font-medium pl-2">Bit Length:</Label>
-                  <Select value={bitLength} onValueChange={(v) => setBitLength(v as BitLength)}>
-                    <SelectTrigger id="bit-length-select" className="w-[120px] focus:ring-0 focus:ring-offset-0"><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="4">4-bit</SelectItem>
-                      <SelectItem value="8">8-bit</SelectItem>
-                      <SelectItem value="16">16-bit</SelectItem>
-                    </SelectContent>
-                  </Select>
-              </div>
-            </CardContent>
-         </Card>
+              <span className="truncate px-4">{inputValue || '0'}</span>
+               <sub className="text-2xl text-muted-foreground font-mono self-end mb-3">10</sub>
+            </div>
+             <div className="flex justify-between items-center bg-background border-input border-t rounded-b-lg p-2">
+                <Label htmlFor="bit-length-select" className="text-sm font-medium pl-2">Bit Length:</Label>
+                <Select value={bitLength} onValueChange={(v) => setBitLength(v as BitLength)}>
+                  <SelectTrigger id="bit-length-select" className="w-[120px] focus:ring-0 focus:ring-offset-0"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="4">4-bit</SelectItem>
+                    <SelectItem value="8">8-bit</SelectItem>
+                    <SelectItem value="16">16-bit</SelectItem>
+                  </SelectContent>
+                </Select>
+            </div>
+         </div>
         
         {error ? (
           <Alert variant="destructive">
@@ -278,3 +276,5 @@ export const SignedNumberConverter = ({ isPrintView }: { isPrintView: boolean })
     </Card>
   );
 };
+
+    

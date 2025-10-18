@@ -7,49 +7,60 @@ import { Button } from '@/components/ui/button';
 import { RotateCcw } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Badge } from '../ui/badge';
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '../ui/select';
+import { Label } from '../ui/label';
 
-type Base = 2 | 8 | 10 | 16;
-interface AbacusProps {
-  base: Base;
-  places: number;
-}
+type Base = '2' | '8' | '10' | '16';
 
 const hexChars = "0123456789ABCDEF";
 
-export const PositionalAbacus = ({ isPrintView, base, places }: { isPrintView: boolean } & AbacusProps) => {
+export const PositionalAbacus = ({ isPrintView }: { isPrintView: boolean }) => {
+  const [base, setBase] = useState<Base>('10');
+  const [places, setPlaces] = useState(4);
   const initialValues = Array(places).fill(0);
   const [values, setValues] = useState<number[]>(initialValues);
 
+  const handleBaseChange = (newBaseStr: string) => {
+    const newBase = newBaseStr as Base;
+    setBase(newBase);
+    let newPlaces = 4;
+    if (newBase === '2') newPlaces = 8;
+    if (newBase === '16') newPlaces = 3;
+    setPlaces(newPlaces);
+    setValues(Array(newPlaces).fill(0));
+  };
+  
   const handleBeadClick = (place: number) => {
     setValues(prev => {
       const newValues = [...prev];
-      newValues[place] = (newValues[place] + 1) % base;
+      newValues[place] = (newValues[place] + 1) % parseInt(base);
       return newValues;
     });
   };
 
   const resetAbacus = () => {
-    setValues(initialValues);
+    setValues(Array(places).fill(0));
   }
 
   const { totalValue, calculationString } = useMemo(() => {
     let total = 0;
     const calcParts: string[] = [];
+    const numBase = parseInt(base);
     values.forEach((value, index) => {
       const placePower = places - 1 - index;
-      const positionalValue = Math.pow(base, placePower);
+      const positionalValue = Math.pow(numBase, placePower);
       if (value > 0) {
         total += value * positionalValue;
-        calcParts.push(`(${hexChars[value]} × ${base}<sup>${placePower}</sup>)`);
+        calcParts.push(`(${hexChars[value]} × ${numBase}<sup>${placePower}</sup>)`);
       }
     });
     return { totalValue: total, calculationString: calcParts.reverse().join(' + ') };
   }, [values, base, places]);
 
   const baseName = useMemo(() => {
-    if (base === 2) return "Binary";
-    if (base === 8) return "Octal";
-    if (base === 16) return "Hexadecimal";
+    if (base === '2') return "Binary";
+    if (base === '8') return "Octal";
+    if (base === '16') return "Hexadecimal";
     return "Decimal";
   }, [base]);
 
@@ -67,23 +78,45 @@ export const PositionalAbacus = ({ isPrintView, base, places }: { isPrintView: b
     <Card>
       <CardHeader>
         <div className="flex justify-between items-center">
-          <CardTitle>Positional Abacus: {baseName} (Base {base})</CardTitle>
-          <Button variant="ghost" size="icon" onClick={resetAbacus}>
-            <RotateCcw className="h-4 w-4" />
-          </Button>
+          <CardTitle>Positional Abacus</CardTitle>
+           <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
+                <Label htmlFor="base-select" className="text-sm">Base</Label>
+                <Select value={base} onValueChange={handleBaseChange} >
+                  <SelectTrigger id="base-select" className="w-[150px]">
+                    <SelectValue/>
+                  </SelectTrigger>
+                  <SelectContent>
+                      <SelectItem value="2">Binary (2)</SelectItem>
+                      <SelectItem value="8">Octal (8)</SelectItem>
+                      <SelectItem value="10">Decimal (10)</SelectItem>
+                      <SelectItem value="16">Hexadecimal (16)</SelectItem>
+                  </SelectContent>
+              </Select>
+            </div>
+            <Button variant="ghost" size="icon" onClick={resetAbacus}>
+              <RotateCcw className="h-4 w-4" />
+            </Button>
+          </div>
         </div>
       </CardHeader>
       <CardContent>
         <div className="flex justify-center items-end gap-1 md:gap-2 overflow-x-auto p-4 bg-muted/50 rounded-lg">
           {values.map((value, index) => {
+            const numBase = parseInt(base);
             const placePower = places - 1 - index;
-            const positionalValue = Math.pow(base, placePower);
+            const positionalValue = Math.pow(numBase, placePower);
             
             return (
               <div key={index} className="flex flex-col items-center gap-2">
                 <div className="flex flex-col-reverse h-48 w-8 md:w-10 bg-background rounded-t-full rounded-b-md border border-b-4">
                   {Array.from({ length: value }).map((_, i) => (
-                     <div key={i} className={cn("w-full h-3 rounded-full mb-1", base === 2 ? 'bg-blue-500' : base === 8 ? 'bg-green-500' : 'bg-purple-500')} />
+                     <div key={i} className={cn("w-full h-3 rounded-full mb-1", 
+                        base === '2' ? 'bg-blue-500' :
+                        base === '8' ? 'bg-green-500' :
+                        base === '10' ? 'bg-purple-500' :
+                        'bg-red-500'
+                     )} />
                   ))}
                 </div>
                 <Button
@@ -94,7 +127,7 @@ export const PositionalAbacus = ({ isPrintView, base, places }: { isPrintView: b
                   {hexChars[value]}
                 </Button>
                 <div className="text-xs text-muted-foreground font-mono">
-                  {base}<sup>{placePower}</sup>
+                  {numBase}<sup>{placePower}</sup>
                 </div>
                  <div className="text-xs font-semibold">
                   ({positionalValue})
@@ -115,3 +148,5 @@ export const PositionalAbacus = ({ isPrintView, base, places }: { isPrintView: b
     </Card>
   );
 };
+
+    
