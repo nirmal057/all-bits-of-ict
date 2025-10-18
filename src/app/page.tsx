@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
@@ -495,7 +496,7 @@ export default function ICTNotePage() {
         selectedItemId={selectedItemId}
         isPrintMode={isPrintMode}
         onItemSelect={handleItemSelect}
-        onPrintSelect={onPrintSelect}
+        onPrintSelect={handlePrintSelect}
         itemsToPrint={itemsToPrint}
       />
       <SectionMenuItem
@@ -505,7 +506,7 @@ export default function ICTNotePage() {
         selectedItemId={selectedItemId}
         isPrintMode={isPrintMode}
         onItemSelect={handleItemSelect}
-        onPrintSelect={onPrintSelect}
+        onPrintSelect={handlePrintSelect}
         itemsToPrint={itemsToPrint}
       />
       <SectionMenuItem
@@ -515,7 +516,7 @@ export default function ICTNotePage() {
         selectedItemId={selectedItemId}
         isPrintMode={isPrintMode}
         onItemSelect={handleItemSelect}
-        onPrintSelect={onPrintSelect}
+        onPrintSelect={handlePrintSelect}
         itemsToPrint={itemsToPrint}
       />
     </SidebarMenu>
