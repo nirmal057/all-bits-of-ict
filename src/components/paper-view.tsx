@@ -18,14 +18,12 @@ interface PaperViewProps {
 
 const MCQQuestionView = ({ 
     question, 
-    index, 
     onNoteLinkClick,
     selectedAnswer,
     onAnswerChange,
     isSubmitted,
 }: { 
     question: MCQQuestion, 
-    index: number, 
     onNoteLinkClick: (noteId: string) => void;
     selectedAnswer?: string;
     onAnswerChange: (questionId: string, answer: string) => void;
@@ -86,8 +84,11 @@ const MCQQuestionView = ({
 const StructuredQuestionView = ({ question, onNoteLinkClick }: { question: StructuredQuestion, onNoteLinkClick: (noteId: string) => void; }) => {
     return (
         <div id={question.id} className="mb-8 break-inside-avoid">
-             <div className="flex justify-between items-start">
-                <p className="font-semibold mb-2 flex-grow">{question.questionNumber}</p>
+             <div className="flex justify-between items-start mb-4">
+                <div className="flex items-start flex-grow">
+                    <span className="font-bold mr-4">{question.questionNumber}.</span>
+                    <div className="flex-grow prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: question.content }} />
+                </div>
                  {question.relatedNote && (
                     <Button variant="link" size="sm" onClick={() => onNoteLinkClick(question.relatedNote!)} className="no-print">
                         <Link className="h-4 w-4 mr-1" />
@@ -95,7 +96,6 @@ const StructuredQuestionView = ({ question, onNoteLinkClick }: { question: Struc
                     </Button>
                 )}
             </div>
-            <div className="prose max-w-none text-sm" dangerouslySetInnerHTML={{ __html: question.content }} />
         </div>
     );
 };
@@ -164,10 +164,9 @@ const PaperIView = ({ content, onNoteLinkClick }: { content: PaperI; onNoteLinkC
             </div>
 
             <div className="space-y-4">
-                {content.questions.map((q, index) => 
+                {content.questions.map((q) => 
                     <MCQQuestionView 
                         key={q.id} 
-                        index={index} 
                         question={q} 
                         onNoteLinkClick={onNoteLinkClick}
                         selectedAnswer={answers[q.id]}
