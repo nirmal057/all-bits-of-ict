@@ -216,11 +216,11 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
   if (isPrintView) {
       return (
           <div>
-              <h4 class="font-semibold mb-2">Number System Conversions</h4>
-              <p class="text-sm text-muted-foreground mb-4">Example: Convert 43₁₀ to Binary.</p>
-              <div class="text-sm space-y-2">
+              <h4 className="font-semibold mb-2">Number System Conversions</h4>
+              <p className="text-sm text-muted-foreground mb-4">Example: Convert 43₁₀ to Binary.</p>
+              <div className="text-sm space-y-2">
                 <p>1. Divide 43 by 2 repeatedly and record the remainders:</p>
-                <ul class="list-disc pl-5">
+                <ul className="list-disc pl-5">
                     <li>43 ÷ 2 = 21 R 1</li>
                     <li>21 ÷ 2 = 10 R 1</li>
                     <li>10 ÷ 2 = 5 R 0</li>
@@ -237,19 +237,22 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
 
   return (
     <div>
-       <h4 class="font-semibold mb-4">Activity: Number System Converter</h4>
+       <h4 className="font-semibold mb-4">Activity: Number System Converter</h4>
        <div className="p-6 border rounded-lg bg-muted/30">
-          <div className="border rounded-t-lg shadow-inner bg-background">
-            <Input 
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Enter number"
-                className="w-full h-20 text-4xl text-center font-mono tracking-wider rounded-t-lg rounded-b-none border-x-0 border-t-0 border-b-input border-b"
-            />
-            <div className="flex justify-between items-center bg-background border-t">
+          <div className="shadow-inner bg-background rounded-t-lg">
+             <div className="relative flex items-center justify-center">
+                <Input 
+                    value={inputValue}
+                    onChange={(e) => setInputValue(e.target.value)}
+                    placeholder="Enter number"
+                    className="w-full h-20 text-4xl text-center font-mono tracking-wider rounded-t-lg rounded-b-none border-x-0 border-t-0 border-b-input border-b"
+                />
+                <sub className="absolute right-4 text-2xl text-muted-foreground font-mono">{fromBase}</sub>
+            </div>
+            <div className="flex justify-between items-center bg-background">
                 <div className="w-2/5">
                     <Select value={fromBase} onValueChange={(v) => setFromBase(v as Base)}>
-                        <SelectTrigger className="rounded-t-none rounded-r-none rounded-bl-lg border-0 border-r focus:ring-0">
+                        <SelectTrigger className="rounded-none rounded-bl-lg border-0 border-r focus:ring-0">
                           <SelectValue/>
                         </SelectTrigger>
                         <SelectContent>
@@ -263,7 +266,7 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
                 <ArrowRight className="h-6 w-6 text-muted-foreground flex-shrink-0" />
                 <div className="w-2/5">
                     <Select value={toBase} onValueChange={(v) => setToBase(v as Base)}>
-                        <SelectTrigger className="rounded-t-none rounded-l-none rounded-br-lg border-0 border-l focus:ring-0">
+                        <SelectTrigger className="rounded-none rounded-br-lg border-0 border-l focus:ring-0">
                           <SelectValue/>
                         </SelectTrigger>
                         <SelectContent>
