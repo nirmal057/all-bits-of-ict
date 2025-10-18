@@ -152,19 +152,19 @@ export const topics_structure: Topic[] = [
             {
                 id: "topic-3-3-1",
                 title: "ද්විමය ගණිත මෙහෙයුම්",
-                notes: [
-                    { id: "note-3-3-1" },
-                    { id: "note-3-3-2" }
+                subTopics: [
+                  {id: "topic-3-3-1-1", title: "ද්විමය එකතු කිරීම", notes: [{id: "note-3-3-1"}]},
+                  {id: "topic-3-3-1-2", title: "ද්විමය අඩු කිරීම", notes: [{id: "note-3-3-2"}]}
                 ]
             },
             {
                 id: "topic-3-3-2",
                 title: "බිටු අනුසාරිත තාර්කික මෙහෙයුම්",
-                notes: [
-                    { id: "note-3-3-3" },
-                    { id: "note-3-3-4" },
-                    { id: "note-3-3-5" },
-                    { id: "note-3-3-6" }
+                subTopics: [
+                    { id: "topic-3-3-2-1", title: "NOT මෙහෙයුම", notes: [{id: "note-3-3-3"}]},
+                    { id: "topic-3-3-2-2", title: "AND මෙහෙයුම", notes: [{id: "note-3-3-4"}]},
+                    { id: "topic-3-3-2-3", title: "OR මෙහෙයුම", notes: [{id: "note-3-3-5"}]},
+                    { id: "topic-3-3-2-4", title: "XOR මෙහෙයුම", notes: [{id: "note-3-3-6"}]}
                 ]
             }
         ]
