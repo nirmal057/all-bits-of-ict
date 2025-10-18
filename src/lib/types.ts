@@ -1,5 +1,4 @@
 
-
 export type Activity =
   | 'activity-data-vs-info-quiz'
   | 'activity-data-processing-animation'
@@ -14,7 +13,8 @@ export type Activity =
   | 'activity-signed-number-converter'
   | 'activity-color-picker-tool'
   | 'activity-positional-abacus'
-  | 'python-sandbox';
+  | 'python-sandbox'
+  | 'activity-von-neumann-simulator';
 
 
 export interface Note {
