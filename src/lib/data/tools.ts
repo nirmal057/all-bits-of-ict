@@ -11,14 +11,6 @@ export const tools: Note[] = [
     relatedNoteId: "note-2-2-3",
   },
   {
-    id: "tool-color-picker-tool",
-    title: "Color Picker & Binary Tool",
-    type: "html",
-    content: `<Activity id="activity-color-picker-tool" />`,
-    tags: ["tool", "binary", "color"],
-    relatedNoteId: "note-3-1-1",
-  },
-  {
     id: "tool-positional-abacus",
     title: "Positional Abacus",
     type: "html",
