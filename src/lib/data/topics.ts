@@ -88,15 +88,21 @@ export const topics_structure: Topic[] = [
         notes: [{ id: "note-2-4-0" }],
         subTopics: [
            {
-            id: "topic-2-4-3",
-            title: "නශ්‍ය මතකය (Volatile Memory)",
-            notes: [{ id: "note-2-4-1" }],
-          },
-          {
-            id: "topic-2-4-4",
-            title: "නශ්‍ය නොවන මතකය (Non-Volatile Memory)",
-            notes: [{ id: "note-2-4-2" }],
-          },
+            id: "topic-2-4-5",
+            title: "මතක වර්ග",
+            subTopics: [
+                {
+                    id: "topic-2-4-3",
+                    title: "නශ්‍ය මතකය (Volatile Memory)",
+                    notes: [{ id: "note-2-4-1" }],
+                },
+                {
+                    id: "topic-2-4-4",
+                    title: "නශ්‍ය නොවන මතකය (Non-Volatile Memory)",
+                    notes: [{ id: "note-2-4-2" }],
+                },
+            ]
+           },
           {
             id: "topic-2-4-1",
             title: "ද්විතීයික ආචයන වර්ග",
