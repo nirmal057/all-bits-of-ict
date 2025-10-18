@@ -52,26 +52,12 @@ export default function ICTNotePage() {
   const [isTocOpen, setIsTocOpen] = useState(false);
   const isScrolling = useRef(false);
   const contentRefs = useRef<Record<string, HTMLDivElement | null>>({});
-  const [scrollTarget, setScrollTarget] = useState<string | null>(null);
+  const [activeNoteForForcedRender, setActiveNoteForForcedRender] = useState<string | null>(null);
   
   useEffect(() => {
     setIsMounted(true);
   }, []);
   
-  useEffect(() => {
-    if (scrollTarget) {
-      const targetElement = document.getElementById(scrollTarget);
-      if (targetElement) {
-        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        
-        setTimeout(() => {
-          isScrolling.current = false;
-        }, 1000); // Reset after scroll animation
-      }
-      setScrollTarget(null); // Reset scroll target
-    }
-  }, [scrollTarget]);
-
   useEffect(() => {
     if (!isMounted || isScrolling.current) return;
 
@@ -131,8 +117,23 @@ export default function ICTNotePage() {
     }
     
     setSelectedItemId(elementId);
+    setActiveNoteForForcedRender(elementId);
     setIsTocOpen(false);
-    setScrollTarget(elementId);
+    
+    // Defer scroll until after the next render cycle
+    setTimeout(() => {
+      const targetElement = document.getElementById(elementId);
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // After the scroll animation finishes (or a reasonable delay), allow the observer to work again.
+        setTimeout(() => {
+          isScrolling.current = false;
+          setActiveNoteForForcedRender(null);
+        }, 1000);
+      } else {
+        isScrolling.current = false;
+      }
+    }, 0);
   }
 
   const handleGoHome = () => {
@@ -166,7 +167,7 @@ export default function ICTNotePage() {
                             component: <LazyNoteView 
                                 note={note} 
                                 onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} 
-                                forceVisible={selectedItemId === note.id && !!scrollTarget}
+                                forceVisible={activeNoteForForcedRender === note.id}
                             />
                         });
                     }
