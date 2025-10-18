@@ -85,7 +85,7 @@ export const topics_structure: Topic[] = [
       {
         id: "topic-2-4",
         title: "පරිගණක මතක පද්ධතිය",
-        notes: [{ id: "note-2-4-0" }, {id: "note-2-4-1"}, {id: "note-2-4-2"}],
+        notes: [{ id: "note-2-4-0" }, {id: "note-2-4-1"}, {id: "note-2-4-2"}, {id: "note-2-4-3"}, {id: "note-2-4-4"}, {id: "note-2-4-5"}, {id: "note-2-4-6"}],
       },
     ],
   },
