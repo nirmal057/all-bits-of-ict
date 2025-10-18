@@ -122,7 +122,7 @@ export default function ICTNotePage() {
     setIsTocOpen(false);
     
     setTimeout(() => {
-        const targetElement = document.getElementById(id);
+        const targetElement = document.getElementById(elementId);
         if (targetElement) {
             targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -140,7 +140,7 @@ export default function ICTNotePage() {
   if (!isMounted) return null;
 
   const renderContent = () => {
-    const flattenedContent: { id: string; type: 'note' | 'topic', component?: React.ReactNode, note?: Note }[] = [];
+    const flattenedContent: { id: string; component: React.ReactNode }[] = [];
 
     const flattenTopics = (topics: Topic[], parentNumber?: string) => {
         topics.forEach((topic, index) => {
@@ -150,7 +150,6 @@ export default function ICTNotePage() {
             if (!parentNumber) {
                 flattenedContent.push({
                     id: topic.id,
-                    type: 'topic',
                     component: <ChapterPage topic={topic} chapterNumber={index + 1} />
                 });
             }
@@ -161,8 +160,7 @@ export default function ICTNotePage() {
                     if(note) {
                         flattenedContent.push({
                             id: note.id,
-                            type: 'note',
-                            note: note
+                            component: <LazyNoteView note={note} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />
                         });
                     }
                 });
@@ -176,12 +174,11 @@ export default function ICTNotePage() {
     flattenTopics(data.topics);
 
     const allRenderableItems = [
-      { id: "cover-page", type: 'cover-page', component: <CoverPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} /> },
-      { id: "toc-page", type: 'toc-page', component: <TableOfContentsPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} /> },
+      { id: "cover-page", component: <CoverPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} /> },
+      { id: "toc-page", component: <TableOfContentsPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} /> },
       ...flattenedContent,
       ...data.pastPapers.map(paper => ({
         id: paper.id,
-        type: 'paper',
         component: <PaperView paper={paper} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
       }))
     ];
@@ -196,13 +193,14 @@ export default function ICTNotePage() {
       );
     }
     
-    return allRenderableItems.map(({ id, component, type, note }) => (
+    // De-duplicate items based on ID to handle cases where notes might appear in multiple topics
+    const uniqueItems = allRenderableItems.filter((item, index, self) =>
+        index === self.findIndex((t) => t.id === item.id)
+    );
+
+    return uniqueItems.map(({ id, component }) => (
         <div ref={el => { contentRefs.current[id] = el }} id={id} key={id} className="page-wrapper">
-            {
-                type === 'note' && note
-                ? <LazyNoteView note={note} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />
-                : component
-            }
+            {component}
         </div>
     ));
   };
@@ -258,5 +256,3 @@ export default function ICTNotePage() {
     </div>
   );
 }
-
-    
