@@ -48,18 +48,9 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
       <AccordionItem value={topic.id} key={topic.id}>
         <AccordionTrigger 
           onClick={(e) => {
-              // Prevent the accordion trigger from firing twice
-              e.preventDefault();
-              // Find the current state of the accordion
-              const isExpanded = autoExpandedTopics.includes(topic.id);
-              let newExpanded: string[];
-              if (isExpanded) {
-                newExpanded = autoExpandedTopics.filter(id => id !== topic.id && !findTopicPath(topics, id).includes(topic.id));
-              } else {
-                newExpanded = [...autoExpandedTopics, topic.id];
+              if (autoExpandedTopics.includes(topic.id) || selectedItemId === topic.id) {
+                onItemSelect(topic.id, 'topic');
               }
-              onManualExpand(newExpanded);
-              onItemSelect(topic.id, 'topic');
           }}
           className={cn("text-left hover:no-underline", 
           (autoExpandedTopics.includes(topic.id) || selectedItemId === topic.id) && "font-bold"
@@ -154,12 +145,18 @@ export function TableOfContents({ data, isOpen, onOpenChange, onItemSelect, sele
     setManualExpandedTopics(prev => [...new Set([...prev, ...autoExpandedTopics])]);
   }, [autoExpandedTopics]);
 
-  const selectedTab = useMemo(() => {
+  const selectedTabValue = useMemo(() => {
     if (!selectedItemId || selectedItemId === 'cover-page' || selectedItemId === 'toc-page') return 'notes';
     if (data.pastPapers.some(p => p.id === selectedItemId)) return 'papers';
     if (data.tools.some(t => t.id === selectedItemId)) return 'tools';
     return 'notes';
   }, [selectedItemId, data]);
+
+  const [activeTab, setActiveTab] = useState(selectedTabValue);
+
+  useEffect(() => {
+    setActiveTab(selectedTabValue);
+  }, [selectedTabValue]);
 
   return (
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
@@ -169,7 +166,7 @@ export function TableOfContents({ data, isOpen, onOpenChange, onItemSelect, sele
           <SheetDescription>Browse and navigate to notes, papers, and tools.</SheetDescription>
         </SheetHeader>
         <div className="px-6">
-            <Tabs defaultValue="notes" value={selectedTab}>
+            <Tabs value={activeTab} onValueChange={setActiveTab}>
                 <TabsList className="grid w-full grid-cols-3">
                     <TabsTrigger value="notes">Notes</TabsTrigger>
                     <TabsTrigger value="papers">Papers</TabsTrigger>
