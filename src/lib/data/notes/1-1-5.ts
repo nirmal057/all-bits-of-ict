@@ -1,3 +1,4 @@
+
 import type { Note } from "../../types";
 
 export const note_1_1_5: Note = {
@@ -9,25 +10,25 @@ export const note_1_1_5: Note = {
       <p>තොරතුරුවල වටිනාකම තීරණය වන්නේ නිවැරදි තීරණ ගැනීමට ඒවා කොතරම් දුරට උපකාරී වේ ද යන්න මතය. වටිනා තොරතුරු මගින් අවිනිශ්චිතතාවය අඩු කර වඩා හොඳ ප්‍රතිඵල ලබා ගත හැකිය.</p>
       <h3>තොරතුරු වල ස්වර්ණමය රීතිය (Golden Rule of Information)</h3>
       <p>තොරතුරුවල වටිනාකම කාලයත් සමඟ අඩු වේ. එනම්, තීරණයක් ගැනීමට අවශ්‍ය මොහොතේම ලැබෙන තොරතුරු ඉතා වටිනා වන අතර, කාලය ගත වූ පසු එම තොරතුරුවල වටිනාකම ශීඝ්‍රයෙන් පහළ යයි. මෙම සංකල්පය "තොරතුරුවල ස්වර්ණමය රීතිය" ලෙස හැඳින්වේ.</p>
-       <div class="my-6 p-4 border rounded-lg bg-muted/30 text-center">
-          <p class="font-bold mb-2">Golden Rule of Information - Diagram</p>
-          <div class="relative h-40 w-full">
-              <!-- Y-axis -->
-              <div class="absolute left-0 top-0 bottom-0 flex flex-col-reverse justify-between">
-                  <span class="text-xs">Low</span>
-                  <span class="text-xs -rotate-90 origin-bottom-left absolute left-2 top-1/2 -translate-y-1/2">Value of Information</span>
-                  <span class="text-xs">High</span>
-              </div>
-              <!-- X-axis -->
-              <div class="absolute bottom-0 left-8 right-0 flex justify-between">
-                  <span class="text-xs">Now</span>
-                   <span class="text-xs absolute left-1/2 -translate-x-1/2 top-2">Time</span>
-                  <span class="text-xs">Later</span>
-              </div>
-              <!-- Graph line -->
-              <svg class="absolute left-8 right-0 top-0 bottom-8 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-                  <path d="M 0,10 C 20,20 60,60 100,90" stroke="hsl(var(--primary))" stroke-width="2" fill="none" />
-              </svg>
+       <div class="my-6 p-4 border rounded-lg bg-muted/30">
+          <p class="font-bold text-center mb-4">Golden Rule of Information</p>
+          <div class="flex justify-center items-center">
+            <svg width="300" height="200" viewBox="0 0 300 200" class="text-foreground">
+                <!-- Y-axis -->
+                <line x1="40" y1="20" x2="40" y2="180" stroke="currentColor" stroke-width="1.5" />
+                <text x="10" y="100" font-size="12" transform="rotate(-90 20 100)" text-anchor="middle">Value of Information</text>
+                <text x="30" y="25" font-size="12" text-anchor="end">High</text>
+                <text x="30" y="180" font-size="12" text-anchor="end">Low</text>
+                
+                <!-- X-axis -->
+                <line x1="40" y1="180" x2="280" y2="180" stroke="currentColor" stroke-width="1.5" />
+                <text x="160" y="195" font-size="12" text-anchor="middle">Time</text>
+                <text x="40" y="195" font-size="12" text-anchor="middle">Now</text>
+                <text x="280" y="195" font-size="12" text-anchor="middle">Later</text>
+                
+                <!-- Curve -->
+                <path d="M 50 30 Q 150 70, 270 170" stroke="hsl(var(--primary))" stroke-width="3" fill="none" />
+            </svg>
           </div>
       </div>
       <h3>ප්‍රයෝජනවත් තොරතුරුවල ගුණාංග</h3>
@@ -44,5 +45,3 @@ export const note_1_1_5: Note = {
     tags: ["information", "value", "quality", "තොරතුරු", "ගුණාංග"],
     relatedQuestions: ["pq-2015-p1-35"],
 };
-
-    
