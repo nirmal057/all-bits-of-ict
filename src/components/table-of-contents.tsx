@@ -61,10 +61,10 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
                     onItemSelect(topic.id, 'topic');
                   }
                 }}
-                className={cn("text-left hover:no-underline py-2", 
+                className={cn("text-left hover:no-underline py-1", 
                 (autoExpandedTopics.includes(topic.id)) && "font-bold",
-                 currentLevel === 0 ? "text-lg font-headline" : `pl-${currentLevel * 2}`,
-                 currentLevel === 1 ? "text-base font-semibold" : "",
+                 currentLevel === 0 ? "text-base font-headline font-bold" : `pl-${currentLevel * 2}`,
+                 currentLevel === 1 ? "text-sm font-semibold" : "",
                  currentLevel > 1 ? "text-sm" : ""
                 )}
                 hideChevron={!hasContent}
@@ -75,7 +75,7 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
                   </span>
               </AccordionTrigger>
               <AccordionContent className="pb-0 pl-2">
-                <div className={cn("border-l ml-2 pl-4", currentLevel > 0 && "ml-4")}>
+                <div className={cn("border-l ml-2 pl-2", currentLevel > 0 && "ml-3")}>
                     {topic.notes && topic.notes.map(noteRef => {
                         const note = getNoteById((noteRef as any).id);
                         if (!note) return null;
@@ -103,7 +103,7 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
     return (
        <Accordion 
         type="multiple" 
-        className="w-full" 
+        className="w-full space-y-1" 
         value={autoExpandedTopics}
         onValueChange={onManualExpand}
       >
@@ -114,7 +114,7 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
 
 
 const PapersMenu = ({ papers, onItemSelect, selectedItemId }: { papers: Paper[], onItemSelect: (id: string, type: 'paper') => void, selectedItemId: string | null }) => (
-    <div className="space-y-2">
+    <div className="space-y-1">
         {papers.sort((a,b) => b.year - a.year).map(paper => (
             <button 
               key={paper.id} 
@@ -131,7 +131,7 @@ const PapersMenu = ({ papers, onItemSelect, selectedItemId }: { papers: Paper[],
 );
 
 const ToolsMenu = ({ tools, onItemSelect, selectedItemId }: { tools: Note[], onItemSelect: (id: string, type: 'tool') => void, selectedItemId: string | null }) => (
-    <div className="space-y-2">
+    <div className="space-y-1">
         {tools.map(tool => (
             <button 
               key={tool.id} 
@@ -178,28 +178,33 @@ const TableOfContentsInner = ({ data, onItemSelect, selectedItemId, isSheet }: O
     setActiveTab(selectedTabValue);
   }, [selectedTabValue]);
 
+  const Header = () => (
+    <>
+      <h2 className="text-2xl font-bold font-headline">Table of Contents</h2>
+      <p className="text-sm text-muted-foreground mt-1">Browse and navigate the syllabus.</p>
+    </>
+  );
+
   return (
     <>
       {isSheet ? (
-        <SheetHeader className="p-6 pb-2">
-          <SheetTitle>Table of Contents</SheetTitle>
-          <SheetDescription>Browse and navigate to notes, papers, and tools.</SheetDescription>
+        <SheetHeader className="p-4 pb-2">
+           <SheetTitle>Table of Contents</SheetTitle>
         </SheetHeader>
       ) : (
-        <div className="p-6 pb-2">
-            <h2 className="text-2xl font-bold font-headline">Table of Contents</h2>
-            <p className="text-sm text-muted-foreground mt-1">Browse and navigate the syllabus.</p>
+        <div className="p-4 pb-2">
+            <Header />
         </div>
       )}
-      <div className="px-6 py-4">
+      <div className="px-4 py-2">
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="notes">Notes</TabsTrigger>
             <TabsTrigger value="papers">Papers</TabsTrigger>
             <TabsTrigger value="tools">Tools</TabsTrigger>
           </TabsList>
-          <ScrollArea className="h-[calc(100vh-200px)] mt-4">
-            <TabsContent value="notes" className="pr-4">
+          <ScrollArea className="h-[calc(100vh-160px)] mt-2">
+            <TabsContent value="notes" className="pr-2 space-y-1">
               <button 
                 onClick={() => onItemSelect('cover-page', 'cover-page')} 
                 className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-2 rounded hover:bg-muted font-semibold",
@@ -236,10 +241,10 @@ const TableOfContentsInner = ({ data, onItemSelect, selectedItemId, isSheet }: O
                   onManualExpand={setManualExpandedTopics}
               />
             </TabsContent>
-            <TabsContent value="papers" className="pr-4">
+            <TabsContent value="papers" className="pr-2">
               <PapersMenu papers={data.pastPapers} onItemSelect={onItemSelect as any} selectedItemId={selectedItemId} />
             </TabsContent>
-            <TabsContent value="tools" className="pr-4">
+            <TabsContent value="tools" className="pr-2">
                <ToolsMenu tools={data.tools} onItemSelect={onItemSelect as any} selectedItemId={selectedItemId} />
             </TabsContent>
           </ScrollArea>
