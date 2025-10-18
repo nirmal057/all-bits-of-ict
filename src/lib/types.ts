@@ -24,7 +24,7 @@ export interface Note {
   type: 'markdown' | 'html';
   tags: string[];
   diagram?: string;
-  relatedQuestions?: (MCQQuestion | StructuredQuestion)[]; // Will be added dynamically
+  relatedQuestions: (MCQQuestion | StructuredQuestion)[]; // Will be added dynamically
   relatedNoteId?: string;
 }
 
