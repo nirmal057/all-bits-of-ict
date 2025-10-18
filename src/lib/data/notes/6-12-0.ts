@@ -10,4 +10,5 @@ export const note_6_12_0: Note = {
       <p>Content for this topic will be available here.</p>
     `,
     tags: ["isp", "home network"],
+    relatedQuestions: [],
 };

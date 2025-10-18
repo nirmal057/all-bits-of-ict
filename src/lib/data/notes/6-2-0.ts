@@ -10,4 +10,5 @@ export const note_6_2_0: Note = {
       <p>Content for this topic will be available here.</p>
     `,
     tags: ["transmission media"],
+    relatedQuestions: [],
 };

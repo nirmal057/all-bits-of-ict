@@ -10,4 +10,5 @@ export const note_6_10_0: Note = {
       <p>Content for this topic will be available here.</p>
     `,
     tags: ["network architecture"],
+    relatedQuestions: ["pq-2022-p1-20"],
 };
