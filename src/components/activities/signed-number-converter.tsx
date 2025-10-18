@@ -91,29 +91,37 @@ const getSignedRepresentations = (num: number, bits: number) => {
   return { signMagnitude, onesComplement, twosComplement, onesComplementSteps, twosComplementSteps, error: null };
 };
 
-const BinaryDisplay = ({ binaryString }: { binaryString: string }) => {
+const BinaryString = ({ binaryString, isSignBit }: { binaryString: string, isSignBit?: boolean }) => (
+    <div className={cn(
+        "flex gap-1 font-mono text-lg p-2",
+        binaryString.length > 8 && "text-sm gap-0.5"
+    )}>
+        {binaryString.split('').map((bit, index) => (
+            <span
+                key={index}
+                className={cn(
+                    "w-6 h-8 flex items-center justify-center rounded",
+                    (isSignBit && index === 0) ? 'font-bold text-primary' : '',
+                    binaryString.length > 8 && "w-4 text-xs"
+                )}
+            >
+                {bit}
+            </span>
+        ))}
+    </div>
+);
+
+
+const BinaryDisplay = ({ title, binaryString }: { title: string, binaryString: string }) => {
     if (binaryString === "Error") {
         return <span className="text-destructive font-semibold text-base">Out of Range</span>
     }
 
   return (
     <div className="flex flex-col items-center w-full">
-      <div className={cn(
-          "flex gap-1 font-mono text-lg p-2 bg-muted rounded-md",
-           binaryString.length > 8 && "text-sm gap-0.5"
-          )}>
-        {binaryString.split('').map((bit, index) => (
-          <span
-            key={index}
-            className={cn(
-              "w-6 h-8 flex items-center justify-center rounded",
-              index === 0 ? 'font-bold text-primary' : '',
-              binaryString.length > 8 && "w-4 text-xs"
-            )}
-          >
-            {bit}
-          </span>
-        ))}
+      <h4 className="text-sm font-medium text-muted-foreground">{title}</h4>
+      <div className="flex flex-col items-center w-full bg-muted rounded-md p-2">
+        <BinaryString binaryString={binaryString} isSignBit={true} />
       </div>
       <div className={cn(
           "flex justify-between w-full px-1 mt-1 text-xs text-muted-foreground",
@@ -132,6 +140,50 @@ const BinaryDisplay = ({ binaryString }: { binaryString: string }) => {
   );
 };
 
+
+const OneComplementDisplay = ({ num, bits }: { num: number, bits: number }) => {
+  if (num >= 0) {
+    const positiveBinary = toBinary(num, bits);
+    return <BinaryDisplay title="One's Complement" binaryString={positiveBinary} />;
+  }
+  const positiveBinary = toBinary(Math.abs(num), bits);
+  const onesComplement = positiveBinary.split('').map(bit => bit === '0' ? '1' : '0').join('');
+  return (
+    <div className="flex flex-col items-center w-full">
+      <h4 className="text-sm font-medium text-muted-foreground mb-1">One's Complement</h4>
+      <div className="flex flex-col items-center w-full bg-muted rounded-md p-2">
+          <BinaryString binaryString={positiveBinary} />
+          <p className="text-xs text-muted-foreground">Invert bits</p>
+          <BinaryString binaryString={onesComplement} isSignBit />
+      </div>
+    </div>
+  )
+}
+
+const TwoComplementDisplay = ({ num, bits }: { num: number, bits: number }) => {
+  if (num >= 0) {
+    const positiveBinary = toBinary(num, bits);
+    return <BinaryDisplay title="Two's Complement" binaryString={positiveBinary} />;
+  }
+  const positiveBinary = toBinary(Math.abs(num), bits);
+  const onesComplement = positiveBinary.split('').map(bit => bit === '0' ? '1' : '0').join('');
+  const twosComplement = toBinary(parseInt(onesComplement, 2) + 1, bits);
+
+  return (
+    <div className="flex flex-col items-center w-full">
+        <h4 className="text-sm font-medium text-muted-foreground mb-1">Two's Complement</h4>
+        <div className="flex flex-col items-end w-full bg-muted rounded-md p-2">
+            <BinaryString binaryString={onesComplement} />
+            <div className="flex items-center">
+                <span className="text-lg font-mono mr-2">+</span>
+                <BinaryString binaryString={'1'.padStart(bits, '0')} />
+            </div>
+            <hr className="w-full border-t border-muted-foreground my-1" />
+            <BinaryString binaryString={twosComplement} isSignBit />
+        </div>
+    </div>
+  )
+}
 
 const StepByStepView = ({title, steps}: {title: string, steps: string[]}) => {
     if (!steps || steps.length === 0) return null;
@@ -180,6 +232,9 @@ export const SignedNumberConverter = ({ isPrintView }: { isPrintView: boolean })
     );
   }
 
+  const num = parseInt(inputValue) || 0;
+  const bits = parseInt(bitLength) || 8;
+
   return (
     <Card>
       <CardHeader>
@@ -225,28 +280,28 @@ export const SignedNumberConverter = ({ isPrintView }: { isPrintView: boolean })
         ) : (
           <div className="space-y-6">
             <Card>
-              <CardHeader>
+              <CardHeader className="pb-2">
                 <CardTitle className="text-base">ලකුණුවත් පරමොණය (Sign-Magnitude)</CardTitle>
               </CardHeader>
               <CardContent className="flex justify-center">
-                {signMagnitude && <BinaryDisplay binaryString={signMagnitude} />}
+                {signMagnitude && <BinaryDisplay title="Sign-Magnitude" binaryString={signMagnitude} />}
               </CardContent>
             </Card>
             <Card>
-              <CardHeader>
+              <CardHeader className="pb-2">
                 <CardTitle className="text-base">එකෙහි අනුපූරකය (One's Complement)</CardTitle>
               </CardHeader>
               <CardContent>
-                {onesComplement && <BinaryDisplay binaryString={onesComplement} />}
+                <OneComplementDisplay num={num} bits={bits} />
                 {onesComplementSteps && <StepByStepView title="How it's calculated" steps={onesComplementSteps} />}
               </CardContent>
             </Card>
             <Card>
-              <CardHeader>
+              <CardHeader className="pb-2">
                 <CardTitle className="text-base">දෙකෙහි අනුපූරකය (Two's Complement)</CardTitle>
               </CardHeader>
               <CardContent>
-                {twosComplement && <BinaryDisplay binaryString={twosComplement} />}
+                <TwoComplementDisplay num={num} bits={bits} />
                 {twosComplementSteps && <StepByStepView title="How it's calculated" steps={twosComplementSteps} />}
               </CardContent>
             </Card>
