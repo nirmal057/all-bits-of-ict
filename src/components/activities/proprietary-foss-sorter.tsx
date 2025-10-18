@@ -115,8 +115,8 @@ export const ProprietaryFossSorter = ({ isPrintView }: { isPrintView: boolean })
       const correctFoss = initialItems.filter(i => i.type === 'foss');
       return (
         <div>
-            <h4 className="font-semibold mb-2">Proprietary vs Open-Source</h4>
-            <p className="text-sm text-muted-foreground mb-4">Sort the following software into the correct categories.</p>
+            <h4 className="font-semibold mb-2">හිමිකාරී සහ විවෘත මූලාශ්‍ර</h4>
+            <p className="text-sm text-muted-foreground mb-4">පහත මෘදුකාංග නිවැරදි කාණ්ඩවලට වර්ග කරන්න.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <h5 className="font-bold mb-2">හිමිකාරී මෘදුකාංග (Proprietary)</h5>
@@ -139,13 +139,13 @@ export const ProprietaryFossSorter = ({ isPrintView }: { isPrintView: boolean })
     <DndContext onDragEnd={handleDragEnd} collisionDetection={closestCenter}>
       <Card>
         <CardHeader>
-          <CardTitle>Proprietary vs Open-Source Software</CardTitle>
+          <CardTitle>හිමිකාරී සහ විවෘත මූලාශ්‍ර මෘදුකාංග</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <p className="text-sm text-muted-foreground">Drag and drop the software into the correct categories below.</p>
+          <p className="text-sm text-muted-foreground">පහත මෘදුකාංග නිවැරදි කාණ්ඩවලට ඇද දමන්න.</p>
           <div className="p-4 border rounded-lg min-h-[80px] flex flex-wrap gap-2 items-center justify-center bg-background">
             {items.map(item => <Draggable key={item.id} id={item.id} isCorrect={null} isChecked={false} isPlaced={false}>{item.text}</Draggable>)}
-            {items.length === 0 && <p className="text-sm text-muted-foreground">All items placed!</p>}
+            {items.length === 0 && <p className="text-sm text-muted-foreground">සියලුම අයිතම ඇද දමා ඇත!</p>}
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Droppable id="droppable-proprietary" title="හිමිකාරී මෘදුකාංග (Proprietary)">
@@ -156,11 +156,13 @@ export const ProprietaryFossSorter = ({ isPrintView }: { isPrintView: boolean })
             </Droppable>
           </div>
           <div className="flex gap-2">
-              <Button onClick={checkAnswers} disabled={items.length > 0 || isChecked}>Check Answers</Button>
-              <Button onClick={resetQuiz} variant="outline"><Shuffle className="mr-2 h-4 w-4" /> Reset</Button>
+              <Button onClick={checkAnswers} disabled={items.length > 0 || isChecked}>පිළිතුරු පරීක්ෂා කරන්න</Button>
+              <Button onClick={resetQuiz} variant="outline"><Shuffle className="mr-2 h-4 w-4" /> නැවත අරඹන්න</Button>
           </div>
         </CardContent>
       </Card>
     </DndContext>
   );
 };
+
+    

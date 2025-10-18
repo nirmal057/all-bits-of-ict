@@ -9,16 +9,16 @@ import { CheckCircle, XCircle, Shuffle } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 
 const initialItems = [
-  { id: 'item-1', text: 'Keyboard', type: 'hardware' },
+  { id: 'item-1', text: 'යතුරුපුවරුව', type: 'hardware' },
   { id: 'item-2', text: 'Microsoft Word', type: 'software' },
-  { id: 'item-3', text: 'CPU', type: 'hardware' },
-  { id: 'item-4', text: 'Linux Operating System', type: 'software' },
-  { id: 'item-5', text: 'Monitor', type: 'hardware' },
-  { id: 'item-6', text: 'Firmware / BIOS', type: 'software' },
-  { id: 'item-7', text: 'Device Driver', type: 'software' },
-  { id: 'item-8', text: 'RAM', type: 'hardware' },
-  { id: 'item-9', text: 'Compiler', type: 'software' },
-  { id: 'item-10', text: 'Motherboard', type: 'hardware' },
+  { id: 'item-3', text: 'මධ්‍ය සැකසුම් ඒකකය (CPU)', type: 'hardware' },
+  { id: 'item-4', text: 'Linux මෙහෙයුම් පද්ධතිය', type: 'software' },
+  { id: 'item-5', text: 'මොනිටරය', type: 'hardware' },
+  { id: 'item-6', text: 'ස්ථිරාංග / BIOS', type: 'software' },
+  { id: 'item-7', text: 'උපාංග ධාවකය (Device Driver)', type: 'software' },
+  { id: 'item-8', text: 'RAM මතකය', type: 'hardware' },
+  { id: 'item-9', text: 'සම්පාදකය (Compiler)', type: 'software' },
+  { id: 'item-10', text: 'මවු පුවරුව', type: 'hardware' },
 ];
 
 const shuffleArray = (array: any[]) => {
@@ -115,8 +115,8 @@ export const HardwareSoftwareSorter = ({ isPrintView }: { isPrintView: boolean }
       const correctSoftware = initialItems.filter(i => i.type === 'software');
       return (
         <div>
-            <h4 className="font-semibold mb-2">Hardware vs Software</h4>
-            <p className="text-sm text-muted-foreground mb-4">Sort the following items into the correct categories.</p>
+            <h4 className="font-semibold mb-2">දෘඪාංග සහ මෘදුකාංග</h4>
+            <p className="text-sm text-muted-foreground mb-4">පහත අයිතම නිවැරදි කාණ්ඩවලට වර්ග කරන්න.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <h5 className="font-bold mb-2">දෘඪාංග (Hardware)</h5>
@@ -139,13 +139,13 @@ export const HardwareSoftwareSorter = ({ isPrintView }: { isPrintView: boolean }
     <DndContext onDragEnd={handleDragEnd} collisionDetection={closestCenter}>
        <Card>
         <CardHeader>
-          <CardTitle>Hardware vs Software</CardTitle>
+          <CardTitle>දෘඪාංග සහ මෘදුකාංග</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <p className="text-sm text-muted-foreground">Drag and drop the items into the correct categories below. Some items may be tricky!</p>
+          <p className="text-sm text-muted-foreground">පහත අයිතම නිවැරදි කාණ්ඩවලට ඇද දමන්න. සමහර අයිතම උපක්‍රමශීලී විය හැක!</p>
           <div className="p-4 border rounded-lg min-h-[80px] flex flex-wrap gap-2 items-center justify-center bg-background">
             {items.map(item => <Draggable key={item.id} id={item.id} isCorrect={null} isChecked={false} isPlaced={false}>{item.text}</Draggable>)}
-            {items.length === 0 && <p className="text-sm text-muted-foreground">All items placed!</p>}
+            {items.length === 0 && <p className="text-sm text-muted-foreground">සියලුම අයිතම ඇද දමා ඇත!</p>}
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Droppable id="droppable-hardware" title="දෘඪාංග (Hardware)">
@@ -156,11 +156,13 @@ export const HardwareSoftwareSorter = ({ isPrintView }: { isPrintView: boolean }
             </Droppable>
           </div>
           <div className="flex gap-2">
-              <Button onClick={checkAnswers} disabled={items.length > 0 || isChecked}>Check Answers</Button>
-              <Button onClick={resetQuiz} variant="outline"><Shuffle className="mr-2 h-4 w-4" /> Reset</Button>
+              <Button onClick={checkAnswers} disabled={items.length > 0 || isChecked}>පිළිතුරු පරීක්ෂා කරන්න</Button>
+              <Button onClick={resetQuiz} variant="outline"><Shuffle className="mr-2 h-4 w-4" /> නැවත අරඹන්න</Button>
           </div>
         </CardContent>
       </Card>
     </DndContext>
   );
 };
+
+    

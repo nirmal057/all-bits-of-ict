@@ -11,12 +11,12 @@ import { CheckCircle, XCircle, Shuffle } from 'lucide-react';
 
 const initialItems = [
   { id: 'item-1', text: '101, 102, 103, 105', type: 'data' },
-  { id: 'item-2', text: 'A student\'s average mark of 75', type: 'info' },
-  { id: 'item-3', text: 'A list of patient temperatures', type: 'data' },
-  { id: 'item-4', text: 'A weather forecast showing "80% chance of rain"', type: 'info' },
-  { id: 'item-5', text: 'An unedited security camera video footage', type: 'data' },
-  { id: 'item-6', text: 'A report showing the bestselling products of the month', type: 'info' },
-  { id: 'item-7', text: 'The value "true"', type: 'data'},
+  { id: 'item-2', text: 'ශිෂ්‍යයෙකුගේ සාමාන්‍ය ලකුණු 75', type: 'info' },
+  { id: 'item-3', text: 'රෝගීන්ගේ උෂ්ණත්ව ලැයිස්තුවක්', type: 'data' },
+  { id: 'item-4', text: "'80% ක වර්ෂා සම්භාවිතාවක්' පෙන්වන කාලගුණ අනාවැකියක්", type: 'info' },
+  { id: 'item-5', text: 'සංස්කරණය නොකළ ආරක්ෂක කැමරා වීඩියෝවක්', type: 'data' },
+  { id: 'item-6', text: 'මාසයේ වැඩියෙන්ම අලෙවි වූ නිෂ්පාදන පෙන්වන වාර්තාවක්', type: 'info' },
+  { id: 'item-7', text: '"true" යන අගය', type: 'data'},
 ];
 
 const shuffleArray = (array: any[]) => {
@@ -115,8 +115,8 @@ export const DataVsInfoQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
       const correctInfo = initialItems.filter(i => i.type === 'info');
       return (
         <div>
-            <h4 className="font-semibold mb-2">Data vs Information</h4>
-            <p className="text-sm text-muted-foreground mb-4">Sort the following items into the correct categories.</p>
+            <h4 className="font-semibold mb-2">දත්ත සහ තොරතුරු</h4>
+            <p className="text-sm text-muted-foreground mb-4">පහත අයිතම නිවැරදි කාණ්ඩවලට වර්ග කරන්න.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <h5 className="font-bold mb-2">දත්ත (Data)</h5>
@@ -139,13 +139,13 @@ export const DataVsInfoQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
     <DndContext onDragEnd={handleDragEnd} collisionDetection={closestCenter}>
       <Card>
         <CardHeader>
-          <CardTitle>Data vs Information</CardTitle>
+          <CardTitle>දත්ත සහ තොරතුරු</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <p className="text-sm text-muted-foreground">Drag and drop the items into the correct categories below.</p>
+          <p className="text-sm text-muted-foreground">පහත අයිතම නිවැරදි කාණ්ඩවලට ඇද දමන්න.</p>
           <div className="p-4 border rounded-lg min-h-[80px] flex flex-wrap gap-2 items-center justify-center bg-background">
             {items.map(item => <Draggable key={item.id} id={item.id} isCorrect={null} isChecked={false} isPlaced={false}>{item.text}</Draggable>)}
-            {items.length === 0 && <p className="text-sm text-muted-foreground">All items placed!</p>}
+            {items.length === 0 && <p className="text-sm text-muted-foreground">සියලුම අයිතම ඇද දමා ඇත!</p>}
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Droppable id="droppable-data" title="දත්ත (Data)">
@@ -156,11 +156,13 @@ export const DataVsInfoQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
             </Droppable>
           </div>
           <div className="flex gap-2">
-              <Button onClick={checkAnswers} disabled={items.length > 0 || isChecked}>Check Answers</Button>
-              <Button onClick={resetQuiz} variant="outline"><Shuffle className="mr-2 h-4 w-4" /> Reset</Button>
+              <Button onClick={checkAnswers} disabled={items.length > 0 || isChecked}>පිළිතුරු පරීක්ෂා කරන්න</Button>
+              <Button onClick={resetQuiz} variant="outline"><Shuffle className="mr-2 h-4 w-4" /> නැවත අරඹන්න</Button>
           </div>
         </CardContent>
       </Card>
     </DndContext>
   );
 };
+
+    
