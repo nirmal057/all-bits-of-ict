@@ -6,7 +6,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '../ui/card';
 import { Input } from '../ui/input';
 import { Label } from '../ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
-import { AlertCircle, ArrowDown, ArrowRight } from 'lucide-react';
+import { AlertCircle, ArrowRight } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 import { cn } from '@/lib/utils';
 import { Button } from '../ui/button';
@@ -52,11 +52,11 @@ const getSignedRepresentations = (num: number, bits: number) => {
   if (isNegative) {
     onesComplement = positiveBinary.split('').map(bit => (bit === '0' ? '1' : '0')).join('');
     onesComplementSteps = [
-        `1. Start with positive binary: <b>${positiveBinary}</b>`,
-        `2. Invert all the bits: <b>${onesComplement}</b>`
+        `1. Start with the binary of the positive value: <b>${positiveBinary}</b>`,
+        `2. Invert all the bits (0s become 1s, 1s become 0s) to get the One's Complement: <div class='font-mono text-center p-2 mt-1'><b>${onesComplement}</b></div>`
     ];
   } else {
-     onesComplementSteps = [`Positive numbers are the same in all representations.`]
+     onesComplementSteps = [`Positive numbers have the same representation in all systems.`]
   }
 
   // Two's Complement
@@ -64,19 +64,23 @@ const getSignedRepresentations = (num: number, bits: number) => {
   let twosComplementSteps: string[] = [];
   if (isNegative) {
     const inverted = positiveBinary.split('').map(bit => (bit === '0' ? '1' : '0')).join('');
-    // Use standard library for binary addition to handle carries correctly
     const decimalInverted = parseInt(inverted, 2);
     twosComplement = toBinary(decimalInverted + 1, bits);
      twosComplementSteps = [
-        `1. Start with positive binary: <b>${positiveBinary}</b>`,
-        `2. Invert all bits (One's Complement): <b>${inverted}</b>`,
-        `3. Add 1 to the result: <b>${twosComplement}</b>`
+        `1. First, find the One's Complement by inverting the bits of the positive number: <b>${inverted}</b>`,
+        `2. Then, add 1 to the One's Complement result to get the Two's Complement:`,
+        `<div class='font-mono text-right p-2 mt-1'>
+            <p>${inverted}</p>
+            <p>+ <span class='pl-2'>${'0'.repeat(bits-1)}1</span></p>
+            <hr class='my-1 border-foreground' />
+            <p class='font-bold'>${twosComplement}</p>
+         </div>
+        `
     ];
   } else {
-      twosComplementSteps = [`Positive numbers are the same in all representations.`]
+      twosComplementSteps = [`Positive numbers have the same representation in all systems.`]
   }
   
-  // Handle special case for the most negative number (e.g., -8 for 4-bit, -128 for 8-bit)
   if (num === minNegative) {
       signMagnitude = "Error";
       onesComplement = "Error";
@@ -116,11 +120,11 @@ const BinaryDisplay = ({ binaryString }: { binaryString: string }) => {
           binaryString.length > 8 && "text-[10px]"
           )}>
         <div className="flex flex-col items-center">
-          <ArrowDown className="h-3 w-3" />
+          <ArrowRight className="h-3 w-3 -rotate-90" />
           <span>MSB (Sign)</span>
         </div>
         <div className="flex flex-col items-center">
-          <ArrowDown className="h-3 w-3" />
+          <ArrowRight className="h-3 w-3 -rotate-90" />
           <span>LSB</span>
         </div>
       </div>
@@ -134,11 +138,11 @@ const StepByStepView = ({title, steps}: {title: string, steps: string[]}) => {
     return (
         <div className="mt-4">
             <h5 className="font-semibold text-sm mb-2">{title}:</h5>
-            <div className="space-y-1 text-sm text-muted-foreground">
+            <div className="space-y-2 text-sm text-muted-foreground">
                 {steps.map((step, index) => (
                     <div key={index} className="flex items-start gap-2">
-                        <ArrowRight className="h-4 w-4 mt-0.5 shrink-0" />
-                        <p dangerouslySetInnerHTML={{ __html: step }} />
+                         <div className="w-4 h-4 mt-0.5 shrink-0 flex items-center justify-center font-bold text-xs rounded-full bg-primary/20 text-primary">{index > 10 ? '...' : index +1}</div>
+                        <div dangerouslySetInnerHTML={{ __html: step }} />
                     </div>
                 ))}
             </div>
