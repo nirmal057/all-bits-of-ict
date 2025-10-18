@@ -43,7 +43,7 @@ export const note_10_7_0: Note = {
 
 </body>
 </html>
-\`}/>
+\`} />
     `,
     tags: ["php", "mysql", "dynamic web", "server-side"],
     relatedQuestions: [{ id: "pq-2022-p1-47", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p1-48", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-1c", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2022-p2-1d", content: "", questionNumber: "", totalMarks: 0}],

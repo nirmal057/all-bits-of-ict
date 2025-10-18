@@ -58,7 +58,7 @@ export const note_10_4_0: Note = {
 
 </body>
 </html>
-\`}/>
+\`} />
     `,
     tags: ["html", "links", "hyperlinks", "lists", "ul", "ol", "dl"],
     relatedQuestions: [{ id: "pq-2022-p1-46", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
