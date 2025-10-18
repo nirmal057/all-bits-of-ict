@@ -60,25 +60,11 @@ export const topics_structure: Topic[] = [
     {
       id: "topic-3",
       title: "දත්ත නිරූපණය",
-      subTopics: [
-        {
-          id: "sub-topic-3-1",
-          title: "සංඛ්‍යා පද්ධති හැඳින්වීම",
-          notes: [{ id: "note-3-1-1" }],
-          subTopics: [
-            {
-              id: "sub-topic-3-2",
-              title: "සංඛ්‍යා පද්ධති පරිවර්තන",
-              notes: [{ id: "note-3-1-2" }],
-            },
-            {
-              id: "sub-topic-3-3",
-              title: "ලකුණ සහිත සංඛ්‍යා නිරූපණය",
-              notes: [{ id: "note-3-1-3" }],
-            },
-          ]
-        },
-      ],
+      notes: [
+        { id: "note-3-1-1" },
+        { id: "note-3-1-2" },
+        { id: "note-3-1-3" },
+      ]
     },
     {
       id: "topic-4",
