@@ -1,7 +1,7 @@
 
 "use client"
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Input } from '../ui/input';
 import { Button } from '../ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
@@ -171,6 +171,7 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
   const [toBase, setToBase] = useState<Base>('2');
   const [result, setResult] = useState<{ value: string; steps: string[] } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const handleConvert = () => {
     if (!inputValue.trim()) {
@@ -238,21 +239,26 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
   return (
     <div>
        <h4 className="font-semibold mb-4">Activity: Number System Converter</h4>
-       <div className="p-6 border rounded-lg bg-muted/30">
-          <div className="shadow-inner bg-background rounded-t-lg">
-             <div className="relative flex items-center justify-center">
-                <Input 
+       <div className="shadow-lg">
+          <div className="bg-muted/30 rounded-t-lg">
+             <div 
+                className="relative flex items-center justify-center h-20 text-4xl text-center font-mono tracking-wider bg-background border-input border-t border-x rounded-t-lg cursor-text"
+                onClick={() => inputRef.current?.focus()}
+              >
+                <Input
+                    ref={inputRef}
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}
-                    placeholder="Enter number"
-                    className="w-full h-20 text-4xl text-center font-mono tracking-wider rounded-t-lg rounded-b-none border-x-0 border-t-0 border-b-input border-b"
+                    placeholder="0"
+                    className="absolute inset-0 w-full h-full bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 p-0 text-transparent selection:text-transparent selection:bg-primary/30 caret-foreground"
                 />
-                <sub className="absolute right-4 text-2xl text-muted-foreground font-mono">{fromBase}</sub>
+                <span className="truncate px-4">{inputValue || '0'}</span>
+                <sub className="text-2xl text-muted-foreground font-mono">{fromBase}</sub>
             </div>
-            <div className="flex justify-between items-center bg-background">
+            <div className="flex justify-between items-center bg-background border-input border-x">
                 <div className="w-2/5">
                     <Select value={fromBase} onValueChange={(v) => setFromBase(v as Base)}>
-                        <SelectTrigger className="rounded-none rounded-bl-lg border-0 border-r focus:ring-0">
+                        <SelectTrigger className="rounded-none border-0 border-r focus:ring-0 focus:ring-offset-0">
                           <SelectValue/>
                         </SelectTrigger>
                         <SelectContent>
@@ -266,7 +272,7 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
                 <ArrowRight className="h-6 w-6 text-muted-foreground flex-shrink-0" />
                 <div className="w-2/5">
                     <Select value={toBase} onValueChange={(v) => setToBase(v as Base)}>
-                        <SelectTrigger className="rounded-none rounded-br-lg border-0 border-l focus:ring-0">
+                        <SelectTrigger className="rounded-none border-0 border-l focus:ring-0 focus:ring-offset-0">
                           <SelectValue/>
                         </SelectTrigger>
                         <SelectContent>
