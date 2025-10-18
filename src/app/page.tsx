@@ -6,7 +6,7 @@ import { data, allNotes, allPapers, allContent } from "@/lib/data";
 import type { Note, Paper, Topic } from "@/lib/types";
 import { NoteView } from "@/components/note-view";
 import { PaperView } from "@/components/paper-view";
-import { BookOpen, Menu, Home, BookCopy, ChevronRight, BookText } from "lucide-react";
+import { BookOpen, Menu, Home, BookCopy, ChevronRight, BookText, Construction } from "lucide-react";
 import { Logo } from "@/components/icons";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { TableOfContents } from "@/components/table-of-contents";
@@ -146,20 +146,30 @@ export default function ICTNotePage() {
   }, [activeContent, isScrolling]);
 
 
-  const { currentSelectedItem, parentTopic } = useMemo(() => {
-    if (!selectedItemId) return { currentSelectedItem: null, parentTopic: null };
+  const { currentSelectedItem, parentTopic, itemType } = useMemo(() => {
+    if (!selectedItemId) return { currentSelectedItem: null, parentTopic: null, itemType: null };
     
-    const item = allContent.find(i => i.id === selectedItemId);
-    if (!item) return { currentSelectedItem: null, parentTopic: null };
-
+    let item = allContent.find(i => i.id === selectedItemId);
+    let type: string | null = null;
     let parent: Topic | null = null;
-    if('type' in item && item.type !== 'paper') { // It's a note or tool
-        parent = findParentTopic(data.topics, item.id);
-    } else if (isTopic(item)) {
-        parent = findParentTopic(data.topics, item.id);
+
+    if (item) {
+        if (isPaper(item)) {
+            type = 'paper';
+        } else if (isTopic(item)) {
+            type = 'topic';
+            parent = findParentTopic(data.topics, item.id);
+        } else if (data.tools.some(t => t.id === item?.id)) {
+            type = 'tool';
+        } else if (data.glossary.some(g => g.id.toString() === item?.id)) {
+            type = 'glossary';
+        } else {
+            type = 'note';
+            parent = findParentTopic(data.topics, item.id);
+        }
     }
     
-    return { currentSelectedItem: item, parentTopic: parent };
+    return { currentSelectedItem: item, parentTopic: parent, itemType: type };
   }, [selectedItemId]);
 
  const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question' | 'tool' | 'cover-page' | 'toc-page' | 'topic' | 'glossary', shouldScroll = true) => {
@@ -174,7 +184,7 @@ export default function ICTNotePage() {
                 if (topicWithNotes) {
                      contentToShow = getNotesForTopic(topicWithNotes);
                 }
-            } else { // Handle notes that might not be in the main topic tree, like tools
+            } else { 
                const note = allNotes.find(n => n.id === id);
                if(note) contentToShow = [note];
             }
@@ -184,17 +194,17 @@ export default function ICTNotePage() {
             const topic = findTopicById(data.topics, id);
             if (topic) {
                 contentToShow = getNotesForTopic(topic);
-                 // If topic is selected directly, scroll to the first note of that topic or the chapter page
                 if (contentToShow.length > 0) {
                      finalSelectedId = contentToShow[0].id;
                 } else {
-                    finalSelectedId = id; // Fallback to topic id if no notes
+                    finalSelectedId = id; 
                 }
             }
             break;
         case 'paper':
             const paper = allPapers.find(p => p.id === id);
             if (paper) contentToShow = [paper];
+            finalSelectedId = id;
             break;
         case 'cover-page':
             contentToShow = [];
@@ -209,7 +219,7 @@ export default function ICTNotePage() {
              finalSelectedId = 'glossary-page';
             break;
         case 'tool':
-            const toolNote = allNotes.find(n => n.id === id);
+            const toolNote = data.tools.find(n => n.id === id);
             if(toolNote) contentToShow = [toolNote];
             finalSelectedId = id;
             break;
@@ -226,17 +236,18 @@ export default function ICTNotePage() {
     }
     
     if (shouldScroll) {
-        mainScrollAreaRef.current?.scrollTo({ top: 0 });
+        mainScrollAreaRef.current?.scrollTo({ top: 0, behavior: 'auto' });
     }
     
     setActiveContent(contentToShow);
-    setSelectedItemId(id); // Set the container ID first
+    setSelectedItemId(id); 
 
     if (shouldScroll) {
-      setScrollTargetId(finalSelectedId); // Then set the ID to scroll to
+      // Use a timeout to ensure content has rendered before trying to scroll
+      setTimeout(() => setScrollTargetId(finalSelectedId), 50);
     }
     
-    setIsTocOpen(false); // Close mobile TOC on selection
+    setIsTocOpen(false);
   };
   
   const handleGoHome = () => {
@@ -244,27 +255,30 @@ export default function ICTNotePage() {
   }
 
   const renderContent = () => {
-    if (selectedItemId === 'cover-page') {
-      return (
-        <div ref={el => { contentRefs.current['cover-page'] = el }} id="cover-page" className="page-wrapper">
-          <CoverPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} />
-        </div>
-      );
+    if (selectedItemId === 'cover-page' || activeContent.length === 0 && ['cover-page', 'toc-page', 'glossary-page'].includes(selectedItemId ?? '')) {
+      if (selectedItemId === 'cover-page') {
+        return (
+          <div ref={el => { contentRefs.current['cover-page'] = el }} id="cover-page" className="page-wrapper">
+            <CoverPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} />
+          </div>
+        );
+      }
+      if (selectedItemId === 'toc-page') {
+        return (
+          <div ref={el => { contentRefs.current['toc-page'] = el }} id="toc-page" className="page-wrapper">
+            <TableOfContentsPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} />
+          </div>
+        );
+      }
+      if (selectedItemId === 'glossary-page') {
+        return (
+          <div ref={el => { contentRefs.current['glossary-page'] = el }} id="glossary-page" className="page-wrapper">
+            <GlossaryPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} />
+          </div>
+        );
+      }
     }
-     if (selectedItemId === 'toc-page') {
-      return (
-        <div ref={el => { contentRefs.current['toc-page'] = el }} id="toc-page" className="page-wrapper">
-          <TableOfContentsPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} />
-        </div>
-      );
-    }
-    if (selectedItemId === 'glossary-page') {
-      return (
-        <div ref={el => { contentRefs.current['glossary-page'] = el }} id="glossary-page" className="page-wrapper">
-          <GlossaryPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} />
-        </div>
-      );
-    }
+    
      if (activeContent.length === 0) {
       return (
          <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
@@ -276,10 +290,11 @@ export default function ICTNotePage() {
     }
 
     return activeContent.map((item) => {
+        const keyId = item.id;
         if (isTopic(item) && !('type' in item)) {
-            const chapterNum = getChapterNumberForTopic(data.topics, item.id);
+            const chapterNum = getChapterNumberForTopic(data.topics, keyId);
             return (
-                <div ref={el => { contentRefs.current[item.id] = el }} id={item.id} key={item.id} className="page-wrapper">
+                <div ref={el => { contentRefs.current[keyId] = el }} id={keyId} key={keyId} className="page-wrapper">
                     <ChapterPage topic={item} chapterNumber={chapterNum} />
                 </div>
             );
@@ -290,7 +305,7 @@ export default function ICTNotePage() {
           : <NoteView note={item as Note} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />;
 
         return (
-            <div ref={el => { contentRefs.current[item.id] = el }} id={item.id} key={item.id} className="page-wrapper">
+            <div ref={el => { contentRefs.current[keyId] = el }} id={keyId} key={keyId} className="page-wrapper">
                 {component}
             </div>
         );
@@ -319,18 +334,20 @@ export default function ICTNotePage() {
                         </Button>
                         <div className="flex items-center gap-1 md:gap-2 text-sm text-muted-foreground truncate">
                             <Logo className="h-6 w-6 text-foreground" />
-                            {currentSelectedItem?.id === 'glossary-page' ? (
-                                <>
-                                    <ChevronRight className="h-4 w-4" />
-                                    <BookText className="h-4 w-4 text-foreground" />
-                                </>
-                            ) : parentTopic ? (
+                             {parentTopic ? (
                                 <>
                                     <ChevronRight className="h-4 w-4" />
                                     <span className="hidden sm:inline truncate">{parentTopic.title}</span>
                                     <span className="sm:hidden truncate">...</span>
                                     <ChevronRight className="h-4 w-4" />
                                 </>
+                            ) : itemType && itemType !== 'note' && itemType !== 'topic' ? (
+                                 <>
+                                    <ChevronRight className="h-4 w-4" />
+                                    {itemType === 'glossary' && <BookText className="h-4 w-4 text-foreground" />}
+                                    {itemType === 'tool' && <Construction className="h-4 w-4 text-foreground" />}
+                                    {itemType === 'paper' && <BookOpen className="h-4 w-4 text-foreground" />}
+                                 </>
                             ) : null}
                             <span className="font-semibold text-foreground truncate">
                                 {currentSelectedItem ? currentSelectedItem.title : 'ICTNote'}
