@@ -50,7 +50,7 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
     const renderTopics = (topicsToRender: Topic[], currentLevel: number, currentPrefix: string) => {
         return topicsToRender.map((topic, index) => {
           const hasContent = (topic.notes && topic.notes.length > 0) || (topic.subTopics && topic.subTopics.length > 0);
-          const itemPrefix = currentLevel === 0 ? `${index + 1}` : `${currentPrefix}.${index + 1}`;
+          const itemPrefix = currentPrefix ? `${currentPrefix}.${index + 1}` : `${index + 1}`;
 
           return (
             <AccordionItem value={topic.id} key={topic.id} className="border-b-0">
@@ -62,11 +62,11 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
                   }
                 }}
                 className={cn(
-                    "text-left hover:no-underline rounded-md px-2 py-1",
-                    level === 0 ? "text-base font-headline font-semibold" : "pl-3",
-                    level === 1 ? "text-sm font-semibold" : "",
-                    level > 1 ? "text-sm" : "",
-                    autoExpandedTopics.includes(topic.id) && "text-primary"
+                    "text-left hover:no-underline rounded-md px-2 py-1.5",
+                     currentLevel === 0 ? "text-base font-headline font-semibold" : "pl-3",
+                     currentLevel === 1 ? "text-sm font-semibold" : "",
+                     currentLevel > 1 ? "text-sm" : "",
+                     autoExpandedTopics.includes(topic.id) && "text-primary"
                 )}
                 hideChevron={!hasContent}
               >
@@ -75,8 +75,8 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
                     {topic.title}
                   </span>
               </AccordionTrigger>
-              <AccordionContent className="pb-0 pl-4">
-                <div className={cn("border-l ml-2 pl-3 py-1", currentLevel > 0 && "ml-3")}>
+              <AccordionContent className="pb-0">
+                <div className={cn("border-l ml-2 pl-2 py-1", currentLevel > 0 && "ml-3")}>
                     {topic.notes && topic.notes.map(noteRef => {
                         const note = getNoteById((noteRef as any).id);
                         if (!note) return null;
@@ -84,7 +84,7 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
                             <button 
                                 key={note.id}
                                 onClick={() => onItemSelect(note.id, 'note')} 
-                                className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-1.5 rounded hover:bg-muted",
+                                className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-1 rounded hover:bg-muted",
                                     selectedItemId === note.id && "bg-primary/10 text-primary font-semibold"
                                 )}
                                 >
@@ -114,22 +114,55 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
 };
 
 
-const PapersMenu = ({ papers, onItemSelect, selectedItemId }: { papers: Paper[], onItemSelect: (id: string, type: 'paper') => void, selectedItemId: string | null }) => (
-    <div className="space-y-1">
-        {papers.sort((a,b) => b.year - a.year).map(paper => (
-            <button 
-              key={paper.id} 
-              onClick={() => onItemSelect(paper.id, 'paper')} 
-              className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-2 rounded hover:bg-muted",
-                 selectedItemId === paper.id && "bg-primary/10 text-primary font-semibold"
-              )}
-            >
-                <Book className="h-4 w-4 flex-shrink-0" />
-                <span className="flex-grow">{paper.title}</span>
-            </button>
-        ))}
-    </div>
-);
+const PapersMenu = ({ papers, onItemSelect, selectedItemId }: { papers: Paper[], onItemSelect: (id: string, type: 'paper') => void, selectedItemId: string | null }) => {
+    const groupedPapers = useMemo(() => {
+        return papers.reduce((acc, paper) => {
+            const year = paper.year;
+            if (!acc[year]) {
+                acc[year] = [];
+            }
+            acc[year].push(paper);
+            return acc;
+        }, {} as Record<string, Paper[]>);
+    }, [papers]);
+
+    const sortedYears = useMemo(() => {
+        return Object.keys(groupedPapers).sort((a, b) => Number(b) - Number(a));
+    }, [groupedPapers]);
+
+    const selectedPaperYear = useMemo(() => {
+      if (!selectedItemId) return null;
+      const paper = papers.find(p => p.id === selectedItemId);
+      return paper ? paper.year.toString() : null;
+    }, [selectedItemId, papers]);
+
+
+    return (
+        <Accordion type="single" collapsible defaultValue={selectedPaperYear || undefined}>
+            {sortedYears.map(year => (
+                <AccordionItem value={year} key={year}>
+                    <AccordionTrigger className="text-base font-headline font-semibold">
+                        {year}
+                    </AccordionTrigger>
+                    <AccordionContent className="pl-4">
+                        {groupedPapers[year].map(paper => (
+                             <button 
+                                key={paper.id} 
+                                onClick={() => onItemSelect(paper.id, 'paper')} 
+                                className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-2 rounded hover:bg-muted",
+                                    selectedItemId === paper.id && "bg-primary/10 text-primary font-semibold"
+                                )}
+                                >
+                                <Book className="h-4 w-4 flex-shrink-0" />
+                                <span className="flex-grow">{paper.title}</span>
+                            </button>
+                        ))}
+                    </AccordionContent>
+                </AccordionItem>
+            ))}
+        </Accordion>
+    )
+};
 
 const ToolsMenu = ({ tools, onItemSelect, selectedItemId }: { tools: Note[], onItemSelect: (id: string, type: 'tool') => void, selectedItemId: string | null }) => (
     <div className="space-y-1">
@@ -282,3 +315,5 @@ export function TableOfContents({ data, isOpen, onOpenChange, onItemSelect, sele
     </div>
   );
 }
+
+    
