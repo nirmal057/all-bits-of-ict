@@ -163,7 +163,7 @@ export const SignedNumberConverter = ({ isPrintView }: { isPrintView: boolean })
     const reps = getSignedRepresentations(num, bits);
     return (
       <div>
-        <h4 className="font-semibold mb-2">Activity: Signed Number Representation</h4>
+        <h4 className="font-semibold mb-2">Signed Number Representation</h4>
         <p className="text-sm mb-2">Example for Decimal: <b>{num}</b> using <b>{bits} bits</b></p>
         <ul className="space-y-2 text-sm">
             <li><b>Sign-Magnitude:</b> <span className="font-mono">{reps.signMagnitude}</span></li>
@@ -175,9 +175,9 @@ export const SignedNumberConverter = ({ isPrintView }: { isPrintView: boolean })
   }
 
   return (
-    <Card className="mt-4">
+    <Card>
       <CardHeader>
-        <CardTitle>Activity: Signed Number Converter</CardTitle>
+        <CardTitle>Signed Number Converter</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">

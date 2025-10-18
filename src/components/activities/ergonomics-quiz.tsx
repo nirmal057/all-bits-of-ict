@@ -7,6 +7,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { Shuffle, CheckCircle, XCircle } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 
 const questions = [
   {
@@ -18,7 +19,7 @@ const questions = [
       'කොන්දේ වේදනාව',
     ],
     correctAnswer: 'Eye Strain',
-    explanation: 'තිරය දෙස බොහෝ වේලා බලා සිටීමෙන් ඇස් වෙහෙසට පත්වීම (Eye Strain) સામાન્યයි.'
+    explanation: 'තිරය දෙස බොහෝ වේලා බලා සිටීමෙන් ඇස් වෙහෙසට පත්වීම (Eye Strain) සාමාන්‍යයි.'
   },
   {
     id: 'q2',
@@ -77,7 +78,7 @@ export const ErgonomicsQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
   if (isPrintView) {
     return (
       <div>
-        <h4 className="font-semibold mb-2">Activity: Ergonomics Quiz</h4>
+        <h4 className="font-semibold mb-2">Ergonomics Quiz</h4>
         <ol className="space-y-4">
           {questions.map((q, index) => (
             <li key={q.id} className="text-sm">
@@ -91,39 +92,44 @@ export const ErgonomicsQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
   }
 
   return (
-    <div className="space-y-6">
-       <h4 className="font-semibold">Activity: Ergonomics Quiz</h4>
-       <p className="text-sm text-muted-foreground">Select the correct answer for each question.</p>
-      {shuffledQuestions.map(q => {
-        const selectedAnswer = answers[q.id];
-        const isCorrect = selectedAnswer === q.correctAnswer;
+    <Card>
+      <CardHeader>
+        <CardTitle>Ergonomics Quiz</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p className="text-sm text-muted-foreground mb-4">Select the correct answer for each question.</p>
+        <div className="space-y-6">
+          {shuffledQuestions.map(q => {
+            const selectedAnswer = answers[q.id];
+            const isCorrect = selectedAnswer === q.correctAnswer;
 
-        return (
-          <div key={q.id} className={cn("p-4 border rounded-lg", isSubmitted && (isCorrect ? "border-green-500 bg-green-50 dark:bg-green-900/20" : "border-red-500 bg-red-50 dark:bg-red-900/20"))}>
-            <p className="font-medium mb-3">{q.question}</p>
-            <RadioGroup value={selectedAnswer} onValueChange={(value) => handleAnswerChange(q.id, value)} disabled={isSubmitted}>
-              {q.options.map(option => (
-                <div key={option} className="flex items-center space-x-2">
-                  <RadioGroupItem value={option} id={`${q.id}-${option}`} />
-                  <Label htmlFor={`${q.id}-${option}`}>{option}</Label>
-                   {isSubmitted && selectedAnswer === option && (
-                      isCorrect 
-                        ? <CheckCircle className="h-5 w-5 text-green-500 ml-2" /> 
-                        : <XCircle className="h-5 w-5 text-red-500 ml-2" />
-                    )}
-                </div>
-              ))}
-            </RadioGroup>
-            {isSubmitted && !isCorrect && (
-              <p className="text-sm text-red-600 dark:text-red-400 mt-2">{q.explanation}</p>
-            )}
-             {isSubmitted && isCorrect && (
-              <p className="text-sm text-green-600 dark:text-green-400 mt-2">{q.explanation}</p>
-            )}
-          </div>
-        );
-      })}
-       <div className="flex gap-2 mt-6">
+            return (
+              <div key={q.id} className={cn("p-4 border rounded-lg", isSubmitted && (isCorrect ? "border-green-500 bg-green-50 dark:bg-green-900/20" : "border-red-500 bg-red-50 dark:bg-red-900/20"))}>
+                <p className="font-medium mb-3">{q.question}</p>
+                <RadioGroup value={selectedAnswer} onValueChange={(value) => handleAnswerChange(q.id, value)} disabled={isSubmitted}>
+                  {q.options.map(option => (
+                    <div key={option} className="flex items-center space-x-2">
+                      <RadioGroupItem value={option} id={`${q.id}-${option}`} />
+                      <Label htmlFor={`${q.id}-${option}`}>{option}</Label>
+                      {isSubmitted && selectedAnswer === option && (
+                          isCorrect 
+                            ? <CheckCircle className="h-5 w-5 text-green-500 ml-2" /> 
+                            : <XCircle className="h-5 w-5 text-red-500 ml-2" />
+                        )}
+                    </div>
+                  ))}
+                </RadioGroup>
+                {isSubmitted && !isCorrect && (
+                  <p className="text-sm text-red-600 dark:text-red-400 mt-2">{q.explanation}</p>
+                )}
+                {isSubmitted && isCorrect && (
+                  <p className="text-sm text-green-600 dark:text-green-400 mt-2">{q.explanation}</p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        <div className="flex gap-2 mt-6">
           <Button onClick={handleSubmit} disabled={Object.keys(answers).length !== questions.length || isSubmitted}>
             Check Answers
           </Button>
@@ -132,6 +138,7 @@ export const ErgonomicsQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
             Reset
           </Button>
         </div>
-    </div>
+      </CardContent>
+    </Card>
   );
 };

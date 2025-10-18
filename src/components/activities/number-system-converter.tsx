@@ -237,85 +237,88 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
   }
 
   return (
-    <div>
-       <h4 className="font-semibold mb-4">Activity: Number System Converter</h4>
-       <div className="shadow-lg">
-          <div className="bg-muted/30 rounded-t-lg">
-             <div 
-                className="relative flex items-center justify-center h-20 text-4xl text-center font-mono tracking-wider bg-background border-input border-t border-x rounded-t-lg cursor-text"
-                onClick={() => inputRef.current?.focus()}
-              >
-                <Input
+    <Card>
+      <CardHeader>
+        <CardTitle>Number System Converter</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div className="shadow-lg border rounded-lg">
+          <div 
+              className="relative flex items-center justify-center h-20 text-4xl text-center font-mono tracking-wider bg-background rounded-t-lg cursor-text"
+              onClick={() => inputRef.current?.focus()}
+            >
+              <div className='absolute inset-0 w-full h-full'>
+                <input
                     ref={inputRef}
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}
-                    placeholder="0"
-                    className="absolute inset-0 w-full h-full bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 p-0 text-transparent selection:text-transparent selection:bg-primary/30 caret-foreground"
+                    className="w-full h-full bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0 p-4 text-transparent selection:text-transparent selection:bg-primary/30 caret-foreground text-center"
                 />
-                <span className="truncate px-4">{inputValue || '0'}</span>
-                <sub className="text-2xl text-muted-foreground font-mono">{fromBase}</sub>
-            </div>
-            <div className="flex justify-between items-center bg-background border-input border-x">
-                <div className="w-2/5">
-                    <Select value={fromBase} onValueChange={(v) => setFromBase(v as Base)}>
-                        <SelectTrigger className="rounded-none border-0 border-r focus:ring-0 focus:ring-offset-0">
-                          <SelectValue/>
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value="2">Binary (Base 2)</SelectItem>
-                            <SelectItem value="8">Octal (Base 8)</SelectItem>
-                            <SelectItem value="10">Decimal (Base 10)</SelectItem>
-                            <SelectItem value="16">Hexadecimal (Base 16)</SelectItem>
-                        </SelectContent>
-                    </Select>
-                </div>
-                <ArrowRight className="h-6 w-6 text-muted-foreground flex-shrink-0" />
-                <div className="w-2/5">
-                    <Select value={toBase} onValueChange={(v) => setToBase(v as Base)}>
-                        <SelectTrigger className="rounded-none border-0 border-l focus:ring-0 focus:ring-offset-0">
-                          <SelectValue/>
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value="2">Binary (Base 2)</SelectItem>
-                            <SelectItem value="8">Octal (Base 8)</SelectItem>
-                            <SelectItem value="10">Decimal (Base 10)</SelectItem>
-                            <SelectItem value="16">Hexadecimal (Base 16)</SelectItem>
-                        </SelectContent>
-                    </Select>
-                </div>
-            </div>
-          </div>
-          <Button onClick={handleConvert} className="w-full rounded-t-none rounded-b-lg">Convert</Button>
-       </div>
-
-        {error && (
-            <Alert variant="destructive" className="mt-4">
-                <AlertCircle className="h-4 w-4" />
-                <AlertTitle>Invalid Input</AlertTitle>
-                <AlertDescription>{error}</AlertDescription>
-            </Alert>
-        )}
-
-       {result && !error && (
-        <Card className="mt-6 bg-muted/30 border">
-          <CardHeader>
-            <CardTitle>Result and Steps</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-xl md:text-2xl font-bold font-mono text-center p-4 bg-background rounded-md mb-6 break-all">
-                {inputValue}<sub>{fromBase}</sub> = {result.value}<sub>{toBase}</sub>
-            </p>
-            <div className="space-y-4">
-              <h5 className="font-semibold">Step-by-step Explanation:</h5>
-              <div className="text-sm space-y-4 p-4 border rounded-md bg-background/50">
-                {result.steps.map((step, index) => (
-                  <div key={index} dangerouslySetInnerHTML={{ __html: step }} />
-                ))}
               </div>
-            </div>
-          </CardContent>
-        </Card>
-       )}
-    </div>
+              <span className="truncate px-4">{inputValue || '0'}</span>
+              <sub className="text-2xl text-muted-foreground font-mono self-end mb-3">{fromBase}</sub>
+          </div>
+          <div className="flex justify-between items-center bg-background border-input border-t">
+              <div className="w-2/5">
+                  <Select value={fromBase} onValueChange={(v) => setFromBase(v as Base)}>
+                      <SelectTrigger className="rounded-none border-0 border-r focus:ring-0 focus:ring-offset-0 rounded-bl-lg">
+                        <SelectValue/>
+                      </SelectTrigger>
+                      <SelectContent>
+                          <SelectItem value="2">Binary (Base 2)</SelectItem>
+                          <SelectItem value="8">Octal (Base 8)</SelectItem>
+                          <SelectItem value="10">Decimal (Base 10)</SelectItem>
+                          <SelectItem value="16">Hexadecimal (Base 16)</SelectItem>
+                      </SelectContent>
+                  </Select>
+              </div>
+              <ArrowRight className="h-6 w-6 text-muted-foreground flex-shrink-0" />
+              <div className="w-2/5">
+                  <Select value={toBase} onValueChange={(v) => setToBase(v as Base)}>
+                      <SelectTrigger className="rounded-none border-0 border-l focus:ring-0 focus:ring-offset-0 rounded-br-lg">
+                        <SelectValue/>
+                      </SelectTrigger>
+                      <SelectContent>
+                          <SelectItem value="2">Binary (Base 2)</SelectItem>
+                          <SelectItem value="8">Octal (Base 8)</SelectItem>
+                          <SelectItem value="10">Decimal (Base 10)</SelectItem>
+                          <SelectItem value="16">Hexadecimal (Base 16)</SelectItem>
+                      </SelectContent>
+                  </Select>
+              </div>
+          </div>
+           <Button onClick={handleConvert} className="w-full rounded-t-none rounded-b-lg">Convert</Button>
+        </div>
+
+          {error && (
+              <Alert variant="destructive" className="mt-4">
+                  <AlertCircle className="h-4 w-4" />
+                  <AlertTitle>Invalid Input</AlertTitle>
+                  <AlertDescription>{error}</AlertDescription>
+              </Alert>
+          )}
+
+        {result && !error && (
+          <Card className="mt-6">
+            <CardHeader>
+              <CardTitle>Result and Steps</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-xl md:text-2xl font-bold font-mono text-center p-4 bg-muted/50 rounded-md mb-6 break-all">
+                  {inputValue}<sub>{fromBase}</sub> = {result.value}<sub>{toBase}</sub>
+              </p>
+              <div className="space-y-4">
+                <h5 className="font-semibold">Step-by-step Explanation:</h5>
+                <div className="text-sm space-y-4 p-4 border rounded-md bg-background/50">
+                  {result.steps.map((step, index) => (
+                    <div key={index} dangerouslySetInnerHTML={{ __html: step }} />
+                  ))}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+      </CardContent>
+    </Card>
   );
 };

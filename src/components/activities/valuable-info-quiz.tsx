@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { Check, HelpCircle, Shuffle } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 
 const scenarios = [
   {
@@ -81,7 +82,7 @@ export const ValuableInfoQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
   if (isPrintView) {
       return (
           <div>
-              <h4 className="font-semibold mb-2">Activity: Characteristics of Valuable Information</h4>
+              <h4 className="font-semibold mb-2">Characteristics of Valuable Information</h4>
               <p className="text-sm text-muted-foreground mb-4">Match the scenario with the primary characteristic it demonstrates or lacks.</p>
               <ul className="space-y-2">
                   {scenarios.map(item => (
@@ -97,70 +98,74 @@ export const ValuableInfoQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
 
   return (
     <TooltipProvider>
-      <div>
-        <h4 className="font-semibold">Activity: Characteristics of Valuable Information</h4>
-        <p className="text-sm text-muted-foreground mb-4">For each scenario, select the most relevant characteristic of valuable information that is either demonstrated or lacking.</p>
-        <div className="space-y-6">
-          {shuffledScenarios.map(item => {
-            const selection = selections[item.id];
-            const isCorrect = item.correctCharacteristic === selection;
+      <Card>
+        <CardHeader>
+          <CardTitle>Characteristics of Valuable Information</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="text-sm text-muted-foreground mb-4">For each scenario, select the most relevant characteristic of valuable information that is either demonstrated or lacking.</p>
+          <div className="space-y-6">
+            {shuffledScenarios.map(item => {
+              const selection = selections[item.id];
+              const isCorrect = item.correctCharacteristic === selection;
 
-            return (
-              <div key={item.id} className={cn("p-4 border rounded-lg transition-colors", 
-                isSubmitted && (isCorrect ? 'bg-green-100 dark:bg-green-900/30 border-green-500' : 'bg-red-100 dark:bg-red-900/30 border-red-500')
-              )}>
-                <p className="font-medium mb-3 flex items-center justify-between">
-                  <span>{item.scenario}</span>
-                   {isSubmitted && !isCorrect && (
-                     <Tooltip>
-                        <TooltipTrigger asChild>
-                            <span className="text-xs text-muted-foreground flex items-center cursor-help">
-                                <HelpCircle className="h-4 w-4 mr-1" />
-                                Correct: {item.correctCharacteristic}
-                            </span>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                          <p>The correct characteristic is <span className="font-bold">{item.correctCharacteristic}</span>.</p>
-                        </TooltipContent>
-                     </Tooltip>
-                    )}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {characteristics.map(char => {
-                    const isSelected = selection === char;
-                    return (
-                      <Button
-                        key={char}
-                        variant={isSelected ? 'default' : 'outline'}
-                        size="sm"
-                        onClick={() => handleSelection(item.id, char)}
-                        className={cn(
-                          "relative",
-                          isSubmitted && isSelected && isCorrect && "bg-green-500 hover:bg-green-600",
-                          isSubmitted && isSelected && !isCorrect && "bg-red-500 hover:bg-red-600",
-                        )}
-                        disabled={isSubmitted}
-                      >
-                         {isSubmitted && isSelected && <Check className="absolute -top-1 -right-1 h-4 w-4 bg-background text-foreground rounded-full p-0.5" />}
-                        {char}
-                      </Button>
-                    );
-                  })}
+              return (
+                <div key={item.id} className={cn("p-4 border rounded-lg transition-colors", 
+                  isSubmitted && (isCorrect ? 'bg-green-100 dark:bg-green-900/30 border-green-500' : 'bg-red-100 dark:bg-red-900/30 border-red-500')
+                )}>
+                  <p className="font-medium mb-3 flex items-center justify-between">
+                    <span>{item.scenario}</span>
+                    {isSubmitted && !isCorrect && (
+                      <Tooltip>
+                          <TooltipTrigger asChild>
+                              <span className="text-xs text-muted-foreground flex items-center cursor-help">
+                                  <HelpCircle className="h-4 w-4 mr-1" />
+                                  Correct: {item.correctCharacteristic}
+                              </span>
+                          </TooltipTrigger>
+                          <TooltipContent>
+                            <p>The correct characteristic is <span className="font-bold">{item.correctCharacteristic}</span>.</p>
+                          </TooltipContent>
+                      </Tooltip>
+                      )}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {characteristics.map(char => {
+                      const isSelected = selection === char;
+                      return (
+                        <Button
+                          key={char}
+                          variant={isSelected ? 'default' : 'outline'}
+                          size="sm"
+                          onClick={() => handleSelection(item.id, char)}
+                          className={cn(
+                            "relative",
+                            isSubmitted && isSelected && isCorrect && "bg-green-500 hover:bg-green-600",
+                            isSubmitted && isSelected && !isCorrect && "bg-red-500 hover:bg-red-600",
+                          )}
+                          disabled={isSubmitted}
+                        >
+                          {isSubmitted && isSelected && <Check className="absolute -top-1 -right-1 h-4 w-4 bg-background text-foreground rounded-full p-0.5" />}
+                          {char}
+                        </Button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-        <div className="flex gap-2 mt-6">
-          <Button onClick={handleSubmit} disabled={Object.keys(selections).length !== scenarios.length || isSubmitted}>
-            Check Answers
-          </Button>
-          <Button onClick={handleReset} variant="outline">
-            <Shuffle className="mr-2 h-4 w-4" />
-            Reset
-          </Button>
-        </div>
-      </div>
+              );
+            })}
+          </div>
+          <div className="flex gap-2 mt-6">
+            <Button onClick={handleSubmit} disabled={Object.keys(selections).length !== scenarios.length || isSubmitted}>
+              Check Answers
+            </Button>
+            <Button onClick={handleReset} variant="outline">
+              <Shuffle className="mr-2 h-4 w-4" />
+              Reset
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
     </TooltipProvider>
   );
 };

@@ -6,6 +6,7 @@ import { DndContext, useDraggable, useDroppable, closestCenter } from '@dnd-kit/
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { CheckCircle, XCircle, Shuffle } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 
 const initialItems = [
   { id: 'item-1', text: 'Microsoft Windows', type: 'proprietary' },
@@ -111,7 +112,7 @@ export const ProprietaryFossSorter = ({ isPrintView }: { isPrintView: boolean })
       const correctFoss = initialItems.filter(i => i.type === 'foss');
       return (
         <div>
-            <h4 className="font-semibold mb-2">Activity: Proprietary vs Open-Source</h4>
+            <h4 className="font-semibold mb-2">Proprietary vs Open-Source</h4>
             <p className="text-sm text-muted-foreground mb-4">Sort the following software into the correct categories.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -133,26 +134,30 @@ export const ProprietaryFossSorter = ({ isPrintView }: { isPrintView: boolean })
 
   return (
     <DndContext onDragEnd={handleDragEnd} collisionDetection={closestCenter}>
-      <div className="space-y-4">
-        <h4 className="font-semibold">Activity: Proprietary vs Open-Source Software</h4>
-        <p className="text-sm text-muted-foreground">Drag and drop the software into the correct categories below.</p>
-        <div className="p-4 border rounded-lg min-h-[80px] flex flex-wrap gap-2 items-center justify-center bg-background">
-          {items.map(item => <Draggable key={item.id} id={item.id} isCorrect={null} isChecked={false} isPlaced={false}>{item.text}</Draggable>)}
-           {items.length === 0 && <p className="text-sm text-muted-foreground">All items placed!</p>}
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Droppable id="droppable-proprietary" title="හිමිකාරී මෘදුකාංග (Proprietary)">
-             {proprietaryItems.map(item => <Draggable key={item.id} id={item.id} isCorrect={isChecked ? item.type === 'proprietary' : null} isChecked={isChecked} isPlaced={true}>{item.text}</Draggable>)}
-          </Droppable>
-          <Droppable id="droppable-foss" title="විවෘත මූලාශ්‍ර (Open-Source)">
-            {fossItems.map(item => <Draggable key={item.id} id={item.id} isCorrect={isChecked ? item.type === 'foss' : null} isChecked={isChecked} isPlaced={true}>{item.text}</Draggable>)}
-          </Droppable>
-        </div>
-        <div className="flex gap-2">
-            <Button onClick={checkAnswers} disabled={items.length > 0 || isChecked}>Check Answers</Button>
-            <Button onClick={resetQuiz} variant="outline"><Shuffle className="mr-2 h-4 w-4" /> Reset</Button>
-        </div>
-      </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>Proprietary vs Open-Source Software</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <p className="text-sm text-muted-foreground">Drag and drop the software into the correct categories below.</p>
+          <div className="p-4 border rounded-lg min-h-[80px] flex flex-wrap gap-2 items-center justify-center bg-background">
+            {items.map(item => <Draggable key={item.id} id={item.id} isCorrect={null} isChecked={false} isPlaced={false}>{item.text}</Draggable>)}
+            {items.length === 0 && <p className="text-sm text-muted-foreground">All items placed!</p>}
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Droppable id="droppable-proprietary" title="හිමිකාරී මෘදුකාංග (Proprietary)">
+              {proprietaryItems.map(item => <Draggable key={item.id} id={item.id} isCorrect={isChecked ? item.type === 'proprietary' : null} isChecked={isChecked} isPlaced={true}>{item.text}</Draggable>)}
+            </Droppable>
+            <Droppable id="droppable-foss" title="විවෘත මූලාශ්‍ර (Open-Source)">
+              {fossItems.map(item => <Draggable key={item.id} id={item.id} isCorrect={isChecked ? item.type === 'foss' : null} isChecked={isChecked} isPlaced={true}>{item.text}</Draggable>)}
+            </Droppable>
+          </div>
+          <div className="flex gap-2">
+              <Button onClick={checkAnswers} disabled={items.length > 0 || isChecked}>Check Answers</Button>
+              <Button onClick={resetQuiz} variant="outline"><Shuffle className="mr-2 h-4 w-4" /> Reset</Button>
+          </div>
+        </CardContent>
+      </Card>
     </DndContext>
   );
 };

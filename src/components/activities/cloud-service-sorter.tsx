@@ -6,6 +6,7 @@ import { DndContext, useDraggable, useDroppable, closestCenter } from '@dnd-kit/
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { CheckCircle, XCircle, Shuffle } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 
 const initialItems = [
   { id: 'item-1', text: 'Gmail', type: 'SaaS' },
@@ -116,7 +117,7 @@ export const CloudServiceSorter = ({ isPrintView }: { isPrintView: boolean }) =>
   if (isPrintView) {
       return (
         <div>
-            <h4 className="font-semibold mb-2">Activity: Cloud Service Models</h4>
+            <h4 className="font-semibold mb-2">Cloud Service Models</h4>
             <p className="text-sm text-muted-foreground mb-4">Categorize the following services.</p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
@@ -144,29 +145,33 @@ export const CloudServiceSorter = ({ isPrintView }: { isPrintView: boolean }) =>
 
   return (
     <DndContext onDragEnd={handleDragEnd} collisionDetection={closestCenter}>
-      <div className="space-y-4">
-        <h4 className="font-semibold">Activity: Cloud Service Models</h4>
-        <p className="text-sm text-muted-foreground">Drag and drop the services into the correct cloud model category.</p>
-        <div className="p-4 border rounded-lg min-h-[80px] grid grid-cols-2 md:grid-cols-3 gap-2 items-center justify-center bg-background">
-          {items.map(item => <Draggable key={item.id} id={item.id} isCorrect={null} isChecked={false} isPlaced={false}>{item.text}</Draggable>)}
-           {items.length === 0 && <p className="text-sm text-muted-foreground col-span-full">All items placed!</p>}
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <Droppable id="droppable-saas" title="SaaS" description="Software as a Service">
-             {saasItems.map(item => <Draggable key={item.id} id={item.id} isCorrect={isChecked ? item.type === 'SaaS' : null} isChecked={isChecked} isPlaced={true}>{item.text}</Draggable>)}
-          </Droppable>
-          <Droppable id="droppable-paas" title="PaaS" description="Platform as a Service">
-            {paasItems.map(item => <Draggable key={item.id} id={item.id} isCorrect={isChecked ? item.type === 'PaaS' : null} isChecked={isChecked} isPlaced={true}>{item.text}</Draggable>)}
-          </Droppable>
-          <Droppable id="droppable-iaas" title="IaaS" description="Infrastructure as a Service">
-            {iaasItems.map(item => <Draggable key={item.id} id={item.id} isCorrect={isChecked ? item.type === 'IaaS' : null} isChecked={isChecked} isPlaced={true}>{item.text}</Draggable>)}
-          </Droppable>
-        </div>
-        <div className="flex gap-2">
-            <Button onClick={checkAnswers} disabled={items.length > 0 || isChecked}>Check Answers</Button>
-            <Button onClick={resetQuiz} variant="outline"><Shuffle className="mr-2 h-4 w-4" /> Reset</Button>
-        </div>
-      </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>Cloud Service Models</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+            <p className="text-sm text-muted-foreground">Drag and drop the services into the correct cloud model category.</p>
+            <div className="p-4 border rounded-lg min-h-[80px] grid grid-cols-2 md:grid-cols-3 gap-2 items-center justify-center bg-background">
+              {items.map(item => <Draggable key={item.id} id={item.id} isCorrect={null} isChecked={false} isPlaced={false}>{item.text}</Draggable>)}
+              {items.length === 0 && <p className="text-sm text-muted-foreground col-span-full">All items placed!</p>}
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <Droppable id="droppable-saas" title="SaaS" description="Software as a Service">
+                {saasItems.map(item => <Draggable key={item.id} id={item.id} isCorrect={isChecked ? item.type === 'SaaS' : null} isChecked={isChecked} isPlaced={true}>{item.text}</Draggable>)}
+              </Droppable>
+              <Droppable id="droppable-paas" title="PaaS" description="Platform as a Service">
+                {paasItems.map(item => <Draggable key={item.id} id={item.id} isCorrect={isChecked ? item.type === 'PaaS' : null} isChecked={isChecked} isPlaced={true}>{item.text}</Draggable>)}
+              </Droppable>
+              <Droppable id="droppable-iaas" title="IaaS" description="Infrastructure as a Service">
+                {iaasItems.map(item => <Draggable key={item.id} id={item.id} isCorrect={isChecked ? item.type === 'IaaS' : null} isChecked={isChecked} isPlaced={true}>{item.text}</Draggable>)}
+              </Droppable>
+            </div>
+            <div className="flex gap-2">
+                <Button onClick={checkAnswers} disabled={items.length > 0 || isChecked}>Check Answers</Button>
+                <Button onClick={resetQuiz} variant="outline"><Shuffle className="mr-2 h-4 w-4" /> Reset</Button>
+            </div>
+        </CardContent>
+      </Card>
     </DndContext>
   );
 };

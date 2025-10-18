@@ -113,7 +113,7 @@ export const DataVsInfoQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
       const correctInfo = initialItems.filter(i => i.type === 'info');
       return (
         <div>
-            <h4 className="font-semibold mb-2">Activity: Data vs Information</h4>
+            <h4 className="font-semibold mb-2">Data vs Information</h4>
             <p className="text-sm text-muted-foreground mb-4">Sort the following items into the correct categories.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -135,26 +135,30 @@ export const DataVsInfoQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
 
   return (
     <DndContext onDragEnd={handleDragEnd} collisionDetection={closestCenter}>
-      <div className="space-y-4">
-        <h4 className="font-semibold">Activity: Data vs Information</h4>
-        <p className="text-sm text-muted-foreground">Drag and drop the items into the correct categories below.</p>
-        <div className="p-4 border rounded-lg min-h-[80px] flex flex-wrap gap-2 items-center justify-center bg-background">
-          {items.map(item => <Draggable key={item.id} id={item.id} isCorrect={null} isChecked={false} isPlaced={false}>{item.text}</Draggable>)}
-           {items.length === 0 && <p className="text-sm text-muted-foreground">All items placed!</p>}
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Droppable id="droppable-data" title="දත්ත (Data)">
-             {dataItems.map(item => <Draggable key={item.id} id={item.id} isCorrect={isChecked ? item.type === 'data' : null} isChecked={isChecked} isPlaced={true}>{item.text}</Draggable>)}
-          </Droppable>
-          <Droppable id="droppable-info" title="තොරතුරු (Information)">
-            {infoItems.map(item => <Draggable key={item.id} id={item.id} isCorrect={isChecked ? item.type === 'info' : null} isChecked={isChecked} isPlaced={true}>{item.text}</Draggable>)}
-          </Droppable>
-        </div>
-        <div className="flex gap-2">
-            <Button onClick={checkAnswers} disabled={items.length > 0 || isChecked}>Check Answers</Button>
-            <Button onClick={resetQuiz} variant="outline"><Shuffle className="mr-2 h-4 w-4" /> Reset</Button>
-        </div>
-      </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>Data vs Information</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <p className="text-sm text-muted-foreground">Drag and drop the items into the correct categories below.</p>
+          <div className="p-4 border rounded-lg min-h-[80px] flex flex-wrap gap-2 items-center justify-center bg-background">
+            {items.map(item => <Draggable key={item.id} id={item.id} isCorrect={null} isChecked={false} isPlaced={false}>{item.text}</Draggable>)}
+            {items.length === 0 && <p className="text-sm text-muted-foreground">All items placed!</p>}
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Droppable id="droppable-data" title="දත්ත (Data)">
+              {dataItems.map(item => <Draggable key={item.id} id={item.id} isCorrect={isChecked ? item.type === 'data' : null} isChecked={isChecked} isPlaced={true}>{item.text}</Draggable>)}
+            </Droppable>
+            <Droppable id="droppable-info" title="තොරතුරු (Information)">
+              {infoItems.map(item => <Draggable key={item.id} id={item.id} isCorrect={isChecked ? item.type === 'info' : null} isChecked={isChecked} isPlaced={true}>{item.text}</Draggable>)}
+            </Droppable>
+          </div>
+          <div className="flex gap-2">
+              <Button onClick={checkAnswers} disabled={items.length > 0 || isChecked}>Check Answers</Button>
+              <Button onClick={resetQuiz} variant="outline"><Shuffle className="mr-2 h-4 w-4" /> Reset</Button>
+          </div>
+        </CardContent>
+      </Card>
     </DndContext>
   );
 };
