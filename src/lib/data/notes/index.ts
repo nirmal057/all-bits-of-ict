@@ -84,6 +84,8 @@ import { note_10_5_0 } from "./10-5-0";
 import { note_10_7_0 } from "./10-7-0";
 import { note_11_2_0 } from "./11-2-0";
 import { note_12_1_0 } from "./12-1-0";
+import { note_13_1_0 } from "./13-1-0";
+import { note_13_2_0 } from "./13-2-0";
 import { note_13_3_0 } from "./13-3-0";
 
 
@@ -184,6 +186,8 @@ export const notes: Note[] = [
     note_10_7_0,
     note_11_2_0,
     note_12_1_0,
+    note_13_1_0,
+    note_13_2_0,
     note_13_3_0,
     ...placeholderNotes,
 ];

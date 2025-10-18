@@ -227,6 +227,8 @@ export const topics_structure: Topic[] = [
     id: "topic-13",
     title: "New Trends and Future Directions of ICT",
     subTopics: [
+        { id: "topic-13-1", title: "නව පරිගණන නැඹුරුතා", notes: [{ id: "note-13-1-0" }] },
+        { id: "topic-13-2", title: "නියෝජිත තාක්ෂණය", notes: [{ id: "note-13-2-0" }] },
         { id: "topic-13-3", title: "නව පරිගණන මාදිලි", notes: [{ id: "note-13-3-0" }] },
     ]
   }
