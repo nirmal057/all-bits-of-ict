@@ -41,13 +41,13 @@ const toDecimal = (num: string, fromBase: Base): { value: number; steps: string[
   // Integer part
   const intSteps: string[] = [];
   let intValue = 0;
-  for (let i = 0; i < integerPart.length; i++) {
-    const digit = parseInt(integerPart[integerPart.length - 1 - i], from);
-    const positionalValue = Math.pow(from, i);
-    intValue += digit * positionalValue;
-    intSteps.push(`(${digit} × ${from}<sup>${i}</sup>)`);
-  }
-  if(integerPart) {
+  if (integerPart) {
+    for (let i = 0; i < integerPart.length; i++) {
+        const digit = parseInt(integerPart[integerPart.length - 1 - i], from);
+        const positionalValue = Math.pow(from, i);
+        intValue += digit * positionalValue;
+        intSteps.push(`(${digit} × ${from}<sup>${i}</sup>)`);
+    }
     steps.push(`<b>Integer Part (${integerPart}):</b><br/> ${intSteps.reverse().join(' + ')} = ${intValue}`);
   }
   decimalValue += intValue;
@@ -66,9 +66,11 @@ const toDecimal = (num: string, fromBase: Base): { value: number; steps: string[
     decimalValue += fracValue;
   }
   
-  if (fractionalPart) {
+  if (integerPart && fractionalPart) {
     steps.push(`<b>Total Decimal Value:</b> ${intValue} + ${fracValue.toFixed(4)} = ${decimalValue}`);
-  } else {
+  } else if (!integerPart && fractionalPart) {
+     steps.push(`<b>Final Decimal Value:</b> ${decimalValue}`);
+  } else if (integerPart && !fractionalPart) {
     steps.push(`<b>Final Decimal Value:</b> ${decimalValue}`);
   }
 
@@ -172,6 +174,11 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
   const [error, setError] = useState<string | null>(null);
 
   const handleConvert = () => {
+    if (!inputValue.trim()) {
+      setError(`Please enter a number to convert.`);
+      setResult(null);
+      return;
+    }
     if (!isValidNumberForBase(inputValue, fromBase)) {
       setError(`Invalid number for ${getBaseName(fromBase)} base. Please use valid digits.`);
       setResult(null);
@@ -232,46 +239,57 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
   return (
     <div>
        <h4 className="font-semibold mb-4">Activity: Number System Converter</h4>
-       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
-        <div className="space-y-2">
-          <label className="text-sm font-medium">From</label>
-          <Select value={fromBase} onValueChange={(v) => setFromBase(v as Base)}>
-            <SelectTrigger><SelectValue placeholder="From Base" /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="2">Binary (Base 2)</SelectItem>
-              <SelectItem value="8">Octal (Base 8)</SelectItem>
-              <SelectItem value="10">Decimal (Base 10)</SelectItem>
-              <SelectItem value="16">Hexadecimal (Base 16)</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
+       <div className="p-4 border rounded-lg bg-muted/30">
+        <div className="grid grid-cols-1 md:grid-cols-[2fr_2fr_1fr_2fr_1fr] gap-4 items-end">
+            {/* Input Number */}
+            <div className="space-y-2">
+                <label className="text-sm font-medium">Number</label>
+                <Input 
+                    value={inputValue} 
+                    onChange={(e) => setInputValue(e.target.value)} 
+                    placeholder="Enter number"
+                    className="font-mono text-base"
+                />
+            </div>
+            
+            {/* From Base */}
+            <div className="space-y-2">
+                <label className="text-sm font-medium">From</label>
+                <Select value={fromBase} onValueChange={(v) => setFromBase(v as Base)}>
+                    <SelectTrigger><SelectValue/></SelectTrigger>
+                    <SelectContent>
+                    <SelectItem value="2">Binary (Base 2)</SelectItem>
+                    <SelectItem value="8">Octal (Base 8)</SelectItem>
+                    <SelectItem value="10">Decimal (Base 10)</SelectItem>
+                    <SelectItem value="16">Hexadecimal (Base 16)</SelectItem>
+                    </SelectContent>
+                </Select>
+            </div>
+            
+            {/* Arrow */}
+            <div className="flex justify-center items-end pb-2">
+                <ArrowRight className="h-6 w-6 text-muted-foreground"/>
+            </div>
 
-         <div className="space-y-2">
-          <label className="text-sm font-medium">To</label>
-          <Select value={toBase} onValueChange={(v) => setToBase(v as Base)}>
-            <SelectTrigger><SelectValue placeholder="To Base" /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="2">Binary (Base 2)</SelectItem>
-              <SelectItem value="8">Octal (Base 8)</SelectItem>
-              <SelectItem value="10">Decimal (Base 10)</SelectItem>
-              <SelectItem value="16">Hexadecimal (Base 16)</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
+            {/* To Base */}
+            <div className="space-y-2">
+                <label className="text-sm font-medium">To</label>
+                <Select value={toBase} onValueChange={(v) => setToBase(v as Base)}>
+                    <SelectTrigger><SelectValue/></SelectTrigger>
+                    <SelectContent>
+                    <SelectItem value="2">Binary (Base 2)</SelectItem>
+                    <SelectItem value="8">Octal (Base 8)</SelectItem>
+                    <SelectItem value="10">Decimal (Base 10)</SelectItem>
+                    <SelectItem value="16">Hexadecimal (Base 16)</SelectItem>
+                    </SelectContent>
+                </Select>
+            </div>
 
-        <div className="space-y-2">
-          <label className="text-sm font-medium">Number to Convert</label>
-          <Input 
-            value={inputValue} 
-            onChange={(e) => setInputValue(e.target.value)} 
-            placeholder="Enter number"
-          />
+            {/* Convert Button */}
+            <Button onClick={handleConvert} className="w-full">Convert</Button>
         </div>
        </div>
 
-       <div className="mt-4">
-        <Button onClick={handleConvert}>Convert</Button>
-       </div>
        
         {error && (
             <Alert variant="destructive" className="mt-4">
@@ -281,7 +299,7 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
             </Alert>
         )}
 
-       {result && (
+       {result && !error && (
         <Card className="mt-6">
           <CardHeader>
             <CardTitle>Result and Steps</CardTitle>
