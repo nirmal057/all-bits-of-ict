@@ -196,7 +196,7 @@ export const SQLSandbox = ({ isPrintView }: { isPrintView: boolean }) => {
           </div>
         </div>
       </CardContent>
-      <CardFooter className="flex-col items-start gap-2">
+      <CardFooter className="flex-col items-start gap-2 pt-6">
         <h4 className="font-semibold mb-2 text-sm">Output:</h4>
         <div className="p-4 rounded-md bg-muted text-sm min-h-[50px] overflow-x-auto w-full">
             {isLoading ? (

@@ -41,7 +41,7 @@ export function DataProcessingAnimation({ isPrintView }: { isPrintView: boolean 
   }
 
   return (
-    <Card>
+    <Card className="not-prose my-6">
       <CardHeader>
         <CardTitle>Data Processing Cycle</CardTitle>
       </CardHeader>

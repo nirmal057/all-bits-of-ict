@@ -249,7 +249,7 @@ export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView:
 
     return (
         <TooltipProvider>
-        <Card className="w-full mx-auto my-4 overflow-hidden not-prose">
+        <Card className="w-full mx-auto my-6 overflow-hidden not-prose">
             <CardHeader>
                 <CardTitle className="flex items-center gap-2 font-headline">
                     <Cpu className="h-6 w-6" />

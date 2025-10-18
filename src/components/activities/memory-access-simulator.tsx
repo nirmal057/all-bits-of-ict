@@ -64,7 +64,7 @@ export function MemoryAccessSimulator({ isPrintView }: { isPrintView: boolean })
   }
 
   return (
-    <Card>
+    <Card className="not-prose my-6">
       <CardHeader>
         <CardTitle>Memory Access Method Simulator</CardTitle>
       </CardHeader>

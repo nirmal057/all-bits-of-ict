@@ -128,14 +128,13 @@ export const BinaryCalculator = ({ isPrintView }: { isPrintView: boolean }) => {
       <CardHeader>
         <CardTitle>Binary Calculator</CardTitle>
       </CardHeader>
-      <CardContent>
-        <div className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-4">
+      <CardContent className="space-y-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-end gap-4">
             <div className="grid w-full gap-1.5">
               <Label htmlFor="valA">Binary Number A</Label>
               <Input id="valA" value={valA} onChange={e => setValA(validateInput(e.target.value))} className="font-mono text-lg" />
             </div>
-            <div className="grid w-full sm:w-auto gap-1.5 pt-6">
+             <div className="grid w-full sm:w-auto gap-1.5">
               <Select value={operation} onValueChange={(v) => setOperation(v as Operation)}>
                 <SelectTrigger id="operation" className="w-full sm:w-[120px]">
                   <SelectValue />
@@ -153,31 +152,30 @@ export const BinaryCalculator = ({ isPrintView }: { isPrintView: boolean }) => {
               <Label htmlFor="valB">Binary Number B</Label>
               <Input id="valB" value={valB} onChange={e => setValB(validateInput(e.target.value))} className="font-mono text-lg" />
             </div>
-          </div>
+        </div>
           
-          <Separator />
+        <Separator />
           
-          <div>
-            <h3 className="font-semibold mb-2">Result</h3>
-            <div className="p-4 bg-muted rounded-md font-mono text-lg text-right overflow-x-auto">
-              {steps.length > 0 && (operation === 'add' || operation === 'subtract') &&
-                <div className="text-sm text-muted-foreground">
-                  {steps[0].carry === ' ' ? ' ' : steps[0].carry?.padStart(maxLength, ' ')}
-                </div>
-              }
-              <div>{paddedA}</div>
-              <div className='flex justify-end items-center'>
-                  <span className='mr-2'>{getOpSymbol(operation)}</span>
-                  <span>{paddedB}</span>
+        <div>
+          <h3 className="font-semibold mb-2">Result</h3>
+          <div className="p-4 bg-muted rounded-md font-mono text-lg text-right overflow-x-auto">
+            {steps.length > 0 && (operation === 'add' || operation === 'subtract') &&
+              <div className="text-sm text-muted-foreground">
+                {steps[0].carry === ' ' ? ' ' : steps[0].carry?.padStart(maxLength, ' ')}
               </div>
-              <hr className="my-1 border-t-2 border-foreground" />
-              <div className="font-bold">{finalResult}</div>
+            }
+            <div>{paddedA}</div>
+            <div className='flex justify-end items-center'>
+                <span className='mr-2'>{getOpSymbol(operation)}</span>
+                <span>{paddedB}</span>
             </div>
+            <hr className="my-1 border-t-2 border-foreground" />
+            <div className="font-bold">{finalResult}</div>
           </div>
         </div>
       </CardContent>
        {steps.length > 0 &&
-        <CardFooter className="flex-col items-start">
+        <CardFooter className="flex-col items-start pt-6">
              <Separator className="mb-4" />
               <h3 className="font-semibold mb-2">Step-by-step Calculation</h3>
               <div className="p-4 border rounded-md space-y-2 text-sm overflow-x-auto w-full">

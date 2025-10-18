@@ -99,7 +99,7 @@ export const ValuableInfoQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
 
   return (
     <TooltipProvider>
-      <Card>
+      <Card className="not-prose my-6">
         <CardHeader>
           <CardTitle>Characteristics of Valuable Information</CardTitle>
         </CardHeader>
