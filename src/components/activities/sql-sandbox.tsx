@@ -7,9 +7,14 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/componen
 import { Button } from '@/components/ui/button';
 import { Play, Loader2, RotateCcw, Database, Server, AlertCircle } from 'lucide-react';
 import { useTheme } from 'next-themes';
-import initSqlJs from "sql.js";
 import { Alert, AlertTitle, AlertDescription } from '../ui/alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
+
+declare global {
+  interface Window {
+    initSqlJs: any;
+  }
+}
 
 const initialCode = `
 -- Welcome to the SQL Sandbox!
@@ -58,22 +63,39 @@ export const SQLSandbox = ({ isPrintView }: { isPrintView: boolean }) => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    async function loadDb() {
+    const initDB = async () => {
       try {
-        const SQL = await initSqlJs({
-          locateFile: file => `https://sql.js.org/dist/${file}`
+        const initSqlJs = window.initSqlJs || (async () => {
+          const script = document.createElement('script');
+          script.src = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js';
+          document.head.appendChild(script);
+          
+          await new Promise(resolve => {
+            script.onload = resolve;
+            script.onerror = () => {
+              setError("Failed to load SQL.js script from CDN.");
+              setIsLoading(false);
+            };
+          });
+          
+          return window.initSqlJs;
         });
+
+        const SQL = await initSqlJs({
+            locateFile: (file: string) => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/${file}`
+        });
+
         const database = new SQL.Database();
         database.run(sampleDB);
         setDb(database);
-      } catch (e) {
-        console.error(e);
-        setError("Failed to load the SQL engine.");
+      } catch (e: any) {
+        console.error("Initialization error:", e);
+        setError("Failed to initialize the SQL engine. Please check your internet connection and try refreshing.");
       } finally {
         setIsLoading(false);
       }
-    }
-    loadDb();
+    };
+    initDB();
   }, []);
 
   const executeCode = () => {
