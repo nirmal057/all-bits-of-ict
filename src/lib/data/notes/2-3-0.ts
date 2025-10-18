@@ -32,39 +32,37 @@ export const note_2_3_0: Note = {
           
           <!-- Input Box -->
           <rect x="50" y="200" width="150" height="80" rx="5" ry="5" class="fill-background stroke-foreground" stroke-width="1.5" />
-          <text x="125" y="230" text-anchor="middle" class="font-semibold" font-size="20">ආදාන</text>
-          <text x="125" y="255" text-anchor="middle" class="font-semibold" font-size="20">ඒකකය</text>
+          <text x="125" y="245" text-anchor="middle" class="font-semibold fill-foreground" font-size="20">ආදාන ඒකකය</text>
 
           <!-- Output Box -->
           <rect x="600" y="200" width="150" height="80" rx="5" ry="5" class="fill-background stroke-foreground" stroke-width="1.5" />
-          <text x="675" y="230" text-anchor="middle" class="font-semibold" font-size="20">ප්‍රතිදාන</text>
-          <text x="675" y="255" text-anchor="middle" class="font-semibold" font-size="20">ඒකකය</text>
+          <text x="675" y="245" text-anchor="middle" class="font-semibold fill-foreground" font-size="20">ප්‍රතිදාන ඒකකය</text>
 
           <!-- Main Central Box -->
-          <rect x="250" y="50" width="300" height="400" rx="10" ry="10" class="fill-muted stroke-foreground" stroke-width="1.5" />
+          <rect x="250" y="50" width="300" height="400" rx="10" ry="10" class="fill-muted/50 stroke-foreground" stroke-width="1.5" />
           
           <!-- CPU Box -->
           <rect x="260" y="60" width="280" height="190" rx="5" ry="5" class="fill-background stroke-foreground" stroke-width="1.5" />
-          <text x="400" y="90" text-anchor="middle" class="font-semibold" font-size="18">මධ්‍යම සැකසුම්</text>
-          <text x="400" y="115" text-anchor="middle" class="font-semibold" font-size="18">ඒකකය</text>
+          <text x="400" y="100" text-anchor="middle" class="font-semibold fill-foreground" font-size="18">මධ්‍යම සැකසුම් ඒකකය</text>
 
           <!-- Control Unit Box -->
-          <rect x="280" y="130" width="240" height="50" rx="5" ry="5" class="fill-pink-200/50 dark:fill-pink-800/30 stroke-foreground" stroke-width="1" />
-          <text x="400" y="160" text-anchor="middle" class="font-semibold" font-size="18">පාලන ඒකකය</text>
+          <rect x="280" y="130" width="240" height="50" rx="5" ry="5" class="fill-background stroke-foreground" stroke-width="1" />
+          <text x="400" y="160" text-anchor="middle" class="font-semibold fill-foreground" font-size="18">පාලන ඒකකය</text>
 
           <!-- ALU Box -->
-          <rect x="280" y="190" width="240" height="50" rx="5" ry="5" class="fill-pink-200/50 dark:fill-pink-800/30 stroke-foreground" stroke-width="1" />
-          <text x="400" y="210" text-anchor="middle" class="font-semibold" font-size="16">අංක ගණිතමය සහ</text>
-          <text x="400" y="230" text-anchor="middle" class="font-semibold" font-size="16">තාර්කික ඒකකය</text>
+          <rect x="280" y="190" width="240" height="50" rx="5" ry="5" class="fill-background stroke-foreground" stroke-width="1" />
+          <text x="400" y="210" text-anchor="middle" class="font-semibold fill-foreground" font-size="16">අංක ගණිතමය සහ</text>
+          <text x="400" y="230" text-anchor="middle" class="font-semibold fill-foreground" font-size="16">තාර්කික ඒකකය</text>
 
           <!-- Memory Box -->
           <rect x="260" y="320" width="280" height="120" rx="5" ry="5" class="fill-background stroke-foreground" stroke-width="1.5" />
-          <text x="400" y="370" text-anchor="middle" class="font-semibold" font-size="22">මතක ඒකකය</text>
+          <text x="400" y="380" text-anchor="middle" class="font-semibold fill-foreground" font-size="22">මතක ඒකකය</text>
           
           <!-- Arrows -->
-          <line x1="200" y1="240" x2="260" y2="240" class="stroke-foreground" stroke-width="2" marker-end="url(#arrowhead)" />
-          <line x1="540" y1="240" x2="600" y2="240" class="stroke-foreground" stroke-width="2" marker-end="url(#arrowhead)" />
+          <line x1="200" y1="240" x2="280" y2="170" class="stroke-foreground" stroke-width="2" marker-end="url(#arrowhead)" />
+          <line x1="520" y1="170" x2="600" y2="240" class="stroke-foreground" stroke-width="2" marker-end="url(#arrowhead)" />
           
+          <!-- CPU <-> Memory Arrow -->
           <line x1="400" y1="250" x2="400" y2="310" class="stroke-foreground" stroke-width="2" marker-end="url(#arrowhead)" />
           <line x1="400" y1="320" x2="400" y2="260" class="stroke-foreground" stroke-width="2" marker-end="url(#arrowhead)" />
       </svg>
