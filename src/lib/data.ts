@@ -48,6 +48,12 @@ export const allContent: (Note | Paper | Topic)[] = [
   ...data.pastPapers,
   ...data.modelPapers,
   ...data.tools,
-];
+].filter(item => {
+    if ('notes' in item && item.notes?.length === 1) {
+        return false;
+    }
+    return true;
+});
+
 
 export { data };
