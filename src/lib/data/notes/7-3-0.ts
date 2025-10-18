@@ -9,5 +9,5 @@ export const note_7_3_0: Note = {
       <p>Content for this topic will be available here.</p>
     `,
     tags: ["sdlc", "models", "methodologies"],
-    relatedQuestions: ["pq-2022-p1-25"],
+    relatedQuestions: [{ id: "pq-2022-p1-25", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
 };

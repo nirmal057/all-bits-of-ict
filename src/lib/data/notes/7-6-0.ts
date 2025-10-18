@@ -9,5 +9,5 @@ export const note_7_6_0: Note = {
       <p>Content for this topic will be available here.</p>
     `,
     tags: ["system analysis"],
-    relatedQuestions: ["pq-2022-p1-26", "pq-2022-p1-27", "pq-2022-p2-2b"],
+    relatedQuestions: [{ id: "pq-2022-p1-26", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p1-27", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-2b", content: "", questionNumber: "", totalMarks: 0}],
 };

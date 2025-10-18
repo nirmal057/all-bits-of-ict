@@ -9,5 +9,5 @@ export const note_7_8_0: Note = {
       <p>Content for this topic will be available here.</p>
     `,
     tags: ["system development", "testing"],
-    relatedQuestions: ["pq-2022-p1-28"],
+    relatedQuestions: [{ id: "pq-2022-p1-28", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
 };
