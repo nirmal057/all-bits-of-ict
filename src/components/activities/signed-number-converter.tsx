@@ -71,8 +71,8 @@ const getSignedRepresentations = (num: number, bits: number) => {
 
 const BinaryString = ({ binaryString, isSignBit }: { binaryString: string, isSignBit?: boolean }) => (
     <div className={cn(
-        "flex gap-1 font-mono text-lg p-2",
-        binaryString.length > 8 && "text-sm gap-0.5"
+        "flex gap-1 font-mono p-2",
+        binaryString.length > 8 ? "text-sm gap-0.5" : "text-lg"
     )}>
         {binaryString.split('').map((bit, index) => (
             <span
@@ -92,11 +92,12 @@ const BinaryString = ({ binaryString, isSignBit }: { binaryString: string, isSig
 
 const OneComplementDisplay = ({ num, bits }: { num: number, bits: number }) => {
   const positiveBinary = toBinary(Math.abs(num), bits);
-  const onesComplement = positiveBinary.split('').map(bit => bit === '0' ? '1' : '0').join('');
   
   if (num >= 0) {
-    return <BinaryDisplay title="One's Complement" binaryString={positiveBinary} />;
+    return <BinaryDisplay title="එකෙහි අනුපූරකය (One's Complement)" binaryString={positiveBinary} />;
   }
+
+  const onesComplement = positiveBinary.split('').map(bit => bit === '0' ? '1' : '0').join('');
 
   return (
     <Card className="flex flex-col">
@@ -118,7 +119,7 @@ const TwoComplementDisplay = ({ num, bits }: { num: number, bits: number }) => {
   const positiveBinary = toBinary(Math.abs(num), bits);
   
   if (num >= 0) {
-    return <BinaryDisplay title="Two's Complement" binaryString={positiveBinary} />;
+    return <BinaryDisplay title="දෙකෙහි අනුපූරකය (Two's Complement)" binaryString={positiveBinary} />;
   }
 
   const onesComplement = positiveBinary.split('').map(bit => bit === '0' ? '1' : '0').join('');
@@ -135,8 +136,8 @@ const TwoComplementDisplay = ({ num, bits }: { num: number, bits: number }) => {
                 <div className="flex items-center w-full justify-end pr-2">
                     <span className="text-lg font-mono mr-2">+</span>
                     <span className={cn(
-                        "font-mono text-lg p-2 flex items-center justify-center",
-                        bits > 8 ? "w-4 text-xs" : "w-6 h-8"
+                        "font-mono p-2 flex items-center justify-center",
+                        bits > 8 ? "w-4 text-xs" : "w-6 h-8 text-lg"
                     )}>1</span>
                 </div>
                 <hr className="w-full border-t border-muted-foreground my-1" />
@@ -265,10 +266,12 @@ export const SignedNumberConverter = ({ isPrintView }: { isPrintView: boolean })
             <AlertDescription>{error}</AlertDescription>
           </Alert>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div className="space-y-4">
             {signMagnitude && <BinaryDisplay title="ලකුණුවත් පරමොණය (Sign-Magnitude)" binaryString={signMagnitude} />}
-            {onesComplement && <OneComplementDisplay num={num} bits={bits} />}
-            {twosComplement && <TwoComplementDisplay num={num} bits={bits} />}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              {onesComplement && <OneComplementDisplay num={num} bits={bits} />}
+              {twosComplement && <TwoComplementDisplay num={num} bits={bits} />}
+            </div>
           </div>
         )}
       </CardContent>
