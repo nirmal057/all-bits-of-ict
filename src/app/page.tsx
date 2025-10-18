@@ -14,7 +14,6 @@ import { Button } from "@/components/ui/button";
 import { CoverPage } from "@/components/cover-page";
 import { TableOfContentsPage } from "@/components/table-of-contents-page";
 import { GlossaryPage } from "@/components/glossary-page";
-import { ScrollArea } from "@/components/ui/scroll-area";
 
 // Helper to check if an item is a Paper
 function isPaper(item: Note | Paper | Topic): item is Paper {
@@ -31,7 +30,7 @@ const findParentTopic = (topics: Topic[], itemId: string): Topic | null => {
         }
         if (topic.subTopics) {
             const found = findParentTopic(topic.subTopics, itemId);
-            if (found) return found;
+            if (found) return topic;
         }
     }
     return null;
@@ -98,20 +97,53 @@ export default function ICTNotePage() {
   const contentRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const mainScrollAreaRef = useRef<HTMLDivElement>(null);
   const [scrollTargetId, setScrollTargetId] = useState<string | null>(null);
+  const [isScrolling, setIsScrolling] = useState(false);
+  const observerRef = useRef<IntersectionObserver | null>(null);
 
   useEffect(() => {
     // Initially show the cover page
-    handleItemSelect("cover-page", 'cover-page');
+    handleItemSelect("cover-page", 'cover-page', true);
   }, []);
   
  useEffect(() => {
     if (scrollTargetId && contentRefs.current[scrollTargetId]) {
-      setTimeout(() => {
-        contentRefs.current[scrollTargetId]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setIsScrolling(true);
+      contentRefs.current[scrollTargetId]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      
+      const timer = setTimeout(() => {
+        setIsScrolling(false);
         setScrollTargetId(null); 
-      }, 100);
+      }, 1000); // Allow 1 second for scroll to complete
+
+      return () => clearTimeout(timer);
     }
   }, [scrollTargetId, activeContent]);
+  
+  useEffect(() => {
+    observerRef.current?.disconnect();
+    
+    observerRef.current = new IntersectionObserver((entries) => {
+        if (isScrolling) return; // Don't update sidebar while auto-scrolling
+        
+        const visibleEntry = entries.find(entry => entry.isIntersecting);
+        if (visibleEntry) {
+            setSelectedItemId(visibleEntry.target.id);
+        }
+    }, {
+        root: mainScrollAreaRef.current,
+        threshold: 0.5,
+        rootMargin: '0px 0px -50% 0px'
+    });
+
+    const currentObserver = observerRef.current;
+    Object.values(contentRefs.current).forEach(ref => {
+        if (ref) {
+            currentObserver.observe(ref);
+        }
+    });
+
+    return () => currentObserver.disconnect();
+  }, [activeContent, isScrolling]);
 
 
   const { currentSelectedItem, parentTopic } = useMemo(() => {
@@ -130,7 +162,7 @@ export default function ICTNotePage() {
     return { currentSelectedItem: item, parentTopic: parent };
   }, [selectedItemId]);
 
- const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question' | 'tool' | 'cover-page' | 'toc-page' | 'topic' | 'glossary') => {
+ const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question' | 'tool' | 'cover-page' | 'toc-page' | 'topic' | 'glossary', shouldScroll = true) => {
     let contentToShow: (Note | Paper | Topic)[] = [];
     let finalSelectedId = id;
 
@@ -193,10 +225,17 @@ export default function ICTNotePage() {
             break;
     }
     
-    mainScrollAreaRef.current?.scrollTo({ top: 0 });
+    if (shouldScroll) {
+        mainScrollAreaRef.current?.scrollTo({ top: 0 });
+    }
+    
     setActiveContent(contentToShow);
     setSelectedItemId(id); // Set the container ID first
-    setScrollTargetId(finalSelectedId); // Then set the ID to scroll to
+
+    if (shouldScroll) {
+      setScrollTargetId(finalSelectedId); // Then set the ID to scroll to
+    }
+    
     setIsTocOpen(false); // Close mobile TOC on selection
   };
   

@@ -61,21 +61,22 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
                     onItemSelect(topic.id, 'topic');
                   }
                 }}
-                className={cn("text-left hover:no-underline py-1", 
-                (autoExpandedTopics.includes(topic.id)) && "font-bold",
-                 currentLevel === 0 ? "text-base font-headline font-bold" : `pl-${currentLevel * 2}`,
-                 currentLevel === 1 ? "text-sm font-semibold" : "",
-                 currentLevel > 1 ? "text-sm" : ""
+                className={cn(
+                    "text-left hover:no-underline rounded-md px-2 py-1",
+                    level === 0 ? "text-base font-headline font-semibold" : "pl-3",
+                    level === 1 ? "text-sm font-semibold" : "",
+                    level > 1 ? "text-sm" : "",
+                    autoExpandedTopics.includes(topic.id) && "text-primary"
                 )}
                 hideChevron={!hasContent}
               >
                   <span className="flex-grow text-left" onClick={(e) => { e.stopPropagation(); onItemSelect(topic.id, 'topic')}}>
-                    <span className="mr-2 font-semibold ">{itemPrefix}</span>
+                    <span className="mr-2 font-semibold">{itemPrefix}</span>
                     {topic.title}
                   </span>
               </AccordionTrigger>
-              <AccordionContent className="pb-0 pl-2">
-                <div className={cn("border-l ml-2 pl-2", currentLevel > 0 && "ml-3")}>
+              <AccordionContent className="pb-0 pl-4">
+                <div className={cn("border-l ml-2 pl-3 py-1", currentLevel > 0 && "ml-3")}>
                     {topic.notes && topic.notes.map(noteRef => {
                         const note = getNoteById((noteRef as any).id);
                         if (!note) return null;
@@ -83,7 +84,7 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
                             <button 
                                 key={note.id}
                                 onClick={() => onItemSelect(note.id, 'note')} 
-                                className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-1 rounded hover:bg-muted",
+                                className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-1.5 rounded hover:bg-muted",
                                     selectedItemId === note.id && "bg-primary/10 text-primary font-semibold"
                                 )}
                                 >
@@ -103,7 +104,7 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
     return (
        <Accordion 
         type="multiple" 
-        className="w-full space-y-1" 
+        className="w-full" 
         value={autoExpandedTopics}
         onValueChange={onManualExpand}
       >
