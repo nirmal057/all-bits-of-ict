@@ -17,8 +17,8 @@ export const note_3_2_1: Note = {
       </ul>
       
       <div class="my-6 p-4 border rounded-lg bg-background">
-        <h4 class="font-bold text-lg mb-2">විභාගය සඳහා: පෙළ ASCII බවට පරිවර්තනය කිරීම</h4>
-        <p><b>උදාහරණය:</b> "ICT" යන වචනය 8-bit ASCII කේතයට හරවමු.</p>
+        <h4 class="font-bold text-lg mb-2">උදාහරණය: පෙළ ASCII බවට පරිවර්තනය කිරීම</h4>
+        <p>"ICT" යන වචනය 8-bit ASCII කේතයට හරවන ආකාරය බලමු.</p>
         <p class="text-sm text-muted-foreground mb-2">පළමුව, අපට අදාළ ASCII අගයන් දැන සිටිය යුතුය (විභාගයේදී මේවා ලබා දෙනු ලැබේ).</p>
         <ul class="text-sm list-disc pl-5 font-mono">
             <li>'I' = 73 (දශම)</li>
@@ -40,8 +40,8 @@ export const note_3_2_1: Note = {
       </div>
 
       <div class="my-6 p-4 border rounded-lg bg-background">
-        <h4 class="font-bold text-lg mb-2">විභාගය සඳහා: ASCII ද්විමය නැවත පෙළ බවට හැරවීම</h4>
-        <p><b>උදාහරණය:</b> <code>01000001 01100010</code> ද්විමය කේතය අක්ෂර බවට හරවමු.</p>
+        <h4 class="font-bold text-lg mb-2">උදාහරණය: ASCII ද්විමය නැවත පෙළ බවට හැරවීම</h4>
+        <p><code>01000001 01100010</code> ද්විමය කේතය අක්ෂර බවට හරවන ආකාරය බලමු.</p>
         <ol class="list-decimal pl-5 mt-4 space-y-2">
             <li><b>පියවර 1:</b> ද්විමය තන්තුව 8-bit කාණ්ඩ (bytes) වලට වෙන් කරන්න.
                  <p class="font-mono bg-muted p-2 rounded mt-1">01000001 සහ 01100010</p>

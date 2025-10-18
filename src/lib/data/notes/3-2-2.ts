@@ -24,8 +24,8 @@ export const note_3_2_2: Note = {
       <h3>ද්විමය කේත දශම (Binary Coded Decimal - BCD)</h3>
       <p>BCD යනු සම්පූර්ණ අනුලක්ෂණ කට්ටලයක් නොව, දශම ඉලක්කම් (0-9) පමණක් ද්විමය ලෙස නිරූපණය කිරීමේ විශේෂ ක්‍රමයකි. මෙහිදී, එක් එක් දශම ඉලක්කම, බිටු හතරක (4-bit) ද්විමය අගයකින් වෙන වෙනම නිරූපණය කරයි. මෙය සාමාන්‍ය ද්විමය පරිවර්තනයට වඩා වෙනස් වේ.</p>
       <div class="my-6 p-4 border rounded-lg bg-background">
-        <h4 class="font-bold text-lg mb-2">විභාගය සඳහා: දශම BCD බවට පරිවර්තනය කිරීම</h4>
-        <p><b>උදාහරණය:</b> දශම 47, BCD වලින් නිරූපණය කිරීම.</p>
+        <h4 class="font-bold text-lg mb-2">උදාහරණය: දශම BCD බවට පරිවර්තනය කිරීම</h4>
+        <p>දශම 47, BCD වලින් නිරූපණය කරන ආකාරය බලමු.</p>
         <ol class="list-decimal pl-5 mt-4 space-y-2">
             <li><b>පියවර 1:</b> දශම සංඛ්‍යාවේ එක් එක් ඉලක්කම වෙන් කර ගන්න.
                  <p class="font-mono bg-muted p-2 rounded mt-1">4 සහ 7</p>
@@ -51,3 +51,4 @@ export const note_3_2_2: Note = {
     tags: ["unicode", "utf-8", "bcd", "character encoding"],
     relatedQuestions: [],
 };
+
