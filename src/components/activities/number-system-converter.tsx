@@ -2,12 +2,12 @@
 "use client"
 
 import React, { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Input } from '../ui/input';
 import { Button } from '../ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 import { AlertCircle, ArrowRight } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 
 type Base = '2' | '8' | '10' | '16';
 
@@ -239,36 +239,42 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
     <div>
        <h4 className="font-semibold mb-4">Activity: Number System Converter</h4>
        <div className="p-6 border rounded-lg bg-muted/30">
-          <Input 
-              value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              placeholder="Enter number to convert"
-              className="w-full h-20 text-4xl text-center font-mono tracking-wider bg-background"
-          />
-          <div className="flex justify-between items-center mt-4">
-              <div className="w-2/5">
-                  <Select value={fromBase} onValueChange={(v) => setFromBase(v as Base)}>
-                      <SelectTrigger><SelectValue/></SelectTrigger>
-                      <SelectContent>
-                          <SelectItem value="2">Binary (Base 2)</SelectItem>
-                          <SelectItem value="8">Octal (Base 8)</SelectItem>
-                          <SelectItem value="10">Decimal (Base 10)</SelectItem>
-                          <SelectItem value="16">Hexadecimal (Base 16)</SelectItem>
-                      </SelectContent>
-                  </Select>
-              </div>
-              <ArrowRight className="h-6 w-6 text-muted-foreground flex-shrink-0" />
-              <div className="w-2/5">
-                  <Select value={toBase} onValueChange={(v) => setToBase(v as Base)}>
-                      <SelectTrigger><SelectValue/></SelectTrigger>
-                      <SelectContent>
-                          <SelectItem value="2">Binary (Base 2)</SelectItem>
-                          <SelectItem value="8">Octal (Base 8)</SelectItem>
-                          <SelectItem value="10">Decimal (Base 10)</SelectItem>
-                          <SelectItem value="16">Hexadecimal (Base 16)</SelectItem>
-                      </SelectContent>
-                  </Select>
-              </div>
+          <div className="border rounded-lg shadow-inner bg-background">
+            <Input 
+                value={inputValue}
+                onChange={(e) => setInputValue(e.target.value)}
+                placeholder="Enter number"
+                className="w-full h-20 text-4xl text-center font-mono tracking-wider rounded-t-lg rounded-b-none border-b-0"
+            />
+            <div className="flex justify-between items-center bg-muted/50 border-t">
+                <div className="w-2/5">
+                    <Select value={fromBase} onValueChange={(v) => setFromBase(v as Base)}>
+                        <SelectTrigger className="rounded-t-none rounded-r-none rounded-bl-lg border-0 border-r focus:ring-0">
+                          <SelectValue/>
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="2">Binary (Base 2)</SelectItem>
+                            <SelectItem value="8">Octal (Base 8)</SelectItem>
+                            <SelectItem value="10">Decimal (Base 10)</SelectItem>
+                            <SelectItem value="16">Hexadecimal (Base 16)</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
+                <ArrowRight className="h-6 w-6 text-muted-foreground flex-shrink-0" />
+                <div className="w-2/5">
+                    <Select value={toBase} onValueChange={(v) => setToBase(v as Base)}>
+                        <SelectTrigger className="rounded-t-none rounded-l-none rounded-br-lg border-0 border-l focus:ring-0">
+                          <SelectValue/>
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="2">Binary (Base 2)</SelectItem>
+                            <SelectItem value="8">Octal (Base 8)</SelectItem>
+                            <SelectItem value="10">Decimal (Base 10)</SelectItem>
+                            <SelectItem value="16">Hexadecimal (Base 16)</SelectItem>
+                        </SelectContent>
+                    </Select>
+                </div>
+            </div>
           </div>
           <Button onClick={handleConvert} className="w-full mt-6">Convert</Button>
        </div>
