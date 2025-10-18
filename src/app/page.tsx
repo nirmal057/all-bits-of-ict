@@ -669,6 +669,9 @@ export default function ICTNotePage() {
           </Sidebar>
 
           <SidebarInset>
+             <div className="md:hidden">
+              <SidebarTrigger className="fixed top-4 left-4 z-20" />
+            </div>
             <main className="flex-1 a4-page-container pt-4 md:pt-0">
               {renderContent()}
             </main>
@@ -678,3 +681,5 @@ export default function ICTNotePage() {
     </SidebarProvider>
   );
 }
+
+    
