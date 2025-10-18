@@ -7,6 +7,7 @@ import type { Note, Paper } from "@/lib/types";
 import { LazyNoteView } from "@/components/lazy-note-view";
 import { PaperView } from "@/components/paper-view";
 import { BookOpen } from "lucide-react";
+import { Logo } from "@/components/icons";
 
 // Helper to check if an item is a Paper
 function isPaper(item: Note | Paper): item is Paper {
@@ -92,10 +93,18 @@ export default function ICTNotePage() {
   };
 
   return (
-    <main className="overflow-y-auto">
-        <div className="a4-page-container">
-            {renderContent()}
-        </div>
-    </main>
+    <div className="flex flex-col h-screen">
+        <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background px-4">
+            <div className="flex items-center gap-2 font-semibold">
+                <Logo className="h-6 w-6" />
+                <span className="font-headline">ICTNote</span>
+            </div>
+        </header>
+        <main className="overflow-y-auto">
+            <div className="a4-page-container">
+                {renderContent()}
+            </div>
+        </main>
+    </div>
   );
 }
