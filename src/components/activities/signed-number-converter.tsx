@@ -112,35 +112,6 @@ const BinaryString = ({ binaryString, isSignBit }: { binaryString: string, isSig
 );
 
 
-const BinaryDisplay = ({ title, binaryString }: { title: string, binaryString: string }) => {
-    if (binaryString === "Error") {
-        return <span className="text-destructive font-semibold text-base">Out of Range</span>
-    }
-
-  return (
-    <div className="flex flex-col items-center w-full">
-      <h4 className="text-sm font-medium text-muted-foreground">{title}</h4>
-      <div className="flex flex-col items-center w-full bg-muted rounded-md p-2">
-        <BinaryString binaryString={binaryString} isSignBit={true} />
-      </div>
-      <div className={cn(
-          "flex justify-between w-full px-1 mt-1 text-xs text-muted-foreground",
-          binaryString.length > 8 && "text-[10px]"
-          )}>
-        <div className="flex flex-col items-center">
-          <ArrowRight className="h-3 w-3 -rotate-90" />
-          <span>MSB (Sign)</span>
-        </div>
-        <div className="flex flex-col items-center">
-          <ArrowRight className="h-3 w-3 -rotate-90" />
-          <span>LSB</span>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-
 const OneComplementDisplay = ({ num, bits }: { num: number, bits: number }) => {
   if (num >= 0) {
     const positiveBinary = toBinary(num, bits);
@@ -174,9 +145,12 @@ const TwoComplementDisplay = ({ num, bits }: { num: number, bits: number }) => {
         <h4 className="text-sm font-medium text-muted-foreground mb-1">Two's Complement</h4>
         <div className="flex flex-col items-end w-full bg-muted rounded-md p-2">
             <BinaryString binaryString={onesComplement} />
-            <div className="flex items-center">
+            <div className="flex items-center w-full justify-end">
                 <span className="text-lg font-mono mr-2">+</span>
-                <BinaryString binaryString={'1'.padStart(bits, '0')} />
+                <span className={cn(
+                    "font-mono text-lg p-2 w-6 h-8 flex items-center justify-center",
+                    bits > 8 && "w-4 text-xs"
+                )}>1</span>
             </div>
             <hr className="w-full border-t border-muted-foreground my-1" />
             <BinaryString binaryString={twosComplement} isSignBit />
@@ -184,6 +158,36 @@ const TwoComplementDisplay = ({ num, bits }: { num: number, bits: number }) => {
     </div>
   )
 }
+
+
+const BinaryDisplay = ({ title, binaryString }: { title: string, binaryString: string }) => {
+    if (binaryString === "Error") {
+        return <span className="text-destructive font-semibold text-base">Out of Range</span>
+    }
+
+  return (
+    <div className="flex flex-col items-center w-full">
+      <h4 className="text-sm font-medium text-muted-foreground">{title}</h4>
+      <div className="flex flex-col items-center w-full bg-muted rounded-md p-2">
+        <BinaryString binaryString={binaryString} isSignBit={true} />
+      </div>
+      <div className={cn(
+          "flex justify-between w-full px-1 mt-1 text-xs text-muted-foreground",
+          binaryString.length > 8 && "text-[10px]"
+          )}>
+        <div className="flex flex-col items-center">
+          <ArrowRight className="h-3 w-3 -rotate-90" />
+          <span>MSB (Sign)</span>
+        </div>
+        <div className="flex flex-col items-center">
+          <ArrowRight className="h-3 w-3 -rotate-90" />
+          <span>LSB</span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 
 const StepByStepView = ({title, steps}: {title: string, steps: string[]}) => {
     if (!steps || steps.length === 0) return null;
@@ -311,3 +315,5 @@ export const SignedNumberConverter = ({ isPrintView }: { isPrintView: boolean })
     </Card>
   );
 };
+
+    
