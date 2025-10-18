@@ -14,17 +14,20 @@ interface TableOfContentsProps {
   data: DataStructure;
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
-  onItemSelect: (id: string, type: 'note' | 'paper' | 'tool' | 'cover-page' | 'toc-page') => void;
+  onItemSelect: (id: string, type: 'note' | 'paper' | 'tool' | 'cover-page' | 'toc-page' | 'topic') => void;
   selectedItemId: string | null;
 }
 
-const findTopicPath = (topics: Topic[], noteId: string): string[] => {
+const findTopicPath = (topics: Topic[], itemId: string): string[] => {
     for (const topic of topics) {
-        if (topic.notes?.some(note => note.id === noteId)) {
+        if (topic.id === itemId) {
+            return [topic.id];
+        }
+        if (topic.notes?.some(note => note.id === itemId)) {
             return [topic.id];
         }
         if (topic.subTopics) {
-            const path = findTopicPath(topic.subTopics, noteId);
+            const path = findTopicPath(topic.subTopics, itemId);
             if (path.length > 0) {
                 return [topic.id, ...path];
             }
@@ -34,11 +37,16 @@ const findTopicPath = (topics: Topic[], noteId: string): string[] => {
 };
 
 
-const TopicMenu = ({ topics, onItemSelect, selectedItemId, expandedTopics }: { topics: Topic[], onItemSelect: (id: string, type: 'note') => void, selectedItemId: string | null, expandedTopics: string[] }) => (
+const TopicMenu = ({ topics, onItemSelect, selectedItemId, expandedTopics }: { topics: Topic[], onItemSelect: (id: string, type: 'note' | 'topic') => void, selectedItemId: string | null, expandedTopics: string[] }) => (
   <Accordion type="multiple" className="w-full" value={expandedTopics}>
     {topics.map(topic => (
       <AccordionItem value={topic.id} key={topic.id}>
-        <AccordionTrigger className={cn("text-left hover:no-underline", expandedTopics.includes(topic.id) && "font-bold")}>{topic.title}</AccordionTrigger>
+        <AccordionTrigger 
+          onClick={() => onItemSelect(topic.id, 'topic')}
+          className={cn("text-left hover:no-underline", 
+          (expandedTopics.includes(topic.id) || selectedItemId === topic.id) && "font-bold"
+          )}
+        >{topic.title}</AccordionTrigger>
         <AccordionContent>
           <div className="pl-4 border-l">
             {topic.notes && topic.notes.length > 0 && (
@@ -107,11 +115,7 @@ export function TableOfContents({ data, isOpen, onOpenChange, onItemSelect, sele
   
   const expandedTopics = useMemo(() => {
     if (!selectedItemId) return [];
-    const isNote = data.topics.some(topic => findTopicPath([topic], selectedItemId).length > 0);
-    if(isNote) {
-        return findTopicPath(data.topics, selectedItemId);
-    }
-    return [];
+    return findTopicPath(data.topics, selectedItemId);
   }, [selectedItemId, data.topics]);
   
   const selectedTab = useMemo(() => {
@@ -156,13 +160,13 @@ export function TableOfContents({ data, isOpen, onOpenChange, onItemSelect, sele
                             <span className="flex-grow">Table of Contents</span>
                         </button>
                         <div className="my-2 border-b"></div>
-                        <TopicMenu topics={data.topics} onItemSelect={onItemSelect} selectedItemId={selectedItemId} expandedTopics={expandedTopics} />
+                        <TopicMenu topics={data.topics} onItemSelect={onItemSelect as any} selectedItemId={selectedItemId} expandedTopics={expandedTopics} />
                     </TabsContent>
                     <TabsContent value="papers" className="pr-4">
-                        <PapersMenu papers={data.pastPapers} onItemSelect={onItemSelect} selectedItemId={selectedItemId} />
+                        <PapersMenu papers={data.pastPapers} onItemSelect={onItemSelect as any} selectedItemId={selectedItemId} />
                     </TabsContent>
                     <TabsContent value="tools" className="pr-4">
-                         <ToolsMenu tools={data.tools} onItemSelect={onItemSelect} selectedItemId={selectedItemId} />
+                         <ToolsMenu tools={data.tools} onItemSelect={onItemSelect as any} selectedItemId={selectedItemId} />
                     </TabsContent>
                 </ScrollArea>
             </Tabs>

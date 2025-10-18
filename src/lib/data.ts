@@ -28,10 +28,23 @@ const extractQuestions = (paper: Paper): (MCQQuestion | StructuredQuestion)[] =>
 
 export const allQuestions: (MCQQuestion | StructuredQuestion)[] = data.pastPapers.flatMap(extractQuestions);
 
+const flattenTopicsForContent = (topics: Topic[]): (Topic | Note)[] => {
+  let content: (Topic | Note)[] = [];
+  topics.forEach(topic => {
+    content.push(topic); // Add the topic itself
+    if (topic.notes) {
+      content.push(...topic.notes);
+    }
+    if (topic.subTopics) {
+      content.push(...flattenTopicsForContent(topic.subTopics));
+    }
+  });
+  return content;
+}
 
 // This flattens all content into a single array for searching.
-export const allContent: (Note | Paper)[] = [
-  ...allNotes,
+export const allContent: (Note | Paper | Topic)[] = [
+  ...flattenTopicsForContent(data.topics),
   ...data.pastPapers,
   ...data.modelPapers,
   ...data.tools,

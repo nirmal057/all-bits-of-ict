@@ -3,10 +3,10 @@
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import { data, allContent, allNotes, allPapers } from "@/lib/data";
-import type { Note, Paper } from "@/lib/types";
+import type { Note, Paper, Topic } from "@/lib/types";
 import { LazyNoteView } from "@/components/lazy-note-view";
 import { PaperView } from "@/components/paper-view";
-import { BookOpen, Menu, Home } from "lucide-react";
+import { BookOpen, Menu, Home, BookCopy } from "lucide-react";
 import { Logo } from "@/components/icons";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { TableOfContents } from "@/components/table-of-contents";
@@ -15,9 +15,21 @@ import { CoverPage } from "@/components/cover-page";
 import { TableOfContentsPage } from "@/components/table-of-contents-page";
 
 // Helper to check if an item is a Paper
-function isPaper(item: Note | Paper): item is Paper {
+function isPaper(item: Note | Paper | Topic): item is Paper {
   return 'year' in item;
 }
+function isTopic(item: Note | Paper | Topic): item is Topic {
+  return 'subTopics' in item || ('notes' in item && !('type' in item));
+}
+
+const ChapterPage = ({ topic, chapterNumber }: { topic: Topic, chapterNumber: number }) => (
+    <div className="a4-page flex flex-col items-center justify-center text-center">
+        <BookCopy className="h-16 w-16 text-muted-foreground mb-4" />
+        <p className="text-sm font-semibold text-primary">Chapter {chapterNumber}</p>
+        <h1 className="font-headline text-4xl font-bold mt-2">{topic.title}</h1>
+    </div>
+);
+
 
 export default function ICTNotePage() {
   const [selectedItemId, setSelectedItemId] = useState<string | null>("cover-page");
@@ -66,7 +78,7 @@ export default function ICTNotePage() {
     return allContent.find(item => item.id === selectedItemId);
   }, [selectedItemId]);
 
-  const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question' | 'tool' | 'cover-page' | 'toc-page') => {
+  const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question' | 'tool' | 'cover-page' | 'toc-page' | 'topic') => {
     isScrolling.current = true;
     
     let elementId = id;
@@ -80,7 +92,7 @@ export default function ICTNotePage() {
       }
     }
     
-    if(type === 'paper'){
+    if(type === 'paper' || type === 'topic' || type === 'note' || type === 'tool' || type === 'cover-page' || type === 'toc-page'){
        setSelectedItemId(elementId);
     } else {
        setSelectedItemId(id);
@@ -107,6 +119,55 @@ export default function ICTNotePage() {
   if (!isMounted) return null;
 
   const renderContent = () => {
+    const flattenedContent: { id: string; component: React.ReactNode }[] = [];
+
+    const flattenTopics = (topics: Topic[], parentNumber?: string) => {
+        topics.forEach((topic, index) => {
+            const currentNumber = parentNumber ? `${parentNumber}.${index + 1}` : (index + 1).toString();
+            
+            // Add chapter page for top-level topics
+            if (!parentNumber) {
+                flattenedContent.push({
+                    id: topic.id,
+                    component: <ChapterPage topic={topic} chapterNumber={index + 1} />
+                });
+            }
+
+            if (topic.notes) {
+                topic.notes.forEach(note => {
+                    flattenedContent.push({
+                        id: note.id,
+                        component: <LazyNoteView note={note as Note} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />
+                    });
+                });
+            }
+            if (topic.subTopics) {
+                flattenTopics(topic.subTopics, currentNumber);
+            }
+        });
+    };
+
+    flattenTopics(data.topics);
+
+    const contentPages = [
+      { id: "cover-page", component: <CoverPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} /> },
+      { id: "toc-page", component: <TableOfContentsPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} /> },
+      ...flattenedContent
+    ];
+
+    const allScrollableContent = [...contentPages, ...data.pastPapers.map(paper => ({
+        id: paper.id,
+        component: <PaperView paper={paper} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
+    }))];
+
+    if (currentSelectedItem && isPaper(currentSelectedItem as any)) {
+      return (
+        <div ref={el => { if(el) contentRefs.current![currentSelectedItem.id] = el }} id={currentSelectedItem.id} className="content-container md:min-h-0 min-h-screen">
+          <PaperView paper={currentSelectedItem as Paper} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
+        </div>
+      );
+    }
+    
     if (allContent.length === 0) {
       return (
          <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
@@ -116,23 +177,6 @@ export default function ICTNotePage() {
         </div>
       );
     }
-    
-    if (currentSelectedItem && isPaper(currentSelectedItem as any)) {
-      return (
-        <div ref={el => { if(el) contentRefs.current![currentSelectedItem.id] = el }} id={currentSelectedItem.id} className="content-container md:min-h-0 min-h-screen">
-          <PaperView paper={currentSelectedItem as Paper} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
-        </div>
-      );
-    }
-
-    const contentPages = [
-      { id: "cover-page", component: <CoverPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} /> },
-      { id: "toc-page", component: <TableOfContentsPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} /> },
-      ...allContent.filter(item => !isPaper(item) && item.type !== 'tool').map(item => ({
-        id: item.id,
-        component: <LazyNoteView note={item as Note} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />
-      }))
-    ];
 
     return (
       <div>
