@@ -239,12 +239,12 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
     <div>
        <h4 class="font-semibold mb-4">Activity: Number System Converter</h4>
        <div className="p-6 border rounded-lg bg-muted/30">
-          <div className="border rounded-lg shadow-inner bg-background">
+          <div className="border rounded-t-lg shadow-inner bg-background">
             <Input 
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="Enter number"
-                className="w-full h-20 text-4xl text-center font-mono tracking-wider rounded-t-lg rounded-b-none border-b-0"
+                className="w-full h-20 text-4xl text-center font-mono tracking-wider rounded-t-lg rounded-b-none border-x-0 border-t-0 border-b-input border-b"
             />
             <div className="flex justify-between items-center bg-background border-t">
                 <div className="w-2/5">
@@ -276,7 +276,7 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
                 </div>
             </div>
           </div>
-          <Button onClick={handleConvert} className="w-full mt-1 rounded-t-none rounded-b-lg">Convert</Button>
+          <Button onClick={handleConvert} className="w-full rounded-t-none rounded-b-lg">Convert</Button>
        </div>
 
         {error && (
@@ -288,12 +288,12 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
         )}
 
        {result && !error && (
-        <Card className="mt-6">
+        <Card className="mt-6 bg-muted/30 border">
           <CardHeader>
             <CardTitle>Result and Steps</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-xl md:text-2xl font-bold font-mono text-center p-4 bg-muted rounded-md mb-6 break-all">
+            <p className="text-xl md:text-2xl font-bold font-mono text-center p-4 bg-background rounded-md mb-6 break-all">
                 {inputValue}<sub>{fromBase}</sub> = {result.value}<sub>{toBase}</sub>
             </p>
             <div className="space-y-4">
@@ -310,5 +310,3 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
     </div>
   );
 };
-
-    
