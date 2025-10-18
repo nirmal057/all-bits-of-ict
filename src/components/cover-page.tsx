@@ -67,7 +67,7 @@ export const CoverPage = ({ onItemSelect }: CoverPageProps) => {
     const isPaper = (item: Note | Paper): item is Paper => 'year' in item;
 
     return (
-        <div className="a4-page bg-transparent shadow-none">
+        <div className="a4-page">
             <div className="text-center mb-12">
                 <h1 className="font-headline text-5xl font-bold tracking-tight">ICTNote</h1>
                 <p className="text-muted-foreground mt-2 font-body text-lg">Your Digital Notebook for A/L ICT</p>
