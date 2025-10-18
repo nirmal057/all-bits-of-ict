@@ -1,0 +1,25 @@
+import type { Paper } from "../../types";
+import { paper2012 } from "./2012";
+import { paper2015 } from "./2015";
+import { paper2017 } from "./2017";
+import { paper2018 } from "./2018";
+import { paper2019 } from "./2019";
+import { paper2020 } from "./2020";
+import { paper2022_p1 } from "./2022-p1";
+import { paper2022_p2 } from "./2022-p2";
+import { paper2023 } from "./2023";
+import { paper2024 } from "./2024";
+
+
+export const pastPapers: Paper[] = [
+    paper2012,
+    paper2015,
+    paper2017,
+    paper2018,
+    paper2019,
+    paper2020,
+    paper2022_p1,
+    paper2022_p2,
+    paper2023,
+    paper2024,
+];
