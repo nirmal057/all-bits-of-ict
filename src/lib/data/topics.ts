@@ -74,16 +74,18 @@ export const topics_structure: Topic[] = [
         id: "topic-2-2",
         title: "දෘඪාංග හා ඒවායේ අතුරුමුහුණත්",
         notes: [{id: "note-2-2-0"}],
-      },
-      {
-        id: "topic-2-3",
-        title: "වොන් නියුමාන් නිර්මිතය",
-        notes: [
-          { id: "note-2-2-1" },
-          { id: "note-2-2-2" },
-          { id: "note-2-2-3" },
-          { id: "note-2-2-4" },
-        ],
+        subTopics: [
+          {
+            id: "topic-2-2-1",
+            title: "වොන් නියුමාන් නිර්මිතය",
+            notes: [
+              { id: "note-2-2-1" },
+              { id: "note-2-2-2" },
+              { id: "note-2-2-3" },
+              { id: "note-2-2-4" },
+            ]
+          }
+        ]
       },
       {
         id: "topic-2-4",
