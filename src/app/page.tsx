@@ -52,13 +52,28 @@ export default function ICTNotePage() {
   const [isTocOpen, setIsTocOpen] = useState(false);
   const isScrolling = useRef(false);
   const contentRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const [scrollTarget, setScrollTarget] = useState<string | null>(null);
   
   useEffect(() => {
     setIsMounted(true);
   }, []);
+  
+  useEffect(() => {
+    if (scrollTarget) {
+      const targetElement = document.getElementById(scrollTarget);
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        
+        setTimeout(() => {
+          isScrolling.current = false;
+        }, 1000); // Reset after scroll animation
+      }
+      setScrollTarget(null); // Reset scroll target
+    }
+  }, [scrollTarget]);
 
   useEffect(() => {
-    if (!isMounted) return;
+    if (!isMounted || isScrolling.current) return;
 
     const observer = new IntersectionObserver(
         (entries) => {
@@ -115,24 +130,9 @@ export default function ICTNotePage() {
       }
     }
     
-    if(['paper', 'topic', 'note', 'tool', 'cover-page', 'toc-page', 'glossary'].includes(type)){
-       setSelectedItemId(elementId);
-    } else {
-       setSelectedItemId(id);
-    }
-
+    setSelectedItemId(elementId);
     setIsTocOpen(false);
-    
-    setTimeout(() => {
-        const targetElement = document.getElementById(elementId);
-        if (targetElement) {
-            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        
-        setTimeout(() => {
-          isScrolling.current = false;
-        }, 1000); 
-    }, 100);
+    setScrollTarget(elementId);
   }
 
   const handleGoHome = () => {
@@ -163,7 +163,11 @@ export default function ICTNotePage() {
                     if(note) {
                         flattenedContent.push({
                             id: note.id,
-                            component: <LazyNoteView note={note} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />
+                            component: <LazyNoteView 
+                                note={note} 
+                                onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} 
+                                forceVisible={selectedItemId === note.id && !!scrollTarget}
+                            />
                         });
                     }
                 });

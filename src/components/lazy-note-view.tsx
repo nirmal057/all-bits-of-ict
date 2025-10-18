@@ -10,6 +10,7 @@ interface LazyNoteViewProps {
   note: Note;
   onQuestionLinkClick: (questionId: string) => void;
   printSettings?: { includeQuestions: boolean, includeActivities: boolean };
+  forceVisible?: boolean;
 }
 
 const NoteSkeleton = () => (
@@ -31,11 +32,16 @@ const NoteSkeleton = () => (
 );
 
 
-export function LazyNoteView({ note, onQuestionLinkClick, printSettings }: LazyNoteViewProps) {
-    const [isVisible, setIsVisible] = useState(false);
+export function LazyNoteView({ note, onQuestionLinkClick, printSettings, forceVisible = false }: LazyNoteViewProps) {
+    const [isVisible, setIsVisible] = useState(forceVisible);
     const ref = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
+        if(forceVisible) {
+            setIsVisible(true);
+            return;
+        }
+        
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
@@ -48,17 +54,23 @@ export function LazyNoteView({ note, onQuestionLinkClick, printSettings }: LazyN
             }
         );
 
-        if (ref.current) {
-            observer.observe(ref.current);
+        const currentRef = ref.current;
+        if (currentRef) {
+            observer.observe(currentRef);
         }
 
         return () => {
-            if (ref.current) {
-                // Check if ref.current is not null before calling unobserve
-                observer.unobserve(ref.current);
+            if (currentRef) {
+                observer.unobserve(currentRef);
             }
         };
-    }, []);
+    }, [forceVisible]);
+    
+    useEffect(() => {
+        if (forceVisible) {
+            setIsVisible(true);
+        }
+    }, [forceVisible]);
 
     return (
         <div ref={ref}>
