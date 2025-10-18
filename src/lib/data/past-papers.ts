@@ -21,6 +21,11 @@ export const pastPapers: Paper[] = [
               questionNumber: "2(a)(i)",
               content: "<p>The input given by the user to an ICT system is processed and the required output is generated. In this Input-Process-Output cycle, the steps are referred to as A, B, and C. Identify the missing terms.</p><p><b>A:</b> .......................</p><p><b>B:</b> .......................</p><p><b>C:</b> .......................</p>",
               totalMarks: 3,
+              markingScheme: [
+                { id: "m-2024-2a-i-A", description: "A: Input/Data", marks: 1 },
+                { id: "m-2024-2a-i-B", description: "B: Process", marks: 1 },
+                { id: "m-2024-2a-i-C", description: "C: Output/Information", marks: 1 }
+              ],
               relatedNote: "note-1-1-2"
             },
             {

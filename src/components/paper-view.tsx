@@ -2,14 +2,15 @@
 "use client";
 
 import React, { useState } from 'react';
-import type { Paper, PaperI, PaperII, MCQQuestion, StructuredQuestion, PaperPart } from "@/lib/types";
+import type { Paper, PaperI, PaperII, MCQQuestion, StructuredQuestion, PaperPart, MarkingComponent } from "@/lib/types";
 import { Button } from "./ui/button";
-import { Link, CheckCircle, XCircle, RefreshCcw } from "lucide-react";
+import { Link, CheckCircle, XCircle, RefreshCcw, Award } from "lucide-react";
 import { RadioGroup, RadioGroupItem } from './ui/radio-group';
 import { Label } from './ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { cn } from '@/lib/utils';
 import { Progress } from './ui/progress';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './ui/accordion';
 
 interface PaperViewProps {
     paper: Paper;
@@ -81,6 +82,22 @@ const MCQQuestionView = ({
     );
 };
 
+const MarkingSchemeView = ({ scheme, totalMarks }: { scheme: MarkingComponent[], totalMarks: number }) => (
+    <div className="mt-4 p-4 border rounded-lg bg-muted/50 no-print">
+        <h4 className="font-semibold text-md mb-2">Marking Scheme</h4>
+        <ul className="space-y-2 text-sm">
+            {scheme.map(item => (
+                <li key={item.id} className="flex justify-between items-start p-2 rounded bg-background">
+                    <span>{item.description}</span>
+                    <span className="font-bold text-primary whitespace-nowrap ml-4">{item.marks} Mark{item.marks > 1 && 's'}</span>
+                </li>
+            ))}
+        </ul>
+        <div className="text-right font-bold mt-2">Total: {totalMarks} Marks</div>
+    </div>
+);
+
+
 const StructuredQuestionView = ({ question, onNoteLinkClick }: { question: StructuredQuestion, onNoteLinkClick: (noteId: string) => void; }) => {
     return (
         <div id={question.id} className="mb-8 break-inside-avoid">
@@ -96,6 +113,21 @@ const StructuredQuestionView = ({ question, onNoteLinkClick }: { question: Struc
                     </Button>
                 )}
             </div>
+            {question.markingScheme && (
+                <Accordion type="single" collapsible className="no-print">
+                    <AccordionItem value="item-1">
+                        <AccordionTrigger>
+                            <Button variant="outline" size="sm">
+                                <Award className="mr-2 h-4 w-4" />
+                                Show Marking Scheme
+                            </Button>
+                        </AccordionTrigger>
+                        <AccordionContent>
+                           <MarkingSchemeView scheme={question.markingScheme} totalMarks={question.totalMarks} />
+                        </AccordionContent>
+                    </AccordionItem>
+                </Accordion>
+            )}
         </div>
     );
 };
