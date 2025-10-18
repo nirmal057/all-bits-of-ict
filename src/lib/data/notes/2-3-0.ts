@@ -10,7 +10,7 @@ export const note_2_3_0: Note = {
       <p>අද අප භාවිතා කරන සෑම ඩිජිටල් පරිගණකයක්ම, ඔබගේ අතේ ඇති ස්මාර්ට් ජංගම දුරකථනයේ සිට ලෝකයේ බලවත්ම සුපිරි පරිගණක දක්වා, එකම මූලික සැලසුමක් මත පදනම් වී ඇත. මෙම විප්ලවීය සැලැස්ම, 1945 දී හංගේරියානු-ඇමරිකානු ගණිතඥයෙකු වූ ජෝන් වොන් නියුමාන් (John von Neumann) සහ ඔහුගේ සගයන් විසින් හඳුන්වා දෙනු ලැබූ අතර, එය "වොන් නියුමාන් නිර්මිතය" (Von Neumann Architecture) ලෙස ඉතිහාසගත විය. මෙම නිර්මිතය, පරිගණක ලෝකයේ හැරවුම් ලක්ෂ්‍යය වූ අතර, අදටත් එහි මූලධර්ම එලෙසම වලංගු වේ.</p>
 
       <h3>1. විප්ලවීය සංකල්පය: ගබඩා කළ ක්‍රමලේඛන සංකල්පය (The Stored-Program Concept)</h3>
-      <p>වොන් නියුමාන් නිර්මිතයේ හදවත සහ එහි ඇති වැදගත්ම සංකල්පය මෙයයි. එහි සරල අර්ථ දැක්වීමක් ඇත:</p>
+      <p>වොන් නියුමාන් නිර්මිතයේ හදවත සහ එහි ඇති වැදගත්ම සංකල්පය මෙයයි. එයට සරල අර්ථ දැක්වීමක් ඇත:</p>
       <div class="p-4 border-l-4 my-4 bg-muted">
         <p>පරිගණකයට ලබා දෙන උපදෙස් මාලාව (එනම්, ක්‍රමලේඛනය හෝ වැඩසටහන) සහ එම උපදෙස් මගින් සැකසිය යුතු දත්ත යන දෙවර්ගයම, එකම ප්‍රධාන මතකයේ (Main Memory) ද්විමය (Binary) ආකාරයෙන් ගබඩා කර තැබීම.</p>
       </div>
@@ -23,69 +23,11 @@ export const note_2_3_0: Note = {
       <h3>2. වොන් නියුමාන් නිර්මිතයේ ප්‍රධාන සංරචක (The Main Components)</h3>
       <p>මෙම නිර්මිතය එකිනෙකට සම්බන්ධ වූ, පැහැදිලි කාර්යභාරයන් සහිත ප්‍රධාන කොටස් හතරකින් සමන්විත වේ.</p>
       
-      <div class="my-6 flex justify-center">
-        <svg viewBox="0 0 400 280" class="max-w-full h-auto bg-background p-4 rounded-lg border">
-            <defs>
-                <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 0 L 10 5 L 0 10 z" class="fill-current text-foreground" />
-                </marker>
-            </defs>
-
-            <!-- CPU Box -->
-            <rect x="100" y="20" width="200" height="120" rx="5" class="fill-card stroke-foreground" stroke-width="1"/>
-            <text x="200" y="40" text-anchor="middle" class="font-bold fill-current text-foreground">CPU</text>
-
-            <!-- CU and ALU Boxes -->
-            <rect x="110" y="55" width="80" height="75" rx="3" class="fill-background stroke-foreground" stroke-width="0.5"/>
-            <text x="150" y="90" text-anchor="middle" class="text-sm font-semibold fill-current text-foreground">Control Unit</text>
-            <text x="150" y="105" text-anchor="middle" class="text-sm font-semibold fill-current text-foreground">(CU)</text>
-
-            <rect x="210" y="55" width="80" height="75" rx="3" class="fill-background stroke-foreground" stroke-width="0.5"/>
-            <text x="250" y="85" text-anchor="middle" class="text-sm font-semibold fill-current text-foreground">Arithmetic/</text>
-            <text x="250" y="100" text-anchor="middle" class="text-sm font-semibold fill-current text-foreground">Logic Unit</text>
-            <text x="250" y="115" text-anchor="middle" class="text-sm font-semibold fill-current text-foreground">(ALU)</text>
-            
-            <!-- Memory Box -->
-            <rect x="100" y="200" width="200" height="60" rx="5" class="fill-card stroke-foreground" stroke-width="1"/>
-            <text x="200" y="235" text-anchor="middle" class="font-bold fill-current text-foreground">Memory Unit</text>
-
-            <!-- Input/Output Boxes -->
-            <rect x="10" y="80" width="60" height="40" rx="5" class="fill-card stroke-foreground" stroke-width="1"/>
-            <text x="40" y="105" text-anchor="middle" class="font-bold text-sm fill-current text-foreground">Input</text>
-
-            <rect x="330" y="80" width="60" height="40" rx="5" class="fill-card stroke-foreground" stroke-width="1"/>
-            <text x="360" y="105" text-anchor="middle" class="font-bold text-sm fill-current text-foreground">Output</text>
-
-            <!-- System Bus -->
-            <path d="M 100 165 L 300 165" class="stroke-current text-foreground" stroke-width="3"/>
-            <text x="200" y="158" text-anchor="middle" class="text-xs font-semibold fill-current text-foreground">System Bus</text>
-
-            <!-- Connections -->
-            <!-- CPU to Bus -->
-            <path d="M 200 140 L 200 165" class="stroke-current text-foreground" stroke-width="1" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-            <!-- Memory to Bus -->
-            <path d="M 200 200 L 200 165" class="stroke-current text-foreground" stroke-width="1" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-            
-            <!-- Input to Bus -->
-            <path d="M 70 100 L 150 100 L 150 165" class="stroke-current text-foreground" stroke-width="1" marker-end="url(#arrow)"/>
-            
-            <!-- Bus to Output -->
-             <path d="M 250 165 L 250 100 L 330 100" class="stroke-current text-foreground" stroke-width="1" marker-end="url(#arrow)"/>
-
-             <!-- Bus Arrows -->
-             <text x="180" y="180" text-anchor="middle" class="text-xs fill-current text-foreground" font-weight="bold">⇄ Data Bus</text>
-             <path d="M 230 170 L 230 175" class="stroke-current text-foreground" stroke-width="1"/>
-             <text x="250" y="172" text-anchor="start" class="text-xs fill-current text-foreground" font-weight="bold">→ Address Bus</text>
-             <path d="M 230 178 L 230 183" class="stroke-current text-foreground" stroke-width="1"/>
-             <text x="250" y="180" text-anchor="start" class="text-xs fill-current text-foreground" font-weight="bold">→ Control Bus</text>
-        </svg>
-      </div>
-      
       <h4>i. මධ්‍ය සැකසුම් ඒකකය (CPU - Central Processing Unit)</h4>
-      <p>පරිගණකයේ "මොළය" ලෙස ක්‍රියා කරයි. මතකයෙන් උපදෙස් ලබාගෙන, ඒවා ක්‍රියාත්මක කර, සමස්ත පද්ධතියම පාලනය කිරීම මෙහි ප්‍රධාන කාර්යයයි. దీనికి ප්‍රධාන උප ඒකක තුනක් ඇත:</p>
+      <p>පරිගණකයේ "මොළය" ලෙස ක්‍රියා කරයි. මතකයෙන් උපදෙස් ලබාගෙන, ඒවා ක්‍රියාත්මක කර, සමස්ත පද්ධතියම පාලනය කිරීම මෙහි ප්‍රධාන කාර්යයයි. එයට ප්‍රධාන උප ඒකක තුනක් ඇත:</p>
       
       <h5>පාලන ඒකකය (CU - Control Unit):</h5>
-      <p><b>කාර්යභාරය:</b> මෙය පරිගණකයේ "රථවාහන පාලකයා" හෝ "වාද්‍ය වෘන්දයේ මෙහෙයවන්නා" වැනිය. దీనికి කිසිදු ගණනය කිරීමක් සිදු නොකරයි; එය කරන්නේ පාලනය කිරීම පමණි.</p>
+      <p><b>කාර්යභාරය:</b> මෙය පරිගණකයේ "රථවාහන පාලකයා" හෝ "වාද්‍ය වෘන්දයේ මෙහෙයවන්නා" වැනිය. එයට කිසිදු ගණනය කිරීමක් සිදු නොකරයි; එය කරන්නේ පාලනය කිරීම පමණි.</p>
       <p><b>ක්‍රියාවලිය:</b> මතකයෙන් උපදෙස් ලබා ගැනීම (Fetch), ඒවා තේරුම් ගැනීම (Decode), සහ අනෙකුත් සියලුම සංරචක වලට (ALU, මතකය, ආදාන/ප්‍රතිදාන උපාංග) කුමක් කළ යුතුදැයි පවසන විද්‍යුත් පාලන සංඥා (control signals) නිකුත් කරයි. පරිගණකයේ සියලුම මෙහෙයුම් නිවැරදි අනුපිළිවෙලට සිදුවන බවට සහතික වන්නේ CU එක මගිනි.</p>
 
       <h5>ගණිතමය හා තාර්කික ඒකකය (ALU - Arithmetic and Logic Unit):</h5>
@@ -98,11 +40,11 @@ export const note_2_3_0: Note = {
 
       <h5>රෙජිස්තර (Registers):</h5>
       <p><b>කාර්යභාරය:</b> CPU චිපය තුළම පිහිටා ඇති, ඉතා කුඩා ප්‍රමාණයේ, නමුත් අධිවේගී තාවකාලික මතක ඒකක වේ.</p>
-      <p><b>අවශ්‍යතාව:</b> CPU එකේ වේගය, ප්‍රධාන මතකයේ (RAM) වේගයට වඩා බොහෝ වැඩිය. සැමවිටම RAM එක වෙත ගොස් දත්ත ලබා ගැනීමට සිදුවුවහොත්, CPU එකට නිකරුනේ කාලය නාස්ති කිරීමට සිදුවේ. රෙජිස්තර, ప్రస్తుతం ක්‍රියාත්මක වන උපදෙස, අවශ්‍ය දත්ත, හෝ ගණනය කිරීමක අතරමැදි ප්‍රතිඵලයක් වැනි දේ තාවකාලිකව ගබඩා කර ගැනීමෙන්, CPU හි වේගය උපරිමයෙන් පවත්වා ගැනීමට උපකාරී වේ.</p>
+      <p><b>අවශ්‍යතාව:</b> CPU එකේ වේගය, ප්‍රධාන මතකයේ (RAM) වේගයට වඩා බොහෝ වැඩිය. සැමවිටම RAM එක වෙත ගොස් දත්ත ලබා ගැනීමට සිදුවුවහොත්, CPU එකට නිකරුනේ කාලය නාස්ති කිරීමට සිදුවේ. රෙජිස්තර, දැනට ක්‍රියාත්මක වන උපදෙස, අවශ්‍ය දත්ත, හෝ ගණනය කිරීමක අතරමැදි ප්‍රතිඵලයක් වැනි දේ තාවකාලිකව ගබඩා කර ගැනීමෙන්, CPU හි වේගය උපරිමයෙන් පවත්වා ගැනීමට උපකාරී වේ.</p>
 
       <h4>ii. ප්‍රධාන මතක ඒකකය (Main Memory Unit - උදා: RAM)</h4>
       <p><b>කාර්යභාරය:</b> මෙය පරිගණකයේ "වැඩ කරන මේසය" වැනිය.</p>
-      <p><b>ක්‍රියාවලිය:</b> ගබඩා කළ ක්‍රමලේඛන සංකල්පයට අනුව, ప్రస్తుతం ක්‍රියාත්මක වන වැඩසටහන් (උපදෙස්) සහ ඒවාට අවශ්‍ය දත්ත තාවකාලිකව ගබඩා කර තබන ස්ථානයයි. CPU මගින් සෘජුවම සහ වේගවත්ව මෙහි ඇති දත්ත කියවීමට සහ ලිවීමට හැක.</p>
+      <p><b>ක්‍රියාවලිය:</b> ගබඩා කළ ක්‍රමලේඛන සංකල්පයට අනුව, දැනට ක්‍රියාත්මක වන වැඩසටහන් (උපදෙස්) සහ ඒවාට අවශ්‍ය දත්ත තාවකාලිකව ගබඩා කර තබන ස්ථානයයි. CPU මගින් සෘජුවම සහ වේගවත්ව මෙහි ඇති දත්ත කියවීමට සහ ලිවීමට හැක.</p>
       <p><b>ස්වභාවය:</b> මෙය නශ්‍ය (volatile) මතකයකි. එනම්, පරිගණකයේ විදුලි බලය විසන්ධි කළ විට මෙහි ඇති සියලු දත්ත මැකී යයි.</p>
 
       <h4>iii. ආදාන සහ ප්‍රතිදාන උපාංග (Input/Output - I/O - Devices)</h4>
@@ -146,4 +88,5 @@ export const note_2_3_0: Note = {
     `,
     tags: ["von neumann", "architecture", "cpu", "memory", "fetch-execute"],
     relatedQuestions: ["pq-2017-p1-1"],
+    diagram: "von-neumann-diagram"
 };
