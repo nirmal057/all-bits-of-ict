@@ -1,5 +1,4 @@
 
-
 "use client"
 
 import type { Note, Paper, MCQQuestion, StructuredQuestion, Activity } from "@/lib/types";
@@ -51,7 +50,7 @@ const RelatedQuestionsPrint = ({ questionIds }: { questionIds?: string[] }) => {
     return (
         <div className="my-8 print:my-4">
             <div className="pt-4">
-                <h3 className="font-headline text-xl font-semibold mb-4 border-b pb-2">Related Past Paper Questions</h3>
+                <h3 className="font-headline text-xl font-semibold mb-4 border-b pb-2">අදාළ පසුගිය විභාග ප්‍රශ්න</h3>
                  <div className="space-y-4 pt-2">
                     {questions.map(({ question, paper }) => (
                         <div key={question.id} className="p-4 border rounded-lg bg-slate-50 break-inside-avoid">
@@ -131,8 +130,8 @@ export function PrintPreview({ notes, printSettings }: PrintPreviewProps) {
     return (
         <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground p-8">
             <BookOpen className="h-16 w-16 mb-4" />
-            <h2 className="text-2xl font-semibold font-headline">Print Preview</h2>
-            <p>Select notes from the sidebar to preview them for printing.</p>
+            <h2 className="text-2xl font-semibold font-headline">මුද්‍රණ පෙරදසුන</h2>
+            <p>මුද්‍රණය සඳහා පෙරදසුන් කිරීමට පැති තීරුවෙන් සටහන් තෝරන්න.</p>
         </div>
     );
   }
@@ -175,5 +174,3 @@ export function PrintPreview({ notes, printSettings }: PrintPreviewProps) {
     </div>
   );
 }
-
-    

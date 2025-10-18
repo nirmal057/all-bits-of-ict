@@ -489,7 +489,7 @@ export default function ICTNotePage() {
       ))}
       <SidebarSeparator />
        <SectionMenuItem
-        title="Past Papers"
+        title="පසුගිය විභාග ප්‍රශ්න පත්‍ර"
         icon={FileClock}
         items={data.pastPapers}
         selectedItemId={selectedItemId}
@@ -499,7 +499,7 @@ export default function ICTNotePage() {
         itemsToPrint={itemsToPrint}
       />
       <SectionMenuItem
-        title="Model Papers"
+        title="ආදර්ශ ප්‍රශ්න පත්‍ර"
         icon={Clipboard}
         items={data.modelPapers}
         selectedItemId={selectedItemId}
@@ -509,7 +509,7 @@ export default function ICTNotePage() {
         itemsToPrint={itemsToPrint}
       />
       <SectionMenuItem
-        title="Tools"
+        title="මෙවලම්"
         icon={Wrench}
         items={data.tools}
         selectedItemId={selectedItemId}
@@ -530,8 +530,8 @@ export default function ICTNotePage() {
       return (
          <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
           <BookOpen className="h-16 w-16 mb-4" />
-          <h2 className="text-2xl font-semibold font-headline">No Results Found</h2>
-          <p>Try adjusting your search term.</p>
+          <h2 className="text-2xl font-semibold font-headline">ප්‍රතිඵල නැත</h2>
+          <p>වෙනත් සෙවුම් පදයක් උත්සාහ කරන්න.</p>
         </div>
       );
     }
@@ -575,7 +575,7 @@ export default function ICTNotePage() {
               <div className="relative mb-2">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
-                  placeholder="Search..."
+                  placeholder="සොයන්න..."
                   className="pl-9"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -598,7 +598,7 @@ export default function ICTNotePage() {
                       htmlFor="select-all"
                       className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                     >
-                      Select all notes
+                      සියලුම සටහන් තෝරන්න
                     </Label>
                   </div>
                   <div className="flex items-center space-x-2 p-2">
@@ -611,7 +611,7 @@ export default function ICTNotePage() {
                       htmlFor="include-questions"
                       className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                     >
-                      Include past paper questions
+                      පසුගිය ප්‍රශ්න පත්‍ර ඇතුලත් කරන්න
                     </Label>
                   </div>
                   <div className="flex items-center space-x-2 p-2">
@@ -624,7 +624,7 @@ export default function ICTNotePage() {
                       htmlFor="include-activities"
                       className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                     >
-                      Include activities
+                      ක්‍රියාකාරකම් ඇතුලත් කරන්න
                     </Label>
                   </div>
                   </>
@@ -632,14 +632,14 @@ export default function ICTNotePage() {
               <div className="flex items-center justify-between p-2">
                 <Label htmlFor="print-mode" className="flex items-center gap-2 cursor-pointer">
                   <Printer className="h-4 w-4" />
-                  <span>Print Mode</span>
+                  <span>මුද්‍රණ ප්‍රකාරය</span>
                 </Label>
                 <Switch id="print-mode" checked={isPrintMode} onCheckedChange={setPrintMode} />
               </div>
               <div className="flex items-center justify-between p-2">
                 <Label className="flex items-center gap-2">
                   <Settings className="h-4 w-4" />
-                  <span>Settings</span>
+                  <span>සැකසුම්</span>
                 </Label>
                 <ThemeToggle />
               </div>
@@ -655,11 +655,11 @@ export default function ICTNotePage() {
                     <>
                     <Button variant="outline" onClick={() => setPrintMode(false)} size="sm">
                       <X className="mr-2 h-4 w-4" />
-                      Exit Print Mode
+                      ඉවත් වන්න
                     </Button>
                     <Button onClick={handlePrint} size="sm" disabled={itemsForPreview.length === 0}>
                       <Printer className="mr-2 h-4 w-4" />
-                      Print ({itemsForPreview.length})
+                      මුද්‍රණය කරන්න ({itemsForPreview.length})
                     </Button>
                     </>
                   )}
@@ -670,7 +670,7 @@ export default function ICTNotePage() {
                       </Button>                  
                     </TooltipTrigger>
                     <TooltipContent>
-                      <p>{isFullscreen ? "Exit Fullscreen" : "Fullscreen"}</p>
+                      <p>{isFullscreen ? "පිටවන්න" : "සම්පූර්ණ තිරය"}</p>
                     </TooltipContent>
                   </Tooltip>
                 </div>

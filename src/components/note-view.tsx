@@ -1,5 +1,4 @@
 
-
 "use client"
 
 import type { Note, Paper, MCQQuestion, StructuredQuestion, Activity } from "@/lib/types";
@@ -55,7 +54,7 @@ const RelatedQuestions = ({ questionIds, onQuestionLinkClick }: { questionIds: s
             <Accordion type="single" collapsible defaultValue="item-1">
                 <AccordionItem value="item-1">
                     <AccordionTrigger className="text-xl font-headline font-semibold no-print">
-                        Related Past Paper Questions
+                        අදාළ පසුගිය විභාග ප්‍රශ්න
                     </AccordionTrigger>
                     <AccordionContent>
                         <div className="space-y-4 pt-4">
@@ -67,7 +66,7 @@ const RelatedQuestions = ({ questionIds, onQuestionLinkClick }: { questionIds: s
                                         </p>
                                         <Button variant="ghost" size="sm" onClick={() => onQuestionLinkClick(question.id)}>
                                             <Link className="h-4 w-4 mr-2" />
-                                            Go to question
+                                            ප්‍රශ්නයට යන්න
                                         </Button>
                                     </div>
                                     <div className="prose prose-sm max-w-none text-muted-foreground" dangerouslySetInnerHTML={{ __html: question.content }} />
@@ -79,7 +78,7 @@ const RelatedQuestions = ({ questionIds, onQuestionLinkClick }: { questionIds: s
             </Accordion>
              {/* This section will only be visible during printing */}
             <div className="hidden print:block pt-4">
-                <h3 className="font-headline text-xl font-semibold mb-4 border-b pb-2">Related Past Paper Questions</h3>
+                <h3 className="font-headline text-xl font-semibold mb-4 border-b pb-2">අදාළ පසුගිය විභාග ප්‍රශ්න</h3>
                  <div className="space-y-4 pt-2">
                     {questions.map(({ question, paper }) => (
                         <div key={question.id} className="p-4 border rounded-lg bg-slate-50">
@@ -194,5 +193,3 @@ export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQ
         </div>
     );
 }
-
-    

@@ -1,13 +1,14 @@
+
 import type { Topic } from "../types";
 
 export const topics_structure: Topic[] = [
     {
       id: "topic-1",
-      title: "Fundamental Concepts of ICT",
+      title: "තොරතුරු හා සන්නිවේදන තාක්ෂණයේ මූලික සංකල්ප",
       subTopics: [
         {
           id: "sub-topic-1-1",
-          title: "Data and Information",
+          title: "දත්ත සහ තොරතුරු",
           notes: [
             { id: "note-1-1-1" },
             { id: "note-1-1-2" },
@@ -19,7 +20,7 @@ export const topics_structure: Topic[] = [
         },
         {
           id: "sub-topic-1-2",
-          title: "Need for technology for data and information management",
+          title: "දත්ත සහ තොරතුරු කළමනාකරණය සඳහා තාක්ෂණයේ අවශ්‍යතාවය",
           notes: [
             { id: "note-1-2-1" },
             { id: "note-1-2-2" },
@@ -30,7 +31,7 @@ export const topics_structure: Topic[] = [
         },
         {
           id: "sub-topic-1-3",
-          title: "Computer System Components",
+          title: "පරිගණක පද්ධතියක කොටස්",
           notes: [
             { id: "note-1-3-1" },
             { id: "note-1-3-2" },
@@ -40,7 +41,7 @@ export const topics_structure: Topic[] = [
         },
         {
             id: "sub-topic-1-4",
-            title: "Societal Impact of ICT",
+            title: "තොරතුරු තාක්ෂණයේ සමාජීය බලපෑම",
             notes: [
                 { id: "note-1-4-1" },
                 { id: "note-1-4-2" },
@@ -50,7 +51,7 @@ export const topics_structure: Topic[] = [
     },
     {
       id: "topic-2",
-      title: "Introduction to Computer",
+      title: "පරිගණකය හැඳින්වීම",
       notes: [
         { id: "note-2-1" },
         { id: "note-2-2" },
@@ -58,21 +59,21 @@ export const topics_structure: Topic[] = [
     },
     {
       id: "topic-3",
-      title: "Data Representation",
+      title: "දත්ත නිරූපණය",
       subTopics: [
         {
           id: "sub-topic-3-1",
-          title: "Introduction to Number Systems",
+          title: "සංඛ්‍යා පද්ධති හැඳින්වීම",
           notes: [{ id: "note-3-1-1" }],
           subTopics: [
             {
               id: "sub-topic-3-2",
-              title: "Number System Conversions",
+              title: "සංඛ්‍යා පද්ධති පරිවර්තන",
               notes: [{ id: "note-3-1-2" }],
             },
             {
               id: "sub-topic-3-3",
-              title: "Signed Number Representation",
+              title: "ලකුණ සහිත සංඛ්‍යා නිරූපණය",
               notes: [{ id: "note-3-1-3" }],
             },
           ]
@@ -81,24 +82,24 @@ export const topics_structure: Topic[] = [
     },
     {
       id: "topic-4",
-      title: "Fundamentals of Digital Circuits",
+      title: "සංඛ්‍යාංක පරිපථ මූලධර්ම",
       notes: [
          { id: "note-4-1" },
       ]
     },
-    { id: "topic-5", title: "Computer Operating Systems" },
+    { id: "topic-5", title: "පරිගණක මෙහෙයුම් පද්ධති" },
     {
       id: "topic-6",
-      title: "Data Communication and Networking",
+      title: "දත්ත සන්නිවේදනය සහ ජාලකරණය",
        notes: [
         { id: "note-6-1" },
       ]
     },
-    { id: "topic-7", title: "Systems Analysis and Design" },
-    { id: "topic-8", title: "Database Management" },
-    { id: "topic-9", title: "Programming" },
-    { id: "topic-10", title: "Web Development" },
-    { id: "topic-11", title: "Internet of Things (IOT)" },
-    { id: "topic-12", title: "ICT in Business" },
-    { id: "topic-13", title: "New Trends and Future Directions of ICT" },
+    { id: "topic-7", title: "පද්ධති විශ්ලේෂණය සහ නිර්මාණය" },
+    { id: "topic-8", title: "දත්ත සමුදා කළමනාකරණය" },
+    { id: "topic-9", title: "ක්‍රමලේඛනය" },
+    { id: "topic-10", title: "වෙබ් සංවර්ධනය" },
+    { id: "topic-11", title: "භාණ්ඩ වල අන්තර්ජාලය (IoT)" },
+    { id: "topic-12", title: "ව්‍යාපාර සඳහා තොරතුරු තාක්ෂණය" },
+    { id: "topic-13", title: "නව ප්‍රවණතා සහ අනාගත දිශානතීන්" },
   ];
