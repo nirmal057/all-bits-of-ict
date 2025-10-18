@@ -95,12 +95,14 @@ export default function ICTNotePage() {
 
   return (
     <div className="flex flex-col h-screen">
-        <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b bg-background px-4">
-            <div className="flex items-center gap-2 font-semibold">
-                <Logo className="h-6 w-6" />
-                <span className="font-headline">ICTNote</span>
+        <header className="sticky top-0 z-10 border-b bg-background">
+            <div className="container mx-auto flex h-16 items-center justify-between px-4">
+                <div className="flex items-center gap-2 font-semibold">
+                    <Logo className="h-6 w-6" />
+                    <span className="font-headline">ICTNote</span>
+                </div>
+                <ThemeToggle />
             </div>
-            <ThemeToggle />
         </header>
         <main className="overflow-y-auto">
             <div className="a4-page-container">
