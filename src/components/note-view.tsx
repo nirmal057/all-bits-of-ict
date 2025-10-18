@@ -9,6 +9,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
 import { allPapers } from "@/lib/data";
 import { Button } from "./ui/button";
+import dynamic from 'next/dynamic';
 import { DataVsInfoQuiz } from "./activities/data-vs-info-quiz";
 import { DataProcessingAnimation } from "./activities/data-processing-animation";
 import { ValuableInfoQuiz } from "./activities/valuable-info-quiz";
@@ -22,7 +23,8 @@ import { NumberSystemConverter } from "./activities/number-system-converter";
 import { SignedNumberConverter } from "./activities/signed-number-converter";
 import { ColorPickerTool } from "./activities/color-picker-tool";
 import { PositionalAbacus } from "./activities/positional-abacus";
-import { PythonSandbox } from "./activities/python-sandbox";
+import { PythonSandboxLoader } from "./activities/python-sandbox-loader";
+
 
 interface NoteViewProps {
   note: Note;
@@ -130,7 +132,7 @@ const ActivityRenderer = ({ activity, code, isPrintView }: { activity: Activity,
               </div>
             );
         case 'python-sandbox':
-            return <PythonSandbox initialCode={code || ''} isPrintView={isPrintView} />;
+            return <PythonSandboxLoader initialCode={code || ''} isPrintView={isPrintView} />;
         default:
             return null;
     }
