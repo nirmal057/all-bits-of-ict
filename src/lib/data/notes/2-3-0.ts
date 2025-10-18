@@ -23,75 +23,58 @@ export const note_2_3_0: Note = {
       <h3>2. වොන් නියුමාන් නිර්මිතයේ ප්‍රධාන සංරචක (The Main Components)</h3>
       <p>මෙම නිර්මිතය එකිනෙකට සම්බන්ධ වූ, පැහැදිලි කාර්යභාරයන් සහිත ප්‍රධාන කොටස් හතරකින් සමන්විත වේ.</p>
        <div class="my-6">
-        <svg viewBox="0 0 800 500" class="w-full h-auto bg-background p-4 border rounded-lg">
+        <svg viewBox="0 0 800 500" class="w-full h-auto bg-background p-4 border rounded-lg text-foreground">
           <defs>
-              <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
-                  <polygon points="0 0, 10 3.5, 0 7" fill="hsl(var(--foreground))" />
+              <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="8" refY="3.5" orient="auto">
+                  <polygon points="0 0, 10 3.5, 0 7" class="fill-foreground" />
               </marker>
           </defs>
-      
-          <!-- Main Boxes -->
-          <g id="cpu">
-              <rect x="250" y="50" width="300" height="200" rx="10" ry="10" class="fill-muted stroke-foreground" stroke-width="1.5" />
-              <text x="400" y="80" class="font-bold text-lg fill-foreground" text-anchor="middle">Central Processing Unit (CPU)</text>
-              
-              <rect x="270" y="100" width="260" height="60" rx="5" ry="5" class="fill-background stroke-foreground" stroke-width="1" />
-              <text x="400" y="135" text-anchor="middle" class="font-semibold fill-foreground">Control Unit (CU)</text>
-              
-              <rect x="270" y="170" width="260" height="60" rx="5" ry="5" class="fill-background stroke-foreground" stroke-width="1" />
-              <text x="400" y="205" text-anchor="middle" class="font-semibold fill-foreground">Arithmetic Logic Unit (ALU) &amp; Registers</text>
-          </g>
-      
-          <g id="memory">
-              <rect x="250" y="350" width="300" height="100" rx="10" ry="10" class="fill-muted stroke-foreground" stroke-width="1.5" />
-              <text x="400" y="405" class="font-bold text-lg fill-foreground" text-anchor="middle">Memory Unit</text>
-          </g>
-      
-          <g id="input">
-              <rect x="50" y="170" width="150" height="100" rx="10" ry="10" class="fill-muted stroke-foreground" stroke-width="1.5" />
-              <text x="125" y="225" class="font-bold text-lg fill-foreground" text-anchor="middle">Input Devices</text>
-          </g>
           
-          <g id="output">
-              <rect x="600" y="170" width="150" height="100" rx="10" ry="10" class="fill-muted stroke-foreground" stroke-width="1.5" />
-              <text x="675" y="225" class="font-bold text-lg fill-foreground" text-anchor="middle">Output Devices</text>
-          </g>
-      
-          <!-- System Bus -->
-          <rect x="20" y="290" width="760" height="20" class="fill-primary/20 stroke-primary/50" stroke-width="1" />
-          <text x="400" y="305" text-anchor="middle" class="font-bold text-xs fill-primary-foreground">SYSTEM BUS (Data, Address, Control)</text>
-      
-          <!-- Connections -->
-          <!-- CPU to Bus -->
-          <path d="M 400 250 L 400 290" class="stroke-foreground" stroke-width="5" marker-start="url(#arrowhead)" marker-end="url(#arrowhead)"/>
+          <!-- Input Box -->
+          <rect x="50" y="200" width="150" height="80" rx="5" ry="5" class="fill-background stroke-foreground" stroke-width="1.5" />
+          <text x="125" y="230" text-anchor="middle" class="font-semibold" font-size="20">ආදාන</text>
+          <text x="125" y="255" text-anchor="middle" class="font-semibold" font-size="20">ඒකකය</text>
+
+          <!-- Output Box -->
+          <rect x="600" y="200" width="150" height="80" rx="5" ry="5" class="fill-background stroke-foreground" stroke-width="1.5" />
+          <text x="675" y="230" text-anchor="middle" class="font-semibold" font-size="20">ප්‍රතිදාන</text>
+          <text x="675" y="255" text-anchor="middle" class="font-semibold" font-size="20">ඒකකය</text>
+
+          <!-- Main Central Box -->
+          <rect x="250" y="50" width="300" height="400" rx="10" ry="10" class="fill-muted stroke-foreground" stroke-width="1.5" />
           
-          <!-- Memory to Bus -->
-          <path d="M 400 350 L 400 310" class="stroke-foreground" stroke-width="5" marker-start="url(#arrowhead)" marker-end="url(#arrowhead)"/>
+          <!-- CPU Box -->
+          <rect x="260" y="60" width="280" height="190" rx="5" ry="5" class="fill-background stroke-foreground" stroke-width="1.5" />
+          <text x="400" y="90" text-anchor="middle" class="font-semibold" font-size="18">මධ්‍යම සැකසුම්</text>
+          <text x="400" y="115" text-anchor="middle" class="font-semibold" font-size="18">ඒකකය</text>
+
+          <!-- Control Unit Box -->
+          <rect x="280" y="130" width="240" height="50" rx="5" ry="5" class="fill-pink-200/50 dark:fill-pink-800/30 stroke-foreground" stroke-width="1" />
+          <text x="400" y="160" text-anchor="middle" class="font-semibold" font-size="18">පාලන ඒකකය</text>
+
+          <!-- ALU Box -->
+          <rect x="280" y="190" width="240" height="50" rx="5" ry="5" class="fill-pink-200/50 dark:fill-pink-800/30 stroke-foreground" stroke-width="1" />
+          <text x="400" y="210" text-anchor="middle" class="font-semibold" font-size="16">අංක ගණිතමය සහ</text>
+          <text x="400" y="230" text-anchor="middle" class="font-semibold" font-size="16">තාර්කික ඒකකය</text>
+
+          <!-- Memory Box -->
+          <rect x="260" y="320" width="280" height="120" rx="5" ry="5" class="fill-background stroke-foreground" stroke-width="1.5" />
+          <text x="400" y="370" text-anchor="middle" class="font-semibold" font-size="22">මතක ඒකකය</text>
           
-          <!-- Input to Bus -->
-          <path d="M 125 270 L 125 290" class="stroke-foreground" stroke-width="5"/>
-          <path d="M 125 290 L 350 290" class="stroke-foreground" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-      
-          <!-- Output to Bus -->
-          <path d="M 675 270 L 675 290" class="stroke-foreground" stroke-width="5"/>
-          <path d="M 450 290 L 675 290" class="stroke-foreground" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-      
-          <!-- Arrow breakdown lines -->
-          <!-- Control Lines -->
-          <text x="210" y="110" class="text-xs fill-foreground" transform="rotate(-90 210 110)">Control Signals</text>
-          <path d="M 270 130 L 220 130 L 220 200" class="stroke-foreground" stroke-dasharray="4 2" stroke-width="1" marker-end="url(#arrowhead)"/>
-          <path d="M 270 140 L 240 140 L 240 380" class="stroke-foreground" stroke-dasharray="4 2" stroke-width="1" marker-end="url(#arrowhead)"/>
-          <path d="M 530 145 L 570 145 L 570 200" class="stroke-foreground" stroke-dasharray="4 2" stroke-width="1" marker-end="url(#arrowhead)"/>
-          <path d="M 530 155 L 580 155 L 580 200" class="stroke-foreground" stroke-dasharray="4 2" stroke-width="1" marker-start="url(#arrowhead)"/>
+          <!-- Arrows -->
+          <line x1="200" y1="240" x2="260" y2="240" class="stroke-foreground" stroke-width="2" marker-end="url(#arrowhead)" />
+          <line x1="540" y1="240" x2="600" y2="240" class="stroke-foreground" stroke-width="2" marker-end="url(#arrowhead)" />
           
-        </svg>
+          <line x1="400" y1="250" x2="400" y2="310" class="stroke-foreground" stroke-width="2" marker-end="url(#arrowhead)" />
+          <line x1="400" y1="320" x2="400" y2="260" class="stroke-foreground" stroke-width="2" marker-end="url(#arrowhead)" />
+      </svg>
       </div>
 
       <h4>i. මධ්‍ය සැකසුම් ඒකකය (CPU - Central Processing Unit)</h4>
       <p>පරිගණකයේ "මොළය" ලෙස ක්‍රියා කරයි. මතකයෙන් උපදෙස් ලබාගෙන, ඒවා ක්‍රියාත්මක කර, සමස්ත පද්ධතියම පාලනය කිරීම මෙහි ප්‍රධාන කාර්යයයි. එයට ප්‍රධාන උප ඒකක තුනක් ඇත:</p>
       
       <h5>පාලන ඒකකය (CU - Control Unit):</h5>
-      <p><b>කාර්යභාරය:</b> මෙය පරිගණකයේ "රථවාහන පාලකයා" හෝ "වාද්‍ය වෘන්දයේ මෙහෙයවන්නා" වැනිය. එයට කිසිදු ගණනය කිරීමක් සිදු නොකරයි; එය කරන්නේ පාලනය කිරීම පමණි.</p>
+      <p><b>කාර්යභාරය:</b> මෙය පරිගණකයේ "රථවාහන පාලකයා" හෝ "වාද්‍ය වෘන්දයේ මෙහෙයවන්නා" වැනිය. එය කිසිදු ගණනය කිරීමක් සිදු නොකරයි; එය කරන්නේ පාලනය කිරීම පමණි.</p>
       <p><b>ක්‍රියාවලිය:</b> මතකයෙන් උපදෙස් ලබා ගැනීම (Fetch), ඒවා තේරුම් ගැනීම (Decode), සහ අනෙකුත් සියලුම සංරචක වලට (ALU, මතකය, ආදාන/ප්‍රතිදාන උපාංග) කුමක් කළ යුතුදැයි පවසන විද්‍යුත් පාලන සංඥා (control signals) නිකුත් කරයි. පරිගණකයේ සියලුම මෙහෙයුම් නිවැරදි අනුපිළිවෙලට සිදුවන බවට සහතික වන්නේ CU එක මගිනි.</p>
 
       <h5>ගණිතමය හා තාර්කික ඒකකය (ALU - Arithmetic and Logic Unit):</h5>
@@ -154,3 +137,5 @@ export const note_2_3_0: Note = {
 };
 
   
+
+    
