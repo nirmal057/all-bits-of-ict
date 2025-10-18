@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
@@ -230,8 +229,8 @@ const TopicMenuItem = ({
               topic={subTopic}
               selectedItemId={selectedItemId}
               isPrintMode={isPrintMode}
-              onItemSelect={onItemSelect}
-              onPrintSelect={onPrintSelect}
+              onItemSelect={handleItemSelect}
+              onPrintSelect={handlePrintSelect}
               itemsToPrint={itemsToPrint}
             />
           ))}
@@ -562,11 +561,10 @@ export default function ICTNotePage() {
   return (
     <SidebarProvider>
       <TooltipProvider>
-        <div className="grid h-screen bg-background font-body lg:grid-cols-[auto_1fr]">
+        <div className="grid h-screen bg-background font-body grid-rows-[auto_1fr] lg:grid-cols-[auto_1fr]">
           <Sidebar className="no-print lg:row-span-2">
-            <SidebarHeader className="p-0">
-              {/* This header is shown inside the sidebar on mobile */}
-              <div className="flex items-center gap-2 p-2 lg:hidden">
+            <SidebarHeader>
+               <div className="flex items-center gap-2 p-2">
                   <Logo className="h-8 w-8 text-primary" />
                   <h1 className="text-xl font-headline font-semibold">ICTNote</h1>
               </div>
@@ -655,12 +653,8 @@ export default function ICTNotePage() {
             </SidebarFooter>
           </Sidebar>
           
-          <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background/95 px-4 backdrop-blur-sm lg:col-start-2 sm:h-[60px] sm:px-6">
+          <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-background/95 px-4 backdrop-blur-sm sm:h-[60px] sm:px-6 lg:col-start-2">
             <SidebarTrigger className="lg:hidden" />
-            <div className="hidden items-center gap-2 lg:flex">
-                <Logo className="h-8 w-8 text-primary" />
-                <h1 className="text-xl font-headline font-semibold">ICTNote</h1>
-            </div>
             <div className="relative flex-1 ml-auto max-w-md">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
