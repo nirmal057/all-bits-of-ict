@@ -25,15 +25,20 @@ const findTopicPath = (topics: Topic[], itemId: string): string[] => {
         if (topic.id === itemId) {
             return [topic.id];
         }
-        if (topic.notes?.some(noteRef => (noteRef as any).id === itemId)) {
-            return [topic.id];
-        }
+
         if (topic.subTopics) {
-            const path = findTopicPath(topic.subTopics, itemId);
-            if (path.length > 0) {
-                return [topic.id, ...path];
+            const subPath = findTopicPath(topic.subTopics, itemId);
+            if (subPath.length > 0) {
+                return [topic.id, ...subPath];
             }
         }
+        
+        if (topic.notes?.some(noteRef => (noteRef as any).id === itemId)) {
+            const subPath = topic.subTopics ? findTopicPath(topic.subTopics, itemId) : [];
+            if(subPath.length > 0) return [topic.id, ...subPath];
+            return [topic.id];
+        }
+
     }
     return [];
 };
@@ -41,20 +46,14 @@ const findTopicPath = (topics: Topic[], itemId: string): string[] => {
 
 const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, onManualExpand, level = 0, prefix = '' }: { topics: Topic[], onItemSelect: (id: string, type: 'note' | 'topic') => void, selectedItemId: string | null, autoExpandedTopics: string[], onManualExpand: (value: string[]) => void, level?: number, prefix?: string }) => {
     const getNoteById = (id: string) => allNotes.find(note => note.id === id);
-
-    return (
-      <Accordion 
-        type="multiple" 
-        className="w-full" 
-        value={autoExpandedTopics}
-        onValueChange={onManualExpand}
-      >
-        {topics.map((topic, index) => {
+    
+    const renderTopics = (topicsToRender: Topic[], currentLevel: number, currentPrefix: string) => {
+        return topicsToRender.map((topic, index) => {
           const hasContent = (topic.notes && topic.notes.length > 0) || (topic.subTopics && topic.subTopics.length > 0);
-          const currentPrefix = level > 0 ? `${prefix}.${index + 1}` : `${index + 1}`;
+          const itemPrefix = currentLevel === 0 ? `${index + 1}` : `${currentPrefix}.${index + 1}`;
 
           return (
-            <AccordionItem value={topic.id} key={topic.id} className="border-b">
+            <AccordionItem value={topic.id} key={topic.id} className="border-b-0">
               <AccordionTrigger 
                 onClick={(e) => {
                   if(!hasContent) {
@@ -64,18 +63,19 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
                 }}
                 className={cn("text-left hover:no-underline py-2", 
                 (autoExpandedTopics.includes(topic.id)) && "font-bold",
-                level === 0 ? "text-base" : "text-sm",
-                `ml-${level * 2}`
+                 currentLevel === 0 ? "text-lg font-headline" : `ml-${currentLevel * 2}`,
+                 currentLevel === 1 ? "text-base font-semibold" : "",
+                 currentLevel > 1 ? "text-sm" : ""
                 )}
                 hideChevron={!hasContent}
               >
-                  <span onClick={(e) => { e.stopPropagation(); onItemSelect(topic.id, 'topic')}}>
-                    <span className="mr-2 font-semibold text-muted-foreground">{currentPrefix}</span>
+                  <span className="flex-grow text-left" onClick={(e) => { e.stopPropagation(); onItemSelect(topic.id, 'topic')}}>
+                    <span className="mr-2 font-semibold ">{itemPrefix}</span>
                     {topic.title}
                   </span>
               </AccordionTrigger>
-              <AccordionContent className="pb-0">
-                <div className="pl-4 border-l ml-2">
+              <AccordionContent className="pb-0 pl-2">
+                <div className={cn("border-l ml-4 pl-4", currentLevel > 0 && "ml-6")}>
                     {topic.notes && topic.notes.map(noteRef => {
                         const note = getNoteById((noteRef as any).id);
                         if (!note) return null;
@@ -92,22 +92,22 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
                             </button>
                         )
                     })}
-                  {topic.subTopics && topic.subTopics.length > 0 && (
-                    <TopicMenu 
-                      topics={topic.subTopics} 
-                      onItemSelect={onItemSelect} 
-                      selectedItemId={selectedItemId} 
-                      autoExpandedTopics={autoExpandedTopics} 
-                      onManualExpand={onManualExpand}
-                      level={level + 1}
-                      prefix={currentPrefix}
-                    />
-                  )}
+                  {topic.subTopics && topic.subTopics.length > 0 && renderTopics(topic.subTopics, currentLevel + 1, itemPrefix) }
                 </div>
               </AccordionContent>
             </AccordionItem>
           )
-        })}
+        })
+    }
+
+    return (
+       <Accordion 
+        type="multiple" 
+        className="w-full" 
+        value={autoExpandedTopics}
+        onValueChange={onManualExpand}
+      >
+        {renderTopics(topics, 0, prefix)}
       </Accordion>
     );
 };
@@ -180,13 +180,12 @@ const TableOfContentsInner = ({ data, onItemSelect, selectedItemId, isSheet }: O
 
   return (
     <>
-      {isSheet && (
+      {isSheet ? (
         <SheetHeader className="p-6 pb-2">
           <SheetTitle>Table of Contents</SheetTitle>
           <SheetDescription>Browse and navigate to notes, papers, and tools.</SheetDescription>
         </SheetHeader>
-      )}
-       {!isSheet && (
+      ) : (
         <div className="p-6 pb-2">
             <h2 className="text-2xl font-bold font-headline">Table of Contents</h2>
             <p className="text-sm text-muted-foreground mt-1">Browse and navigate the syllabus.</p>
