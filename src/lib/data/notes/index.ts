@@ -28,7 +28,6 @@ import { note_2_2_1 } from "./2-2-1";
 import { note_2_2_2 } from "./2-2-2";
 import { note_2_2_3 } from "./2-2-3";
 import { note_2_2_4 } from "./2-2-4";
-import { note_2_3_0 } from "./2-3-0";
 import { note_2_4_0 } from "./2-4-0";
 import { note_2_4_1 } from "./2-4-1";
 import { note_2_4_2 } from "./2-4-2";
@@ -127,7 +126,6 @@ export const notes: Note[] = [
     note_2_2_2,
     note_2_2_3,
     note_2_2_4,
-    note_2_3_0,
     note_2_4_0,
     note_2_4_1,
     note_2_4_2,

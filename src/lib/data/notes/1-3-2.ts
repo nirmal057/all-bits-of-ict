@@ -7,30 +7,37 @@ export const note_1_3_2: Note = {
     type: "html",
     content: `
       <h2>මෘදුකාංග (Software)</h2>
-      <p>දෘඪාංග වලට කුමක් කළ යුතුද සහ එය කරන්නේ කෙසේද යන්න පවසන උපදෙස් මාලාවක් හෝ වැඩසටහන් සමූහයකි. මෙය ස්පර්ශ කළ නොහැකි, අභෞතික කොටසකි.</p>
-      <Activity id="activity-hardware-software-sorter" />
-      <h3>මෘදුකාංග වර්ගීකරණය</h3>
+      <p>දෘඪාංග වලට කුමක් කළ යුතුද සහ එය කරන්නේ කෙසේද යන්න පවසන උපදෙස් මාලාවක් හෝ වැඩසටහන් සමූහයකි. මෙය ස්පර්ශ කළ නොහැකි, අභෞතික කොටසකි. මෘදුකාංග ප්‍රධාන වර්ග දෙකකට බෙදිය හැක.</p>
+      
+      <h3>1. පද්ධති මෘදුකාංග (System Software)</h3>
+      <p>පරිගණක දෘඪාංග කළමනාකරණය කරන සහ යෙදුම් මෘදුකාංග ක්‍රියාත්මක වීමට අවශ්‍ය වේදිකාව සපයන මෘදුකාංග වේ. මේවා පරිගණකයේ මූලික ක්‍රියාකාරීත්වය සඳහා අත්‍යවශ්‍ය වේ.</p>
+      <div class="grid md:grid-cols-2 gap-4 my-4">
+        <div class="p-4 border rounded-lg">
+          <h4 class="font-bold">මෙහෙයුම් පද්ධති (Operating Systems - OS)</h4>
+          <p class="text-sm">පරිගණකයේ සියලුම මූලික ක්‍රියාවන් (මතක කළමනාකරණය, ගොනු කළමනාකරණය, ආදාන/ප්‍රතිදාන පාලනය) සිදු කරන ප්‍රධානතම මෘදුකාංගයයි.</p>
+          <p class="text-xs mt-2"><b>උදාහරණ:</b> Microsoft Windows, macOS, Linux, Android, iOS.</p>
+        </div>
+        <div class="p-4 border rounded-lg">
+          <h4 class="font-bold">උපයෝගිතා මෘදුකාංග (Utility Software)</h4>
+          <p class="text-sm">පරිගණකය නඩත්තු කිරීමට, විශ්ලේෂණය කිරීමට, වින්‍යාස කිරීමට සහ ප්‍රශස්ත කිරීමට උදව් වන මෘදුකාංග වේ.</p>
+           <p class="text-xs mt-2"><b>උදාහරණ:</b> ප්‍රති-වයිරස වැඩසටහන් (Antivirus), තැටි ආකෘතිකරණ (Disk Formatting) මෙවලම්, උපාංග ධාවක (Device Drivers).</p>
+        </div>
+      </div>
 
-      <h4>1. පද්ධති මෘදුකාංග (System Software)</h4>
-      <p>පරිගණක දෘඪාංග කළමනාකරණය කරන සහ යෙදුම් මෘදුකාංග ක්‍රියාත්මක වීමට අවශ්‍ය වේදිකාව සපයන මෘදුකාංග වේ.</p>
-      <ul>
-        <li><b>මෙහෙයුම් පද්ධති (Operating Systems - OS):</b> පරිගණකයේ සියලුම මූලික ක්‍රියාවන් (මතක කළමනාකරණය, ගොනු කළමනාකරණය, ආදාන/ප්‍රතිදාන පාලනය) සිදු කරන ප්‍රධානතම මෘදුකාංගයයි. (උදා: Windows, macOS, Linux, Android)</li>
-        <li><b>උපයෝගිතා මෘදුකාංග (Utility Software):</b> පරිගණකය නඩත්තු කිරීමට, විශ්ලේෂණය කිරීමට සහ ප්‍රශස්ත කිරීමට උදව් වන මෘදුකාංග වේ. (උදා: ප්‍රති-වයිරස වැඩසටහන්, උපාංග ධාවක (Device Drivers), Disk Cleanup)</li>
-        <li><b>භාෂා පරිවර්තක (Language Translators):</b> ක්‍රමලේඛන භාෂාවකින් ලියන ලද කේත, පරිගණකයට තේරුම් ගත හැකි යන්ත්‍ර භාෂාවට පරිවර්තනය කරයි. (උදා: Compiler, Interpreter)</li>
-      </ul>
-
-      <h4>2. යෙදුම් මෘදුකාංග (Application Software)</h4>
-      <p>පරිශීලකයාගේ නිශ්චිත කාර්යයක් ඉටු කර ගැනීම සඳහා නිර්මාණය කර ඇති මෘදුකාංග වේ.</p>
-      <ul>
-        <li><b>වදන් සැකසුම් (Word Processing):</b> Microsoft Word, Google Docs</li>
-        <li><b>පැතුරුම්පත් (Spreadsheets):</b> Microsoft Excel, Google Sheets</li>
-        <li><b>වෙබ් ගවේශක (Web Browsers):</b> Google Chrome, Mozilla Firefox</li>
-        <li><b>චිත්‍රක සහ සැලසුම් (Graphics and Design):</b> Adobe Photoshop, GIMP</li>
-        <li><b>වෙනත්:</b> ක්‍රීඩා (Games), විද්‍යුත් තැපැල් සේවාලාභීන් (Email Clients) යනාදිය.</li>
-      </ul>
+      <h3>2. යෙදුම් මෘදුකාංග (Application Software)</h3>
+      <p>පරිශීලකයාගේ නිශ්චිත කාර්යයක් ඉටු කර ගැනීම සඳහා නිර්මාණය කර ඇති මෘදුකාංග වේ. මේවා "apps" ලෙසද පොදුවේ හැඳින්වේ.</p>
+        <div class="overflow-x-auto my-4"><table class="border w-full">
+            <thead><tr class="bg-muted"><th class="border p-2">වර්ගය</th><th class="border p-2">උදාහරණ</th></tr></thead>
+            <tbody>
+            <tr><td class="border p-2"><b>වදන් සැකසුම් (Word Processing)</b></td><td class="border p-2">Microsoft Word, Google Docs, LibreOffice Writer</td></tr>
+            <tr><td class="border p-2"><b>පැතුරුම්පත් (Spreadsheets)</b></td><td class="border p-2">Microsoft Excel, Google Sheets, LibreOffice Calc</td></tr>
+            <tr><td class="border p-2"><b>ඉදිරිපත් කිරීමේ මෘදුකාංග (Presentation Software)</b></td><td class="border p-2">Microsoft PowerPoint, Google Slides, LibreOffice Impress</td></tr>
+            <tr><td class="border p-2"><b>වෙබ් ගවේශක (Web Browsers)</b></td><td class="border p-2">Google Chrome, Mozilla Firefox, Microsoft Edge</td></tr>
+            <tr><td class="border p-2"><b>චිත්‍රක සහ සැලසුම් (Graphics and Design)</b></td><td class="border p-2">Adobe Photoshop, GIMP, Inkscape</td></tr>
+            </tbody>
+        </table></div>
+        <Activity id="activity-hardware-software-sorter" />
     `,
     tags: ["software", "system software", "application software", "මෘදුකාංග"],
     relatedQuestions: ["pq-2022-p1-1"],
 };
-
-    
