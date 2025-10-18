@@ -3,10 +3,10 @@ import type { Note } from "../../types";
 
 export const note_2_2_4: Note = {
     id: "note-2-2-4",
-    title: "බහු-හර සකසන (Multi-Core Processors)",
+    title: "බහු-හර සකසන",
     type: "html",
     content: `
-      <h2>පරිණාමය: බහු-හර සකසන (The Evolution: Multi-Core Processors)</h2>
+      <h2>බහු-හර සකසන (Multi-Core Processors)</h2>
       <p>මුල් කාලයේදී, පරිගණකයක වේගය වැඩි කළේ තනි මධ්‍ය සැකසුම් ඒකකයක (Single Core) වේගය (Clock Speed) ඉහළ නැංවීමෙනි. නමුත් භෞතික සීමාවන් (අධික තාපය ජනනය වීම, විදුලි පරිභෝජනය වැඩි වීම) නිසා, එක් හරයක වේගය තවදුරටත් ඉහළ නැංවීම ප්‍රායෝගික නොවන තත්ත්වයට පත් විය.</p>
       
       <p><b>විසඳුම:</b> එකම භෞතික සිලිකන් චිපයක් මත, ස්වාධීන සැකසුම් ඒකක (Cores) දෙකක්, හතරක්, අටක් හෝ ඊට වැඩි ගණනක් ඇතුළත් කිරීම. මෙය බහු-හර සකසනයක් (Multi-Core Processor) ලෙස හැඳින්වේ. සෑම හරයක්ම (core) තමන්ගේම පාලන ඒකකයක්, අංක ගණිත හා තාර්කික ඒකකයක්, සහ රෙජිස්තර සහිත කුඩා මධ්‍ය සැකසුම් ඒකකයක් ලෙස ක්‍රියා කරයි.</p>
@@ -21,5 +21,3 @@ export const note_2_2_4: Note = {
     `,
     tags: ["multi-core", "processor", "cpu", "parallel processing", "architecture"],
 };
-
-    
