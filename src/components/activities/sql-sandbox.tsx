@@ -9,6 +9,7 @@ import { Play, Loader2, RotateCcw, Database, Server, AlertCircle } from 'lucide-
 import { useTheme } from 'next-themes';
 import { Alert, AlertTitle, AlertDescription } from '../ui/alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
+import { Separator } from '../ui/separator';
 
 declare global {
   interface Window {
@@ -196,8 +197,9 @@ export const SQLSandbox = ({ isPrintView }: { isPrintView: boolean }) => {
           </div>
         </div>
       </CardContent>
-      <CardFooter className="flex-col items-start gap-2 pt-6">
-        <h4 className="font-semibold mb-2 text-sm">Output:</h4>
+       <CardFooter className="flex-col items-start gap-2 pt-0">
+        <Separator className="mb-4" />
+        <h4 className="font-semibold text-sm">Output:</h4>
         <div className="p-4 rounded-md bg-muted text-sm min-h-[50px] overflow-x-auto w-full">
             {isLoading ? (
                 <div className="flex items-center gap-2 text-muted-foreground"><Loader2 className="animate-spin h-4 w-4" /> Loading SQL Engine...</div>
@@ -215,3 +217,5 @@ export const SQLSandbox = ({ isPrintView }: { isPrintView: boolean }) => {
     </Card>
   );
 };
+
+    

@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useReducer, useRef } from 'react';
@@ -250,7 +251,7 @@ export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView:
     return (
         <TooltipProvider>
         <Card className="w-full mx-auto my-4 overflow-hidden not-prose">
-            <CardHeader className="bg-muted/50 p-4 border-b">
+             <CardHeader className="bg-muted/50 p-4 border-b">
                  <p className="text-sm"><b>Current Stage:</b> <span className="font-semibold text-primary">{stage.replace(/_/g, ' ')}</span></p>
                  <p className="text-sm"><b>Operation:</b> {message}</p>
             </CardHeader>
@@ -323,7 +324,8 @@ export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView:
                     </Card>
                 </div>
             </CardContent>
-            <CardFooter className="p-4 flex flex-wrap items-center justify-between gap-4">
+            <Separator />
+            <CardFooter className="p-4 flex flex-wrap items-center justify-between gap-4 bg-muted/50">
                 <div className="flex items-center gap-2">
                     <Button onClick={() => dispatch({ type: 'STEP' })} disabled={running} size="sm"><SkipForward /> Step</Button>
                     {running ? (
@@ -342,3 +344,5 @@ export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView:
         </TooltipProvider>
     );
 }
+
+    
