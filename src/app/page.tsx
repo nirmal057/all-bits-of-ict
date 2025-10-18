@@ -566,10 +566,22 @@ export default function ICTNotePage() {
         <div className="flex h-screen bg-background font-body">
             <Sidebar className="no-print">
               <SidebarHeader>
-                {/* Search is now in the global header */}
+                <div className="flex items-center gap-2 p-2">
+                    <Logo className="h-8 w-8 text-primary" />
+                    <h1 className="text-xl font-headline font-semibold">ICTNote</h1>
+                </div>
+                 <div className="relative p-2">
+                    <Search className="absolute left-5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input
+                        placeholder="Search..."
+                        className="pl-9 w-full"
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                    />
+                </div>
               </SidebarHeader>
-              <SidebarContent className="p-2">
-                 <ScrollArea className="h-[calc(100vh-240px)]">
+              <SidebarContent>
+                 <ScrollArea className="h-[calc(100vh-280px)]">
                   {searchTerm ? renderSearchResults() : renderStructuredMenu()}
                 </ScrollArea>
                 {isPrintMode && (
@@ -652,25 +664,20 @@ export default function ICTNotePage() {
               </SidebarFooter>
             </Sidebar>
             <SidebarInset className="flex-1 flex flex-col">
+              <div className="flex-1 flex flex-col overflow-hidden">
                 <header className="sticky top-0 z-10 flex h-14 items-center justify-between gap-4 border-b bg-background/95 px-4 backdrop-blur-sm sm:h-[60px] sm:px-6">
                     <div className="flex items-center gap-2">
                         <SidebarTrigger className="md:flex" />
-                        <Logo className="h-8 w-8 text-primary" />
-                        <h1 className="text-xl font-headline font-semibold">ICTNote</h1>
+                        
                     </div>
                     <div className="relative flex-1 max-w-md ml-auto">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                        <Input
-                            placeholder="Search..."
-                            className="pl-9 w-full"
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                        />
+                        
                     </div>
                 </header>
                 <main className="flex-1 a4-page-container">
                     {renderContent()}
                 </main>
+              </div>
             </SidebarInset>
         </div>
       </TooltipProvider>
