@@ -220,7 +220,7 @@ const TopicMenuItem = ({
                 selectedItemId={selectedItemId}
                 isPrintMode={isPrintMode}
                 onItemSelect={onItemSelect}
-                onPrintSelect={handlePrintSelect}
+                onPrintSelect={onPrintSelect}
                 itemsToPrint={itemsToPrint}
               />
           ))}
@@ -231,7 +231,7 @@ const TopicMenuItem = ({
               selectedItemId={selectedItemId}
               isPrintMode={isPrintMode}
               onItemSelect={onItemSelect}
-              onPrintSelect={handlePrintSelect}
+              onPrintSelect={onPrintSelect}
               itemsToPrint={itemsToPrint}
             />
           ))}
@@ -564,23 +564,11 @@ export default function ICTNotePage() {
       <TooltipProvider>
         <div className="flex h-screen bg-background font-body">
             <Sidebar className="no-print">
-              <SidebarHeader className="border-b border-sidebar-border p-4">
-                <div className="flex items-center gap-2">
-                  <Logo className="h-8 w-8 text-primary" />
-                  <h1 className="text-xl font-headline font-semibold">ICTNote</h1>
-                </div>
+              <SidebarHeader className="p-2 border-b-0">
+                {/* Search is now in the global header */}
               </SidebarHeader>
               <SidebarContent className="p-2">
-                <div className="relative mb-2">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input
-                        placeholder="Search..."
-                        className="pl-9 w-full"
-                        value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
-                    />
-                </div>
-                <ScrollArea className="h-[calc(100vh-380px)]">
+                 <ScrollArea className="h-[calc(100vh-240px)]">
                   {searchTerm ? renderSearchResults() : renderStructuredMenu()}
                 </ScrollArea>
                 {isPrintMode && (
@@ -662,14 +650,26 @@ export default function ICTNotePage() {
                 </div>
               </SidebarFooter>
             </Sidebar>
-
             <SidebarInset>
                 <header className="sticky top-0 z-10 flex h-14 items-center justify-between gap-4 border-b bg-background/95 px-4 backdrop-blur-sm sm:h-[60px] sm:px-6">
-                    <SidebarTrigger />
+                    <div className="flex items-center gap-2">
+                        <SidebarTrigger className="md:flex" />
+                        <Logo className="h-8 w-8 text-primary" />
+                        <h1 className="text-xl font-headline font-semibold">ICTNote</h1>
+                    </div>
+                    <div className="relative flex-1 max-w-md ml-auto">
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <Input
+                            placeholder="Search..."
+                            className="pl-9 w-full"
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
+                        />
+                    </div>
                 </header>
-              <main className="flex-1 a4-page-container">
-                {renderContent()}
-              </main>
+                <main className="flex-1 a4-page-container">
+                    {renderContent()}
+                </main>
             </SidebarInset>
         </div>
       </TooltipProvider>
@@ -677,3 +677,4 @@ export default function ICTNotePage() {
   );
 }
 
+    
