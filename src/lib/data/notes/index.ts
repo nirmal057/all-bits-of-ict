@@ -11,6 +11,7 @@ import { note_1_2_2 } from "./1-2-2";
 import { note_1_2_3 } from "./1-2-3";
 import { note_1_2_4 } from "./1-2-4";
 import { note_1_2_5 } from "./1-2-5";
+import { note_1_3_0 } from "./1-3-0";
 import { note_1_3_1 } from "./1-3-1";
 import { note_1_3_2 } from "./1-3-2";
 import { note_1_3_3 } from "./1-3-3";
@@ -25,6 +26,7 @@ import { note_2_2_2 } from "./2-2-2";
 import { note_2_2_3 } from "./2-2-3";
 import { note_2_2_4 } from "./2-2-4";
 import { note_2_2_0 } from "./2-2-0";
+import { note_2_3_0 } from "./2-3-0";
 import { note_2_4_0 } from "./2-4-0";
 import { note_3_1_1 } from "./3-1-1";
 import { note_3_1_2 } from "./3-1-2";
@@ -71,7 +73,6 @@ import { note_9_5_0 } from "./9-5-0";
 import { note_9_6_0 } from "./9-6-0";
 import { note_9_7_0 } from "./9-7-0";
 import { note_9_8_0 } from "./9-8-0";
-
 import { note_9_9_0 } from "./9-9-0";
 import { note_9_10_0 } from "./9-10-0";
 import { note_9_11_0 } from "./9-11-0";
@@ -84,12 +85,10 @@ import { note_10_7_0 } from "./10-7-0";
 import { note_11_2_0 } from "./11-2-0";
 import { note_12_1_0 } from "./12-1-0";
 import { note_13_3_0 } from "./13-3-0";
-import { note_2_3_0 } from "./2-3-0";
 
 
 // Placeholder notes for topics without content yet
 const placeholderNotes: Note[] = [
-  { id: "note-1-3-0", title: "තොරතුරු නිපැයුම් ආකෘතිය", type: "html", content: "<h2>තොරතුරු නිපැයුම් ආකෘතිය (Information Production Model)</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
   { id: "note-2-2", title: "Computer Memory", type: "html", content: "<h2>Computer Memory</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
   { id: "note-6-1-0", title: "සංඥා සහ ඒවායේ ගුණ", type: "html", content: "<h2>සංඥා සහ ඒවායේ ගුණ</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
   { id: "note-7-1-0", title: "පද්ධති සංකල්පය", type: "html", content: "<h2>පද්ධති සංකල්පය</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
@@ -98,16 +97,6 @@ const placeholderNotes: Note[] = [
   { id: "note-7-10-0", title: "Off-the-shelf පැකේජ පද්ධති", type: "html", content: "<h2>Off-the-shelf පැකේජ පද්ධති</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
   { id: "note-8-1-0", title: "දත්ත සමුදා මූලිකාංග", type: "html", content: "<h2>දත්ත සමුදා මූලිකාංග</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
   { id: "note-8-5-0", title: "සම්බන්ධක දත්ත සමුදා ආකෘතිය", type: "html", content: "<h2>සම්බන්ධක දත්ත සමුදා ආකෘතිය</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
-  { id: "note-10-1-0", title: "World Wide Web", type: "html", content: "<h2>World Wide Web</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
-  { id: "note-10-2-0", title: "පරිශීලක අවශ්‍යතා විශ්ලේෂණය", type: "html", content: "<h2>පරිශීලක අවශ්‍යතා විශ්ලේෂණය</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
-  { id: "note-10-6-0", title: "Authoring Tools", type: "html", content: "<h2>Authoring Tools</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
-  { id: "note-10-8-0", title: "වෙබ් අඩවි ප්‍රසිද්ධ කිරීම සහ නඩත්තුව", type: "html", content: "<h2>වෙබ් අඩවි ප්‍රසිද්ධ කිරීම සහ නඩත්තුව</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
-  { id: "note-11-1-0", title: "අංකිත පද්ධතිවල තැනුම් ඒකක", type: "html", content: "<h2>අංකිත පද්ධතිවල තැනුම් ඒකක</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
-  { id: "note-12-2-0", title: "ICT සහ ව්‍යාපාරික මෙහෙයුම්", type: "html", content: "<h2>ICT සහ ව්‍යාපාරික මෙහෙයුම්</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
-  { id: "note-12-3-0", title: "පාරිභෝගික නිෂ්පාදන සහ සේවා", type: "html", content: "<h2>පාරිභෝගික නිෂ්පාදන සහ සේවා</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
-  { id: "note-13-1-0", title: "පරිගණනයේ නව නැඹුරුව", type: "html", content: "<h2>පරිගණනයේ නව නැඹුරුව</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
-  { id: "note-13-2-0", title: "නියෝජිත තාක්ෂණය", type: "html", content: "<h2>නියෝජිත තාක්ෂණය</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
-  { id: "note-14-1-0", title: "තොරතුරු පද්ධති ව්‍යාපෘතිය", type: "html", content: "<h2>තොරතුරු පද්ධති ව්‍යාපෘතිය</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
 ];
 
 export const notes: Note[] = [
@@ -122,6 +111,7 @@ export const notes: Note[] = [
     note_1_2_3,
     note_1_2_4,
     note_1_2_5,
+    note_1_3_0,
     note_1_3_1,
     note_1_3_2,
     note_1_3_3,

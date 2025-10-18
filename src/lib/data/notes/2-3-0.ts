@@ -39,6 +39,5 @@ export const note_2_3_0: Note = {
       <p>CPU එක මගින් මතකයෙන් උපදෙසක් ලබාගෙන (Fetch), එය විකේතනය කර (Decode), ක්‍රියාත්මක කිරීම (Execute) සහ ප්‍රතිඵලය ගබඩා කිරීම (Store) යන මූලික චක්‍රයයි.</p>
     `,
     tags: ["von neumann", "architecture", "cpu", "memory", "fetch-execute"],
+    relatedQuestions: []
 };
-
-    
