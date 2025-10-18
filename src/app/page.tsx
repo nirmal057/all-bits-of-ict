@@ -539,7 +539,7 @@ export default function ICTNotePage() {
     // If a single paper is selected (not in search mode), show only that paper.
     if (!searchTerm && currentSelectedItem && isPaper(currentSelectedItem)) {
       return (
-        <div id={currentSelectedItem.id} className="content-container">
+        <div id={currentSelectedItem.id} className="content-container md:min-h-0 min-h-screen">
           <PaperView paper={currentSelectedItem} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
         </div>
       );
@@ -549,7 +549,7 @@ export default function ICTNotePage() {
     return (
       <div>
         {filteredContent.map(item => (
-          <div id={item.id} key={item.id} className="content-container">
+          <div id={item.id} key={item.id} className="content-container md:min-h-0 min-h-screen">
             {isPaper(item) 
               ? <PaperView paper={item} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
               : <LazyNoteView note={item} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} printSettings={printSettings} />}
@@ -648,7 +648,7 @@ export default function ICTNotePage() {
 
           <SidebarInset>
             <div className="h-[53px] no-print">
-              <header className="flex items-center justify-between p-2 border-b no-print bg-background/80 backdrop-blur-sm fixed top-0 w-[calc(100%-16rem)] group-data-[collapsible=icon]/sidebar-wrapper:w-[calc(100%-3rem)] z-10 transition-[width]">
+              <header className="flex items-center justify-between p-2 border-b no-print bg-background/80 backdrop-blur-sm fixed top-0 w-full md:w-[calc(100%-16rem)] group-data-[collapsible=icon]/sidebar-wrapper:md:w-[calc(100%-3rem)] z-10 transition-[width]">
                 <SidebarTrigger />
                 <div className="flex items-center gap-2">
                   {isPrintMode && (
@@ -686,6 +686,3 @@ export default function ICTNotePage() {
     </SidebarProvider>
   );
 }
-
-    
-    

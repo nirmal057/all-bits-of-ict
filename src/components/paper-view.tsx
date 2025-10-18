@@ -52,7 +52,7 @@ const MCQQuestionView = ({
               value={selectedAnswer}
               onValueChange={(value) => onAnswerChange(question.id, value)}
               disabled={isSubmitted}
-              className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-2 mt-2 pl-8"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2 mt-2 pl-8"
             >
                 {question.options.map((option, index) => {
                     const optionValue = (index + 1).toString();
@@ -151,7 +151,7 @@ const PaperIView = ({ content, onNoteLinkClick }: { content: PaperI; onNoteLinkC
                     </CardContent>
                 </Card>
              )}
-            <div className="flex gap-2 sticky top-[60px] z-10 py-2 no-print bg-background">
+            <div className="flex gap-2 sticky top-[60px] md:top-[60px] z-10 py-2 no-print bg-background flex-wrap">
                  {!isSubmitted ? (
                     <Button onClick={checkAnswers} disabled={Object.keys(answers).length !== total}>
                        Check Answers ({Object.keys(answers).length} / {total})
@@ -275,5 +275,3 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         </div>
     );
 }
-
-    

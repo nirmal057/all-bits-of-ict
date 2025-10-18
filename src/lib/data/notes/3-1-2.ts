@@ -17,7 +17,7 @@ export const note_3_1_2: Note = {
       <p><b>උදාහරණය: 43₁₀ ද්විමය, අෂ්ටම සහ ෂඩ් දශම වලට හරවමු.</b></p>
       
       <div class="grid md:grid-cols-3 gap-4 my-4">
-        <div class="p-4 border rounded-lg bg-muted/30">
+        <div class="p-4 border rounded-lg bg-muted/30 overflow-x-auto">
           <h4 class="font-bold mb-2">ද්විමයට (පාදය 2)</h4>
           <div class="font-mono text-sm">
             <div class="flex items-center">
@@ -57,7 +57,7 @@ export const note_3_1_2: Note = {
           </div>
           <p class="mt-2 text-center">පහළ සිට ඉහළට කියවන්න: <b class="font-mono">101011₂</b></p>
         </div>
-        <div class="p-4 border rounded-lg bg-muted/30">
+        <div class="p-4 border rounded-lg bg-muted/30 overflow-x-auto">
           <h4 class="font-bold mb-2">අෂ්ටමයට (පාදය 8)</h4>
            <div class="font-mono text-sm">
             <div class="flex items-center">
@@ -77,7 +77,7 @@ export const note_3_1_2: Note = {
           </div>
            <p class="mt-2 text-center">පහළ සිට ඉහළට කියවන්න: <b class="font-mono">53₈</b></p>
         </div>
-        <div class="p-4 border rounded-lg bg-muted/30">
+        <div class="p-4 border rounded-lg bg-muted/30 overflow-x-auto">
           <h4 class="font-bold mb-2">ෂඩ් දශමයට (පාදය 16)</h4>
            <div class="font-mono text-sm">
             <div class="flex items-center">
@@ -103,7 +103,7 @@ export const note_3_1_2: Note = {
       <p>දශම භාග කොටසක් පරිවර්තනය කිරීමට, අපි එම භාගය පරිවර්තනය කළ යුතු පාදයෙන් නැවත නැවත ගුණ කරමු. එක් එක් ගුණ කිරීමෙන් පසුව, ලැබෙන පිළිතුරේ 'පූර්ණ සංඛ්‍යා' කොටස (දශම ලක්ෂයට වම් පස ඇති කොටස) සටහන් කරගෙන, ඉතිරි භාග කොටස නැවත ගුණ කිරීම සඳහා යොදා ගනිමු. භාග කොටස 0 වන තුරු (හෝ අවශ්‍ය නිරවද්‍යතාව දක්වා) මෙය සිදු කරයි. අවසානයේ, සටහන් කරගත් පූර්ණ සංඛ්‍යා කොටස්, <b>ආරම්භයේ සිට අවසානයට (ඉහළ සිට පහළට)</b> පිළිවෙලට ලිවීමෙන් නව පාදයේ භාග සංඛ්‍යාව ලැබේ.</p>
       <div class="p-4 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300 rounded-md my-2 text-sm"><b>විභාග ඉලක්කය:</b> 2024 Paper I, Q7 වැනි ප්‍රශ්න සඳහා මෙම පරිවර්තන ක්‍රමය අත්‍යවශ්‍ය වේ.</div>
       <p><b>උදාහරණය: 0.125₁₀ ද්විමයට හරවමු.</b></p>
-      <div class="font-mono text-sm p-4 bg-muted rounded-md my-2">
+      <div class="font-mono text-sm p-4 bg-muted rounded-md my-2 overflow-x-auto">
         0.125 x 2 = 0.25  (Integer part: <b class="text-primary">0</b>)<br/>
         0.25  x 2 = 0.5   (Integer part: <b class="text-primary">0</b>)<br/>
         0.5   x 2 = 1.0   (Integer part: <b class="text-primary">1</b>)<br/><br/>
@@ -115,13 +115,13 @@ export const note_3_1_2: Note = {
       
       <p class="mt-2"><b>උදාහරණය: 101011₂ දශමයට හරවමු.</b></p>
       <p class="text-sm text-muted-foreground">මෙම ද්විමය සංඛ්‍යාවේ එක් එක් '1' හෝ '0' ඉලක්කම, එය පිහිටන ස්ථානය අනුව 2 හි බලයකින් ගුණ කරමු. දකුණුපසම ඉලක්කම 2⁰ ස්ථානයයි.</p>
-      <div class="font-mono text-sm p-4 bg-muted rounded my-2">= (1 × 2⁵) + (0 × 2⁴) + (1 × 2³) + (0 × 2²) + (1 × 2¹) + (1 × 2⁰)<br>
+      <div class="font-mono text-sm p-4 bg-muted rounded my-2 overflow-x-auto">= (1 × 2⁵) + (0 × 2⁴) + (1 × 2³) + (0 × 2²) + (1 × 2¹) + (1 × 2⁰)<br>
       = (1 × 32) + (0 × 16) + (1 × 8) + (0 × 4) + (1 × 2) + (1 × 1)<br>
       = 32 + 0 + 8 + 0 + 2 + 1 = <b>43₁₀</b></div>
 
       <p class="mt-2"><b>උදාහරණය: 2B₁₆ දශමයට හරවමු.</b></p>
        <p class="text-sm text-muted-foreground">මෙහි B යනු දශම ක්‍රමයේ 11 ට සමාන වේ. ඉලක්කම් දෙක ඒවායේ ස්ථානීය අගයන් වන 16¹ සහ 16⁰ වලින් ගුණ කරමු.</p>
-      <div class="font-mono text-sm p-4 bg-muted rounded my-2">= (2 × 16¹) + (11 × 16⁰)<br>
+      <div class="font-mono text-sm p-4 bg-muted rounded my-2 overflow-x-auto">= (2 × 16¹) + (11 × 16⁰)<br>
       = (2 × 16) + (11 × 1)<br>
       = 32 + 11 = <b>43₁₀</b></div>
 
@@ -181,5 +181,3 @@ export const note_3_1_2: Note = {
     `,
     tags: ["number systems", "conversion", "decimal", "binary", "octal", "hexadecimal"],
 };
-
-    

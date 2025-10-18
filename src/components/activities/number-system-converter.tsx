@@ -98,7 +98,7 @@ const fromDecimal = (num: number, toBase: Base): { value: string; steps: string[
       remainders = remainder.toString(to).toUpperCase() + remainders;
     }
     integerResult = remainders;
-    const table = `<table class="w-full my-2"><thead><tr><th class="p-1 border">Base</th><th class="p-1 border">Number</th><th class="p-1 border">Remainder</th></tr></thead><tbody>${intStepsRows.join('')}</tbody></table>`;
+    const table = `<div class="overflow-x-auto"><table class="w-full my-2"><thead><tr><th class="p-1 border">Base</th><th class="p-1 border">Number</th><th class="p-1 border">Remainder</th></tr></thead><tbody>${intStepsRows.join('')}</tbody></table></div>`;
     steps.push(`<b>Integer Part (${integerPart}):</b><br/>Divide the number by ${to} repeatedly and record the remainders.<br/>${table}<br/>Reading remainders from bottom to top: <b>${integerResult}</b>`);
   }
 
@@ -134,7 +134,7 @@ const convertShortcut = (num: string, fromBase: Base, toBase: Base): {value: str
         return parseInt(digit, base).toString(2).padStart(numBits, '0');
     }
     let binary = num.split('').map(digit => toBinary(digit, parseInt(fromBase))).join(' ');
-    steps.push(`1. Convert each ${getBaseName(fromBase)} digit to its binary equivalent:<br/><div class="font-mono my-2 p-2 bg-muted rounded">${num.split('').map(d => `${d}<sub>${fromBase}</sub> → ${toBinary(d, parseInt(fromBase))}<sub>2</sub>`).join('<br/>')}</div>Combined: <b>${binary.replace(/\s/g, '')}</b>`);
+    steps.push(`1. Convert each ${getBaseName(fromBase)} digit to its binary equivalent:<br/><div class="font-mono my-2 p-2 bg-muted rounded overflow-x-auto">${num.split('').map(d => `${d}<sub>${fromBase}</sub> → ${toBinary(d, parseInt(fromBase))}<sub>2</sub>`).join('<br/>')}</div>Combined: <b>${binary.replace(/\s/g, '')}</b>`);
 
     // From Binary to Target
     const bitsPerDigit = toBase === '8' ? 3 : 4;
@@ -145,7 +145,7 @@ const convertShortcut = (num: string, fromBase: Base, toBase: Base): {value: str
         binaryUnspaced = '0' + binaryUnspaced;
     }
     const groupedBinary = binaryUnspaced.match(new RegExp(`.{1,${bitsPerDigit}}`, 'g'))?.join(' | ');
-    steps.push(`2. Group the binary string into ${bitsPerDigit}-bit chunks (from right to left):<br/><div class="font-mono my-2 p-2 bg-muted rounded"><b>${groupedBinary}</b></div>`);
+    steps.push(`2. Group the binary string into ${bitsPerDigit}-bit chunks (from right to left):<br/><div class="font-mono my-2 p-2 bg-muted rounded overflow-x-auto"><b>${groupedBinary}</b></div>`);
     
     const fromBinary = (binaryString: string) => {
         let result = '';
@@ -158,7 +158,7 @@ const convertShortcut = (num: string, fromBase: Base, toBase: Base): {value: str
     const result = fromBinary(binaryUnspaced);
     const conversionSteps = (binaryUnspaced.match(new RegExp(`.{1,${bitsPerDigit}}`, 'g')) || []).map(chunk => `${chunk}<sub>2</sub> → ${parseInt(chunk, 2).toString(parseInt(toBase)).toUpperCase()}<sub>${toBase}</sub>`).join('<br/>');
 
-    steps.push(`3. Convert each chunk to a ${getBaseName(toBase)} digit:<br/><div class="font-mono my-2 p-2 bg-muted rounded">${conversionSteps}</div>Final Result: <b>${result}</b>`);
+    steps.push(`3. Convert each chunk to a ${getBaseName(toBase)} digit:<br/><div class="font-mono my-2 p-2 bg-muted rounded overflow-x-auto">${conversionSteps}</div>Final Result: <b>${result}</b>`);
 
     return { value: result, steps };
 }
@@ -287,7 +287,7 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
             <CardTitle>Result and Steps</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-bold font-mono text-center p-4 bg-muted rounded-md mb-6">
+            <p className="text-xl md:text-2xl font-bold font-mono text-center p-4 bg-muted rounded-md mb-6 break-all">
                 {inputValue}<sub>{fromBase}</sub> = {result.value}<sub>{toBase}</sub>
             </p>
             <div className="space-y-4">
@@ -304,4 +304,3 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
     </div>
   );
 };
-

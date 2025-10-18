@@ -1,3 +1,4 @@
+
 import type { Note } from "../../types";
 
 export const note_1_3_3: Note = {
@@ -6,7 +7,7 @@ export const note_1_3_3: Note = {
     type: "html",
     content: `
       <h2>හිමිකාරී මෘදුකාංග (Proprietary) vs. විවෘත මූලාශ්‍ර මෘදුකාංග (Open-Source)</h2>
-      <table class="w-full my-4 border">
+      <div class="overflow-x-auto"><table class="w-full my-4 border">
         <thead>
           <tr class="bg-muted">
             <th class="p-2 border">ගුණාංගය</th>
@@ -56,10 +57,8 @@ export const note_1_3_3: Note = {
             <td class="p-2 border">Linux, LibreOffice, GIMP, Android OS</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       <Activity id="activity-proprietary-foss-sorter" />
     `,
     tags: ["software", "proprietary", "open source", "foss"],
 };
-
-    

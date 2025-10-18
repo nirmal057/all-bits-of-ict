@@ -61,7 +61,9 @@ const Droppable = ({ id, children, title, className }: { id: string, children: R
   return (
     <div ref={setNodeRef} className={cn("p-4 border border-dashed rounded-lg bg-muted/50 min-h-[100px] flex flex-col gap-2", className)}>
       <h3 className="font-semibold text-center">{title}</h3>
-      {children}
+      <div className="flex-grow space-y-2">
+        {children}
+      </div>
     </div>
   );
 };
@@ -111,7 +113,7 @@ export const ProprietaryFossSorter = ({ isPrintView }: { isPrintView: boolean })
         <div>
             <h4 className="font-semibold mb-2">Activity: Proprietary vs Open-Source</h4>
             <p className="text-sm text-muted-foreground mb-4">Sort the following software into the correct categories.</p>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <h5 className="font-bold mb-2">හිමිකාරී මෘදුකාංග (Proprietary)</h5>
                     <ul className="list-disc pl-5 space-y-1">

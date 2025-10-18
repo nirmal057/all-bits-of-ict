@@ -1,3 +1,4 @@
+
 import type { Note } from "../../types";
 
 export const note_1_3_1: Note = {
@@ -35,7 +36,7 @@ export const note_1_3_1: Note = {
 
       <h4>3. ගබඩා උපාංග (Storage Devices)</h4>
       <p>දත්ත සහ උපදෙස් තාවකාලිකව හෝ ස්ථිරව ගබඩා කර තබා ගැනීමට භාවිතා කරයි.</p>
-      <table class="w-full my-4 border">
+      <div class="overflow-x-auto"><table class="w-full my-4 border">
         <thead>
           <tr class="bg-muted">
             <th class="p-2 border">මතක වර්ගය</th>
@@ -55,7 +56,7 @@ export const note_1_3_1: Note = {
             <td class="p-2 border">දෘඪ තැටි (HDD), SSD (Solid State Drive), USB Flash Drives, CD/DVD</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
 
       <h4>4. ප්‍රතිදාන උපාංග (Output Devices)</h4>
       <p>සැකසූ තොරතුරු පරිශීලකයාට ලබා දීමට භාවිතා කරන උපාංග වේ.</p>
@@ -80,5 +81,3 @@ export const note_1_3_1: Note = {
     `,
     tags: ["ict", "hardware", "input", "output", "processing", "storage"],
 };
-
-    

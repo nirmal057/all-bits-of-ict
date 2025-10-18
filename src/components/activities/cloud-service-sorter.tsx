@@ -118,7 +118,7 @@ export const CloudServiceSorter = ({ isPrintView }: { isPrintView: boolean }) =>
         <div>
             <h4 className="font-semibold mb-2">Activity: Cloud Service Models</h4>
             <p className="text-sm text-muted-foreground mb-4">Categorize the following services.</p>
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                     <h5 className="font-bold mb-2">SaaS</h5>
                     <ul className="list-disc pl-5 space-y-1">
