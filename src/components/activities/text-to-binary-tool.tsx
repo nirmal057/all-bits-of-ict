@@ -6,57 +6,167 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Type, Binary } from 'lucide-react';
+import { Type, Binary, Repeat } from 'lucide-react';
+import { Button } from '../ui/button';
+import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
+import { AlertCircle } from 'lucide-react';
 
 type Encoding = 'ascii' | 'utf-8';
+type ConversionMode = 'text-to-binary' | 'binary-to-text';
 
-const textToBinary = (text: string, encoding: Encoding): string => {
+const textToBinary = (text: string, encoding: Encoding): { result: string, steps: string[], error: string | null } => {
   let binaryString = '';
+  let steps: string[] = [];
   try {
-    if (encoding === 'ascii') {
-      for (let i = 0; i < text.length; i++) {
-        const charCode = text.charCodeAt(i);
+    for (let i = 0; i < text.length; i++) {
+      const char = text[i];
+      const charCode = text.charCodeAt(i);
+      let charBinary = '';
+      let stepDescription = '';
+
+      if (encoding === 'ascii') {
         if (charCode > 127) {
-            return "Error: Non-ASCII character found. Please use UTF-8 for non-English characters.";
+            return { result: '', steps: [], error: `Non-ASCII character "${char}" found. Please use UTF-8 for non-English characters or remove it.` };
         }
-        binaryString += charCode.toString(2).padStart(8, '0') + ' ';
-      }
-    } else if (encoding === 'utf-8') {
-      // This is a simplified UTF-8 simulation for demonstration
-      // A full implementation is much more complex
-      for (let i = 0; i < text.length; i++) {
-        const charCode = text.charCodeAt(i);
+        charBinary = charCode.toString(2).padStart(8, '0');
+        stepDescription = `The ASCII code for '${char}' is ${charCode}, which is <b>${charBinary}</b> in 8-bit binary.`;
+      } else { // utf-8
         if (charCode < 128) {
-          // 1-byte character (same as ASCII)
-          binaryString += charCode.toString(2).padStart(8, '0') + ' ';
+          charBinary = charCode.toString(2).padStart(8, '0');
+          stepDescription = `The UTF-8 code for '${char}' (1-byte) is ${charCode}, which is <b>${charBinary}</b>.`;
         } else if (charCode < 2048) {
-          // 2-byte character
           const byte1 = 192 | (charCode >> 6);
           const byte2 = 128 | (charCode & 63);
-          binaryString += byte1.toString(2).padStart(8, '0') + ' ';
-          binaryString += byte2.toString(2).padStart(8, '0') + ' ';
+          charBinary = `${byte1.toString(2).padStart(8, '0')} ${byte2.toString(2).padStart(8, '0')}`;
+          stepDescription = `The UTF-8 code for '${char}' (2-bytes) is ${charCode}, represented as <b>${charBinary}</b>.`;
         } else {
-            // 3-byte character (e.g. for Sinhala)
             const byte1 = 224 | (charCode >> 12);
             const byte2 = 128 | ((charCode >> 6) & 63);
             const byte3 = 128 | (charCode & 63);
-            binaryString += byte1.toString(2).padStart(8, '0') + ' ';
-            binaryString += byte2.toString(2).padStart(8, '0') + ' ';
-            binaryString += byte3.toString(2).padStart(8, '0') + ' ';
+            charBinary = `${byte1.toString(2).padStart(8, '0')} ${byte2.toString(2).padStart(8, '0')} ${byte3.toString(2).padStart(8, '0')}`;
+            stepDescription = `The UTF-8 code for '${char}' (3-bytes) is ${charCode}, represented as <b>${charBinary}</b>.`;
         }
       }
+      binaryString += charBinary + ' ';
+      steps.push(stepDescription);
     }
+    return { result: binaryString.trim(), steps, error: null };
   } catch (e) {
-    return 'Error during conversion.';
+    return { result: '', steps: [], error: 'An unexpected error occurred during text-to-binary conversion.' };
   }
-  return binaryString.trim();
+};
+
+
+const binaryToText = (binary: string, encoding: Encoding): { result: string, steps: string[], error: string | null } => {
+    const cleanedBinary = binary.replace(/\s/g, '');
+    if (/[^01]/.test(cleanedBinary) || cleanedBinary.length % 8 !== 0) {
+        return { result: '', steps: [], error: "Invalid binary string. It should contain only 0s and 1s, and its length must be a multiple of 8." };
+    }
+
+    const bytes = cleanedBinary.match(/.{1,8}/g) || [];
+    let text = '';
+    let steps: string[] = [];
+
+    try {
+        if (encoding === 'ascii') {
+            for (const byte of bytes) {
+                const charCode = parseInt(byte, 2);
+                if (charCode > 127) {
+                     return { result: '', steps: [], error: `Binary code "${byte}" represents a non-ASCII character. Try converting using UTF-8.` };
+                }
+                const char = String.fromCharCode(charCode);
+                text += char;
+                steps.push(`Binary <b>${byte}</b> is decimal ${charCode}, which corresponds to the character '<b>${char}</b>'.`);
+            }
+        } else { // utf-8
+            let i = 0;
+            while(i < bytes.length) {
+                const byte1 = parseInt(bytes[i], 2);
+                let charCode = 0;
+                let char = '';
+                let stepDescription = '';
+
+                if (byte1 < 128) { // 1-byte character
+                    charCode = byte1;
+                    char = String.fromCharCode(charCode);
+                    stepDescription = `Binary <b>${bytes[i]}</b> (1-byte char) is decimal ${charCode}, which is '<b>${char}</b>'.`;
+                    i += 1;
+                } else if ((byte1 & 224) === 192) { // 2-byte character
+                    const byte2 = parseInt(bytes[i+1], 2);
+                    charCode = ((byte1 & 31) << 6) | (byte2 & 63);
+                    char = String.fromCharCode(charCode);
+                    stepDescription = `Binary <b>${bytes[i]} ${bytes[i+1]}</b> (2-byte char) corresponds to '<b>${char}</b>'.`;
+                    i += 2;
+                } else if ((byte1 & 240) === 224) { // 3-byte character
+                    const byte2 = parseInt(bytes[i+1], 2);
+                    const byte3 = parseInt(bytes[i+2], 2);
+                    charCode = ((byte1 & 15) << 12) | ((byte2 & 63) << 6) | (byte3 & 63);
+                    char = String.fromCharCode(charCode);
+                    stepDescription = `Binary <b>${bytes[i]} ${bytes[i+1]} ${bytes[i+2]}</b> (3-byte char) corresponds to '<b>${char}</b>'.`;
+                    i += 3;
+                } else { // 4-byte or invalid
+                     return { result: '', steps: [], error: `Invalid UTF-8 starting byte: ${bytes[i]}`};
+                }
+                text += char;
+                steps.push(stepDescription);
+            }
+        }
+        return { result: text, steps, error: null };
+    } catch (e) {
+        return { result: '', steps: [], error: 'An unexpected error occurred during binary-to-text conversion.' };
+    }
 };
 
 export const TextToBinaryTool = ({ isPrintView }: { isPrintView: boolean }) => {
-  const [text, setText] = useState('Hello');
+  const [mode, setMode] = useState<ConversionMode>('text-to-binary');
+  const [textInput, setTextInput] = useState('ICT');
+  const [binaryInput, setBinaryInput] = useState('01001001 01000011 01010100');
   const [encoding, setEncoding] = useState<Encoding>('ascii');
+  const [showExplanation, setShowExplanation] = useState(false);
 
-  const binaryOutput = useMemo(() => textToBinary(text, encoding), [text, encoding]);
+  const { result, steps, error } = useMemo(() => {
+    setShowExplanation(false);
+    if (mode === 'text-to-binary') {
+        if (!textInput) return { result: '', steps: [], error: null };
+        return textToBinary(textInput, encoding);
+    } else {
+        if (!binaryInput) return { result: '', steps: [], error: null };
+        return binaryToText(binaryInput, encoding);
+    }
+  }, [mode, textInput, binaryInput, encoding]);
+  
+  const switchMode = () => {
+      setMode(prev => prev === 'text-to-binary' ? 'binary-to-text' : 'text-to-binary');
+      setShowExplanation(false);
+  }
+
+  const inputArea = mode === 'text-to-binary' ? (
+      <Textarea
+        id="text-input"
+        value={textInput}
+        onChange={(e) => setTextInput(e.target.value)}
+        placeholder="Type text here..."
+        className="h-32 text-lg font-mono"
+        rows={4}
+      />
+  ) : (
+     <Textarea
+        id="binary-input"
+        value={binaryInput}
+        onChange={(e) => setBinaryInput(e.target.value)}
+        placeholder="Enter binary code here (e.g., 01001000 01100101 01101100 01101100 01101111)"
+        className="h-32 text-lg font-mono"
+        rows={4}
+      />
+  );
+  
+  const outputArea = (
+      <div className="p-4 rounded-md bg-muted min-h-[128px] text-lg font-mono break-all">
+          {error ? <span className="text-destructive text-sm">{error}</span> 
+                 : result || <span className="text-muted-foreground text-sm">Output will appear here...</span>}
+      </div>
+  );
+
 
   if (isPrintView) {
     return (
@@ -70,49 +180,62 @@ export const TextToBinaryTool = ({ isPrintView }: { isPrintView: boolean }) => {
   return (
     <Card className="not-prose my-6">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">Text to Binary Converter</CardTitle>
+        <CardTitle className="flex items-center gap-2">Text ↔ Binary Converter</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-4">
             <div className="space-y-2">
-                <Label htmlFor="text-input" className="flex items-center gap-2"><Type/> Your Text</Label>
-                 <Textarea
-                    id="text-input"
-                    value={text}
-                    onChange={(e) => setText(e.target.value)}
-                    placeholder="Type here..."
-                    rows={5}
-                />
+                <Label htmlFor="text-input" className="flex items-center gap-2"><Type/> {mode === 'text-to-binary' ? 'Your Text' : 'Text Output'}</Label>
+                {mode === 'text-to-binary' ? inputArea : outputArea}
             </div>
+            
+            <Button variant="ghost" size="icon" onClick={switchMode} className="self-center">
+                <Repeat className="h-6 w-6" />
+                <span className="sr-only">Switch conversion direction</span>
+            </Button>
+
             <div className="space-y-2">
-                <Label htmlFor="encoding-select">Encoding Scheme</Label>
-                <Select value={encoding} onValueChange={(v) => setEncoding(v as Encoding)}>
-                    <SelectTrigger id="encoding-select">
-                        <SelectValue placeholder="Select Encoding" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="ascii">ASCII (7-bit)</SelectItem>
-                        <SelectItem value="utf-8">UTF-8 (Unicode)</SelectItem>
-                    </SelectContent>
-                </Select>
+                <Label htmlFor="binary-output" className="flex items-center gap-2"><Binary /> {mode === 'text-to-binary' ? 'Binary Output' : 'Your Binary'}</Label>
+                 {mode === 'text-to-binary' ? outputArea : inputArea}
             </div>
         </div>
-        <div className="space-y-2">
-          <Label htmlFor="binary-output" className="flex items-center gap-2"><Binary /> Binary Output</Label>
-          <div 
-            id="binary-output"
-            className="p-4 rounded-md bg-muted text-sm min-h-[110px] overflow-x-auto whitespace-pre-wrap font-mono break-all"
-            >
-            {binaryOutput ? (
-                binaryOutput.startsWith("Error:") ? <span className="text-destructive">{binaryOutput}</span> : <span>{binaryOutput}</span>
-            ) : (
-                <span className="text-muted-foreground">Binary representation will appear here...</span>
-            )}
-          </div>
+        
+        <div className="space-y-2 md:w-1/3">
+            <Label htmlFor="encoding-select">Encoding Scheme</Label>
+            <Select value={encoding} onValueChange={(v) => setEncoding(v as Encoding)}>
+                <SelectTrigger id="encoding-select">
+                    <SelectValue placeholder="Select Encoding" />
+                </SelectTrigger>
+                <SelectContent>
+                    <SelectItem value="ascii">ASCII</SelectItem>
+                    <SelectItem value="utf-8">UTF-8 (Unicode)</SelectItem>
+                </SelectContent>
+            </Select>
         </div>
+        
+        {error && (
+             <Alert variant="destructive">
+                <AlertCircle className="h-4 w-4" />
+                <AlertTitle>Invalid Input</AlertTitle>
+                <AlertDescription>{error}</AlertDescription>
+            </Alert>
+        )}
+
+        {!error && result && (
+            <div>
+                 <Button variant="link" className="p-0 h-auto" onClick={() => setShowExplanation(!showExplanation)}>
+                    {showExplanation ? 'Hide' : 'Show'} Step-by-step Explanation
+                </Button>
+                {showExplanation && (
+                     <div className="text-sm space-y-2 p-4 border rounded-md bg-background/50 mt-2">
+                        {steps.map((step, index) => (
+                            <div key={index} dangerouslySetInnerHTML={{ __html: step }} />
+                        ))}
+                    </div>
+                )}
+            </div>
+        )}
       </CardContent>
     </Card>
   );
 };
-
-    
