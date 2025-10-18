@@ -64,22 +64,23 @@ export const SQLSandbox = ({ isPrintView }: { isPrintView: boolean }) => {
 
   useEffect(() => {
     const initDB = async () => {
+      setIsLoading(true);
+      setError(null);
       try {
         const initSqlJs = window.initSqlJs || (async () => {
           const script = document.createElement('script');
           script.src = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js';
           document.head.appendChild(script);
           
-          await new Promise(resolve => {
+          await new Promise((resolve, reject) => {
             script.onload = resolve;
             script.onerror = () => {
-              setError("Failed to load SQL.js script from CDN.");
-              setIsLoading(false);
+              reject(new Error("Failed to load SQL.js script from CDN."));
             };
           });
           
           return window.initSqlJs;
-        });
+        })();
 
         const SQL = await initSqlJs({
             locateFile: (file: string) => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/${file}`
