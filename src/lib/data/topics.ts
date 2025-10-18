@@ -121,7 +121,7 @@ export const topics_structure: Topic[] = [
       {
         id: "topic-4-1",
         title: "තාර්කික ද්වාර",
-        notes: [{ id: "note-4-1" }, { id: "note-4-1-0" }],
+        notes: [{ id: "note-4-1-0" }],
       },
       {
         id: "topic-4-2",
@@ -166,7 +166,6 @@ export const topics_structure: Topic[] = [
     id: "topic-6",
     title: "දත්ත සන්නිවේදනය සහ ජාලකරණය",
     subTopics: [
-      { id: "topic-6-1", title: "සංඥා සහ ඒවායේ ගුණ", notes: [{ id: "note-6-1" }] },
       { id: "topic-6-2", title: "සම්ප්‍රේෂණ මාධ්‍ය", notes: [{ id: "note-6-2-0" }] },
       { id: "topic-6-3", title: "අංකිත දත්ත ආකේතනය", notes: [{ id: "note-6-3-0" }] },
       { id: "topic-6-4", title: "PSTN භාවිතය", notes: [{ id: "note-6-4-0" }] },
@@ -199,6 +198,7 @@ export const topics_structure: Topic[] = [
     id: "topic-8",
     title: "දත්ත සමුදා කළමනාකරණ පද්ධති (DBMS)",
     subTopics: [
+      { id: "topic-8-1", title: "දත්ත සමුදා මූලධර්ම", notes: [{ id: "note-8-1-0" }] },
       { id: "topic-8-2", title: "සංකල්පීය Schema සැලසුම (ER)", notes: [{ id: "note-8-2-0" }] },
       { id: "topic-8-3", title: "තාර්කික Schema සැලසුම", notes: [{ id: "note-8-3-0" }] },
       { id: "topic-8-4", title: "Schema පරිවර්තනය", notes: [{ id: "note-8-4-0" }] },
