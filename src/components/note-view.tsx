@@ -25,7 +25,7 @@ import { ColorPickerTool } from "./activities/color-picker-tool";
 import { PositionalAbacus } from "./activities/positional-abacus";
 import { PythonSandbox } from "./activities/python-sandbox";
 import { VonNeumannArchitectureDiagram } from "./diagrams/von-neumann-architecture";
-import { VonNeumannSimulator } from "./activities/von-neumann-simulator";
+import { FetchDecodeExecuteCycleSimulator } from "./activities/fetch-decode-execute-simulator";
 
 
 interface NoteViewProps {
@@ -135,8 +135,8 @@ const ActivityRenderer = ({ activity, code, isPrintView }: { activity: Activity,
             );
         case 'python-sandbox':
             return <PythonSandbox initialCode={code || ''} isPrintView={isPrintView} />;
-        case 'activity-von-neumann-simulator':
-            return <VonNeumannSimulator isPrintView={isPrintView} />;
+        case 'activity-fetch-decode-execute-simulator':
+            return <FetchDecodeExecuteCycleSimulator isPrintView={isPrintView} />;
         default:
             return null;
     }
@@ -219,3 +219,5 @@ export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQ
         </div>
     );
 }
+
+    

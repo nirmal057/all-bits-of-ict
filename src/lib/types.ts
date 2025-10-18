@@ -14,7 +14,7 @@ export type Activity =
   | 'activity-color-picker-tool'
   | 'activity-positional-abacus'
   | 'python-sandbox'
-  | 'activity-von-neumann-simulator';
+  | 'activity-fetch-decode-execute-simulator';
 
 
 export interface Note {
@@ -107,3 +107,5 @@ export interface DataStructure {
   tools: Note[];
   glossary: GlossaryTerm[];
 }
+
+    

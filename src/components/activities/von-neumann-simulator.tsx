@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useReducer, useRef } from 'react';
@@ -219,7 +218,7 @@ const BusLine = ({ name, isActive }: { name: string, isActive: boolean }) => (
     <div className={cn("absolute w-full h-1 bg-muted-foreground/30 transition-colors duration-300", isActive && 'bg-primary/70 animate-[pulse_0.5s_ease-in-out_infinite]')} />
 );
 
-export function VonNeumannSimulator({ isPrintView }: { isPrintView: boolean }) {
+export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView: boolean }) {
     const [state, dispatch] = useReducer(machineReducer, initialState);
     const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -239,7 +238,7 @@ export function VonNeumannSimulator({ isPrintView }: { isPrintView: boolean }) {
     if (isPrintView) {
         return (
             <div className="p-4 border rounded-lg bg-gray-50">
-                <h4 className="font-semibold mb-2">Von Neumann Architecture Simulator</h4>
+                <h4 className="font-semibold mb-2">Fetch-Decode-Execute Cycle Simulator</h4>
                 <p className="text-sm text-muted-foreground">This is an interactive simulation of the Fetch-Decode-Execute cycle. Please view this content in a web browser to use the simulator.</p>
             </div>
         );
@@ -253,7 +252,7 @@ export function VonNeumannSimulator({ isPrintView }: { isPrintView: boolean }) {
             <CardHeader>
                 <CardTitle className="flex items-center gap-2 font-headline">
                     <Cpu className="h-6 w-6" />
-                    Von Neumann Architecture Simulator
+                    Fetch-Decode-Execute Cycle Simulator
                 </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">

@@ -10,10 +10,12 @@ export const tools: Note[] = [
     tags: ["tool", "converter"],
   },
   {
-    id: "tool-von-neumann-simulator",
-    title: "Von Neumann Architecture Simulator",
+    id: "tool-fetch-decode-execute-simulator",
+    title: "Fetch Decode Execute Cycle Simulator",
     type: "html",
-    content: `<p>An interactive simulator to visualize the fetch-decode-execute cycle of a Von Neumann architecture CPU.</p><Activity id="activity-von-neumann-simulator" />`,
+    content: `<p>An interactive simulator to visualize the fetch-decode-execute cycle of a Von Neumann architecture CPU.</p><Activity id="activity-fetch-decode-execute-simulator" />`,
     tags: ["tool", "cpu", "simulator", "architecture"],
   },
 ];
+
+    
