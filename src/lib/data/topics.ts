@@ -33,6 +33,7 @@ export const topics_structure: Topic[] = [
         id: "topic-1-3",
         title: "පරිගණක පද්ධතියක සංරචක",
         notes: [
+          { id: "note-1-3-0" },
           { id: "note-1-3-1" },
           { id: "note-1-3-2" },
           { id: "note-1-3-3" },
@@ -44,6 +45,16 @@ export const topics_structure: Topic[] = [
         title: "සමාජය මත ICT හි බලපෑම",
         notes: [{ id: "note-1-4-1" }, { id: "note-1-4-2" }],
       },
+       {
+        id: "topic-1-5",
+        title: "දත්ත සැකසීමේ ක්‍රියාකාරකම්",
+        notes: [{id: "note-1-5-0"}]
+      },
+      {
+        id: "topic-1-6",
+        title: "විවිධ වසම් තුළ ICT යෙදවුම්",
+        notes: [{id: "note-1-6-0"}]
+      }
     ],
   },
   {
@@ -55,10 +66,16 @@ export const topics_structure: Topic[] = [
         title: "පරිගණකයේ පරිණාමය",
         notes: [{ id: "note-2-1" }],
       },
-      {
+       {
         id: "topic-2-2",
+        title: "දෘඪාංග හා ඒවායේ අතුරුමුහුණත්",
+        notes: [{id: "note-2-2-0"}],
+      },
+      {
+        id: "topic-2-3",
         title: "වොන් නියුමාන් නිර්මිතය",
         notes: [
+          { id: "note-2-3-0" },
           { id: "note-2-2-1" },
           { id: "note-2-2-2" },
           { id: "note-2-2-3" },
@@ -66,7 +83,7 @@ export const topics_structure: Topic[] = [
         ],
       },
       {
-        id: "topic-2-3",
+        id: "topic-2-4",
         title: "පරිගණක මතක පද්ධතිය",
         notes: [{ id: "note-2-4-0" }, { id: "note-2-2" }],
       },
@@ -114,8 +131,13 @@ export const topics_structure: Topic[] = [
       {
         id: "topic-4-3",
         title: "සරල අංකිත පරිපථ නිර්මාණය",
-        notes: [{ id: "note-4-3-0" }, { id: "note-4-4-0" }],
+        notes: [{ id: "note-4-3-0" }],
       },
+       {
+        id: "topic-4-4",
+        title: "ඒකාබද්ධ සහ අනුක්‍රමික පරිපථ",
+        notes: [{ id: "note-4-4-0" }],
+      }
     ],
   },
   {
@@ -144,7 +166,7 @@ export const topics_structure: Topic[] = [
     id: "topic-6",
     title: "දත්ත සන්නිවේදනය සහ ජාලකරණය",
     subTopics: [
-      { id: "topic-6-1", title: "සංඥා සහ ඒවායේ ගුණ", notes: [{ id: "note-6-1" }] },
+      { id: "topic-6-1", title: "සංඥා සහ ඒවායේ ගුණ", notes: [{ id: "note-6-1-0" }] },
       { id: "topic-6-2", title: "සම්ප්‍රේෂණ මාධ්‍ය", notes: [{ id: "note-6-2-0" }] },
       { id: "topic-6-3", title: "අංකිත දත්ත ආකේතනය", notes: [{ id: "note-6-3-0" }] },
       { id: "topic-6-4", title: "PSTN භාවිතය", notes: [{ id: "note-6-4-0" }] },
@@ -162,23 +184,29 @@ export const topics_structure: Topic[] = [
     id: "topic-7",
     title: "පද්ධති විශ්ලේෂණය සහ නිර්මාණය (SAD)",
     subTopics: [
-      { id: "topic-7-1", title: "පද්ධති සංකල්ප", notes: [{ id: "note-7-2-0" }] },
-      { id: "topic-7-2", title: "SDLC ආකෘති", notes: [{ id: "note-7-3-0" }] },
-      { id: "topic-7-3", title: "ශක්‍යතා අධ්‍යයනය", notes: [{ id: "note-7-5-0" }] },
-      { id: "topic-7-4", title: "පද්ධති විශ්ලේෂණය", notes: [{ id: "note-7-6-0" }] },
-      { id: "topic-7-5", title: "පද්ධති සංවර්ධනය සහ පරීක්ෂාව", notes: [{ id: "note-7-8-0" }] },
-      { id: "topic-7-6", title: "පද්ධතිය ක්‍රියාවට නැංවීම", notes: [{ id: "note-7-9-0" }] },
+      { id: "topic-7-1", title: "පද්ධති සංකල්ප", notes: [{ id: "note-7-1-0" }] },
+      { id: "topic-7-2", title: "විවිධ වර්ගයේ පද්ධති", notes: [{ id: "note-7-2-0" }] },
+      { id: "topic-7-3", title: "SDLC ආකෘති", notes: [{ id: "note-7-3-0" }] },
+      { id: "topic-7-4", title: "ව්‍යුහගත පද්ධති විශ්ලේෂණය සහ නිර්මාණය", notes: [{ id: "note-7-4-0" }] },
+      { id: "topic-7-5", title: "ශක්‍යතා අධ්‍යයනය", notes: [{ id: "note-7-5-0" }] },
+      { id: "topic-7-6", title: "පද්ධති විශ්ලේෂණය", notes: [{ id: "note-7-6-0" }] },
+      { id: "topic-7-7", title: "යෝජිත පද්ධතිය සැලසුම් කිරීම", notes: [{ id: "note-7-7-0" }] },
+      { id: "topic-7-8", title: "පද්ධති සංවර්ධනය සහ පරීක්ෂාව", notes: [{ id: "note-7-8-0" }] },
+      { id: "topic-7-9", title: "පද්ධතිය ක්‍රියාවට නැංවීම", notes: [{ id: "note-7-9-0" }] },
+      { id: "topic-7-10", title: "Off-the-shelf පැකේජ පද්ධති", notes: [{ id: "note-7-10-0" }] },
     ],
   },
   {
     id: "topic-8",
     title: "දත්ත සමුදා කළමනාකරණ පද්ධති (DBMS)",
     subTopics: [
-      { id: "topic-8-1", title: "සංකල්පීය Schema සැලසුම (ER)", notes: [{ id: "note-8-2-0" }] },
-      { id: "topic-8-2", title: "තාර්කික Schema සැලසුම", notes: [{ id: "note-8-3-0" }] },
-      { id: "topic-8-3", title: "Schema පරිවර්තනය", notes: [{ id: "note-8-4-0" }] },
-      { id: "topic-8-4", title: "SQL සහ දත්ත සමුදා සංරචක", notes: [{ id: "note-8-6-0" }] },
-      { id: "topic-8-5", title: "දත්ත සමුදා ප්‍රමතකරණය", notes: [{ id: "note-8-7-0" }] },
+      { id: "topic-8-1", title: "දත්ත සමුදා මූලිකාංග", notes: [{ id: "note-8-1-0" }] },
+      { id: "topic-8-2", title: "සංකල්පීය Schema සැලසුම (ER)", notes: [{ id: "note-8-2-0" }] },
+      { id: "topic-8-3", title: "තාර්කික Schema සැලසුම", notes: [{ id: "note-8-3-0" }] },
+      { id: "topic-8-4", title: "Schema පරිවර්තනය", notes: [{ id: "note-8-4-0" }] },
+      { id: "topic-8-5", title: "සම්බන්ධක දත්ත සමුදා ආකෘතිය", notes: [{ id: "note-8-5-0" }] },
+      { id: "topic-8-6", title: "SQL සහ දත්ත සමුදා සංරචක", notes: [{ id: "note-8-6-0" }] },
+      { id: "topic-8-7", title: "දත්ත සමුදා ප්‍රමතකරණය", notes: [{ id: "note-8-7-0" }] },
     ],
   },
    {
@@ -233,3 +261,5 @@ export const topics_structure: Topic[] = [
     ]
   }
 ];
+
+    

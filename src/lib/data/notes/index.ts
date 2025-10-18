@@ -11,7 +11,6 @@ import { note_1_2_2 } from "./1-2-2";
 import { note_1_2_3 } from "./1-2-3";
 import { note_1_2_4 } from "./1-2-4";
 import { note_1_2_5 } from "./1-2-5";
-import { note_1_3_0 } from "./1-3-0";
 import { note_1_3_1 } from "./1-3-1";
 import { note_1_3_2 } from "./1-3-2";
 import { note_1_3_3 } from "./1-3-3";
@@ -87,6 +86,7 @@ import { note_12_1_0 } from "./12-1-0";
 import { note_13_1_0 } from "./13-1-0";
 import { note_13_2_0 } from "./13-2-0";
 import { note_13_3_0 } from "./13-3-0";
+import { note_1_3_0 } from "./1-3-0";
 
 
 // Placeholder notes for topics without content yet
@@ -191,3 +191,5 @@ export const notes: Note[] = [
     note_13_3_0,
     ...placeholderNotes,
 ];
+
+    
