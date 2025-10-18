@@ -24,7 +24,7 @@ function isTopic(item: Note | Paper | Topic): item is Topic {
 
 const findParentTopic = (topics: Topic[], itemId: string): Topic | null => {
     for (const topic of topics) {
-        if (topic.notes?.some(note => note.id === itemId)) {
+        if (topic.notes?.some(noteRef => (noteRef as any).id === itemId)) {
             return topic;
         }
         if (topic.subTopics) {
@@ -90,9 +90,9 @@ export default function ICTNotePage() {
     if (selectedItemId === 'cover-page') return { currentSelectedItem: { id: 'cover-page', title: 'Cover Page' }, parentTopic: null };
     if (selectedItemId === 'toc-page') return { currentSelectedItem: { id: 'toc-page', title: 'Table of Contents' }, parentTopic: null };
     
-    const item = allContent.find(i => i.id === selectedItemId);
+    const item = allNotes.find(i => i.id === selectedItemId) || allPapers.find(i => i.id === selectedItemId);
     let parent: Topic | null = null;
-    if(item && !isPaper(item) && !isTopic(item)) {
+    if(item && !isPaper(item)) { // It's a note
         parent = findParentTopic(data.topics, item.id);
     }
     
@@ -140,7 +140,7 @@ export default function ICTNotePage() {
   if (!isMounted) return null;
 
   const renderContent = () => {
-    const flattenedContent: { id: string; type: 'note' | 'topic', component: React.ReactNode }[] = [];
+    const flattenedContent: { id: string; type: 'note' | 'topic', component?: React.ReactNode, note?: Note }[] = [];
 
     const flattenTopics = (topics: Topic[], parentNumber?: string) => {
         topics.forEach((topic, index) => {
@@ -156,12 +156,15 @@ export default function ICTNotePage() {
             }
 
             if (topic.notes) {
-                topic.notes.forEach(note => {
-                    flattenedContent.push({
-                        id: note.id,
-                        type: 'note',
-                        component: <LazyNoteView note={note as Note} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />
-                    });
+                topic.notes.forEach(noteRef => {
+                    const note = allNotes.find(n => n.id === (noteRef as any).id);
+                    if(note) {
+                        flattenedContent.push({
+                            id: note.id,
+                            type: 'note',
+                            note: note
+                        });
+                    }
                 });
             }
             if (topic.subTopics) {
@@ -193,11 +196,11 @@ export default function ICTNotePage() {
       );
     }
     
-    return allRenderableItems.map(({ id, component, type }) => (
+    return allRenderableItems.map(({ id, component, type, note }) => (
         <div ref={el => { contentRefs.current[id] = el }} id={id} key={id} className="page-wrapper">
             {
-                type === 'note' 
-                ? <LazyNoteView note={(allNotes.find(n => n.id === id) as Note)} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />
+                type === 'note' && note
+                ? <LazyNoteView note={note} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />
                 : component
             }
         </div>
@@ -255,7 +258,5 @@ export default function ICTNotePage() {
     </div>
   );
 }
-
-    
 
     

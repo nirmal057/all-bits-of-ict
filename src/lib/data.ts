@@ -5,7 +5,10 @@ const getAllNotes = (topics: Topic[]): Note[] => {
   let notes: Note[] = [];
   for (const topic of topics) {
     if (topic.notes) {
-      notes = notes.concat(topic.notes);
+      // The notes are just references like {id: "note-1-1-1"}, so we need to find the full note object
+      const noteIds = topic.notes.map(n => (n as any).id);
+      const foundNotes = data.notes.filter(n => noteIds.includes(n.id));
+      notes = notes.concat(foundNotes);
     }
     if (topic.subTopics) {
       notes = notes.concat(getAllNotes(topic.subTopics));
@@ -14,7 +17,8 @@ const getAllNotes = (topics: Topic[]): Note[] => {
   return notes;
 };
 
-export const allNotes: Note[] = getAllNotes(data.topics);
+
+export const allNotes: Note[] = data.notes;
 
 export const allPapers: Paper[] = data.pastPapers;
 
@@ -31,9 +35,15 @@ export const allQuestions: (MCQQuestion | StructuredQuestion)[] = data.pastPaper
 const flattenTopicsForContent = (topics: Topic[]): (Topic | Note)[] => {
   let content: (Topic | Note)[] = [];
   topics.forEach(topic => {
-    content.push(topic); // Add the topic itself
+    // Only add the topic if it doesn't have a single note that shares its title
+    const singleNoteMatch = topic.notes && topic.notes.length === 1 && data.notes.find(n => n.id === (topic.notes[0] as any).id && n.title === topic.title);
+    if (!singleNoteMatch) {
+        content.push(topic);
+    }
+
     if (topic.notes) {
-      content.push(...topic.notes);
+      const noteIds = topic.notes.map(n => (n as any).id);
+      content.push(...data.notes.filter(n => noteIds.includes(n.id)));
     }
     if (topic.subTopics) {
       content.push(...flattenTopicsForContent(topic.subTopics));
@@ -48,12 +58,9 @@ export const allContent: (Note | Paper | Topic)[] = [
   ...data.pastPapers,
   ...data.modelPapers,
   ...data.tools,
-].filter(item => {
-    if ('notes' in item && item.notes?.length === 1) {
-        return false;
-    }
-    return true;
-});
+];
 
 
 export { data };
+
+    

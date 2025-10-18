@@ -9,24 +9,24 @@ export const topics_structure: Topic[] = [
         {
           id: "sub-topic-1-1",
           title: "දත්ත සහ තොරතුරු",
-          subTopics: [
-            { id: "note-1-1-1-topic", title: "දත්ත සහ තොරතුරු වෙන් කර හඳුනා ගැනීම", notes: [{ id: "note-1-1-1" }] },
-            { id: "note-1-1-2-topic", title: "දත්ත සැකසීමේ චක්‍රය", notes: [{ id: "note-1-1-2" }] },
-            { id: "note-1-1-3-topic", title: "දත්ත වර්ග", notes: [{ id: "note-1-1-3" }] },
-            { id: "note-1-1-4-topic", title: "දත්ත ජීවන චක්‍රය", notes: [{ id: "note-1-1-4" }] },
-            { id: "note-1-1-5-topic", title: "තොරතුරුවල වටිනාකම සහ ගති ලක්ෂණ", notes: [{ id: "note-1-1-5" }] },
-            { id: "note-1-1-6-topic", title: "මහා දත්ත (Big Data)", notes: [{ id: "note-1-1-6" }] },
+          notes: [
+            { id: "note-1-1-1" },
+            { id: "note-1-1-2" },
+            { id: "note-1-1-3" },
+            { id: "note-1-1-4" },
+            { id: "note-1-1-5" },
+            { id: "note-1-1-6" },
           ],
         },
         {
           id: "sub-topic-1-2",
           title: "දත්ත හා තොරතුරු කළමනාකරණය සඳහා තාක්ෂණයේ අවශ්‍යතාව",
-          subTopics: [
-            { id: "note-1-2-1-topic", title: "අත්හතුරු දත්ත සැකසීමේ දුර්වලතා", notes: [{ id: "note-1-2-1" }] },
-            { id: "note-1-2-2-topic", title: "එදිනෙදා ජීවිතයේ තොරතුරුවල බලපෑම", notes: [{ id: "note-1-2-2" }] },
-            { id: "note-1-2-3-topic", title: "තොරතුරු තාක්ෂණ යුගයේ විප්ලවය", notes: [{ id: "note-1-2-3" }] },
-            { id: "note-1-2-4-topic", title: "විවිධ ක්ෂේත්‍රවල ICT භාවිතය", notes: [{ id: "note-1-2-4" }] },
-            { id: "note-1-2-5-topic", title: "Ergonomics: පරිගණක භාවිතයේ සෞඛ්‍ය ගැටලු", notes: [{ id: "note-1-2-5" }] },
+          notes: [
+            { id: "note-1-2-1" },
+            { id: "note-1-2-2" },
+            { id: "note-1-2-3" },
+            { id: "note-1-2-4" },
+            { id: "note-1-2-5" },
           ],
         },
         {
@@ -37,11 +37,11 @@ export const topics_structure: Topic[] = [
         {
             id: "sub-topic-1-4",
             title: "පරිගණක පද්ධතියක මූලික සංරචක",
-            subTopics: [
-                { id: "note-1-3-1-topic", title: "දෘඪාංග (Hardware)", notes: [{ id: "note-1-3-1" }] },
-                { id: "note-1-3-2-topic", title: "මෘදුකාංග (Software)", notes: [{ id: "note-1-3-2" }] },
-                { id: "note-1-3-3-topic", title: "හිමිකාරී සහ විවෘත මූලාශ්‍ර මෘදුකාංග", notes: [{ id: "note-1-3-3" }] },
-                { id: "note-1-3-4-topic", title: "ජීවාංග (Liveware)", notes: [{ id: "note-1-3-4" }] },
+            notes: [
+                { id: "note-1-3-1" },
+                { id: "note-1-3-2" },
+                { id: "note-1-3-3" },
+                { id: "note-1-3-4" },
             ]
         },
         {
@@ -57,9 +57,9 @@ export const topics_structure: Topic[] = [
         {
             id: "sub-topic-1-7",
             title: "සමාජය කෙරෙහි ICT වල බලපෑම",
-            subTopics: [
-                { id: "note-1-4-1-topic", title: "Negative Impacts of ICT", notes: [{ id: "note-1-4-1" }] },
-                { id: "note-1-4-2-topic", title: "Digital Divide", notes: [{ id: "note-1-4-2" }] },
+            notes: [
+                { id: "note-1-4-1" },
+                { id: "note-1-4-2" },
             ]
         }
       ]
@@ -71,9 +71,7 @@ export const topics_structure: Topic[] = [
           {
             id: "sub-topic-2-1",
             title: "පරිගණක පරම්පරා",
-            subTopics: [
-                { id: "note-2-1-topic", title: "History of Computers", notes: [{ id: "note-2-1" }] }
-            ]
+            notes: [{ id: "note-2-1" }]
           },
           {
             id: "sub-topic-2-2",
@@ -88,9 +86,7 @@ export const topics_structure: Topic[] = [
           {
             id: "sub-topic-2-4",
             title: "පරිගණක මතක පද්ධතිය",
-            subTopics: [
-                { id: "note-2-2-topic", title: "Computer Memory", notes: [{ id: "note-2-2" }] }
-            ]
+            notes: [{ id: "note-2-2" }, { id: "note-2-4-0" }]
           }
       ]
     },
@@ -101,10 +97,10 @@ export const topics_structure: Topic[] = [
             {
                 id: "sub-topic-3-1",
                 title: "සංඛ්‍යා නිරූපණය",
-                subTopics: [
-                    { id: "note-3-1-1-topic", title: "සංඛ්‍යා පද්ධති හැඳින්වීම", notes: [{ id: "note-3-1-1" }] },
-                    { id: "note-3-1-2-topic", title: "සංඛ්‍යා පද්ධති අතර පරිවර්තන", notes: [{ id: "note-3-1-2" }] },
-                    { id: "note-3-1-3-topic", title: "සෘණ සංඛ්‍යා නිරූපණය", notes: [{ id: "note-3-1-3" }] },
+                notes: [
+                    { id: "note-3-1-1" },
+                    { id: "note-3-1-2" },
+                    { id: "note-3-1-3" },
                 ]
             },
             {
@@ -126,9 +122,7 @@ export const topics_structure: Topic[] = [
           {
             id: "sub-topic-4-1",
             title: "අංකිත තාර්කික ද්වාර",
-            subTopics: [
-                { id: "note-4-1-topic", title: "Logic Gates", notes: [{ id: "note-4-1" }] }
-            ]
+            notes: [{ id: "note-4-1" }]
           },
           {
             id: "sub-topic-4-2",
@@ -161,7 +155,6 @@ export const topics_structure: Topic[] = [
       id: "topic-6",
       title: "දත්ත සන්නිවේදනය සහ ජාලකරණය",
        subTopics: [
-            { id: "note-6-1-topic", title: "OSI Model Explained", notes: [ { id: "note-6-1" } ]},
             { id: "sub-topic-6-1", title: "සංඥා සහ ඒවායේ ගුණ", notes: [{ id: "note-6-1-0" }]},
             { id: "sub-topic-6-2", title: "සම්ප්‍රේෂණ මාධ්‍ය", notes: [{ id: "note-6-2-0" }]},
             { id: "sub-topic-6-3", title: "අංකිත දත්ත ආකේතනය", notes: [{ id: "note-6-3-0" }]},
@@ -171,7 +164,7 @@ export const topics_structure: Topic[] = [
             { id: "sub-topic-6-7", title: "ජාල අන්තර්සම්බන්ධ කිරීම", notes: [{ id: "note-6-7-0" }]},
             { id: "sub-topic-6-8", title: "ප්‍රවාහන නියමාවලි", notes: [{ id: "note-6-8-0" }]},
             { id: "sub-topic-6-9", title: "යෙදුම් ස්තරය", notes: [{ id: "note-6-9-0" }]},
-            { id: "sub-topic-6-10", title: "ජාල නිර්මිත යොමු ආකෘති", notes: [{ id: "note-6-10-0" }]},
+            { id: "sub-topic-6-10", title: "ජාල නිර්මිත යොමු ආකෘති", notes: [{ id: "note-6-10-0" }, { id: "note-6-1" }]},
             { id: "sub-topic-6-11", title: "ජාල ආරක්ෂණය", notes: [{ id: "note-6-11-0" }]},
             { id: "sub-topic-6-12", title: "ISP සහ ගෘහස්ථ ජාල", notes: [{ id: "note-6-12-0" }]}
        ]
@@ -272,3 +265,5 @@ export const topics_structure: Topic[] = [
         ]
     }
   ];
+
+    

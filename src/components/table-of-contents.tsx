@@ -9,6 +9,7 @@ import type { DataStructure, Topic, Note, Paper } from "@/lib/types";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { FileText, Book, Construction, Home, BookOpen } from "lucide-react";
 import { cn } from '@/lib/utils';
+import { allNotes } from '@/lib/data';
 
 interface TableOfContentsProps {
   data: DataStructure;
@@ -23,7 +24,7 @@ const findTopicPath = (topics: Topic[], itemId: string): string[] => {
         if (topic.id === itemId) {
             return [topic.id];
         }
-        if (topic.notes?.some(note => note.id === itemId)) {
+        if (topic.notes?.some(noteRef => (noteRef as any).id === itemId)) {
             return [topic.id];
         }
         if (topic.subTopics) {
@@ -37,66 +38,62 @@ const findTopicPath = (topics: Topic[], itemId: string): string[] => {
 };
 
 
-const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, onManualExpand, level = 0 }: { topics: Topic[], onItemSelect: (id: string, type: 'note' | 'topic') => void, selectedItemId: string | null, autoExpandedTopics: string[], onManualExpand: (value: string[]) => void, level?: number }) => (
-  <Accordion 
-    type="multiple" 
-    className="w-full" 
-    value={autoExpandedTopics}
-    onValueChange={onManualExpand}
-  >
-    {topics.map(topic => {
-      // If a topic has notes, it's a leaf node in this new structure.
-      if (topic.notes && topic.notes.length > 0) {
-        const note = topic.notes[0];
-        return (
-           <button 
-              key={note.id}
-              onClick={() => onItemSelect(note.id, 'note')} 
-              className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-1 rounded hover:bg-muted",
-                selectedItemId === note.id && "bg-primary/10 text-primary font-semibold",
-                `ml-${level * 4}`
-              )}
-            >
-              <FileText className="h-4 w-4 flex-shrink-0" />
-              <span className="flex-grow">{topic.title}</span>
-            </button>
-        )
-      }
-      
-      // If it has subTopics, it's an expandable accordion item.
-      return (
-        <AccordionItem value={topic.id} key={topic.id} className="border-b-0">
-          <AccordionTrigger 
-             onClick={(e) => {
-                if (autoExpandedTopics.includes(topic.id) || selectedItemId === topic.id) {
-                    onItemSelect(topic.id, 'topic');
-                }
-             }}
-            className={cn("text-left hover:no-underline py-2", 
-            (autoExpandedTopics.includes(topic.id) || selectedItemId === topic.id) && "font-bold",
-            level === 0 ? "text-base" : "text-sm",
-            `ml-${level * 2}`
-            )}
-          >{topic.title}</AccordionTrigger>
-          <AccordionContent className="pb-0">
-            <div className="pl-4 border-l">
-              {topic.subTopics && topic.subTopics.length > 0 && (
-                <TopicMenu 
-                  topics={topic.subTopics} 
-                  onItemSelect={onItemSelect} 
-                  selectedItemId={selectedItemId} 
-                  autoExpandedTopics={autoExpandedTopics} 
-                  onManualExpand={onManualExpand}
-                  level={level + 1}
-                />
-              )}
-            </div>
-          </AccordionContent>
-        </AccordionItem>
-      )
-    })}
-  </Accordion>
-);
+const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, onManualExpand, level = 0 }: { topics: Topic[], onItemSelect: (id: string, type: 'note' | 'topic') => void, selectedItemId: string | null, autoExpandedTopics: string[], onManualExpand: (value: string[]) => void, level?: number }) => {
+    const getNoteById = (id: string) => allNotes.find(note => note.id === id);
+
+    return (
+      <Accordion 
+        type="multiple" 
+        className="w-full" 
+        value={autoExpandedTopics}
+        onValueChange={onManualExpand}
+      >
+        {topics.map(topic => {
+          return (
+            <AccordionItem value={topic.id} key={topic.id} className="border-b-0">
+              <AccordionTrigger 
+                className={cn("text-left hover:no-underline py-2", 
+                (autoExpandedTopics.includes(topic.id)) && "font-bold",
+                level === 0 ? "text-base" : "text-sm",
+                `ml-${level * 2}`
+                )}
+              >{topic.title}</AccordionTrigger>
+              <AccordionContent className="pb-0">
+                <div className="pl-4 border-l">
+                    {topic.notes && topic.notes.map(noteRef => {
+                        const note = getNoteById((noteRef as any).id);
+                        if (!note) return null;
+                        return (
+                            <button 
+                                key={note.id}
+                                onClick={() => onItemSelect(note.id, 'note')} 
+                                className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-1 rounded hover:bg-muted",
+                                    selectedItemId === note.id && "bg-primary/10 text-primary font-semibold"
+                                )}
+                                >
+                                <FileText className="h-4 w-4 flex-shrink-0" />
+                                <span className="flex-grow">{note.title}</span>
+                            </button>
+                        )
+                    })}
+                  {topic.subTopics && topic.subTopics.length > 0 && (
+                    <TopicMenu 
+                      topics={topic.subTopics} 
+                      onItemSelect={onItemSelect} 
+                      selectedItemId={selectedItemId} 
+                      autoExpandedTopics={autoExpandedTopics} 
+                      onManualExpand={onManualExpand}
+                      level={level + 1}
+                    />
+                  )}
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          )
+        })}
+      </Accordion>
+    );
+};
 
 
 const PapersMenu = ({ papers, onItemSelect, selectedItemId }: { papers: Paper[], onItemSelect: (id: string, type: 'paper') => void, selectedItemId: string | null }) => (
@@ -223,3 +220,5 @@ export function TableOfContents({ data, isOpen, onOpenChange, onItemSelect, sele
     </Sheet>
   );
 }
+
+    
