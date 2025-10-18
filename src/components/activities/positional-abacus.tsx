@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState, useMemo } from 'react';
@@ -6,7 +5,6 @@ import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/componen
 import { Button } from '@/components/ui/button';
 import { RotateCcw } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Badge } from '../ui/badge';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '../ui/select';
 import { Label } from '../ui/label';
 
@@ -23,9 +21,9 @@ export const PositionalAbacus = ({ isPrintView }: { isPrintView: boolean }) => {
     setBase(newBase);
     let newPlaces = places;
     if (newBase === '2' && places > 8) newPlaces = 8;
-    if (newBase === '10' && places > 6) newPlaces = 6;
-    if (newBase === '8' && places > 6) newPlaces = 6;
-    if (newBase === '16' && places > 4) newPlaces = 4;
+    else if (newBase === '10' && places > 6) newPlaces = 6;
+    else if (newBase === '8' && places > 6) newPlaces = 6;
+    else if (newBase === '16' && places > 4) newPlaces = 4;
     setPlaces(newPlaces);
     setValues(Array(newPlaces).fill(0));
   };
@@ -170,5 +168,3 @@ export const PositionalAbacus = ({ isPrintView }: { isPrintView: boolean }) => {
     </Card>
   );
 };
-
-    
