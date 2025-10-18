@@ -40,7 +40,12 @@ export const note_3_2_0: Note = {
           </tr>
         </tbody>
       </table></div>
+      
+      <h3 class="mt-4">ද්විමය කේත දශම (Binary Coded Decimal - BCD)</h3>
+      <p>BCD යනු සම්පූර්ණ අනුලක්ෂණ කට්ටලයක් නොව, දශම ඉලක්කම් (0-9) පමණක් ද්විමය ලෙස නිරූපණය කිරීමේ විශේෂ ක්‍රමයකි. මෙහිදී, එක් එක් දශම ඉලක්කම, බිටු හතරක (4-bit) ද්විමය අගයකින් වෙන වෙනම නිරූපණය කරයි. මෙය අංකිත ඔරලෝසු, කැල්කියුලේටර් වැනි දශම අගයන් කෙලින්ම දර්ශනය කළ යුතු උපාංග සඳහා ප්‍රයෝජනවත් වේ.</p>
+      <p><b>උදාහරණය:</b> දශම 47, BCD වලින් නිරූපණය කිරීම:<br/>'4' යනු <code>0100</code><br/>'7' යනු <code>0111</code><br/>එබැවින්, 47₁₀ = <code>0100 0111</code> (BCD)</p>
+
     `,
-    tags: ["character encoding", "ascii", "unicode", "ebcdic"],
+    tags: ["character encoding", "ascii", "unicode", "ebcdic", "bcd"],
     relatedQuestions: ["pq-2022-p1-8"],
 };
