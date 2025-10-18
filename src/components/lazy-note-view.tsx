@@ -9,7 +9,7 @@ import { Skeleton } from "./ui/skeleton";
 interface LazyNoteViewProps {
   note: Note;
   onQuestionLinkClick: (questionId: string) => void;
-  printSettings: { includeQuestions: boolean, includeActivities: boolean };
+  printSettings?: { includeQuestions: boolean, includeActivities: boolean };
 }
 
 const NoteSkeleton = () => (
@@ -66,5 +66,3 @@ export function LazyNoteView({ note, onQuestionLinkClick, printSettings }: LazyN
         </div>
     );
 }
-
-    
