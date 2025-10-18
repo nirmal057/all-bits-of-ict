@@ -6,9 +6,11 @@ export const note_3_1_2: Note = {
     title: "සංඛ්‍යා පද්ධති අතර පරිවර්තන",
     type: "html",
     content: `
-      <h2>සංඛ්‍යා පද්ධති අතර පරිවර්තන (Conversions)</h2>
+      <h2>සංඛ්‍යා පද්ධති අතර පරිවර්තන (Conversions between Number Systems)</h2>
       <p>එක් සංඛ්‍යා පද්ධතියකින් තවත් පද්ධතියකට අගයක් පරිවර්තනය කරන්නේ කෙසේදැයි ඉගෙන ගැනීම, පරිගණකය දත්ත සමඟ ක්‍රියා කරන ආකාරය තේරුම් ගැනීමට අත්‍යවශ්‍ය වේ. විභාගයේදී මෙම කොටසින් අනිවාර්යයෙන්ම ප්‍රශ්න එන බැවින්, එක් එක් ක්‍රමවේදය හොඳින් අවබෝධ කර ගැනීම වැදගත් වේ.</p>
-
+      <p>පහත දැක්වෙන අන්තර්ක්‍රියාකාරී පරිවර්තකය (Converter) භාවිතා කර, ඕනෑම සංඛ්‍යාවක් එක් පාදයක සිට තවත් පාදයකට පරිවර්තනය කර, එහි පියවරෙන් පියවර පැහැදිලි කිරීම බලන්න. විවිධ සංඛ්‍යා සහ පාද යොදා අත්හදා බැලීමෙන් ඔබට මෙම ක්‍රමවේදයන් පහසුවෙන් අවබෝධ කරගත හැකිය.</p>
+      <Activity id="activity-number-system-converter" />
+      
       <h3 class="mt-6 font-semibold">i. දශම (Decimal) සිට අනෙක් පාද වලට</h3>
       <p>මෙම ක්‍රියාවලිය කොටස් දෙකකට බෙදා ඇත: පූර්ණ සංඛ්‍යා (integers) සඳහා සහ භාගික සංඛ්‍යා (fractions) සඳහා.</p>
       
@@ -190,10 +192,7 @@ export const note_3_1_2: Note = {
             <p class="mt-4 text-center font-bold">ප්‍රතිඵලය: E9₁₆</p>
         </div>
       </div>
-      <Activity id="activity-number-system-converter" />
     `,
     tags: ["number systems", "conversion", "decimal", "binary", "octal", "hexadecimal"],
-    relatedQuestions: ["pq-2022-p1-5", "pq-2022-p1-7"],
+    relatedQuestions: [{ id: "pq-2022-p1-5", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p1-7", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
 };
-
-    
