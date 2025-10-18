@@ -55,7 +55,7 @@ export const pastPapers: Paper[] = [
       confidentiality: "Confidential",
       content: {
         title: "Paper I",
-        instructions: "Answer all questions.",
+        instructions: "* Answer all the questions.\n* Write your Index Number in the space provided in the answer sheet.\n* Instructions are also given on the back of the answer sheet. Follow those carefully.\n* In each of the questions 1 to 50, pick one of the alternatives from (1), (2), (3), (4), (5) which is correct or most appropriate and mark your response on the answer sheet with a cross (x) in accordance with the instructions given on the back of the answer sheet.\n* Use of calculators is not allowed.",
         questions: [
            {
               id: "pq-2023-p1-2",
@@ -84,7 +84,7 @@ export const pastPapers: Paper[] = [
       confidentiality: "Confidential",
       content: {
         title: "Paper I",
-        instructions: "Answer all questions.",
+        instructions: "* Answer all the questions.\n* Write your Index Number in the space provided in the answer sheet.\n* Instructions are also given on the back of the answer sheet. Follow those carefully.\n* In each of the questions 1 to 50, pick one of the alternatives from (1), (2), (3), (4), (5) which is correct or most appropriate and mark your response on the answer sheet with a cross (x) in accordance with the instructions given on the back of the answer sheet.\n* Use of calculators is not allowed.",
         questions: [
            {
               id: "pq-2020-p1-1",
@@ -145,7 +145,7 @@ export const pastPapers: Paper[] = [
       confidentiality: "Confidential",
       content: {
         title: "Paper I",
-        instructions: "Answer all questions.",
+        instructions: "* Answer all the questions.\n* Write your Index Number in the space provided in the answer sheet.\n* Instructions are also given on the back of the answer sheet. Follow those carefully.\n* In each of the questions 1 to 50, pick one of the alternatives from (1), (2), (3), (4), (5) which is correct or most appropriate and mark your response on the answer sheet with a cross (x) in accordance with the instructions given on the back of the answer sheet.\n* Use of calculators is not allowed.",
         questions: [
            {
               id: "pq-2018-p1-12",
@@ -184,7 +184,7 @@ export const pastPapers: Paper[] = [
       confidentiality: "Confidential",
       content: {
         title: "Paper I",
-        instructions: "Answer all questions.",
+        instructions: "* Answer all the questions.\n* Write your Index Number in the space provided in the answer sheet.\n* Instructions are also given on the back of the answer sheet. Follow those carefully.\n* In each of the questions 1 to 50, pick one of the alternatives from (1), (2), (3), (4), (5) which is correct or most appropriate and mark your response on the answer sheet with a cross (x) in accordance with the instructions given on the back of the answer sheet.\n* Use of calculators is not allowed.",
         questions: [
            {
               id: "pq-2017-p1-1",
@@ -207,7 +207,7 @@ export const pastPapers: Paper[] = [
       confidentiality: "Confidential",
       content: {
         title: "Paper I",
-        instructions: "Answer all questions.",
+        instructions: "* Answer all the questions.\n* Write your Index Number in the space provided in the answer sheet.\n* Instructions are also given on the back of the answer sheet. Follow those carefully.\n* In each of the questions 1 to 50, pick one of the alternatives from (1), (2), (3), (4), (5) which is correct or most appropriate and mark your response on the answer sheet with a cross (x) in accordance with the instructions given on the back of the answer sheet.\n* Use of calculators is not allowed.",
         questions: [
            {
               id: "pq-2015-p1-35",
@@ -251,3 +251,5 @@ export const pastPapers: Paper[] = [
       }
     }
   ];
+
+    

@@ -24,7 +24,6 @@ export interface Note {
   tags: string[];
   diagram?: string;
   relatedQuestions?: string[];
-  activities?: Activity[];
 }
 
 export interface Topic {
@@ -98,5 +97,7 @@ export interface DataStructure {
   modelPapers: Note[];
   tools: Note[];
 }
+
+    
 
     

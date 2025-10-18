@@ -1,19 +1,42 @@
 
 "use client";
 
+import React, { useState } from 'react';
 import type { Paper, PaperI, PaperII, MCQQuestion, StructuredQuestion, PaperPart } from "@/lib/types";
 import { Button } from "./ui/button";
-import { Link } from "lucide-react";
+import { Link, CheckCircle, XCircle, RefreshCcw } from "lucide-react";
+import { RadioGroup, RadioGroupItem } from './ui/radio-group';
+import { Label } from './ui/label';
+import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import { cn } from '@/lib/utils';
+import { Progress } from './ui/progress';
 
 interface PaperViewProps {
     paper: Paper;
     onNoteLinkClick: (noteId: string) => void;
 }
 
-const MCQQuestionView = ({ question, index, onNoteLinkClick }: { question: MCQQuestion, index: number, onNoteLinkClick: (noteId: string) => void; }) => {
+const MCQQuestionView = ({ 
+    question, 
+    index, 
+    onNoteLinkClick,
+    selectedAnswer,
+    onAnswerChange,
+    isSubmitted,
+}: { 
+    question: MCQQuestion, 
+    index: number, 
+    onNoteLinkClick: (noteId: string) => void;
+    selectedAnswer?: string;
+    onAnswerChange: (questionId: string, answer: string) => void;
+    isSubmitted: boolean;
+}) => {
+    const isCorrect = isSubmitted && selectedAnswer === question.correctAnswer.toString();
+    const isIncorrect = isSubmitted && selectedAnswer && selectedAnswer !== question.correctAnswer.toString();
+    
     return (
-        <div id={question.id} className="mb-6">
-            <div className="flex justify-between items-start">
+        <div id={question.id} className={cn("p-4 rounded-lg border transition-colors", isSubmitted && (isCorrect ? 'border-green-500 bg-green-50 dark:bg-green-900/20' : isIncorrect ? 'border-red-500 bg-red-50 dark:bg-red-900/20' : ''))}>
+            <div className="flex justify-between items-start mb-4">
                  <div className="flex items-start">
                     <span className="font-bold mr-4">{question.questionNumber}.</span>
                     <div className="flex-grow prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: question.content }} />
@@ -25,11 +48,37 @@ const MCQQuestionView = ({ question, index, onNoteLinkClick }: { question: MCQQu
                     </Button>
                 )}
             </div>
-            <ol className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-2 mt-2 pl-8">
-                {question.options.map((option, index) => (
-                    <li key={index} className="text-sm">({index + 1}) {option}</li>
-                ))}
-            </ol>
+            <RadioGroup 
+              value={selectedAnswer}
+              onValueChange={(value) => onAnswerChange(question.id, value)}
+              disabled={isSubmitted}
+              className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-2 mt-2 pl-8"
+            >
+                {question.options.map((option, index) => {
+                    const optionValue = (index + 1).toString();
+                    const isThisOptionCorrect = question.correctAnswer.toString() === optionValue;
+                    const isThisOptionSelected = selectedAnswer === optionValue;
+
+                    return (
+                        <div key={index} className="flex items-center space-x-2">
+                            <RadioGroupItem value={optionValue} id={`${question.id}-opt${index}`} />
+                            <Label 
+                                htmlFor={`${question.id}-opt${index}`} 
+                                className={cn(
+                                    "flex-1 text-sm",
+                                    isSubmitted && isThisOptionCorrect && "font-bold text-green-700 dark:text-green-400",
+                                    isSubmitted && isThisOptionSelected && !isThisOptionCorrect && "font-bold line-through text-red-700 dark:text-red-400"
+                                )}
+                            >
+                                ({index + 1}) {option}
+                            </Label>
+                            {isSubmitted && isThisOptionSelected && (
+                                isCorrect ? <CheckCircle className="h-5 w-5 text-green-500" /> : <XCircle className="h-5 w-5 text-red-500" />
+                            )}
+                        </div>
+                    );
+                })}
+            </RadioGroup>
         </div>
     );
 };
@@ -62,10 +111,70 @@ const PaperPartView = ({ part, onNoteLinkClick }: { part: PaperPart, onNoteLinkC
 }
 
 const PaperIView = ({ content, onNoteLinkClick }: { content: PaperI; onNoteLinkClick: (noteId: string) => void; }) => {
+    const [answers, setAnswers] = useState<Record<string, string>>({});
+    const [isSubmitted, setIsSubmitted] = useState(false);
+
+    const handleAnswerChange = (questionId: string, answer: string) => {
+        if(isSubmitted) return;
+        setAnswers(prev => ({...prev, [questionId]: answer}));
+    };
+
+    const checkAnswers = () => {
+        setIsSubmitted(true);
+    };
+
+    const reset = () => {
+        setAnswers({});
+        setIsSubmitted(false);
+    }
+    
+    const { score, total } = React.useMemo(() => {
+        if (!isSubmitted) return { score: 0, total: content.questions.length };
+        const correctAnswers = content.questions.filter(q => answers[q.id] === q.correctAnswer.toString()).length;
+        return { score: correctAnswers, total: content.questions.length };
+    }, [isSubmitted, answers, content.questions]);
+
+
     return (
-        <div>
-            <div className="mt-4">
-                {content.questions.map((q, index) => <MCQQuestionView key={q.id} index={index} question={q} onNoteLinkClick={onNoteLinkClick} />)}
+        <div className="space-y-6 mt-4">
+             {isSubmitted && (
+                <Card className="sticky top-[60px] z-10 bg-background/90 backdrop-blur-sm">
+                    <CardHeader>
+                        <CardTitle>Results</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <div className="text-center">
+                            <p className="text-lg text-muted-foreground">You scored</p>
+                            <p className="text-4xl font-bold">{score} / {total}</p>
+                            <Progress value={(score/total) * 100} className="w-full mt-2" />
+                        </div>
+                    </CardContent>
+                </Card>
+             )}
+            <div className="flex gap-2 sticky top-[60px] z-10 py-2 no-print bg-background">
+                 {!isSubmitted ? (
+                    <Button onClick={checkAnswers} disabled={Object.keys(answers).length !== total}>
+                       Check Answers ({Object.keys(answers).length} / {total})
+                    </Button>
+                ) : (
+                    <Button onClick={reset} variant="outline">
+                        <RefreshCcw className="mr-2 h-4 w-4" /> Try Again
+                    </Button>
+                )}
+            </div>
+
+            <div className="space-y-4">
+                {content.questions.map((q, index) => 
+                    <MCQQuestionView 
+                        key={q.id} 
+                        index={index} 
+                        question={q} 
+                        onNoteLinkClick={onNoteLinkClick}
+                        selectedAnswer={answers[q.id]}
+                        onAnswerChange={handleAnswerChange}
+                        isSubmitted={isSubmitted}
+                    />
+                )}
             </div>
         </div>
     );
@@ -110,9 +219,9 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
 
                      <div className="paper-title-section text-center justify-center">
                         <div className="text-center leading-tight">
-                             <p className="font-bold">අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය, 2023(2024)</p>
-                             <p className="font-bold">கல்விப் பொதுத் தராதரப் பத்திர (உயர் தரப்) பரீட்சை, 2023(2024)</p>
-                             <p className="font-bold">General Certificate of Education (Adv. Level) Examination, 2023(2024)</p>
+                             <p className="font-bold">අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය, {paper.year}({paper.year+1})</p>
+                             <p className="font-bold">கல்விப் பொதுத் தராதரப் பத்திர (உயர் தரப்) பரீட்சை, {paper.year}({paper.year+1})</p>
+                             <p className="font-bold">General Certificate of Education (Adv. Level) Examination, {paper.year}({paper.year+1})</p>
                         </div>
                     </div>
 
@@ -139,11 +248,9 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                 <div className="paper-instructions-section mt-2">
                     <p className="font-bold mb-2">Instructions:</p>
                     <div className="italic text-sm space-y-1">
-                        <p>* Answer all the questions.</p>
-                        <p>* Write your Index Number in the space provided in the answer sheet.</p>
-                        <p>* Instructions are also given on the back of the answer sheet. Follow those carefully.</p>
-                        <p>* In each of the questions 1 to 50, pick one of the alternatives from (1), (2), (3), (4), (5) which is correct or most appropriate and mark your response on the answer sheet with a cross (x) in accordance with the instructions given on the back of the answer sheet.</p>
-                        <p>* Use of calculators is not allowed.</p>
+                        {paper.content.instructions.split('\n').map((line, index) => (
+                            <p key={index}>{line}</p>
+                        ))}
                     </div>
                 </div>
 
@@ -163,3 +270,5 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         </div>
     );
 }
+
+    
