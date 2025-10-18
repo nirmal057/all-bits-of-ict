@@ -199,4 +199,14 @@ export const topics_structure: Topic[] = [
       { id: "topic-9-13", title: "සෙවුම් සහ තේරීම්", notes: [{ id: "note-9-13-0" }] },
     ],
   },
+  {
+    id: "topic-10",
+    title: "වෙබ් සංවර්ධනය",
+    subTopics: [
+        { id: "topic-10-3", title: "HTML Tags", notes: [{ id: "note-10-3-0" }] },
+        { id: "topic-10-4", title: "Linked Web Pages", notes: [{ id: "note-10-4-0" }] },
+        { id: "topic-10-5", title: "Style Sheets", notes: [{ id: "note-10-5-0" }] },
+        { id: "topic-10-7", title: "Dynamic Web Pages", notes: [{ id: "note-10-7-0" }] },
+    ]
+  }
 ];

@@ -9,5 +9,5 @@ export const note_10_7_0: Note = {
       <p>Content for this topic will be available here.</p>
     `,
     tags: ["php", "mysql", "dynamic web"],
-    relatedQuestions: ["pq-2022-p1-47", "pq-2022-p1-48", "pq-2022-p2-1c", "pq-2022-p2-1d"],
+    relatedQuestions: [{ id: "pq-2022-p1-47", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p1-48", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-1c", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2022-p2-1d", content: "", questionNumber: "", totalMarks: 0}],
 };
