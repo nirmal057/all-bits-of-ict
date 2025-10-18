@@ -39,7 +39,7 @@ const findTopicPath = (topics: Topic[], itemId: string): string[] => {
 };
 
 
-const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, onManualExpand, level = 0 }: { topics: Topic[], onItemSelect: (id: string, type: 'note' | 'topic') => void, selectedItemId: string | null, autoExpandedTopics: string[], onManualExpand: (value: string[]) => void, level?: number }) => {
+const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, onManualExpand, level = 0, prefix = '' }: { topics: Topic[], onItemSelect: (id: string, type: 'note' | 'topic') => void, selectedItemId: string | null, autoExpandedTopics: string[], onManualExpand: (value: string[]) => void, level?: number, prefix?: string }) => {
     const getNoteById = (id: string) => allNotes.find(note => note.id === id);
 
     return (
@@ -49,8 +49,10 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
         value={autoExpandedTopics}
         onValueChange={onManualExpand}
       >
-        {topics.map(topic => {
+        {topics.map((topic, index) => {
           const hasContent = (topic.notes && topic.notes.length > 0) || (topic.subTopics && topic.subTopics.length > 0);
+          const currentPrefix = level > 0 ? `${prefix}.${index + 1}` : `${index + 1}`;
+
           return (
             <AccordionItem value={topic.id} key={topic.id} className="border-b-0">
               <AccordionTrigger 
@@ -67,7 +69,10 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
                 )}
                 hideChevron={!hasContent}
               >
-                  <span onClick={(e) => { e.stopPropagation(); onItemSelect(topic.id, 'topic')}}>{topic.title}</span>
+                  <span onClick={(e) => { e.stopPropagation(); onItemSelect(topic.id, 'topic')}}>
+                    <span className="mr-2 font-mono text-muted-foreground">{currentPrefix}</span>
+                    {topic.title}
+                  </span>
               </AccordionTrigger>
               <AccordionContent className="pb-0">
                 <div className="pl-4 border-l">
@@ -95,6 +100,7 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
                       autoExpandedTopics={autoExpandedTopics} 
                       onManualExpand={onManualExpand}
                       level={level + 1}
+                      prefix={currentPrefix}
                     />
                   )}
                 </div>
@@ -180,7 +186,7 @@ const TableOfContentsInner = ({ data, onItemSelect, selectedItemId, isSheet }: O
           <SheetDescription>Browse and navigate to notes, papers, and tools.</SheetDescription>
         </SheetHeader>
       )}
-      <div className="px-6">
+      <div className="px-6 py-4">
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="notes">Notes</TabsTrigger>

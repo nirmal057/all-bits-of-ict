@@ -30,12 +30,7 @@ export const topics_structure: Topic[] = [
           ],
         },
         {
-          id: "sub-topic-1-3",
-          title: "තොරතුරු නිපැයුම් ආකෘතිය",
-          notes: [{ id: "note-1-3-0" }],
-        },
-        {
-            id: "sub-topic-1-4",
+            id: "sub-topic-1-3",
             title: "පරිගණක පද්ධතියක මූලික සංරචක",
             notes: [
                 { id: "note-1-3-1" },
@@ -45,17 +40,17 @@ export const topics_structure: Topic[] = [
             ]
         },
         {
-            id: "sub-topic-1-5",
+            id: "sub-topic-1-4",
             title: "දත්ත සැකසීමේ ක්‍රියාකාරකම්",
             notes: [{ id: "note-1-5-0" }],
         },
         {
-            id: "sub-topic-1-6",
+            id: "sub-topic-1-5",
             title: "විවිධ වසම් තුළ ICT යෙදවුම්",
             notes: [{ id: "note-1-6-0" }],
         },
         {
-            id: "sub-topic-1-7",
+            id: "sub-topic-1-6",
             title: "සමාජය කෙරෙහි ICT වල බලපෑම",
             notes: [
                 { id: "note-1-4-1" },
@@ -86,7 +81,7 @@ export const topics_structure: Topic[] = [
           {
             id: "sub-topic-2-4",
             title: "පරිගණක මතක පද්ධතිය",
-            notes: [{ id: "note-2-2" }, { id: "note-2-4-0" }]
+            notes: [{ id: "note-2-4-0" }]
           }
       ]
     },
@@ -122,7 +117,7 @@ export const topics_structure: Topic[] = [
           {
             id: "sub-topic-4-1",
             title: "අංකිත තාර්කික ද්වාර",
-            notes: [{ id: "note-4-1" }]
+            notes: [{ id: "note-4-1-0" }]
           },
           {
             id: "sub-topic-4-2",

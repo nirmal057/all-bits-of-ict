@@ -257,12 +257,7 @@ export default function ICTNotePage() {
             </div>
         </header>
         <div className="flex-1 flex overflow-hidden">
-            <main className="flex-1 overflow-y-auto" ref={mainScrollAreaRef}>
-                <div className="page-container">
-                    {renderContent()}
-                </div>
-            </main>
-            <aside className="hidden md:block w-[350px] lg:w-[400px] border-l bg-background overflow-y-auto">
+            <aside className="hidden md:block w-[350px] lg:w-[400px] border-r bg-background overflow-y-auto">
                  <TableOfContents 
                     data={data} 
                     isOpen={true} 
@@ -272,6 +267,11 @@ export default function ICTNotePage() {
                     isSheet={false}
                 />
             </aside>
+            <main className="flex-1 overflow-y-auto" ref={mainScrollAreaRef}>
+                <div className="page-container">
+                    {renderContent()}
+                </div>
+            </main>
         </div>
         {/* Mobile TOC Sheet */}
         <TableOfContents 
