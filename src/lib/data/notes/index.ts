@@ -84,6 +84,7 @@ import { note_10_7_0 } from "./10-7-0";
 import { note_11_2_0 } from "./11-2-0";
 import { note_12_1_0 } from "./12-1-0";
 import { note_13_3_0 } from "./13-3-0";
+import { note_2_3_0 } from "./2-3-0";
 
 
 // Placeholder notes for topics without content yet
@@ -135,6 +136,7 @@ export const notes: Note[] = [
     note_2_2_3,
     note_2_2_4,
     note_2_2_0,
+    note_2_3_0,
     note_2_4_0,
     note_3_1_1,
     note_3_1_2,
