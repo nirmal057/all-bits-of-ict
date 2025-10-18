@@ -140,6 +140,9 @@ const ActivityRenderer = ({ activity, code, isPrintView }: { activity: Activity,
 
 // This parser finds and replaces placeholders for interactive components.
 const parseAndRenderContent = (htmlContent: string) => {
+    if (!htmlContent || typeof htmlContent !== 'string') {
+        return null;
+    }
     const parts = htmlContent.split(/(<Activity\s+id="[^"]+"(?:\s+code={`[^`]*`})?\s*\/>)/g);
     return parts.map((part, index) => {
         if (part.startsWith('<Activity')) {
