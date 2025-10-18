@@ -216,11 +216,11 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
   if (isPrintView) {
       return (
           <div>
-              <h4 className="font-semibold mb-2">Number System Conversions</h4>
-              <p className="text-sm text-muted-foreground mb-4">Example: Convert 43₁₀ to Binary.</p>
-              <div className="text-sm space-y-2">
+              <h4 class="font-semibold mb-2">Number System Conversions</h4>
+              <p class="text-sm text-muted-foreground mb-4">Example: Convert 43₁₀ to Binary.</p>
+              <div class="text-sm space-y-2">
                 <p>1. Divide 43 by 2 repeatedly and record the remainders:</p>
-                <ul className="list-disc pl-5">
+                <ul class="list-disc pl-5">
                     <li>43 ÷ 2 = 21 R 1</li>
                     <li>21 ÷ 2 = 10 R 1</li>
                     <li>10 ÷ 2 = 5 R 0</li>
@@ -237,7 +237,7 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
 
   return (
     <div>
-       <h4 className="font-semibold mb-4">Activity: Number System Converter</h4>
+       <h4 class="font-semibold mb-4">Activity: Number System Converter</h4>
        <div className="p-6 border rounded-lg bg-muted/30">
           <div className="border rounded-lg shadow-inner bg-background">
             <Input 
@@ -246,7 +246,7 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
                 placeholder="Enter number"
                 className="w-full h-20 text-4xl text-center font-mono tracking-wider rounded-t-lg rounded-b-none border-b-0"
             />
-            <div className="flex justify-between items-center bg-muted/50 border-t">
+            <div className="flex justify-between items-center bg-background border-t">
                 <div className="w-2/5">
                     <Select value={fromBase} onValueChange={(v) => setFromBase(v as Base)}>
                         <SelectTrigger className="rounded-t-none rounded-r-none rounded-bl-lg border-0 border-r focus:ring-0">
