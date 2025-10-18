@@ -132,7 +132,11 @@ export const topics_structure: Topic[] = [
       {
         id: "topic-3-2",
         title: "අනුලක්ෂණ නිරූපණය",
-        notes: [{ id: "note-3-2-0" }],
+        notes: [
+            { id: "note-3-2-0" },
+            { id: "note-3-2-1" },
+            { id: "note-3-2-2" }
+        ],
       },
       {
         id: "topic-3-3",
@@ -285,3 +289,5 @@ export const topics_structure: Topic[] = [
     ]
   }
 ];
+
+    

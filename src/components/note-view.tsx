@@ -28,6 +28,7 @@ import { VonNeumannArchitectureDiagram } from "./diagrams/von-neumann-architectu
 import { FetchDecodeExecuteCycleSimulator } from "./activities/fetch-decode-execute-simulator";
 import { HTMLSandbox } from "./activities/html-sandbox";
 import { MemoryAccessSimulator } from "./activities/memory-access-simulator";
+import { TextToBinaryTool } from "./activities/text-to-binary-tool";
 
 const SQLSandbox = dynamic(() => import('./activities/sql-sandbox').then(mod => mod.SQLSandbox), { ssr: false });
 
@@ -147,6 +148,8 @@ const ActivityRenderer = ({ activity, code, isPrintView }: { activity: Activity,
             return <SQLSandbox isPrintView={isPrintView} />;
         case 'activity-memory-access-simulator':
             return <MemoryAccessSimulator isPrintView={isPrintView} />;
+        case 'activity-text-to-binary-tool':
+            return <TextToBinaryTool isPrintView={isPrintView} />;
         default:
             return null;
     }
@@ -230,3 +233,5 @@ export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQ
         </div>
     );
 }
+
+    

@@ -17,7 +17,8 @@ export type Activity =
   | 'html-sandbox'
   | 'activity-fetch-decode-execute-simulator'
   | 'tool-sql-sandbox'
-  | 'activity-memory-access-simulator';
+  | 'activity-memory-access-simulator'
+  | 'activity-text-to-binary-tool';
 
 
 export interface Note {
@@ -111,3 +112,5 @@ export interface DataStructure {
   tools: Note[];
   glossary: GlossaryTerm[];
 }
+
+    
