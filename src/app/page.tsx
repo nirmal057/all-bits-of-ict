@@ -140,7 +140,7 @@ export default function ICTNotePage() {
   if (!isMounted) return null;
 
   const renderContent = () => {
-    const flattenedContent: { id: string; component: React.ReactNode }[] = [];
+    const flattenedContent: { id: string; type: 'note' | 'topic', component: React.ReactNode }[] = [];
 
     const flattenTopics = (topics: Topic[], parentNumber?: string) => {
         topics.forEach((topic, index) => {
@@ -150,6 +150,7 @@ export default function ICTNotePage() {
             if (!parentNumber) {
                 flattenedContent.push({
                     id: topic.id,
+                    type: 'topic',
                     component: <ChapterPage topic={topic} chapterNumber={index + 1} />
                 });
             }
@@ -158,6 +159,7 @@ export default function ICTNotePage() {
                 topic.notes.forEach(note => {
                     flattenedContent.push({
                         id: note.id,
+                        type: 'note',
                         component: <LazyNoteView note={note as Note} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />
                     });
                 });
@@ -170,25 +172,17 @@ export default function ICTNotePage() {
 
     flattenTopics(data.topics);
 
-    const contentPages = [
-      { id: "cover-page", component: <CoverPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} /> },
-      { id: "toc-page", component: <TableOfContentsPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} /> },
-      ...flattenedContent
+    const allRenderableItems = [
+      { id: "cover-page", type: 'cover-page', component: <CoverPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} /> },
+      { id: "toc-page", type: 'toc-page', component: <TableOfContentsPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} /> },
+      ...flattenedContent,
+      ...data.pastPapers.map(paper => ({
+        id: paper.id,
+        type: 'paper',
+        component: <PaperView paper={paper} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
+      }))
     ];
 
-    const allScrollableContent = [...contentPages, ...data.pastPapers.map(paper => ({
-        id: paper.id,
-        component: <PaperView paper={paper} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
-    }))];
-
-    if (currentSelectedItem && isPaper(currentSelectedItem as any)) {
-      return (
-        <div ref={el => { if(el) contentRefs.current![currentSelectedItem.id] = el }} id={currentSelectedItem.id} className="page-wrapper">
-          <PaperView paper={currentSelectedItem as Paper} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
-        </div>
-      );
-    }
-    
     if (allContent.length === 0) {
       return (
          <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
@@ -198,22 +192,18 @@ export default function ICTNotePage() {
         </div>
       );
     }
-
-    return (
-      <div>
-        {contentPages.map(({id, component}) => (
-          <div ref={el => { contentRefs.current[id] = el }} id={id} key={id} className="page-wrapper">
-             {component}
-          </div>
-        ))}
-         {data.pastPapers.map(paper => (
-          <div ref={el => { contentRefs.current[paper.id] = el }} id={paper.id} key={paper.id} className="page-wrapper">
-             <PaperView paper={paper} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
-          </div>
-        ))}
-      </div>
-    );
+    
+    return allRenderableItems.map(({ id, component, type }) => (
+        <div ref={el => { contentRefs.current[id] = el }} id={id} key={id} className="page-wrapper">
+            {
+                type === 'note' 
+                ? <LazyNoteView note={(allNotes.find(n => n.id === id) as Note)} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />
+                : component
+            }
+        </div>
+    ));
   };
+
 
   return (
     <div className="flex flex-col h-screen">

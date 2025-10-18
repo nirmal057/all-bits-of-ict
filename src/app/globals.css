@@ -101,6 +101,10 @@
         min-height: 90vh;
     }
   }
+  
+  .page-wrapper {
+    min-height: 100vh;
+  }
 
   .a4-page .prose {
     @apply text-foreground;
@@ -227,6 +231,9 @@
   .page-container {
     @apply overflow-visible;
   }
+  .page-wrapper {
+    min-height: auto;
+  }
   .a4-page {
     margin: 0;
     border: initial;
@@ -251,3 +258,4 @@
     
 
     
+
