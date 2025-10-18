@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useMemo } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -37,14 +37,32 @@ const findTopicPath = (topics: Topic[], itemId: string): string[] => {
 };
 
 
-const TopicMenu = ({ topics, onItemSelect, selectedItemId, expandedTopics }: { topics: Topic[], onItemSelect: (id: string, type: 'note' | 'topic') => void, selectedItemId: string | null, expandedTopics: string[] }) => (
-  <Accordion type="multiple" className="w-full" value={expandedTopics}>
+const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, onManualExpand }: { topics: Topic[], onItemSelect: (id: string, type: 'note' | 'topic') => void, selectedItemId: string | null, autoExpandedTopics: string[], onManualExpand: (value: string[]) => void }) => (
+  <Accordion 
+    type="multiple" 
+    className="w-full" 
+    value={autoExpandedTopics}
+    onValueChange={onManualExpand}
+  >
     {topics.map(topic => (
       <AccordionItem value={topic.id} key={topic.id}>
         <AccordionTrigger 
-          onClick={() => onItemSelect(topic.id, 'topic')}
+          onClick={(e) => {
+              // Prevent the accordion trigger from firing twice
+              e.preventDefault();
+              // Find the current state of the accordion
+              const isExpanded = autoExpandedTopics.includes(topic.id);
+              let newExpanded: string[];
+              if (isExpanded) {
+                newExpanded = autoExpandedTopics.filter(id => id !== topic.id && !findTopicPath(topics, id).includes(topic.id));
+              } else {
+                newExpanded = [...autoExpandedTopics, topic.id];
+              }
+              onManualExpand(newExpanded);
+              onItemSelect(topic.id, 'topic');
+          }}
           className={cn("text-left hover:no-underline", 
-          (expandedTopics.includes(topic.id) || selectedItemId === topic.id) && "font-bold"
+          (autoExpandedTopics.includes(topic.id) || selectedItemId === topic.id) && "font-bold"
           )}
         >{topic.title}</AccordionTrigger>
         <AccordionContent>
@@ -67,7 +85,13 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, expandedTopics }: { t
               </ul>
             )}
             {topic.subTopics && topic.subTopics.length > 0 && (
-              <TopicMenu topics={topic.subTopics} onItemSelect={onItemSelect} selectedItemId={selectedItemId} expandedTopics={expandedTopics} />
+              <TopicMenu 
+                topics={topic.subTopics} 
+                onItemSelect={onItemSelect} 
+                selectedItemId={selectedItemId} 
+                autoExpandedTopics={autoExpandedTopics} 
+                onManualExpand={onManualExpand}
+              />
             )}
           </div>
         </AccordionContent>
@@ -113,11 +137,23 @@ const ToolsMenu = ({ tools, onItemSelect, selectedItemId }: { tools: Note[], onI
 
 export function TableOfContents({ data, isOpen, onOpenChange, onItemSelect, selectedItemId }: TableOfContentsProps) {
   
-  const expandedTopics = useMemo(() => {
+  const [manualExpandedTopics, setManualExpandedTopics] = useState<string[]>([]);
+  
+  const autoExpandedTopics = useMemo(() => {
     if (!selectedItemId) return [];
     return findTopicPath(data.topics, selectedItemId);
   }, [selectedItemId, data.topics]);
-  
+
+  const combinedExpandedTopics = useMemo(() => {
+    return [...new Set([...autoExpandedTopics, ...manualExpandedTopics])];
+  }, [autoExpandedTopics, manualExpandedTopics]);
+
+  useEffect(() => {
+    // When the auto-expanded topics change (due to scrolling), 
+    // we can merge them into the manual state to keep them open.
+    setManualExpandedTopics(prev => [...new Set([...prev, ...autoExpandedTopics])]);
+  }, [autoExpandedTopics]);
+
   const selectedTab = useMemo(() => {
     if (!selectedItemId || selectedItemId === 'cover-page' || selectedItemId === 'toc-page') return 'notes';
     if (data.pastPapers.some(p => p.id === selectedItemId)) return 'papers';
@@ -160,7 +196,13 @@ export function TableOfContents({ data, isOpen, onOpenChange, onItemSelect, sele
                             <span className="flex-grow">Table of Contents</span>
                         </button>
                         <div className="my-2 border-b"></div>
-                        <TopicMenu topics={data.topics} onItemSelect={onItemSelect as any} selectedItemId={selectedItemId} expandedTopics={expandedTopics} />
+                        <TopicMenu 
+                            topics={data.topics} 
+                            onItemSelect={onItemSelect as any} 
+                            selectedItemId={selectedItemId} 
+                            autoExpandedTopics={combinedExpandedTopics}
+                            onManualExpand={setManualExpandedTopics}
+                        />
                     </TabsContent>
                     <TabsContent value="papers" className="pr-4">
                         <PapersMenu papers={data.pastPapers} onItemSelect={onItemSelect as any} selectedItemId={selectedItemId} />
