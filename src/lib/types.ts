@@ -91,6 +91,13 @@ export interface Paper {
   content: PaperI | PaperII;
 }
 
+export interface GlossaryTerm {
+    id: number;
+    english: string;
+    sinhala: string;
+    tamil: string;
+}
+
 
 export interface DataStructure {
   topics: Topic[];
@@ -98,8 +105,5 @@ export interface DataStructure {
   pastPapers: Paper[];
   modelPapers: Note[];
   tools: Note[];
+  glossary: GlossaryTerm[];
 }
-
-    
-
-    

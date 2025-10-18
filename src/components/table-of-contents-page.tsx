@@ -4,11 +4,11 @@
 import React from "react";
 import type { DataStructure, Topic } from "@/lib/types";
 import { data } from "@/lib/data";
-import { FileText, Book, Construction } from "lucide-react";
+import { FileText, Book, Construction, BookText } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface TableOfContentsPageProps {
-    onItemSelect: (id: string, type: 'note' | 'paper' | 'tool') => void;
+    onItemSelect: (id: string, type: 'note' | 'paper' | 'tool' | 'glossary') => void;
 }
 
 const TopicList = ({ topics, onItemSelect, level = 0 }: { topics: Topic[], onItemSelect: (id: string, type: 'note') => void, level?: number }) => (
@@ -86,6 +86,19 @@ export const TableOfContentsPage = ({ onItemSelect }: TableOfContentsPageProps) 
                                     <span className="flex-grow">{tool.title}</span>
                                 </button>
                             ))}
+                        </div>
+                    </section>
+
+                     <section>
+                        <h2 className="font-headline text-2xl font-bold mb-4 border-b-2 border-primary pb-2">Reference</h2>
+                        <div className="space-y-2">
+                            <button 
+                                onClick={() => onItemSelect('glossary-page', 'glossary')} 
+                                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-1 rounded hover:bg-muted"
+                            >
+                                <BookText className="h-4 w-4 flex-shrink-0" />
+                                <span className="flex-grow">Glossary of Terms</span>
+                            </button>
                         </div>
                     </section>
                 </div>

@@ -1,3 +1,4 @@
+
 import type { Note, Topic, Paper, MCQQuestion, StructuredQuestion, PaperII } from "./types";
 import { data } from "./data/index";
 
@@ -58,9 +59,8 @@ export const allContent: (Note | Paper | Topic)[] = [
   ...data.pastPapers,
   ...data.modelPapers,
   ...data.tools,
+  ...data.glossary.map(g => ({ ...g, type: 'glossary' as const, content: '', tags: [] }))
 ];
 
 
 export { data };
-
-    

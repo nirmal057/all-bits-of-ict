@@ -7,7 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import type { DataStructure, Topic, Note, Paper } from "@/lib/types";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { FileText, Book, Construction, Home, BookOpen } from "lucide-react";
+import { FileText, Book, Construction, Home, BookOpen, BookText } from "lucide-react";
 import { cn } from '@/lib/utils';
 import { allNotes } from '@/lib/data';
 
@@ -15,7 +15,7 @@ interface TableOfContentsProps {
   data: DataStructure;
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
-  onItemSelect: (id: string, type: 'note' | 'paper' | 'tool' | 'cover-page' | 'toc-page' | 'topic') => void;
+  onItemSelect: (id: string, type: 'note' | 'paper' | 'tool' | 'cover-page' | 'toc-page' | 'topic' | 'glossary') => void;
   selectedItemId: string | null;
 }
 
@@ -151,7 +151,7 @@ export function TableOfContents({ data, isOpen, onOpenChange, onItemSelect, sele
   }, [autoExpandedTopics]);
 
   const selectedTabValue = useMemo(() => {
-    if (!selectedItemId || selectedItemId === 'cover-page' || selectedItemId === 'toc-page') return 'notes';
+    if (!selectedItemId || ['cover-page', 'toc-page', 'glossary-page'].includes(selectedItemId)) return 'notes';
     if (data.pastPapers.some(p => p.id === selectedItemId)) return 'papers';
     if (data.tools.some(t => t.id === selectedItemId)) return 'tools';
     if(autoExpandedTopics.length > 0) return 'notes';
@@ -198,6 +198,15 @@ export function TableOfContents({ data, isOpen, onOpenChange, onItemSelect, sele
                             <BookOpen className="h-4 w-4 flex-shrink-0" />
                             <span className="flex-grow">Table of Contents</span>
                         </button>
+                         <button 
+                          onClick={() => onItemSelect('glossary-page', 'glossary')} 
+                          className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-2 rounded hover:bg-muted font-semibold",
+                             selectedItemId === 'glossary-page' && "bg-primary/10 text-primary"
+                          )}
+                        >
+                            <BookText className="h-4 w-4 flex-shrink-0" />
+                            <span className="flex-grow">Glossary</span>
+                        </button>
                         <div className="my-2 border-b"></div>
                         <TopicMenu 
                             topics={data.topics} 
@@ -220,5 +229,3 @@ export function TableOfContents({ data, isOpen, onOpenChange, onItemSelect, sele
     </Sheet>
   );
 }
-
-    

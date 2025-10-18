@@ -6,13 +6,14 @@ import { data, allContent, allNotes, allPapers } from "@/lib/data";
 import type { Note, Paper, Topic } from "@/lib/types";
 import { LazyNoteView } from "@/components/lazy-note-view";
 import { PaperView } from "@/components/paper-view";
-import { BookOpen, Menu, Home, BookCopy, ChevronRight } from "lucide-react";
+import { BookOpen, Menu, Home, BookCopy, ChevronRight, BookText } from "lucide-react";
 import { Logo } from "@/components/icons";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { TableOfContents } from "@/components/table-of-contents";
 import { Button } from "@/components/ui/button";
 import { CoverPage } from "@/components/cover-page";
 import { TableOfContentsPage } from "@/components/table-of-contents-page";
+import { GlossaryPage } from "@/components/glossary-page";
 
 // Helper to check if an item is a Paper
 function isPaper(item: Note | Paper | Topic): item is Paper {
@@ -89,6 +90,7 @@ export default function ICTNotePage() {
     if (!selectedItemId) return { currentSelectedItem: null, parentTopic: null };
     if (selectedItemId === 'cover-page') return { currentSelectedItem: { id: 'cover-page', title: 'Cover Page' }, parentTopic: null };
     if (selectedItemId === 'toc-page') return { currentSelectedItem: { id: 'toc-page', title: 'Table of Contents' }, parentTopic: null };
+    if (selectedItemId === 'glossary-page') return { currentSelectedItem: { id: 'glossary-page', title: 'Glossary' }, parentTopic: null };
     
     const item = allNotes.find(i => i.id === selectedItemId) || allPapers.find(i => i.id === selectedItemId);
     let parent: Topic | null = null;
@@ -99,7 +101,7 @@ export default function ICTNotePage() {
     return { currentSelectedItem: item, parentTopic: parent };
   }, [selectedItemId]);
 
-  const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question' | 'tool' | 'cover-page' | 'toc-page' | 'topic') => {
+  const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question' | 'tool' | 'cover-page' | 'toc-page' | 'topic' | 'glossary') => {
     isScrolling.current = true;
     
     let elementId = id;
@@ -113,7 +115,7 @@ export default function ICTNotePage() {
       }
     }
     
-    if(type === 'paper' || type === 'topic' || type === 'note' || type === 'tool' || type === 'cover-page' || type === 'toc-page'){
+    if(['paper', 'topic', 'note', 'tool', 'cover-page', 'toc-page', 'glossary'].includes(type)){
        setSelectedItemId(elementId);
     } else {
        setSelectedItemId(id);
@@ -146,9 +148,10 @@ export default function ICTNotePage() {
         topics.forEach((topic, index) => {
             const currentNumber = parentNumber ? `${parentNumber}.${index + 1}` : (index + 1).toString();
             
-            // Add chapter page for top-level topics
-            if (!parentNumber) {
-                flattenedContent.push({
+            const singleNoteMatch = topic.notes && topic.notes.length === 1 && allNotes.find(n => n.id === (topic.notes?.[0] as any)?.id && n.title === topic.title);
+
+            if (!singleNoteMatch) {
+               flattenedContent.push({
                     id: topic.id,
                     component: <ChapterPage topic={topic} chapterNumber={index + 1} />
                 });
@@ -176,6 +179,7 @@ export default function ICTNotePage() {
     const allRenderableItems = [
       { id: "cover-page", component: <CoverPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} /> },
       { id: "toc-page", component: <TableOfContentsPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} /> },
+      { id: "glossary-page", component: <GlossaryPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} /> },
       ...flattenedContent,
       ...data.pastPapers.map(paper => ({
         id: paper.id,
@@ -223,14 +227,19 @@ export default function ICTNotePage() {
                     </Button>
                     <div className="flex items-center gap-1 md:gap-2 text-sm text-muted-foreground truncate">
                         <Logo className="h-6 w-6 text-foreground" />
-                        {currentSelectedItem && parentTopic && (
+                        {currentSelectedItem?.id === 'glossary-page' ? (
+                            <>
+                                <ChevronRight className="h-4 w-4" />
+                                <BookText className="h-4 w-4 text-foreground" />
+                            </>
+                        ) : currentSelectedItem && parentTopic ? (
                             <>
                                 <ChevronRight className="h-4 w-4" />
                                 <span className="hidden sm:inline truncate">{parentTopic.title}</span>
                                 <span className="sm:hidden truncate">...</span>
                                 <ChevronRight className="h-4 w-4" />
                             </>
-                        )}
+                        ) : null}
                          <span className="font-semibold text-foreground truncate">
                             {currentSelectedItem ? currentSelectedItem.title : 'ICTNote'}
                          </span>
