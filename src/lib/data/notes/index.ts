@@ -11,6 +11,7 @@ import { note_1_2_2 } from "./1-2-2";
 import { note_1_2_3 } from "./1-2-3";
 import { note_1_2_4 } from "./1-2-4";
 import { note_1_2_5 } from "./1-2-5";
+import { note_1_3_0 } from "./1-3-0";
 import { note_1_3_1 } from "./1-3-1";
 import { note_1_3_2 } from "./1-3-2";
 import { note_1_3_3 } from "./1-3-3";
@@ -20,11 +21,11 @@ import { note_1_4_2 } from "./1-4-2";
 import { note_1_5_0 } from "./1-5-0";
 import { note_1_6_0 } from "./1-6-0";
 import { note_2_1 } from "./2-1";
+import { note_2_2_0 } from "./2-2-0";
 import { note_2_2_1 } from "./2-2-1";
 import { note_2_2_2 } from "./2-2-2";
 import { note_2_2_3 } from "./2-2-3";
 import { note_2_2_4 } from "./2-2-4";
-import { note_2_2_0 } from "./2-2-0";
 import { note_2_3_0 } from "./2-3-0";
 import { note_2_4_0 } from "./2-4-0";
 import { note_3_1_1 } from "./3-1-1";
@@ -86,20 +87,6 @@ import { note_12_1_0 } from "./12-1-0";
 import { note_13_1_0 } from "./13-1-0";
 import { note_13_2_0 } from "./13-2-0";
 import { note_13_3_0 } from "./13-3-0";
-import { note_1_3_0 } from "./1-3-0";
-
-
-// Placeholder notes for topics without content yet
-const placeholderNotes: Note[] = [
-  { id: "note-2-2", title: "Computer Memory", type: "html", content: "<h2>Computer Memory</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
-  { id: "note-6-1-0", title: "සංඥා සහ ඒවායේ ගුණ", type: "html", content: "<h2>සංඥා සහ ඒවායේ ගුණ</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
-  { id: "note-7-1-0", title: "පද්ධති සංකල්පය", type: "html", content: "<h2>පද්ධති සංකල්පය</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
-  { id: "note-7-4-0", title: "ව්‍යුහගත පද්ධති විශ්ලේෂණය සහ නිර්මාණය", type: "html", content: "<h2>ව්‍යුහගත පද්ධති විශ්ලේෂණය සහ නිර්මාණය</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
-  { id: "note-7-7-0", title: "යෝජිත පද්ධතිය සැලසුම් කිරීම", type: "html", content: "<h2>යෝජිත පද්ධතිය සැලසුම් කිරීම</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
-  { id: "note-7-10-0", title: "Off-the-shelf පැකේජ පද්ධති", type: "html", content: "<h2>Off-the-shelf පැකේජ පද්ධති</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
-  { id: "note-8-1-0", title: "දත්ත සමුදා මූලිකාංග", type: "html", content: "<h2>දත්ත සමුදා මූලිකාංග</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
-  { id: "note-8-5-0", title: "සම්බන්ධක දත්ත සමුදා ආකෘතිය", type: "html", content: "<h2>සම්බන්ධක දත්ත සමුදා ආකෘතිය</h2><p>Content for this topic will be available here.</p>", tags: [], relatedQuestions: [] },
-];
 
 export const notes: Note[] = [
     note_1_1_1,
@@ -123,11 +110,11 @@ export const notes: Note[] = [
     note_1_5_0,
     note_1_6_0,
     note_2_1,
+    note_2_2_0,
     note_2_2_1,
     note_2_2_2,
     note_2_2_3,
     note_2_2_4,
-    note_2_2_0,
     note_2_3_0,
     note_2_4_0,
     note_3_1_1,
@@ -189,7 +176,4 @@ export const notes: Note[] = [
     note_13_1_0,
     note_13_2_0,
     note_13_3_0,
-    ...placeholderNotes,
 ];
-
-    

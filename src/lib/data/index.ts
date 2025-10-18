@@ -80,5 +80,5 @@ export const allContent: (Note | Paper | Topic)[] = [
   ...data.pastPapers,
   ...data.modelPapers,
   ...data.tools,
-  ...data.glossary.map(g => ({ ...g, type: 'glossary' as const, content: '', tags: [] }))
+  ...data.glossary.map(g => ({ ...g, type: 'glossary' as const, content: '', tags: [], relatedQuestions: [] }))
 ];
