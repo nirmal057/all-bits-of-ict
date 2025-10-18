@@ -200,6 +200,11 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
     }
     const paperType = isPaperI(paper.content) ? "I" : "II";
 
+    const instructions = isPaperI(paper.content)
+      ? paper.content.instructions
+      : (paper.content as PaperII).partA.instructions;
+
+
     return (
         <div className="a4-page">
              <div className="text-xs font-mono flex justify-between">
@@ -248,7 +253,7 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                 <div className="paper-instructions-section mt-2">
                     <p className="font-bold mb-2">Instructions:</p>
                     <div className="italic text-sm space-y-1">
-                        {paper.content.instructions.split('\n').map((line, index) => (
+                        {instructions.split('\n').map((line, index) => (
                             <p key={index}>{line}</p>
                         ))}
                     </div>
