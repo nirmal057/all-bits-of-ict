@@ -229,8 +229,8 @@ const TopicMenuItem = ({
               topic={subTopic}
               selectedItemId={selectedItemId}
               isPrintMode={isPrintMode}
-              onItemSelect={handleItemSelect}
-              onPrintSelect={handlePrintSelect}
+              onItemSelect={onItemSelect}
+              onPrintSelect={onPrintSelect}
               itemsToPrint={itemsToPrint}
             />
           ))}
@@ -676,3 +676,5 @@ export default function ICTNotePage() {
     </SidebarProvider>
   );
 }
+
+    
