@@ -3,52 +3,31 @@ import type { Note } from "../../types";
 
 export const note_3_2_2: Note = {
     id: "note-3-2-2",
-    title: "Unicode සහ BCD",
+    title: "EBCDIC ආකේතන ක්‍රමය",
     type: "html",
     content: `
-      <h2>නූතන සහ විශේෂිත ආකේතන ක්‍රම: Unicode සහ BCD</h2>
-      <p>ASCII සහ EBCDIC වැනි 8-bit ක්‍රම, ඉංග්‍රීසි භාෂාවෙන් ඔබ්බට ගිය ලෝකයේ විවිධ භාෂා නිරූපණය කිරීමට අපොහොසත් විය. මෙම ගැටලුවට විසඳුම් ලෙස Unicode බිහි වූ අතර, BCD යනු දශම ඉලක්කම් සඳහා වූ විශේෂිත නිරූපණ ක්‍රමයකි.</p>
+      <h2>EBCDIC (Extended Binary Coded Decimal Interchange Code)</h2>
+      <p>EBCDIC යනු IBM සමාගම විසින් ඔවුන්ගේ мэයින්ෆ්‍රේම් (mainframe) සහ මධ්‍ය පරිගණක (minicomputer) පද්ධති සඳහා විශේෂයෙන් නිර්මාණය කරන ලද 8-bit ආකේතන ක්‍රමයකි. එයට ASCII මෙන්ම අනුලක්ෂණ 256 (2⁸) ක් නිරූපණය කළ හැකිය.</p>
+      <p>EBCDIC හි ප්‍රධාන වෙනස වන්නේ එහි අනුලක්ෂණ සැකැස්මයි. ASCII මෙන් නොව, EBCDIC හි අක්ෂර අනුපිළිවෙල එක දිගට නොමැත; උදාහරණයක් ලෙස, 'I' සහ 'J' අක්ෂර අතර කේත පරාසයේ හිඩැසක් පවතී. මෙය IBM පද්ධති වලින් පිටත බහුලව භාවිතා නොවූ අතර, ASCII ක්‍රමය පුද්ගලික පරිගණක සහ වෙබ් සඳහා වූ ගෝලීය සම්මතය බවට පත්විය.</p>
 
-      <h3>Unicode</h3>
-      <p>Unicode යනු ලෝකයේ සෑම භාෂාවකම (සිංහල, දෙමළ, චීන, අරාබි වැනි) සෑම අනුලක්ෂණයක් සඳහාම අනන්‍ය සංඛ්‍යාත්මක අගයක් (code point) ලබා දෙන ගෝලීය සම්මතයකි. එයට අනුලක්ෂණ මිලියනයකට වඩා නිරූපණය කළ හැකි අතර, අද වන විට වෙබ් අඩවි, මෙහෙයුම් පද්ධති, සහ සියලුම නවීන මෘදුකාංග සඳහා වන ප්‍රධානතම සම්මතය බවට පත්ව ඇත.</p>
-      <p><b>Unicode Transformation Format (UTF):</b> Unicode code point එකක්, ද්විමය කේතයක් බවට පත් කරන ක්‍රමය UTF ලෙස හැඳින්වේ.</p>
-      <ul>
-        <li><b>UTF-8:</b> වඩාත්ම ජනප්‍රිය ක්‍රමයයි. එය විචල්‍ය-දිග (variable-length) ආකේතනයකි. ඉංග්‍රීසි අක්ෂර (ASCII) සඳහා එක් බයිටයක් (8 bits) ද, අනෙකුත් භාෂා සඳහා බයිට දෙකක්, තුනක්, හෝ හතරක් ද භාවිතා කරයි. මෙය ASCII සමඟ ගැළපෙන නිසා සහ මතකය කාර්යක්ෂමව භාවිතා කරන නිසා වෙබ් සඳහා වඩාත් සුදුසු වේ.</li>
-        <li><b>UTF-16:</b> බොහෝ අනුලක්ෂණ සඳහා බයිට දෙකක් (16 bits) භාවිතා කරයි.</li>
-      </ul>
-      <div class="p-4 my-4 bg-muted/50 border-l-4 border-primary">
-          <h4 class="font-bold">Unicode හි වාසිය</h4>
-          <p>Unicode නොතිබුණා නම්, සිංහලෙන් වෙබ් අඩවියක් හෝ ලියවිල්ලක් සෑදීමට අපට අපේම "සිංහල ASCII" වැනි ප්‍රමිතියක් සාදා ගැනීමට සිදුවනු ඇත. එවිට එම ලියවිල්ල වෙනත් රටක පරිගණකයක විවෘත කළ විට තේරුමක් නැති සංකේත ලෙස පෙනෙනු ඇත. Unicode, මෙම ගැටලුව විසඳා, ඕනෑම භාෂාවකින් යුත් දත්ත ලෝකයේ ඕනෑම පරිගණකයක එකම ආකාරයට පෙන්වීම සහතික කරයි.</p>
-      </div>
-
-      <h3>ද්විමය කේත දශම (Binary Coded Decimal - BCD)</h3>
-      <p>BCD යනු සම්පූර්ණ අනුලක්ෂණ කට්ටලයක් නොව, දශම ඉලක්කම් (0-9) පමණක් ද්විමය ලෙස නිරූපණය කිරීමේ විශේෂ ක්‍රමයකි. මෙහිදී, එක් එක් දශම ඉලක්කම, බිටු හතරක (4-bit) ද්විමය අගයකින් වෙන වෙනම නිරූපණය කරයි. මෙය සාමාන්‍ය ද්විමය පරිවර්තනයට වඩා වෙනස් වේ.</p>
-      <div class="my-6 p-4 border rounded-lg bg-background">
-        <h4 class="font-bold text-lg mb-2">උදාහරණය: දශම BCD බවට පරිවර්තනය කිරීම</h4>
-        <p>දශම 47, BCD වලින් නිරූපණය කරන ආකාරය බලමු.</p>
-        <ol class="list-decimal pl-5 mt-4 space-y-2">
-            <li><b>පියවර 1:</b> දශම සංඛ්‍යාවේ එක් එක් ඉලක්කම වෙන් කර ගන්න.
-                 <p class="font-mono bg-muted p-2 rounded mt-1">4 සහ 7</p>
-            </li>
-            <li><b>පියවර 2:</b> එක් එක් ඉලක්කම එහි 4-bit ද්විමය අගයට පරිවර්තනය කරන්න.
-                <ul class="font-mono text-sm mt-2 space-y-1">
-                    <li>4₁₀ = 0100₂</li>
-                    <li>7₁₀ = 0111₂</li>
-                </ul>
-            </li>
-            <li><b>පියවර 3:</b> මෙම 4-bit කාණ්ඩ එකට ලියන්න.
-                <p class="font-mono bg-muted p-2 rounded mt-1">0100 0111</p>
-            </li>
-        </ol>
-        <p class="mt-2 text-sm">එබැවින්, 47₁₀ = <code>0100 0111</code> (BCD).</p>
-        <p class="text-sm text-muted-foreground mt-2"><b>සසඳා බැලීම:</b> 47₁₀ සාමාන්‍ය ද්විමය ක්‍රමයට හැරවූ විට <code>00101111₂</code> වේ. BCD නිරූපණය වෙනස් බව පැහැදිලිය.</p>
-      </div>
-      
-      <h4>BCD භාවිතය සහ වාසි</h4>
-      <p>BCD ප්‍රධාන වශයෙන් භාවිතා වන්නේ අංකිත ඔරලෝසු, කැල්කියුලේටර් වැනි, දශම අගයන් කෙලින්ම තිරයක පෙන්විය යුතු ඉලෙක්ට්‍රොනික උපාංග සඳහාය. මන්ද, එක් එක් දශම ඉලක්කමට අදාළ ද්විමය කොටස වෙන වෙනම හසුරුවා, 7-segment display වැනි දර්ශකයක් වෙත යැවීම සෘජු ද්විමය පරිවර්තනයකට වඩා පහසු බැවිනි.</p>
-      <p>කෙසේ වෙතත්, BCD, සෘජු ද්විමය නිරූපණයට වඩා මතක ඉඩ අකාර්යක්ෂම ලෙස භාවිතා කරන අතර, ගණිතමය ක්‍රියාවලි සඳහා CPU හි අමතර පරිපථ අවශ්‍ය විය හැක.</p>
+      <h3 class="mt-6">ASCII සහ EBCDIC සැසඳීම</h3>
+      <div class="overflow-x-auto"><table class="w-full my-4 border">
+        <thead>
+          <tr class="bg-muted">
+            <th class="p-2 border">ගුණාංගය</th>
+            <th class="p-2 border">ASCII</th>
+            <th class="p-2 border">EBCDIC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="p-2 border font-semibold">බිටු ගණන</td><td class="p-2 border">7-bit (මූලික), 8-bit (විස්තෘත)</td><td class="p-2 border">8-bit</td></tr>
+          <tr><td class="p-2 border font-semibold">භාවිතය</td><td class="p-2 border">පුද්ගලික පරිගණක, වෙබ්, බොහෝ නවීන පද්ධති</td><td class="p-2 border">IBM мэයින්ෆ්‍රේම් සහ මධ්‍ය පරිගණක</td></tr>
+          <tr><td class="p-2 border font-semibold">අනුලක්ෂණ සැකැස්ම</td><td class="p-2 border">ඉංග්‍රීසි අක්ෂර අනුක්‍රමිකව (contiguous) පවතී.</td><td class="p-2 border">අක්ෂර අතර හිඩැස් (gaps) පවතී.</td></tr>
+          <tr><td class="p-2 border font-semibold">ප්‍රචලිත බව</td><td class="p-2 border">ඉතා ඉහළයි. ගෝලීය සම්මතයක් බවට පත්ව ඇත.</td><td class="p-2 border">ඉතා අඩුයි. ප්‍රධාන වශයෙන් IBM පද්ධති වලට සීමා වේ.</td></tr>
+        </tbody>
+      </table></div>
     `,
-    tags: ["unicode", "utf-8", "bcd", "character encoding"],
+    tags: ["ebcdic", "character encoding", "8-bit", "ibm"],
     relatedQuestions: [],
 };
-
+    

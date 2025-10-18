@@ -132,11 +132,13 @@ export const topics_structure: Topic[] = [
       {
         id: "topic-3-2",
         title: "අනුලක්ෂණ නිරූපණය",
-        notes: [
-            { id: "note-3-2-0" },
-            { id: "note-3-2-1" },
-            { id: "note-3-2-2" }
-        ],
+        notes: [{ id: "note-3-2-0" }],
+        subTopics: [
+            { id: "topic-3-2-1", title: "ASCII", notes: [{id: "note-3-2-1"}]},
+            { id: "topic-3-2-2", title: "EBCDIC", notes: [{id: "note-3-2-2"}]},
+            { id: "topic-3-2-3", title: "Unicode", notes: [{id: "note-3-2-3"}]},
+            { id: "topic-3-2-4", title: "BCD", notes: [{id: "note-3-2-4"}]}
+        ]
       },
       {
         id: "topic-3-3",
