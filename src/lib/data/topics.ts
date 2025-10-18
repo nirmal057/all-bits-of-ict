@@ -181,4 +181,22 @@ export const topics_structure: Topic[] = [
       { id: "topic-8-5", title: "දත්ත සමුදා ප්‍රමතකරණය", notes: [{ id: "note-8-7-0" }] },
     ],
   },
+   {
+    id: "topic-9",
+    title: "ක්‍රමලේඛනය",
+    subTopics: [
+      { id: "topic-9-1", title: "ගැටළු විසඳීමේ ක්‍රියාවලිය", notes: [{ id: "note-9-1-0" }] },
+      { id: "topic-9-2", title: "මුදුන් සිට පහළට සැලසුම් කිරීම", notes: [{ id: "note-9-2-0" }] },
+      { id: "topic-9-3", title: "ඇල්ගොරිතමික ප්‍රවේශය", notes: [{ id: "note-9-3-0" }] },
+      { id: "topic-9-4", title: "ක්‍රමලේඛන සුසමාදර්ශ", notes: [{ id: "note-9-4-0" }] },
+      { id: "topic-9-5", title: "ක්‍රමලේඛන පරිවර්තනය", notes: [{ id: "note-9-5-0" }] },
+      { id: "topic-9-6", title: "IDE", notes: [{ id: "note-9-6-0" }] },
+      { id: "topic-9-7", title: "Python මූලිකාංග", notes: [{ id: "note-9-7-0" }] },
+      { id: "topic-9-8", title: "පාලන ව්‍යුහ", notes: [{ id: "note-9-8-0" }] },
+      { id: "topic-9-9", title: "ශ්‍රිත (Functions)", notes: [{ id: "note-9-9-0" }] },
+      { id: "topic-9-10", title: "දත්ත ව්‍යුහ", notes: [{ id: "note-9-10-0" }] },
+      { id: "topic-9-11", title: "ගොනු සහ දත්ත සමුදාය හැසිරවීම", notes: [{ id: "note-9-11-0" }, { id: "note-9-12-0" }] },
+      { id: "topic-9-13", title: "සෙවුම් සහ තේරීම්", notes: [{ id: "note-9-13-0" }] },
+    ],
+  },
 ];

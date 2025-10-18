@@ -30,7 +30,7 @@ export const note_9_4_0: Note = {
       <ul>
         <li><b>පටිපාටික ක්‍රමලේඛනය (Procedural Programming):</b> වැඩසටහන, ක්‍රියාපටිපාටි (procedures) හෝ ශ්‍රිත (functions) ලෙස හඳුන්වන කොටස් වලට බෙදා ඇත. <b>උදා:</b> C, Pascal, Python.</li>
         <li><b>වස්තු-නැඹුරු ක්‍රමලේඛනය (Object-Oriented Programming - OOP):</b> වැඩසටහන "වස්තූන්" (objects) එකතුවක් ලෙස සලකනු ලැබේ. සෑම වස්තුවක්ම දත්ත (attributes) සහ එම දත්ත මත ක්‍රියා කරන ශ්‍රිත (methods) වලින් සමන්විත වේ. <b>උදා:</b> Java, C++, Python.</li>
-        <li><b>සමාන්තර සැකසුම් (Parallel Processing):</b> ගැටලුවක් එකවර ක්‍රියාත්මක වන කොටස් වලට බෙදා විසඳීම.</li>
+        <li><b>සමාන්තර සැකසීම (Parallel Processing):</b> ගැටලුවක් එකවර ක්‍රියාත්මක වන කොටස් වලට බෙදා විසඳීම.</li>
       </ul>
 
       <h4>2. ප්‍රකාශාත්මක සුසමාදර්ශය (Declarative Paradigm)</h4>
