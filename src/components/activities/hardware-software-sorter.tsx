@@ -14,8 +14,11 @@ const initialItems = [
   { id: 'item-3', text: 'CPU', type: 'hardware' },
   { id: 'item-4', text: 'Linux Operating System', type: 'software' },
   { id: 'item-5', text: 'Monitor', type: 'hardware' },
-  { id: 'item-6', text: 'Google Chrome', type: 'software' },
-  { id: 'item-7', text: 'RAM', type: 'hardware' },
+  { id: 'item-6', text: 'Firmware / BIOS', type: 'software' },
+  { id: 'item-7', text: 'Device Driver', type: 'software' },
+  { id: 'item-8', text: 'RAM', type: 'hardware' },
+  { id: 'item-9', text: 'Compiler', type: 'software' },
+  { id: 'item-10', text: 'Motherboard', type: 'hardware' },
 ];
 
 const shuffleArray = (array: any[]) => {
@@ -139,7 +142,7 @@ export const HardwareSoftwareSorter = ({ isPrintView }: { isPrintView: boolean }
           <CardTitle>Hardware vs Software</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <p className="text-sm text-muted-foreground">Drag and drop the items into the correct categories below.</p>
+          <p className="text-sm text-muted-foreground">Drag and drop the items into the correct categories below. Some items may be tricky!</p>
           <div className="p-4 border rounded-lg min-h-[80px] flex flex-wrap gap-2 items-center justify-center bg-background">
             {items.map(item => <Draggable key={item.id} id={item.id} isCorrect={null} isChecked={false} isPlaced={false}>{item.text}</Draggable>)}
             {items.length === 0 && <p className="text-sm text-muted-foreground">All items placed!</p>}

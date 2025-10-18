@@ -10,12 +10,15 @@ import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 
 const initialItems = [
   { id: 'item-1', text: 'Microsoft Windows', type: 'proprietary' },
-  { id: 'item-2', text: 'Linux', type: 'foss' },
+  { id: 'item-2', text: 'Linux Kernel', type: 'foss' },
   { id: 'item-3', text: 'Adobe Photoshop', type: 'proprietary' },
   { id: 'item-4', text: 'GIMP', type: 'foss' },
-  { id: 'item-5', text: 'Microsoft Office', type: 'proprietary' },
+  { id: 'item-5', text: 'macOS', type: 'proprietary' },
   { id: 'item-6', text: 'LibreOffice', type: 'foss' },
-  { id: 'item-7', text: 'Android OS', type: 'foss' },
+  { id: 'item-7', text: 'Android (AOSP)', type: 'foss' },
+  { id: 'item-8', text: 'iOS', type: 'proprietary' },
+  { id: 'item-9', text: 'Chromium Browser', type: 'foss' },
+  { id: 'item-10', text: 'Google Chrome', type: 'proprietary' },
 ];
 
 const shuffleArray = (array: any[]) => {

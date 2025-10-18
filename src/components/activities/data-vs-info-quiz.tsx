@@ -10,11 +10,13 @@ import { cn } from '@/lib/utils';
 import { CheckCircle, XCircle, Shuffle } from 'lucide-react';
 
 const initialItems = [
-  { id: 'item-1', text: '78, 90, 65', type: 'data' },
-  { id: 'item-2', text: '"නිමල්", "කොළඹ"', type: 'data' },
-  { id: 'item-3', text: '"නිමල්ගේ විභාග ලකුණු 78කි."', type: 'info' },
-  { id: 'item-4', text: '"රතු"', type: 'data' },
-  { id: 'item-5', text: '"සමන්ගේ සාමාන්‍ය ලකුණු 82.67කි."', type: 'info' },
+  { id: 'item-1', text: '101, 102, 103, 105', type: 'data' },
+  { id: 'item-2', text: 'A student\'s average mark of 75', type: 'info' },
+  { id: 'item-3', text: 'A list of patient temperatures', type: 'data' },
+  { id: 'item-4', text: 'A weather forecast showing "80% chance of rain"', type: 'info' },
+  { id: 'item-5', text: 'An unedited security camera video footage', type: 'data' },
+  { id: 'item-6', text: 'A report showing the bestselling products of the month', type: 'info' },
+  { id: 'item-7', text: 'The value "true"', type: 'data'},
 ];
 
 const shuffleArray = (array: any[]) => {

@@ -9,12 +9,15 @@ import { CheckCircle, XCircle, Shuffle } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 
 const initialItems = [
-  { id: 'item-1', text: 'Gmail', type: 'SaaS' },
-  { id: 'item-2', text: 'Amazon Web Services (EC2)', type: 'IaaS' },
+  { id: 'item-1', text: 'Netflix', type: 'SaaS' },
+  { id: 'item-2', text: 'Amazon EC2 Instance', type: 'IaaS' },
   { id: 'item-3', text: 'Google App Engine', type: 'PaaS' },
   { id: 'item-4', text: 'Microsoft Office 365', type: 'SaaS' },
   { id: 'item-5', text: 'Heroku', type: 'PaaS' },
-  { id: 'item-6', text: 'Microsoft Azure (Virtual Machines)', type: 'IaaS' },
+  { id: 'item-6', text: 'DigitalOcean Droplets', type: 'IaaS' },
+  { id: 'item-7', text: 'Salesforce', type: 'SaaS' },
+  { id: 'item-8', text: 'Firebase', type: 'PaaS' },
+  { id: 'item-9', text: 'Azure Virtual Network', type: 'IaaS' },
 ];
 
 const shuffleArray = (array: any[]) => {
