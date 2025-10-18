@@ -14,7 +14,8 @@ export type Activity =
   | 'activity-color-picker-tool'
   | 'activity-positional-abacus'
   | 'python-sandbox'
-  | 'activity-fetch-decode-execute-simulator';
+  | 'activity-fetch-decode-execute-simulator'
+  | 'tool-sql-sandbox';
 
 
 export interface Note {

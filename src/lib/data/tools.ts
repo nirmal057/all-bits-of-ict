@@ -42,7 +42,12 @@ export const tools: Note[] = [
     tags: ["tool", "color", "hex", "binary"],
     relatedNoteId: "note-3-1-1",
   },
+  {
+    id: "tool-sql-sandbox",
+    title: "SQL Sandbox",
+    type: "html",
+    content: `<Activity id="tool-sql-sandbox" />`,
+    tags: ["tool", "sql", "database", "sandbox"],
+    relatedNoteId: "note-8-6-0",
+  },
 ];
-    
-
-    

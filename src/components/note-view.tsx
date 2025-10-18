@@ -26,6 +26,7 @@ import { PositionalAbacus } from "./activities/positional-abacus";
 import { PythonSandbox } from "./activities/python-sandbox";
 import { VonNeumannArchitectureDiagram } from "./diagrams/von-neumann-architecture";
 import { FetchDecodeExecuteCycleSimulator } from "./activities/fetch-decode-execute-simulator";
+import { SQLSandbox } from "./activities/sql-sandbox";
 
 
 interface NoteViewProps {
@@ -137,6 +138,8 @@ const ActivityRenderer = ({ activity, code, isPrintView }: { activity: Activity,
             return <PythonSandbox initialCode={code || ''} isPrintView={isPrintView} />;
         case 'activity-fetch-decode-execute-simulator':
             return <FetchDecodeExecuteCycleSimulator isPrintView={isPrintView} />;
+        case 'tool-sql-sandbox':
+            return <SQLSandbox isPrintView={isPrintView} />;
         default:
             return null;
     }
