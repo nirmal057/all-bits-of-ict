@@ -54,7 +54,7 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
           const currentPrefix = level > 0 ? `${prefix}.${index + 1}` : `${index + 1}`;
 
           return (
-            <AccordionItem value={topic.id} key={topic.id} className="border-b-0">
+            <AccordionItem value={topic.id} key={topic.id} className="border-b">
               <AccordionTrigger 
                 onClick={(e) => {
                   if(!hasContent) {
@@ -70,12 +70,12 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
                 hideChevron={!hasContent}
               >
                   <span onClick={(e) => { e.stopPropagation(); onItemSelect(topic.id, 'topic')}}>
-                    <span className="mr-2 font-mono text-muted-foreground">{currentPrefix}</span>
+                    <span className="mr-2 font-semibold text-muted-foreground">{currentPrefix}</span>
                     {topic.title}
                   </span>
               </AccordionTrigger>
               <AccordionContent className="pb-0">
-                <div className="pl-4 border-l">
+                <div className="pl-4 border-l ml-2">
                     {topic.notes && topic.notes.map(noteRef => {
                         const note = getNoteById((noteRef as any).id);
                         if (!note) return null;
@@ -186,6 +186,12 @@ const TableOfContentsInner = ({ data, onItemSelect, selectedItemId, isSheet }: O
           <SheetDescription>Browse and navigate to notes, papers, and tools.</SheetDescription>
         </SheetHeader>
       )}
+       {!isSheet && (
+        <div className="p-6 pb-2">
+            <h2 className="text-2xl font-bold font-headline">Table of Contents</h2>
+            <p className="text-sm text-muted-foreground mt-1">Browse and navigate the syllabus.</p>
+        </div>
+      )}
       <div className="px-6 py-4">
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="grid w-full grid-cols-3">
@@ -193,7 +199,7 @@ const TableOfContentsInner = ({ data, onItemSelect, selectedItemId, isSheet }: O
             <TabsTrigger value="papers">Papers</TabsTrigger>
             <TabsTrigger value="tools">Tools</TabsTrigger>
           </TabsList>
-          <ScrollArea className="h-[calc(100vh-150px)] mt-4">
+          <ScrollArea className="h-[calc(100vh-200px)] mt-4">
             <TabsContent value="notes" className="pr-4">
               <button 
                 onClick={() => onItemSelect('cover-page', 'cover-page')} 
