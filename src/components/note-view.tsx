@@ -26,6 +26,7 @@ import { PositionalAbacus } from "./activities/positional-abacus";
 import { PythonSandbox } from "./activities/python-sandbox";
 import { VonNeumannArchitectureDiagram } from "./diagrams/von-neumann-architecture";
 import { FetchDecodeExecuteCycleSimulator } from "./activities/fetch-decode-execute-simulator";
+import { HTMLSandbox } from "./activities/html-sandbox";
 
 const SQLSandbox = dynamic(() => import('./activities/sql-sandbox').then(mod => mod.SQLSandbox), { ssr: false });
 
@@ -137,6 +138,8 @@ const ActivityRenderer = ({ activity, code, isPrintView }: { activity: Activity,
             );
         case 'python-sandbox':
             return <PythonSandbox initialCode={code || ''} isPrintView={isPrintView} />;
+        case 'html-sandbox':
+            return <HTMLSandbox initialCode={code || ''} isPrintView={isPrintView} />;
         case 'activity-fetch-decode-execute-simulator':
             return <FetchDecodeExecuteCycleSimulator isPrintView={isPrintView} />;
         case 'tool-sql-sandbox':
@@ -155,7 +158,7 @@ const parseAndRenderContent = (htmlContent: string) => {
     if (!htmlContent || typeof htmlContent !== 'string') {
         return null;
     }
-    const regex = /(<Activity\s+id="[^"]+"(?:\s+code={`[^`]*`})?\s*\/>)|(<Component\s+id="[^"]+"\s*\/>)/g;
+    const regex = /(<Activity\s+id="[^"]+"(?:\s+code={`([^`]*|[\s\S]*?)}`)?\s*\/>)|(<Component\s+id="[^"]+"\s*\/>)/g;
     const parts = htmlContent.split(regex);
 
     return parts.map((part, index) => {
@@ -164,7 +167,7 @@ const parseAndRenderContent = (htmlContent: string) => {
         if (part.startsWith('<Activity')) {
             const idMatch = part.match(/id="([^"]+)"/);
             const activityId = idMatch ? idMatch[1] as Activity : null;
-            const codeMatch = part.match(/code={`([^`]*)`}/s);
+            const codeMatch = part.match(/code={`([\s\S]*?)}`/);
             const code = codeMatch ? codeMatch[1] : undefined;
             if(activityId) {
                 return (

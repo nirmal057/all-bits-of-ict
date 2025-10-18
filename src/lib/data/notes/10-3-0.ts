@@ -26,7 +26,7 @@ export const note_10_3_0: Note = {
         <li><code>&lt;i&gt;</code> සහ <code>&lt;em&gt;</code>: අකුරු ඇල (Italic/Emphasis) කරයි.</li>
         <li><code>&lt;u&gt;</code>: යටින් ඉරක් අඳියි (Underline).</li>
       </ul>
-      <Activity id="python-sandbox" code={\`<!DOCTYPE html>
+      <Activity id="html-sandbox" code={\`<!DOCTYPE html>
 <html>
 <head>
   <title>My First Page</title>

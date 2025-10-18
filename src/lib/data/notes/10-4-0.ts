@@ -27,7 +27,7 @@ export const note_10_4_0: Note = {
       <h4>විස්තරාත්මක ලැයිස්තු (Description Lists)</h4>
       <p><code>&lt;dl&gt;</code> ටැගය භාවිතයෙන් නිර්මාණය කරයි. මෙහි එක් එක් පදය <code>&lt;dt&gt;</code> (description term) ටැගයකින් ද, එහි විස්තරය <code>&lt;dd&gt;</code> (description details) ටැගයකින් ද දක්වයි.</p>
       
-      <Activity id="python-sandbox" code={\`<!DOCTYPE html>
+      <Activity id="html-sandbox" code={\`<!DOCTYPE html>
 <html>
 <body>
 

@@ -18,37 +18,28 @@ export const note_10_7_0: Note = {
       <h3>දත්ත සමුදා සම්බන්ධතාවය (MySQL)</h3>
       <p>PHP, MySQL වැනි දත්ත සමුදායන් සමඟ පහසුවෙන් සම්බන්ධ විය හැක. මෙමගින් පරිශීලක තොරතුරු ගබඩා කිරීම, නිෂ්පාදන ලැයිස්තු පෙන්වීම, සහ සෙවුම් ප්‍රතිඵල ජනනය කිරීම වැනි සංකීර්ණ කාර්යයන් කළ හැක.</p>
       
-      <Activity id="python-sandbox" code={\`<?php
-// This is a PHP code block. It will not be visible in the user's browser.
-// The server will execute it and send the result as HTML.
-
-$servername = "localhost";
-$username = "username";
-$password = "password";
-$dbname = "myDB";
-
-// Create connection (This is a conceptual example)
-// $conn = new mysqli($servername, $username, $password, $dbname);
-
-// Check connection
-// if ($conn->connect_error) {
-//   die("Connection failed: " . $conn->connect_error);
-// }
-
-$user_name = "Nimal";
-$current_time = date("h:i:sa");
-
-?>
-
-<!DOCTYPE html>
+      <Activity id="html-sandbox" code={\`<!DOCTYPE html>
 <html>
 <head>
-<title>Dynamic Page</title>
+<title>Dynamic Page with PHP</title>
 </head>
 <body>
 
-<h1>Welcome, <?php echo $user_name; ?>!</h1>
-<p>The current time on the server is <?php echo $current_time; ?>.</p>
+<h1>
+  <?php
+    // This is a PHP code block. 
+    // It runs on the server to generate HTML content.
+    $user_name = "Nimal";
+    echo "Welcome, " . $user_name . "!";
+  ?>
+</h1>
+<p>
+  The current time on the server is: 
+  <?php
+    echo date("h:i:sa");
+  ?>
+</p>
+<p><strong>Note:</strong> This sandbox only shows the final HTML output. The PHP code is processed on the server before you see the page.</p>
 
 </body>
 </html>

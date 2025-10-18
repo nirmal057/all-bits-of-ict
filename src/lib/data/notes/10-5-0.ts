@@ -23,7 +23,7 @@ export const note_10_5_0: Note = {
         </li>
       </ol>
       
-      <Activity id="python-sandbox" code={\`<!DOCTYPE html>
+      <Activity id="html-sandbox" code={\`<!DOCTYPE html>
 <html>
 <head>
 <title>CSS Example</title>
