@@ -495,7 +495,7 @@ export default function ICTNotePage() {
         selectedItemId={selectedItemId}
         isPrintMode={isPrintMode}
         onItemSelect={handleItemSelect}
-        onPrintSelect={handlePrintSelect}
+        onPrintSelect={onPrintSelect}
         itemsToPrint={itemsToPrint}
       />
       <SectionMenuItem
@@ -505,7 +505,7 @@ export default function ICTNotePage() {
         selectedItemId={selectedItemId}
         isPrintMode={isPrintMode}
         onItemSelect={handleItemSelect}
-        onPrintSelect={handlePrintSelect}
+        onPrintSelect={onPrintSelect}
         itemsToPrint={itemsToPrint}
       />
       <SectionMenuItem
@@ -515,7 +515,7 @@ export default function ICTNotePage() {
         selectedItemId={selectedItemId}
         isPrintMode={isPrintMode}
         onItemSelect={handleItemSelect}
-        onPrintSelect={handlePrintSelect}
+        onPrintSelect={onPrintSelect}
         itemsToPrint={itemsToPrint}
       />
     </SidebarMenu>
@@ -648,7 +648,7 @@ export default function ICTNotePage() {
 
           <SidebarInset>
             <div className="h-[53px] no-print">
-              <header className="flex items-center justify-between p-2 border-b no-print bg-background/80 backdrop-blur-sm fixed top-0 w-full md:w-[calc(100%-var(--sidebar-width))] group-data-[state=collapsed]/sidebar-wrapper:md:w-[calc(100%-var(--sidebar-width-icon))] z-10 transition-[width]">
+              <header className="flex items-center justify-between p-2 border-b no-print bg-background/80 backdrop-blur-sm fixed top-0 md:w-[calc(100%-var(--sidebar-width))] group-data-[state=collapsed]/sidebar-wrapper:md:w-full z-10 transition-[width]">
                 <SidebarTrigger />
                 <div className="flex items-center gap-2">
                   {isPrintMode && (
@@ -686,3 +686,5 @@ export default function ICTNotePage() {
     </SidebarProvider>
   );
 }
+
+    
