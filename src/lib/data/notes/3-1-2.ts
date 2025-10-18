@@ -3,7 +3,7 @@ import type { Note } from "../../types";
 
 export const note_3_1_2: Note = {
     id: "note-3-1-2",
-    title: "Number System Conversions",
+    title: "සංඛ්‍යා පද්ධති අතර පරිවර්තන",
     type: "html",
     content: `
       <h2>සංඛ්‍යා පද්ධති අතර පරිවර්තන (Conversions)</h2>

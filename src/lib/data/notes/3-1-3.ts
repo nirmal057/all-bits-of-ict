@@ -3,7 +3,7 @@ import type { Note } from "../../types";
 
 export const note_3_1_3: Note = {
     id: "note-3-1-3",
-    title: "Signed Number Representation",
+    title: "සෘණ සංඛ්‍යා නිරූපණය",
     type: "html",
     content: `
       <h2>සෘණ සංඛ්‍යා නිරූපණය (Signed Number Representation)</h2>

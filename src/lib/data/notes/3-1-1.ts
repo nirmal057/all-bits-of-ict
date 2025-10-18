@@ -3,7 +3,7 @@ import type { Note } from "../../types";
 
 export const note_3_1_1: Note = {
     id: "note-3-1-1",
-    title: "Introduction to Number Systems",
+    title: "සංඛ්‍යා පද්ධති හැඳින්වීම",
     type: "html",
     content: `
       <h2>හැඳින්වීම: පරිගණකයේ රහස් භාෂාව</h2>
