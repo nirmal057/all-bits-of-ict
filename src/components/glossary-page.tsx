@@ -11,13 +11,15 @@ interface GlossaryPageProps {
     onItemSelect: (id: string, type: 'note' | 'paper' | 'tool' | 'glossary') => void;
 }
 
+const ITEMS_TO_SHOW = 20;
+
 export const GlossaryPage = ({ onItemSelect }: GlossaryPageProps) => {
     const [searchTerm, setSearchTerm] = useState("");
     const glossary = data.glossary;
 
-    const filteredGlossary = useMemo(() => {
+    const displayedGlossary = useMemo(() => {
         if (!searchTerm) {
-            return glossary;
+            return glossary.slice(0, ITEMS_TO_SHOW);
         }
         const lowercasedFilter = searchTerm.toLowerCase();
         return glossary.filter(item =>
@@ -55,7 +57,7 @@ export const GlossaryPage = ({ onItemSelect }: GlossaryPageProps) => {
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {filteredGlossary.map((item) => (
+                        {displayedGlossary.map((item) => (
                             <TableRow key={item.id}>
                                 <TableCell className="font-medium">{item.id}</TableCell>
                                 <TableCell>{item.english}</TableCell>
@@ -66,8 +68,11 @@ export const GlossaryPage = ({ onItemSelect }: GlossaryPageProps) => {
                     </TableBody>
                 </Table>
             </div>
-             {filteredGlossary.length === 0 && (
+             {displayedGlossary.length === 0 && searchTerm && (
                 <p className="text-center text-muted-foreground mt-8">No terms found for "{searchTerm}".</p>
+             )}
+              {displayedGlossary.length > 0 && !searchTerm && (
+                <p className="text-center text-muted-foreground mt-4 text-sm">Showing {ITEMS_TO_SHOW} of {glossary.length} terms. Use search to see more.</p>
              )}
         </div>
     );

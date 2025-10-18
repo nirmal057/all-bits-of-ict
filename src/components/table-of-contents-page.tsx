@@ -2,8 +2,8 @@
 "use client"
 
 import React from "react";
-import type { DataStructure, Topic } from "@/lib/types";
-import { data } from "@/lib/data";
+import type { DataStructure, Note, Topic } from "@/lib/types";
+import { data, allNotes } from "@/lib/data";
 import { FileText, Book, Construction, BookText } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -11,7 +11,13 @@ interface TableOfContentsPageProps {
     onItemSelect: (id: string, type: 'note' | 'paper' | 'tool' | 'glossary') => void;
 }
 
-const TopicList = ({ topics, onItemSelect, level = 0 }: { topics: Topic[], onItemSelect: (id: string, type: 'note') => void, level?: number }) => (
+const TopicList = ({ topics, onItemSelect, level = 0 }: { topics: Topic[], onItemSelect: (id: string, type: 'note') => void, level?: number }) => {
+    
+    const getNoteById = (id: string): Note | undefined => {
+        return allNotes.find(note => note.id === id);
+    };
+
+    return (
     <ul className="space-y-2">
         {topics.map(topic => (
             <li key={topic.id}>
@@ -22,17 +28,21 @@ const TopicList = ({ topics, onItemSelect, level = 0 }: { topics: Topic[], onIte
                 )} style={{ marginLeft: `${level * 1}rem` }}>{topic.title}</h3>
                 {topic.notes && topic.notes.length > 0 && (
                     <ul className="space-y-1 mt-2" style={{ marginLeft: `${(level + 1) * 1}rem` }}>
-                        {topic.notes.map(note => (
-                            <li key={note.id}>
-                                <button
-                                    onClick={() => onItemSelect(note.id, 'note')}
-                                    className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-1 rounded hover:bg-muted"
-                                >
-                                    <FileText className="h-4 w-4 flex-shrink-0" />
-                                    <span className="flex-grow">{note.title}</span>
-                                </button>
-                            </li>
-                        ))}
+                        {topic.notes.map(noteRef => {
+                            const note = getNoteById(noteRef.id);
+                            if (!note) return null;
+                            return (
+                                <li key={note.id}>
+                                    <button
+                                        onClick={() => onItemSelect(note.id, 'note')}
+                                        className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-1 rounded hover:bg-muted"
+                                    >
+                                        <FileText className="h-4 w-4 flex-shrink-0" />
+                                        <span className="flex-grow">{note.title}</span>
+                                    </button>
+                                </li>
+                            );
+                        })}
                     </ul>
                 )}
                 {topic.subTopics && topic.subTopics.length > 0 && (
@@ -43,7 +53,8 @@ const TopicList = ({ topics, onItemSelect, level = 0 }: { topics: Topic[], onIte
             </li>
         ))}
     </ul>
-);
+    );
+};
 
 export const TableOfContentsPage = ({ onItemSelect }: TableOfContentsPageProps) => {
     return (
