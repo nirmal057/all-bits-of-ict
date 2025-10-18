@@ -230,5 +230,3 @@ export const topics_structure: Topic[] = [
   }
 ];
     
-
-    

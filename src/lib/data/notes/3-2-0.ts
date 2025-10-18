@@ -1,3 +1,4 @@
+
 import type { Note } from "../../types";
 
 export const note_3_2_0: Note = {
@@ -6,8 +7,40 @@ export const note_3_2_0: Note = {
     type: "html",
     content: `
       <h2>අනුලක්ෂණ නිරූපණය (Character Representation)</h2>
-      <p>Content for this topic will be available here.</p>
+      <p>පරිගණක, සංඛ්‍යා මෙන්ම අක්ෂර, විරාම ලකුණු, සහ විශේෂ සංකේත (එකතුව "අනුලක්ෂණ" ලෙස හැඳින්වේ) ද ද්විමය ක්‍රමයට පරිවර්තනය කර ගබඩා කරයි. මේ සඳහා සම්මත ආකේතන ක්‍රම (Encoding Schemes) භාවිතා කරයි. ආකේතන ක්‍රමයක් යනු එක් එක් අනුලක්ෂණය සඳහා අනන්‍ය ද්විමය කේතයක් ලබා දෙන වගුවකි.</p>
+
+      <h3>ප්‍රධාන ආකේතන ක්‍රම</h3>
+      <div class="overflow-x-auto"><table class="w-full my-4 border">
+        <thead>
+          <tr class="bg-muted">
+            <th class="p-2 border">ආකේතන ක්‍රමය</th>
+            <th class="p-2 border">විස්තරය</th>
+            <th class="p-2 border">බිටු ගණන</th>
+            <th class="p-2 border">නිරූපණය කළ හැකි අනුලක්ෂණ ගණන</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="p-2 border font-semibold">ASCII<br>(American Standard Code for Information Interchange)</td>
+            <td class="p-2 border">මුල්ම සහ සරලම ආකේතන ක්‍රමයයි. ඉංග්‍රීසි අක්ෂර, ඉලක්කම් සහ මූලික සංකේත නිරූපණය කිරීමට ප්‍රමාණවත් විය.</td>
+            <td class="p-2 border text-center">7-bit (Extended ASCII 8-bit)</td>
+            <td class="p-2 border text-center">128 (Extended 256)</td>
+          </tr>
+          <tr>
+            <td class="p-2 border font-semibold">EBCDIC<br>(Extended Binary Coded Decimal Interchange Code)</td>
+            <td class="p-2 border">IBM සමාගම විසින් ඔවුන්ගේ мэයින්ෆ්‍රේම් පරිගණක සඳහා නිර්මාණය කරන ලදී. වර්තමානයේ භාවිතය අඩුය.</td>
+            <td class="p-2 border text-center">8-bit</td>
+            <td class="p-2 border text-center">256</td>
+          </tr>
+          <tr>
+            <td class="p-2 border font-semibold">Unicode</td>
+            <td class="p-2 border">ලෝකයේ සියලුම භාෂාවල (සිංහල, දෙමළ, චීන, etc.) අක්ෂර සහ විවිධ සංකේත නිරූපණය කළ හැකි නූතන සම්මතයයි. ASCII යනු Unicode හි උප කුලකයකි. Unicode ක්‍රියාත්මක කිරීමට UTF-8, UTF-16 වැනි විවිධ ආකේතන භාවිත වේ.</td>
+            <td class="p-2 border text-center">විචල්‍ය (8, 16, 32)</td>
+            <td class="p-2 border text-center">1,114,112 (දැනට 149,000+ පමණ භාවිත වේ)</td>
+          </tr>
+        </tbody>
+      </table></div>
     `,
-    tags: ["character encoding", "ascii", "unicode"],
+    tags: ["character encoding", "ascii", "unicode", "ebcdic"],
     relatedQuestions: ["pq-2022-p1-8"],
 };

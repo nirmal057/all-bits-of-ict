@@ -1,3 +1,4 @@
+
 import type { Note } from "../../types";
 
 export const note_3_3_0: Note = {
@@ -6,8 +7,81 @@ export const note_3_3_0: Note = {
     type: "html",
     content: `
       <h2>ද්විමය අංක ගණිතය සහ තාර්කික මෙහෙයුම් (Binary Arithmetic and Logic Operations)</h2>
-      <p>Content for this topic will be available here.</p>
+      <p>පරිගණකයේ මධ්‍ය සැකසුම් ඒකකය (CPU) සියලුම ගණනය කිරීම් සිදු කරන්නේ ද්විමය (binary) සංඛ්‍යා මතය. එබැවින්, ද්විමය එකතු කිරීම, අඩු කිරීම සහ තාර්කික මෙහෙයුම් සිදු කරන ආකාරය අවබෝධ කර ගැනීම වැදගත් වේ.</p>
+      
+      <h3>ද්විමය එකතු කිරීම (Binary Addition)</h3>
+      <p>ද්විමය එකතු කිරීමේ මූලික නීති හතරකි:</p>
+      <ul class="list-disc pl-5 font-mono">
+        <li>0 + 0 = 0</li>
+        <li>0 + 1 = 1</li>
+        <li>1 + 0 = 1</li>
+        <li>1 + 1 = 0 (ඉතිරිය (carry) 1)</li>
+      </ul>
+
+      <h3>ද්විමය අඩු කිරීම (Binary Subtraction)</h3>
+      <p>ද්විමය අඩු කිරීමේ මූලික නීති හතරකි:</p>
+      <ul class="list-disc pl-5 font-mono">
+        <li>0 - 0 = 0</li>
+        <li>1 - 0 = 1</li>
+        <li>1 - 1 = 0</li>
+        <li>0 - 1 = 1 (ණයට ගැනීමක් (borrow) 1)</li>
+      </ul>
+      <p class="mt-2">ප්‍රායෝගිකව, පරිගණක අඩු කිරීම සිදු කරන්නේ <b>දෙකෙහි අනුපූරකය (Two's Complement)</b> භාවිතා කර එකතු කිරීමක් ලෙසය. උදාහරණයක් ලෙස, A - B යනු A + (-B) ලෙස ගණනය කරයි. මෙහි -B යනු B හි දෙකෙහි අනුපූරක නිරූපණයයි. මෙමගින් අඩු කිරීම සඳහා වෙනම පරිපථයක් නිර්මාණය කිරීමේ අවශ්‍යතාවය ඉවත් වේ.</p>
+
+      <h3>බිටු අනුසාරිත තාර්කික මෙහෙයුම් (Bitwise Logical Operations)</h3>
+      <p>මෙම මෙහෙයුම්, ද්විමය සංඛ්‍යා දෙකක අනුරූප බිටු (corresponding bits) අතර තාර්කික ද්වාර (logic gates) මූලධර්ම අනුව සිදු කරයි.</p>
+      
+      <div class="overflow-x-auto"><table class="w-full my-4 border">
+        <thead>
+          <tr class="bg-muted">
+            <th class="p-2 border">මෙහෙයුම</th>
+            <th class="p-2 border">විස්තරය</th>
+            <th class="p-2 border">උදාහරණය</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="p-2 border font-semibold">AND (&)</td>
+            <td class="p-2 border">බිටු දෙකම 1 නම් පමණක් ප්‍රතිඵලය 1 වේ.</td>
+            <td class="p-2 border font-mono">
+              1010<br/>
+              & 1100<br/>
+              ------<br/>
+              &nbsp;1000
+            </td>
+          </tr>
+          <tr>
+            <td class="p-2 border font-semibold">OR (|)</td>
+            <td class="p-2 border">ඕනෑම බිටුවක් 1 නම් ප්‍රතිඵලය 1 වේ.</td>
+            <td class="p-2 border font-mono">
+              1010<br/>
+              | 1100<br/>
+              ------<br/>
+              &nbsp;1110
+            </td>
+          </tr>
+          <tr>
+            <td class="p-2 border font-semibold">XOR (^)</td>
+            <td class="p-2 border">බිටු දෙක අසමාන නම් (එකක් 1 සහ අනෙක 0) ප්‍රතිඵලය 1 වේ.</td>
+            <td class="p-2 border font-mono">
+              1010<br/>
+              ^ 1100<br/>
+              ------<br/>
+              &nbsp;0110
+            </td>
+          </tr>
+          <tr>
+            <td class="p-2 border font-semibold">NOT (~)</td>
+            <td class="p-2 border">එක් එක් බිටුව පෙරළයි (0 සිට 1 ට සහ 1 සිට 0 ට). මෙය එකෙහි අනුපූරකය (One's Complement) ලෙසද හැඳින්වේ.</td>
+            <td class="p-2 border font-mono">
+              ~ 1010<br/>
+              ------<br/>
+              &nbsp;0101
+            </td>
+          </tr>
+        </tbody>
+      </table></div>
     `,
-    tags: ["binary arithmetic", "logic operations"],
+    tags: ["binary arithmetic", "logic operations", "bitwise"],
     relatedQuestions: ["pq-2022-p1-4"],
 };
