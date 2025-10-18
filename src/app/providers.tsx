@@ -15,7 +15,9 @@ export function Providers({ children, ...props }: ThemeProviderProps) {
       enableSystem
       {...props}
     >
-      <PythonProvider>
+      <PythonProvider packages={{
+        micropip: ["pyodide-http"]
+      }}>
         <TooltipProvider>
           {children}
         </TooltipProvider>
