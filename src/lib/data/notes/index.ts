@@ -197,7 +197,3 @@ export const notes: Note[] = [
     note_13_3_0,
     ...placeholderNotes,
 ];
-
-    
-
-    
