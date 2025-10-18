@@ -141,7 +141,7 @@ export const topics_structure: Topic[] = [
       {
         id: "topic-3-3",
         title: "ද්විමය අංක ගණිතය සහ තාර්කික මෙහෙයුම්",
-        notes: [{ id: "note-3-3-0" }],
+        notes: [{ id: "note-3-3-0" }, { id: "note-3-3-1" }, { id: "note-3-3-2" }],
       },
     ],
   },

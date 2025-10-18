@@ -1,4 +1,5 @@
 
+
 export type Activity =
   | 'activity-data-vs-info-quiz'
   | 'activity-data-processing-animation'
@@ -18,7 +19,8 @@ export type Activity =
   | 'activity-fetch-decode-execute-simulator'
   | 'tool-sql-sandbox'
   | 'activity-memory-access-simulator'
-  | 'activity-text-to-binary-tool';
+  | 'activity-text-to-binary-tool'
+  | 'activity-binary-calculator';
 
 
 export interface Note {
