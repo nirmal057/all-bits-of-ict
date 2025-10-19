@@ -124,8 +124,8 @@ export const BinaryCalculator = ({ isPrintView }: { isPrintView: boolean }) => {
 
   return (
     <Card className="not-prose my-6">
-      <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="flex items-center gap-2">
+      <CardHeader className="flex-col items-start sm:flex-row sm:items-center sm:justify-between">
+        <CardTitle className="flex items-center gap-2 mb-2 sm:mb-0">
             <Calculator /> Binary Calculator
         </CardTitle>
          <Select value={operation} onValueChange={(v) => setOperation(v as Operation)}>

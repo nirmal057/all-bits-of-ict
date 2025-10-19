@@ -220,9 +220,9 @@ export const SignedNumberConverter = ({ isPrintView }: { isPrintView: boolean })
 
   return (
     <Card className="not-prose">
-      <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle>Signed Number Converter</CardTitle>
-         <div className="flex items-center gap-2">
+      <CardHeader className="flex-col sm:flex-row items-start sm:items-center sm:justify-between">
+        <CardTitle className="mb-2 sm:mb-0">Signed Number Converter</CardTitle>
+         <div className="flex flex-wrap items-center gap-2">
             <Label htmlFor="bit-length-select" className="text-sm font-medium">Bit Length:</Label>
             <Select value={bitLength} onValueChange={(v) => setBitLength(v as BitLength)}>
               <SelectTrigger id="bit-length-select" className="w-[120px] focus:ring-0 focus:ring-offset-0"><SelectValue /></SelectTrigger>

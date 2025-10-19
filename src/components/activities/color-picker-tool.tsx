@@ -58,9 +58,9 @@ export const ColorPickerTool = ({ isPrintView }: { isPrintView: boolean }) => {
   return (
     <TooltipProvider>
     <Card className="my-4 not-prose">
-        <CardHeader className="flex-row items-center justify-between">
-            <CardTitle className="flex items-center gap-2"><Palette /> Color Code Explorer</CardTitle>
-            <div className="flex items-center gap-2">
+        <CardHeader className="flex-col sm:flex-row items-start sm:items-center sm:justify-between">
+            <CardTitle className="flex items-center gap-2 mb-2 sm:mb-0"><Palette /> Color Code Explorer</CardTitle>
+            <div className="flex flex-wrap items-center gap-2">
               <Label htmlFor="color-picker" className="font-semibold text-sm">Color:</Label>
               <Input
                 id="color-picker"

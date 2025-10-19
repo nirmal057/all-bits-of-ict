@@ -251,12 +251,12 @@ export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView:
     return (
         <TooltipProvider>
         <Card className="w-full mx-auto my-4 overflow-hidden not-prose">
-             <CardHeader className="flex flex-row items-start justify-between bg-muted/50 p-4 border-b">
-                 <div>
+             <CardHeader className="flex-col sm:flex-row items-start sm:items-center justify-between bg-muted/50 p-4 border-b">
+                 <div className='mb-4 sm:mb-0'>
                     <CardTitle>Fetch-Decode-Execute Cycle Simulator</CardTitle>
                     <p className="text-sm mt-2"><b>Stage:</b> <span className="font-semibold text-primary">{stage.replace(/_/g, ' ')}</span> | <b>Operation:</b> {message}</p>
                  </div>
-                 <div className="flex items-center gap-2">
+                 <div className="flex flex-wrap items-center gap-2">
                     <Label htmlFor="speed" className="text-sm">Speed</Label>
                     <Slider id="speed" min={50} max={2000} step={50} value={[2050 - speed]} onValueChange={(v) => dispatch({ type: 'SET_SPEED', payload: 2050 - v[0]})} className="w-32" />
                 </div>

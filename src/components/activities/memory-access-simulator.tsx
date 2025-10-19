@@ -65,9 +65,9 @@ export function MemoryAccessSimulator({ isPrintView }: { isPrintView: boolean })
 
   return (
     <Card className="not-prose my-6">
-      <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle>Memory Access Method Simulator</CardTitle>
-        <div className='flex items-center gap-2'>
+      <CardHeader className="flex-col sm:flex-row items-start sm:items-center sm:justify-between">
+        <CardTitle className="mb-2 sm:mb-0">Memory Access Method Simulator</CardTitle>
+        <div className='flex flex-wrap items-center gap-2'>
             <Label htmlFor="target-block" className="flex-shrink-0">Target Block (1-{TAPE_BLOCKS})</Label>
             <Input 
                 id="target-block"

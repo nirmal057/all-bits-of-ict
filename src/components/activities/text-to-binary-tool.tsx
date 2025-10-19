@@ -151,9 +151,9 @@ export const TextToBinaryTool = ({ isPrintView }: { isPrintView: boolean }) => {
 
   return (
     <Card className="not-prose my-6">
-      <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="flex items-center gap-2">Text ↔ Binary Converter</CardTitle>
-        <div className="flex items-center gap-2">
+      <CardHeader className="flex-col sm:flex-row items-start sm:items-center sm:justify-between">
+        <CardTitle className="flex items-center gap-2 mb-2 sm:mb-0">Text ↔ Binary Converter</CardTitle>
+        <div className="flex flex-wrap items-center gap-2">
             <Label htmlFor="encoding-select" className="text-sm font-medium">Encoding:</Label>
             <Select value={encoding} onValueChange={(v) => setEncoding(v as Encoding)}>
                 <SelectTrigger id="encoding-select" className="w-[150px]">

@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useReducer, useRef } from 'react';
@@ -9,7 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from '@/components/ui/tooltip';
 import { Play, Pause, RefreshCcw, SkipForward, Cpu, MemoryStick, HelpCircle, Save, FolderOpen, Trash2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Separator } from '../ui/separator';
@@ -221,7 +220,7 @@ const BusLine = ({ name, isActive }: { name: string, isActive: boolean }) => (
     <div className={cn("absolute w-full h-1 bg-muted-foreground/30 transition-colors duration-300", isActive && 'bg-primary/70 animate-[pulse_0.5s_ease-in-out_infinite]')} />
 );
 
-export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView: boolean }) {
+export function VonNeumannArchitectureDiagram({ isPrintView }: { isPrintView: boolean }) {
     const [state, dispatch] = useReducer(machineReducer, initialState);
     const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
