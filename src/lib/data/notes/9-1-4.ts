@@ -1,3 +1,4 @@
+
 import type { Note } from "../../types";
 
 export const note_9_1_4: Note = {
@@ -15,8 +16,7 @@ export const note_9_1_4: Note = {
             
             <p class="mt-4">පහත ඇති Python Sandbox එකෙහි "Run" බොත්තම ක්ලික් කර, විවිධ ලකුණු ඇතුළත් කර ප්‍රතිඵලය බලන්න.</p>
 
-            <Activity id="python-sandbox" code={\`# Step 1: Get inputs from the user
-# For this sandbox, we will use fixed values instead of asking for input.
+            <Activity id="python-sandbox" code={\`# For this sandbox, we will use fixed values instead of asking for input.
 # You can change these values to test different scenarios.
 mark1 = 80
 mark2 = 70

@@ -4,11 +4,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Dock, DockIcon } from '@/components/ui/dock';
-import { Palette, CaseSensitive, ZoomIn, ZoomOut, Settings } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Palette, CaseSensitive, ZoomIn, ZoomOut, Settings, RefreshCcw } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
-import { Slider } from '@/components/ui/slider';
 import { useViewSettingsStore } from '@/hooks/use-view-settings-store';
 import { Button } from './ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
@@ -19,69 +17,69 @@ export function ViewSettingsPanel() {
     backgroundColor, setBackgroundColor,
     textColor, setTextColor,
     fontSize, setFontSize,
-    pageWidth, setPageWidth,
     resetViewSettings
   } = useViewSettingsStore();
 
   const handleToggle = () => setPanelOpen(prev => !prev);
+  
+  const FONT_STEP = 2;
+  const MIN_FONT_SIZE = 12;
+  const MAX_FONT_SIZE = 24;
+
+  const increaseFontSize = () => setFontSize(Math.min(fontSize + FONT_STEP, MAX_FONT_SIZE));
+  const decreaseFontSize = () => setFontSize(Math.max(fontSize - FONT_STEP, MIN_FONT_SIZE));
+
 
   return (
     <TooltipProvider>
-      <div className="relative">
+      <div className="fixed bottom-4 right-4 z-50">
         <AnimatePresence>
           {panelOpen && (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
-              transition={{ duration: 0.2 }}
-              className="absolute bottom-full left-1/2 -translate-x-1/2 mb-4 w-80"
+                initial={{ opacity: 0, x: 50}}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 50}}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+                className="mb-4"
             >
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-lg flex justify-between items-center">
-                    View Settings
-                    <Button variant="ghost" size="sm" onClick={resetViewSettings}>Reset</Button>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <Label htmlFor="bg-color">Background Color</Label>
-                    <Input id="bg-color" type="color" value={backgroundColor} onChange={e => setBackgroundColor(e.target.value)} className="w-16 h-8" />
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <Label htmlFor="text-color">Text Color</Label>
-                    <Input id="text-color" type="color" value={textColor} onChange={e => setTextColor(e.target.value)} className="w-16 h-8" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="font-size">Font Size: {fontSize}px</Label>
-                    <Slider id="font-size" min={12} max={24} step={1} value={[fontSize]} onValueChange={val => setFontSize(val[0])} />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="page-width">Page Width: {pageWidth}%</Label>
-                    <Slider id="page-width" min={50} max={100} step={5} value={[pageWidth]} onValueChange={val => setPageWidth(val[0])} />
-                  </div>
-                </CardContent>
-              </Card>
+              <Dock>
+                 <Tooltip><TooltipTrigger asChild>
+                    <DockIcon onClick={decreaseFontSize}><ZoomOut className="h-5 w-5" /></DockIcon>
+                 </TooltipTrigger><TooltipContent><p>Zoom Out</p></TooltipContent></Tooltip>
+                 
+                 <Tooltip><TooltipTrigger asChild>
+                    <DockIcon onClick={() => resetViewSettings()}><RefreshCcw className="h-5 w-5" /></DockIcon>
+                 </TooltipTrigger><TooltipContent><p>Reset View</p></TooltipContent></Tooltip>
+                 
+                 <Tooltip><TooltipTrigger asChild>
+                    <DockIcon onClick={increaseFontSize}><ZoomIn className="h-5 w-5" /></DockIcon>
+                 </TooltipTrigger><TooltipContent><p>Zoom In</p></TooltipContent></Tooltip>
+                 
+                 <Tooltip><TooltipTrigger asChild>
+                    <DockIcon>
+                      <Label htmlFor="bg-color-picker" className="cursor-pointer"><Palette className="h-5 w-5" /></Label>
+                      <Input id="bg-color-picker" type="color" value={backgroundColor} onChange={e => setBackgroundColor(e.target.value)} className="sr-only" />
+                    </DockIcon>
+                 </TooltipTrigger><TooltipContent><p>Background Color</p></TooltipContent></Tooltip>
+                 
+                 <Tooltip><TooltipTrigger asChild>
+                    <DockIcon>
+                      <Label htmlFor="text-color-picker" className="cursor-pointer"><CaseSensitive className="h-5 w-5" /></Label>
+                      <Input id="text-color-picker" type="color" value={textColor} onChange={e => setTextColor(e.target.value)} className="sr-only" />
+                    </DockIcon>
+                 </TooltipTrigger><TooltipContent><p>Font Color</p></TooltipContent></Tooltip>
+
+              </Dock>
             </motion.div>
           )}
         </AnimatePresence>
 
-        <Dock>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <DockIcon onClick={handleToggle}>
-                <Settings className="h-5 w-5" />
-              </DockIcon>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>Toggle View Settings</p>
-            </TooltipContent>
-          </Tooltip>
-        </Dock>
+        <div className="flex justify-end">
+            <Button onClick={handleToggle} size="icon" className="rounded-full shadow-lg">
+              <Settings className="h-6 w-6" />
+            </Button>
+        </div>
       </div>
     </TooltipProvider>
   );
 }
-
-    

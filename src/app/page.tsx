@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
@@ -434,9 +435,7 @@ export default function ICTNotePage() {
           </div>
         </div>
         {!isDashboard && (
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30">
-            <ViewSettingsPanel />
-          </div>
+          <ViewSettingsPanel />
         )}
       </div>
     </div>

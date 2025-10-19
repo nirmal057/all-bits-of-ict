@@ -1,5 +1,6 @@
 
 
+
 "use client"
 
 import type { Note, Paper, MCQQuestion, StructuredQuestion, Activity } from "@/lib/types";
@@ -175,7 +176,7 @@ export const parseAndRenderContent = (htmlContent: string, isPrintView: boolean)
         if (part.startsWith('<Activity')) {
             const idMatch = part.match(/id="([^"]+)"/);
             const activityId = idMatch ? idMatch[1] as Activity : null;
-            const codeMatch = part.match(/code={`([\s\S]*?)`}/);
+            const codeMatch = part.match(/code={\`([\s\S]*?)\`}/);
             const code = codeMatch ? codeMatch[1] : undefined;
             if(activityId) {
                 return (
@@ -209,7 +210,7 @@ export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewP
     const isPrinting = !!printSettings;
     const isCompleted = completedTopics.includes(note.id);
     
-    const { backgroundColor, textColor, fontSize, pageWidth } = useViewSettingsStore();
+    const { backgroundColor, textColor, fontSize } = useViewSettingsStore();
 
     return (
         <div 
@@ -218,7 +219,6 @@ export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewP
                 backgroundColor: isPrinting ? 'white' : backgroundColor,
                 color: isPrinting ? 'black' : textColor,
                 fontSize: `${fontSize}px`,
-                width: isPrinting ? '100%' : `${pageWidth}%`,
             }}
         >
             

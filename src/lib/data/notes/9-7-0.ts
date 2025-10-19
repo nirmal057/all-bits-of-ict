@@ -73,12 +73,17 @@ print("Is passing:", is_passing, type(is_passing))\`}/>
           <li><b>ආදානය:</b> පරිශීලකයාගෙන් දත්ත ලබා ගැනීමට <code>input()</code> ශ්‍රිතය භාවිතා කරයි. මෙය සැමවිටම string එකක් ලෙස දත්ත ලබා දෙයි.</li>
           <li><b>ප්‍රතිදානය:</b> තිරය මත අගයන් පෙන්වීමට <code>print()</code> ශ්‍රිතය භාවිතා කරයි.</li>
       </ul>
-       <Activity id="python-sandbox" code={\`# Get input from the user
-name = input("Enter your name: ") 
+       <Activity id="python-sandbox" code={\`# In this sandbox, input() is disabled. 
+# We'll simulate getting input.
+# name = input("Enter your name: ") 
+# age_str = input("Enter your age: ")
 
-# Get age and convert it from string to integer
-age_str = input("Enter your age: ")
-age = int(age_str)
+name = "Kamal"
+age_str = "18"
+print("Simulated input for name: " + name)
+print("Simulated input for age: " + age_str)
+
+age = int(age_str) # convert string to integer
 
 # Print a formatted message
 print("Hello, " + name + "! You will be " + str(age + 1) + " next year.")\`}/>
@@ -86,7 +91,3 @@ print("Hello, " + name + "! You will be " + str(age + 1) + " next year.")\`}/>
     tags: ["python", "variables", "operators", "data types", "fundamentals"],
     relatedQuestions: [{ id: "pq-2022-p1-37", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
 };
-
-  
-
-

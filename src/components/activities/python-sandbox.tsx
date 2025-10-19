@@ -73,14 +73,25 @@ export const PythonSandbox = ({ initialCode, isPrintView }: PythonSandboxProps) 
     setError('');
 
     try {
-      // Redirect stdout
-      pyodideRef.current.globals.set('print', (s: any, ...args: any[]) => {
-        const message = [s, ...args].map(arg => String(arg)).join(' ');
-        setOutput(prev => prev + message + '\\n');
+      let consoleOutput = "";
+      pyodideRef.current.setStdout({
+        batched: (str: string) => {
+          consoleOutput += str + '\\n';
+        }
+      });
+      pyodideRef.current.setStderr({
+        batched: (str: string) => {
+          setError(prev => prev + str + '\\n');
+        }
       });
 
-      // Execute the code
-      await pyodideRef.current.runPythonAsync(code);
+      await pyodideRef.current.loadPackagesFromImports(code);
+      let result = await pyodideRef.current.runPythonAsync(code);
+      if(result !== undefined) {
+         consoleOutput += result;
+      }
+      setOutput(consoleOutput);
+
     } catch (e: any) {
       setError(e.message);
     } finally {
@@ -156,5 +167,3 @@ export const PythonSandbox = ({ initialCode, isPrintView }: PythonSandboxProps) 
     </Card>
   );
 };
-
-    
