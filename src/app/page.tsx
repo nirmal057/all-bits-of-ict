@@ -6,7 +6,7 @@ import { data, allNotes, allPapers, allContent } from "@/lib/data";
 import type { Note, Paper, Topic } from "@/lib/types";
 import { NoteView } from "@/components/note-view";
 import { PaperView } from "@/components/paper-view";
-import { BookOpen, Menu, Home, BookCopy, ChevronRight, BookText, Construction, Bookmark } from "lucide-react";
+import { BookOpen, Menu, Home, BookCopy, ChevronRight, BookText, Construction, Bookmark, Code, FileText, Book } from "lucide-react";
 import { Logo } from "@/components/icons";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { TableOfContents } from "@/components/table-of-contents";
@@ -16,6 +16,7 @@ import { TableOfContentsPage } from "@/components/table-of-contents-page";
 import { GlossaryPage } from "@/components/glossary-page";
 import { useProgressStore } from "@/hooks/use-progress-store";
 import { useToast } from "@/hooks/use-toast";
+import { motion } from "framer-motion";
 
 // Helper to check if an item is a Paper
 function isPaper(item: Note | Paper | Topic): item is Paper {
@@ -91,6 +92,38 @@ const ChapterPage = ({ topic, chapterNumber }: { topic: Topic, chapterNumber: st
     </div>
 );
 
+
+const BackgroundDecorations = () => {
+    return (
+        <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-grid opacity-30">
+        {[
+            { icon: Book, top: '15%', left: '10%', size: '48px' },
+            { icon: Code, top: '25%', left: '80%', size: '32px' },
+            { icon: FileText, top: '70%', left: '20%', size: '40px' },
+            { icon: Bookmark, top: '85%', left: '90%', size: '36px' },
+            { icon: BookOpen, top: '50%', left: '50%', size: '64px' },
+        ].map((item, index) => (
+            <motion.div
+            key={index}
+            className="absolute text-muted-foreground/30 dark:text-muted-foreground/20"
+            style={{ top: item.top, left: item.left, fontSize: item.size }}
+            animate={{
+                opacity: [0.5, 1, 0.5],
+                scale: [1, 1.05, 1],
+            }}
+            transition={{
+                duration: 5,
+                repeat: Infinity,
+                repeatType: "reverse",
+                delay: index * 1.5,
+            }}
+            >
+            <item.icon className="h-full w-full" />
+            </motion.div>
+        ))}
+        </div>
+    );
+};
 
 export default function ICTNotePage() {
   const [selectedItemId, setSelectedItemId] = useState<string | null>("cover-page");
@@ -360,7 +393,8 @@ export default function ICTNotePage() {
 
 
   return (
-    <div className="flex h-screen bg-muted/30 dark:bg-background">
+    <div className="flex h-screen bg-muted/30 dark:bg-background relative">
+       <BackgroundDecorations />
        <aside className="hidden lg:block w-[350px] xl:w-[400px] border-r bg-sidebar overflow-y-auto no-print">
              <TableOfContents 
                 data={data} 
