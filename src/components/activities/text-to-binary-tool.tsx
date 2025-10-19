@@ -2,14 +2,14 @@
 "use client"
 
 import { useState, useMemo } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Type, Binary, Repeat } from 'lucide-react';
+import { Type, Binary, Repeat, AlertCircle } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
-import { AlertCircle } from 'lucide-react';
+import { Separator } from '../ui/separator';
 
 type Encoding = 'ascii' | 'utf-8';
 type ConversionMode = 'text-to-binary' | 'binary-to-text';
@@ -154,14 +154,14 @@ export const TextToBinaryTool = ({ isPrintView }: { isPrintView: boolean }) => {
         id="binary-input"
         value={binaryInput}
         onChange={(e) => setBinaryInput(e.target.value)}
-        placeholder="Enter binary code here (e.g., 01001000 01100101 01101100 01101100 01101111)"
+        placeholder="Enter binary code here (e.g., 01001000 01100101)"
         className="h-32 text-lg font-mono"
         rows={4}
       />
   );
   
   const outputArea = (
-      <div className="p-4 rounded-md bg-muted min-h-[128px] text-lg font-mono break-all">
+      <div className="p-4 rounded-md bg-muted min-h-[128px] text-lg font-mono break-words">
           {error ? <span className="text-destructive text-sm">{error}</span> 
                  : result || <span className="text-muted-foreground text-sm">Output will appear here...</span>}
       </div>
@@ -189,8 +189,8 @@ export const TextToBinaryTool = ({ isPrintView }: { isPrintView: boolean }) => {
                 {mode === 'text-to-binary' ? inputArea : outputArea}
             </div>
             
-            <Button variant="ghost" size="icon" onClick={switchMode} className="self-center">
-                <Repeat className="h-6 w-6" />
+            <Button variant="outline" size="icon" onClick={switchMode} className="self-center">
+                <Repeat className="h-5 w-5" />
                 <span className="sr-only">Switch conversion direction</span>
             </Button>
 
@@ -199,6 +199,8 @@ export const TextToBinaryTool = ({ isPrintView }: { isPrintView: boolean }) => {
                  {mode === 'text-to-binary' ? outputArea : inputArea}
             </div>
         </div>
+        
+        <Separator />
         
         <div className="space-y-2 md:w-1/3">
             <Label htmlFor="encoding-select">Encoding Scheme</Label>
@@ -212,30 +214,36 @@ export const TextToBinaryTool = ({ isPrintView }: { isPrintView: boolean }) => {
                 </SelectContent>
             </Select>
         </div>
-        
-        {error && (
-             <Alert variant="destructive">
+      </CardContent>
+
+      {(error || result) && (
+        <CardFooter className="flex-col items-start gap-4 pt-4 border-t bg-muted/50">
+           {error && (
+             <Alert variant="destructive" className="w-full">
                 <AlertCircle className="h-4 w-4" />
                 <AlertTitle>Invalid Input</AlertTitle>
                 <AlertDescription>{error}</AlertDescription>
             </Alert>
-        )}
+          )}
 
-        {!error && result && (
-            <div>
-                 <Button variant="link" className="p-0 h-auto" onClick={() => setShowExplanation(!showExplanation)}>
+          {!error && result && (
+            <div className="w-full">
+                 <Button variant="link" className="p-0 h-auto text-sm" onClick={() => setShowExplanation(!showExplanation)}>
                     {showExplanation ? 'Hide' : 'Show'} Step-by-step Explanation
                 </Button>
                 {showExplanation && (
-                     <div className="text-sm space-y-2 p-4 border rounded-md bg-background/50 mt-2">
+                     <div className="text-sm space-y-2 p-4 border rounded-md bg-background mt-2">
                         {steps.map((step, index) => (
                             <div key={index} dangerouslySetInnerHTML={{ __html: step }} />
                         ))}
                     </div>
                 )}
             </div>
-        )}
-      </CardContent>
+          )}
+        </CardFooter>
+      )}
     </Card>
   );
 };
+
+    
