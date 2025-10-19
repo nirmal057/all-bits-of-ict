@@ -31,14 +31,6 @@
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
     
-    --sidebar-background: 40 33% 96%;
-    --sidebar-foreground: 20 14% 15%;
-    --sidebar-primary: 43 98% 50%;
-    --sidebar-primary-foreground: 20 14% 5%;
-    --sidebar-accent: 40 10% 90%;
-    --sidebar-accent-foreground: 20 10% 25%;
-    --sidebar-border: 40 10% 88%;
-    --sidebar-ring: 43 98% 50%;
   }
 
   .dark {
@@ -66,15 +58,6 @@
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
-
-    --sidebar-background: 20 14% 6%;
-    --sidebar-foreground: 40 33% 96%;
-    --sidebar-primary: 43 98% 50%;
-    --sidebar-primary-foreground: 20 14% 5%;
-    --sidebar-accent: 20 14% 12%;
-    --sidebar-accent-foreground: 40 10% 80%;
-    --sidebar-border: 20 14% 12%;
-    --sidebar-ring: 43 98% 50%;
   }
 }
 
@@ -84,7 +67,6 @@
   }
   body {
     @apply bg-background text-foreground leading-normal;
-    min-height: 100vh;
   }
 
   .bg-grid {
@@ -134,8 +116,7 @@
 
   /* New Authentic Paper Styling */
   .paper-container {
-    font-family: 'Times New Roman', Times, serif;
-    @apply w-full border border-black rounded-lg p-2 text-black bg-white;
+      @apply w-full border border-black rounded-lg p-2 text-black bg-white;
   }
   .dark .paper-container {
      @apply border-gray-400 text-gray-100 bg-gray-950;
@@ -316,3 +297,6 @@ pre {
 
     
 
+
+
+    

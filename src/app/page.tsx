@@ -18,6 +18,7 @@ import { useToast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { ViewSettingsPanel } from "@/components/view-settings-panel";
 
 
 // Helper to check if an item is a Paper
@@ -371,7 +372,7 @@ export default function ICTNotePage() {
         />
       </aside>
 
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col overflow-hidden relative">
         <header className={cn("sticky top-0 z-20 border-b bg-background/80 backdrop-blur-sm no-print", isDashboard && "bg-transparent border-b-0")}>
             <div className="container mx-auto flex h-16 items-center justify-between px-4">
                 <div className="flex items-center gap-2 font-semibold">
@@ -431,8 +432,15 @@ export default function ICTNotePage() {
             {renderContent()}
           </main>
         </div>
+        {!isDashboard && (
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30">
+            <ViewSettingsPanel />
+          </div>
+        )}
       </div>
     </div>
   );
 }
+    
+
     
