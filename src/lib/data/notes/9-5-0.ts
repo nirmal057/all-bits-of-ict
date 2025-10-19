@@ -6,7 +6,7 @@ export const note_9_5_0: Note = {
     title: "ක්‍රමලේඛන පරිවර්තනය",
     type: "html",
     content: `
-      <h2>ක්‍රමලේඛන පරිවර්තනය (Program Translation)</h2>
+      <h2>9.5 ක්‍රමලේඛන පරිවර්තනය (Program Translation)</h2>
       <p>මිනිසුන් විසින් ලියන ලද ඉහළ මට්ටමේ භාෂා (High-level languages) වල ඇති කේත, පරිගණකයේ මධ්‍ය සැකසුම් ඒකකයට (CPU) සෘජුවම තේරුම් ගත නොහැක. CPU එකට තේරුම් ගත හැක්කේ යන්ත්‍ර භාෂාව (Machine Language) පමණි. එබැවින්, අප ලියන කේතය (ප්‍රභව කේතය) යන්ත්‍ර භාෂාවට (වස්තු කේතය) පරිවර්තනය කිරීමේ ක්‍රියාවලිය අත්‍යවශ්‍ය වේ.</p>
 
       <ul>
@@ -41,3 +41,5 @@ export const note_9_5_0: Note = {
     `,
     tags: ["compiler", "interpreter", "linker", "source code", "object code"],
 };
+
+  

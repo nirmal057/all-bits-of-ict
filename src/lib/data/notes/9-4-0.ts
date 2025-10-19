@@ -6,7 +6,7 @@ export const note_9_4_0: Note = {
     title: "ක්‍රමලේඛන සුසමාදර්ශ",
     type: "html",
     content: `
-      <h2>ක්‍රමලේඛන සුසමාදර්ශ (Programming Paradigms)</h2>
+      <h2>9.4 ක්‍රමලේඛන සුසමාදර්ශ (Programming Paradigms)</h2>
       <p>ක්‍රමලේඛන සුසමාදර්ශයක් යනු පරිගණක ක්‍රමලේඛයක් ගොඩනැගීමේ මූලික ශෛලිය, දර්ශනය හෝ ක්‍රමයයි. එය ක්‍රමලේඛකයා ගැටලුවක් දෙස බලන ආකාරය සහ විසඳුම ව්‍යුහගත කරන ආකාරය තීරණය කරයි.</p>
 
       <h3>පරිගණක භාෂාවන්ගේ පරිණාමය</h3>
@@ -17,7 +17,7 @@ export const note_9_4_0: Note = {
         <ul class="list-disc pl-5 mt-2 text-sm">
           <li><b>1 වන පරම්පරාව (1GL):</b> යන්ත්‍ර භාෂාව (ද්විමය කේත)</li>
           <li><b>2 වන පරම්පරාව (2GL):</b> එක්රැස්වීම් භාෂාව (Assembly Language)</li>
-          <li><b>3 වන පරම්පරාව (3GL):</b> ඉහළ මට්ටමේ භාෂා (උදා: C, COBOL, Fortran)</li>
+          <li><b>3 වන පරම්පරාව (3GL):</b> ඉහළ මට්ටමේ භාෂා (උදා: C, COBOL, Fortran, Python)</li>
           <li><b>4 වන පරම්පරාව (4GL):</b> වසම්-විශේෂිත භාෂා (උදා: SQL)</li>
           <li><b>5 වන පරම්පරාව (5GL):</b> තර්කනය සහ බාධක-පදනම් කරගත් භාෂා (උදා: Prolog)</li>
         </ul>
@@ -28,7 +28,7 @@ export const note_9_4_0: Note = {
       <h4>1. විධානාත්මක සුසමාදර්ශය (Imperative Paradigm)</h4>
       <p>මෙම සුසමාදර්ශය "කෙසේද" ගැටලුව විසඳන්නේ යන්න පිළිබඳව අවධානය යොමු කරයි. වැඩසටහනේ තත්වය (state) වෙනස් කරන විධාන (commands) හෝ ප්‍රකාශ (statements) අනුක්‍රමයක් ලෙස වැඩසටහන ලියනු ලැබේ.</p>
       <ul>
-        <li><b>පටිපාටික ක්‍රමලේඛනය (Procedural Programming):</b> වැඩසටහන, ක්‍රියාපටිපාටි (procedures) හෝ ශ්‍රිත (functions) ලෙස හඳුන්වන කොටස් වලට බෙදා ඇත. <b>උදා:</b> C, Pascal, Python.</li>
+        <li><b>පටිපාටික ක්‍රමලේඛනය (Procedural Programming):</b> වැඩසටහන, ක්‍රියාපටිපාටි (procedures) හෝ ශ්‍රිත (functions) ලෙස හඳුන්වන කොටස් වලට බෙදා ඇත. <b>උදා:</b> C, Pascal.</li>
         <li><b>වස්තු-නැඹුරු ක්‍රමලේඛනය (Object-Oriented Programming - OOP):</b> වැඩසටහන "වස්තූන්" (objects) එකතුවක් ලෙස සලකනු ලැබේ. සෑම වස්තුවක්ම දත්ත (attributes) සහ එම දත්ත මත ක්‍රියා කරන ශ්‍රිත (methods) වලින් සමන්විත වේ. <b>උදා:</b> Java, C++, Python.</li>
         <li><b>සමාන්තර සැකසීම (Parallel Processing):</b> ගැටලුවක් එකවර ක්‍රියාත්මක වන කොටස් වලට බෙදා විසඳීම.</li>
       </ul>
@@ -41,5 +41,7 @@ export const note_9_4_0: Note = {
         <li><b>දත්ත සමුදා (Database):</b> දත්ත සමුදායන්ගෙන් දත්ත ලබා ගැනීම සහ හැසිරවීම සඳහා විමසුම් භාෂා භාවිතා කරයි. <b>උදා:</b> SQL.</li>
       </ul>
     `,
-    tags: ["programming paradigms", "imperative", "declarative", "object-oriented"],
+    tags: ["programming paradigms", "imperative", "declarative", "object-oriented", "procedural"],
 };
+
+  

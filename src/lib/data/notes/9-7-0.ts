@@ -3,11 +3,11 @@ import type { Note } from "../../types";
 
 export const note_9_7_0: Note = {
     id: "note-9-7-0",
-    title: "Python මූලිකාංග",
+    title: "Python ක්‍රමලේඛන මූලිකාංග",
     type: "html",
     content: `
-      <h2>Python මූලිකාංග (Python Fundamentals)</h2>
-      <p>Python යනු ඉගෙනීමට පහසු, ඉතා ජනප්‍රිය ඉහළ මට්ටමේ ක්‍රමලේඛන භාෂාවකි. එහි සරල වාක්‍ය වින්‍යාසය (syntax) නිසා ආරම්භකයින්ට ඉතා යෝග්‍ය වේ.</p>
+      <h2>9.7 Python ක්‍රමලේඛන මූලිකාංග (Python Fundamentals)</h2>
+      <p>Python යනු ඉගෙනීමට පහසු, ඉතා ජනප්‍රිය ඉහළ මට්ටමේ ක්‍රමලේඛන භාෂාවකි. එහි සරල වාක්‍ය වින්‍යාසය (syntax) නිසා ආරම්භකයින්ට ඉතා යෝග්‍ය වේ. මෙම කොටසේදී, Python ක්‍රමලේඛනයේ මූලිකම සංකල්ප හඳුන්වා දෙනු ලැබේ.</p>
 
       <h3>ක්‍රමලේඛයක ව්‍යුහය (Structure of a Program)</h3>
       <p>Python ක්‍රමලේඛයක් යනු ඉහළ සිට පහළට ක්‍රියාත්මක වන ප්‍රකාශ (statements) මාලාවකි. Python වලදී, කේත කුට්ටි (code blocks) වෙන්කර දැක්වීමට වරහන් වෙනුවට ඉන්ඩෙන්ටේෂන් (indentation - පේළියක ආරම්භයේ ඇති හිස්තැන්) භාවිතා කිරීම විශේෂත්වයකි.</p>
@@ -83,6 +83,8 @@ age = int(age_str)
 # Print a formatted message
 print("Hello, " + name + "! You will be " + str(age + 1) + " next year.")\`}/>
     `,
-    tags: ["python", "variables", "operators", "data types"],
+    tags: ["python", "variables", "operators", "data types", "fundamentals"],
     relatedQuestions: ["pq-2022-p1-37"],
 };
+
+  

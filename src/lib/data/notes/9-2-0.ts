@@ -6,7 +6,7 @@ export const note_9_2_0: Note = {
     title: "මුදුන් සිට පහළට සහ පියවරාකාර පිරිපහදුව",
     type: "html",
     content: `
-      <h2>මුදුන් සිට පහළට සහ පියවරාකාර පිරිපහදුව (Top-down Design and Stepwise Refinement)</h2>
+      <h2>9.2 මුදුන් සිට පහළට සහ පියවරාකාර පිරිපහදුව (Top-down Design and Stepwise Refinement)</h2>
       <p>මෙය සංකීර්ණ ගැටලු කුඩා, කළමනාකරණය කළ හැකි කොටස් වලට බෙදා විසඳීමේ ප්‍රවේශයකි. මෙමගින් ගැටලුව තේරුම් ගැනීම සහ විසඳුම සැලසුම් කිරීම පහසු වේ.</p>
 
       <h3>මුදුන් සිට පහළට සැලසුම් කිරීම / මොඩියුලකරණය (Top-down Design / Modularization)</h3>
@@ -20,3 +20,5 @@ export const note_9_2_0: Note = {
     `,
     tags: ["top-down design", "stepwise refinement", "modularization", "structure chart"],
 };
+
+  

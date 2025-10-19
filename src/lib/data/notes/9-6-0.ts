@@ -6,7 +6,7 @@ export const note_9_6_0: Note = {
     title: "සමෝධානික සංවර්ධන පරිසරය (IDE)",
     type: "html",
     content: `
-      <h2>සමෝධානික සංවර්ධන පරිසරය (Integrated Development Environment - IDE)</h2>
+      <h2>9.6 සමෝධානික සංවර්ධන පරිසරය (Integrated Development Environment - IDE)</h2>
       <p>IDE යනු ක්‍රමලේඛකයින්ට මෘදුකාංග සංවර්ධනය කිරීම පහසු කිරීම සඳහා විවිධ මෙවලම් එකට එකතු කර සපයන මෘදුකාංග යෙදවුමකි. සරල text editor එකක කේත ලියනවාට වඩා IDE එකක් භාවිතයෙන් ඉතා කාර්යක්ෂමව සහ වේගවත්ව වැඩසටහන් නිර්මාණය කළ හැක.</p>
 
       <h3>IDE එකක ඇති මූලික ලක්ෂණ</h3>
@@ -39,3 +39,5 @@ export const note_9_6_0: Note = {
     `,
     tags: ["ide", "debugging", "compiler", "editor"],
 };
+
+  

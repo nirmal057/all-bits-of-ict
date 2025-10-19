@@ -3,10 +3,10 @@ import type { Note } from "../../types";
 
 export const note_9_13_0: Note = {
     id: "note-9-13-0",
-    title: "සෙවුම් සහ තේරීම්",
+    title: "සෙවුම් සහ තේරීම් ඇල්ගොරිතම",
     type: "html",
     content: `
-      <h2>සෙවුම් සහ තේරීම් (Searching and Sorting)</h2>
+      <h2>9.13 සෙවුම් සහ තේරීම් ඇල්ගොරිතම (Searching and Sorting Algorithms)</h2>
       <p>සෙවීම සහ තේරීම යනු පරිගණක විද්‍යාවේදී දත්ත හැසිරවීමේ මූලික සහ බහුලව භාවිතා වන ඇල්ගොරිතම දෙකකි. මෙමගින් දත්ත සමූහයක් තුළින් නිශ්චිත අගයක් සොයා ගැනීම හෝ දත්ත නිශ්චිත අනුපිළිවෙලකට සැකසීම සිදු කරයි.</p>
 
       <h3>සෙවුම් ශිල්පීය ක්‍රම (Searching Techniques)</h3>
@@ -65,3 +65,5 @@ print("Sorted list is:", my_list)\`}/>
     `,
     tags: ["searching", "sorting", "sequential search", "bubble sort", "algorithms"],
 };
+
+  

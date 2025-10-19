@@ -6,7 +6,7 @@ export const note_9_11_0: Note = {
     title: "ගොනු සහ දත්ත සමුදාය හැසිරවීම",
     type: "html",
     content: `
-      <h2>ගොනු සහ දත්ත සමුදාය හැසිරවීම (File and Database Handling)</h2>
+      <h2>9.11 ගොනු සහ දත්ත සමුදාය හැසිරවීම (File and Database Handling)</h2>
       
       <h3>ගොනු හැසිරවීම (File Handling)</h3>
       <p>Python වැනි ක්‍රමලේඛන භාෂා, පරිගණකයේ ගොනු පද්ධතියේ ඇති ගොනු (files) සමඟ වැඩ කිරීමට පහසුකම් සපයයි. දත්ත ස්ථිරව ගබඩා කිරීමට මෙය එක් ක්‍රමයකි. ගොනු හැසිරවීමේ මූලික මෙහෙයුම් නම්:</p>
@@ -35,7 +35,7 @@ with open("myfile.txt", "r") as f:
     print(content)
 \`}/>
 
-      <h3>දත්ත සමුදාය හැසිරවීම (Database Handling)</h3>
+      <h3 class="mt-6">දත්ත සමුදාය හැසිරවීම (Database Handling)</h3>
       <p>විශාල සහ ව්‍යුහගත දත්ත ප්‍රමාණයක් කළමනාකරණය සඳහා දත්ත සමුදායන් (Databases) භාවිතා වේ. Python, MySQL, SQLite, PostgreSQL වැනි විවිධ දත්ත සමුදායන් සමඟ සම්බන්ධ වීමට සහ දත්ත හැසිරවීමට පුස්තකාල (libraries) සපයයි.</p>
       <p>මූලික මෙහෙයුම්:</p>
       <ul>
@@ -44,6 +44,9 @@ with open("myfile.txt", "r") as f:
         <li><b>ප්‍රතිඵල ලබා ගැනීම (Fetching Results):</b> ක්‍රියාත්මක කළ SELECT විමසුමකින් ලැබුණු දත්ත වැඩසටහන තුළට ලබා ගැනීම.</li>
         <li><b>සම්බන්ධතාවය වසා දැමීම (Closing Connection):</b> දත්ත සමුදාය සමඟ වැඩ කිරීම අවසන් වූ පසු සම්බන්ධතාවය විසන්ධි කිරීම.</li>
       </ul>
+       <p>ඊළඟ සටහනෙන් අපි මෙම දත්ත සමුදා මෙහෙයුම් Python සමඟ ප්‍රායෝගිකව භාවිතා කරන ආකාරය බලමු.</p>
     `,
-    tags: ["file handling", "database", "python"],
+    tags: ["file handling", "database", "python", "io"],
 };
+
+  
