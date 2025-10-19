@@ -414,7 +414,7 @@ export default function ICTNotePage() {
                         </Button>
                         {!isDashboard && (
                             <div className="flex items-center gap-1 md:gap-2 text-sm text-muted-foreground truncate">
-                                <Logo className="h-6 w-6 text-foreground" />
+                                <button onClick={handleGoHome}><Logo className="h-6 w-6 text-foreground" /></button>
                                 {parentTopic ? (
                                     <>
                                         <ChevronRight className="h-4 w-4" />

@@ -4,7 +4,7 @@
 import { useState, useEffect, useRef, MouseEvent } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
-import { Bookmark, CheckSquare, Clock, FileText, Book, ArrowRight, Notebook } from 'lucide-react';
+import { Bookmark, CheckSquare, Clock, FileText, Book, ArrowRight, Notebook, BookCopy, Construction } from 'lucide-react';
 import { allContent, data } from '@/lib/data';
 import type { Topic, Note, Paper } from '@/lib/types';
 import { Progress } from './ui/progress';
@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
 import { Logo } from './icons';
 
 interface CoverPageProps {
-    onItemSelect: (id: string, type: 'note' | 'paper' | 'topic' | 'cover-page') => void;
+    onItemSelect: (id: string, type: 'note' | 'paper' | 'topic' | 'cover-page' | 'toc-page') => void;
 }
 
 const flattenTopics = (topics: Topic[]): Topic[] => {
@@ -71,23 +71,30 @@ export const CoverPage = ({ onItemSelect }: CoverPageProps) => {
 
     return (
         <div className="a4-page bg-transparent shadow-none border-0">
-            <div className="text-center mb-16 py-8">
-                <motion.h1 
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8 }}
-                    className="font-headline text-5xl md:text-6xl font-bold tracking-tight text-foreground"
-                >
-                    Hey Friends 👋
-                </motion.h1>
-                <motion.p 
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.2 }}
-                    className="text-muted-foreground mt-4 font-body text-lg md:text-xl max-w-2xl mx-auto"
-                >
-                    Welcome to your digital notebook for A/L ICT. Here you can track your progress, review past papers, and master the curriculum. Let's get started!
-                </motion.p>
+             <div className="text-center mb-16 py-8">
+                <div className="flex flex-col items-center justify-center">
+                    <Logo className="h-16 w-16 mb-4 text-primary" />
+                    <h1 className="font-headline text-5xl md:text-6xl font-bold tracking-tight text-foreground">
+                        All Bits of ICT
+                    </h1>
+                    <p className="text-muted-foreground mt-4 font-body text-lg md:text-xl max-w-2xl mx-auto">
+                        Your digital notebook for A/L ICT studies. Track progress, review papers, and master the curriculum.
+                    </p>
+                    <div className="flex gap-4 mt-8">
+                        <Button size="lg" onClick={() => onItemSelect('toc-page', 'toc-page')}>
+                            <BookCopy className="mr-2 h-5 w-5" />
+                            Syllabus Notes
+                        </Button>
+                         <Button size="lg" variant="outline" onClick={() => onItemSelect('toc-page', 'toc-page')}>
+                           <Book className="mr-2 h-5 w-5" />
+                           Past Papers
+                        </Button>
+                        <Button size="lg" variant="outline" onClick={() => onItemSelect('toc-page', 'toc-page')}>
+                            <Construction className="mr-2 h-5 w-5" />
+                           Interactive Tools
+                        </Button>
+                    </div>
+                </div>
             </div>
 
             <h2 className="font-headline text-3xl font-bold mb-4">My Learning</h2>
