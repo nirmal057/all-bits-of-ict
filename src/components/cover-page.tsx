@@ -11,6 +11,7 @@ import {
   Construction,
   BookText,
   ArrowRight,
+  Code,
 } from "lucide-react";
 import { data, allContent } from "@/lib/data";
 import type { Topic, Note, Paper } from "@/lib/types";
@@ -139,10 +140,16 @@ export const CoverPage = ({
     <div className="a4-page bg-transparent shadow-none border-0">
       <div className="relative text-center mb-16 py-8 flex flex-col items-center justify-center overflow-hidden">
         <RetroGrid />
-        <h1 className="pointer-events-none z-10 animated-gradient bg-gradient-to-b from-foreground via-foreground/80 to-foreground bg-clip-text text-center text-5xl font-bold tracking-tight text-transparent md:text-6xl font-body">
-          All Bits of ICT
-        </h1>
-        <p className="z-10 text-muted-foreground mt-4 font-body text-lg md:text-xl max-w-2xl mx-auto">
+        <div className="z-10 font-body font-bold text-center">
+          <span className="block text-4xl md:text-5xl text-foreground/80 tracking-tight">All bits</span>
+          <div className="flex items-center justify-center my-1 md:my-2">
+            <div className="h-px w-12 bg-border"></div>
+            <Code className="h-8 w-8 mx-4 text-primary" />
+            <div className="h-px w-12 bg-border"></div>
+          </div>
+          <span className="block text-6xl md:text-8xl text-foreground tracking-tighter">ICT</span>
+        </div>
+        <p className="z-10 text-muted-foreground mt-6 font-body text-lg md:text-xl max-w-2xl mx-auto">
           Your{" "}
           <Highlighter color="#A7D1AB">digital notebook</Highlighter> for{" "}
           <Highlighter color="#FFB703">A/L ICT studies</Highlighter>. Track progress,
