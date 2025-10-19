@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { ViewSettingsPanel } from "@/components/view-settings-panel";
 import { Logo } from "@/components/logo";
+import { LightRays } from "@/components/ui/light-rays";
 
 
 // Helper to check if an item is a Paper
@@ -364,9 +365,10 @@ export default function ICTNotePage() {
 
 
   return (
-    <div className="flex h-screen bg-muted/30 dark:bg-background">
+    <div className="flex h-screen bg-muted/30 dark:bg-background relative">
+       {selectedItemId === 'cover-page' && <LightRays />}
       
-      <aside className="w-80 hidden md:flex flex-col border-r bg-background">
+      <aside className="w-80 hidden md:flex flex-col border-r bg-background/80 backdrop-blur-sm z-10">
         <TableOfContents 
           data={data} 
           onItemSelect={(id, type) => handleItemSelect(id, type as any)}
@@ -374,7 +376,7 @@ export default function ICTNotePage() {
         />
       </aside>
 
-      <div className="flex-1 flex flex-col overflow-hidden relative">
+      <div className="flex-1 flex flex-col overflow-hidden relative z-0">
         <header className={cn("sticky top-0 z-20 border-b bg-background/80 backdrop-blur-sm no-print", isDashboard && "bg-transparent border-b-0")}>
             <div className="container mx-auto flex h-16 items-center justify-between px-4">
                 <div className="flex items-center gap-2 font-semibold">
@@ -393,9 +395,7 @@ export default function ICTNotePage() {
                         </SheetContent>
                     </Sheet>
                       <div className="flex items-center gap-1 md:gap-2 text-sm text-muted-foreground truncate">
-                          <button onClick={handleGoHome} className="p-1">
-                              <Logo className="text-xl" />
-                          </button>
+                         <Logo className="text-xl" />
                           {parentTopic ? (
                               <>
                                   <ChevronRight className="h-4 w-4" />
@@ -446,4 +446,5 @@ export default function ICTNotePage() {
     
 
     
+
 

@@ -23,7 +23,6 @@ import { cn } from "@/lib/utils";
 import React, { useState } from "react";
 import { ItemListDialog } from "./ui/item-list-dialog";
 import { Highlighter } from "./ui/highlighter";
-import { LightRays } from "./ui/light-rays";
 
 const isPaper = (item: Note | Paper): item is Paper => "year" in item;
 
@@ -146,13 +145,10 @@ export const CoverPage = ({
   ];
 
   return (
-    <div className="a4-page relative overflow-hidden bg-transparent shadow-none border-0">
-      <LightRays />
+     <div className="a4-page bg-transparent shadow-none border-0">
       <div className="relative z-10">
         <div className="text-center mb-16 py-16">
-          <div className="flex justify-center">
-            <Logo className="text-4xl md:text-5xl" />
-          </div>
+           <Logo className="text-4xl md:text-6xl" />
           <p className="mt-4 text-lg text-muted-foreground">
             Your <Highlighter>digital notebook</Highlighter> for A/L{" "}
             <Highlighter color="#BEF264">ICT studies</Highlighter>.
