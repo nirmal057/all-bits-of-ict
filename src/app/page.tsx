@@ -17,6 +17,7 @@ import { GlossaryPage } from "@/components/glossary-page";
 import { useProgressStore } from "@/hooks/use-progress-store";
 import { useToast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 // Helper to check if an item is a Paper
 function isPaper(item: Note | Paper | Topic): item is Paper {
@@ -406,13 +407,13 @@ export default function ICTNotePage() {
             />
         </aside>
         <div className="flex-1 flex flex-col">
-             <header className="sticky top-0 z-20 border-b bg-background/80 backdrop-blur-sm no-print">
+             <header className={cn("sticky top-0 z-20 border-b bg-background/80 backdrop-blur-sm no-print", isDashboard && "bg-transparent border-b-0")}>
                 <div className="container mx-auto flex h-16 items-center justify-between px-4">
                     <div className="flex items-center gap-2 font-semibold">
                         <Button variant="ghost" size="icon" onClick={() => setIsTocOpen(true)} className="lg:hidden">
                             <Menu className="h-6 w-6" />
                         </Button>
-                        {!isDashboard && (
+                         {!isDashboard && (
                             <div className="flex items-center gap-1 md:gap-2 text-sm text-muted-foreground truncate">
                                 <button onClick={handleGoHome}><Logo className="h-6 w-6 text-foreground" /></button>
                                 {parentTopic ? (
@@ -435,6 +436,12 @@ export default function ICTNotePage() {
                                 </span>
                             </div>
                         )}
+                         {isDashboard && (
+                            <div className="flex items-center gap-2">
+                                <Logo className="h-8 w-8 text-foreground" />
+                                <span className="font-bold text-xl font-headline">All Bits of ICT</span>
+                            </div>
+                         )}
                     </div>
                     <div className="flex items-center gap-2">
                         {currentSelectedItem && ['note', 'paper'].includes(itemType || '') && !isDashboard && (

@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect, useRef, MouseEvent } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Bookmark, CheckSquare, Clock, FileText, Book, ArrowRight, Notebook, BookCopy, Construction } from 'lucide-react';
 import { allContent, data } from '@/lib/data';
@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
 import { Logo } from './icons';
 
 interface CoverPageProps {
-    onItemSelect: (id: string, type: 'note' | 'paper' | 'topic' | 'cover-page' | 'toc-page') => void;
+    onItemSelect: (id: string, type: 'note' | 'paper' | 'topic' | 'cover-page' | 'toc-page' | 'glossary') => void;
 }
 
 const flattenTopics = (topics: Topic[]): Topic[] => {
@@ -35,13 +35,53 @@ const SpotlightCard = ({
     children: React.ReactNode;
     className?: string;
   }) => {
+    const [isFocused, setIsFocused] = useState(false);
+    const [position, setPosition] = useState({ x: 0, y: 0 });
+    const [opacity, setOpacity] = useState(0);
+
+    const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+      if (!isFocused) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      setPosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+    };
+
+    const handleFocus = () => {
+      setIsFocused(true);
+      setOpacity(1);
+    };
+
+    const handleBlur = () => {
+      setIsFocused(false);
+      setOpacity(0);
+    };
+
+    const handleMouseEnter = () => {
+      setOpacity(1);
+    };
+
+    const handleMouseLeave = () => {
+      setOpacity(0);
+    };
+
     return (
       <Card
+        onMouseMove={handleMouseMove}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
         className={cn(
-          "overflow-hidden transition-all duration-300 bg-card hover:bg-card/90 hover:shadow-lg",
+          "overflow-hidden relative transition-all duration-300 bg-card hover:bg-card/95 hover:shadow-lg",
           className
         )}
       >
+        <motion.div
+          className="pointer-events-none absolute -inset-px opacity-0 transition duration-300"
+          style={{
+            opacity,
+            background: `radial-gradient(400px at ${position.x}px ${position.y}px, hsl(var(--primary) / 0.1), transparent 80%)`,
+          }}
+        />
         {children}
       </Card>
     );
@@ -85,11 +125,11 @@ export const CoverPage = ({ onItemSelect }: CoverPageProps) => {
                             <BookCopy className="mr-2 h-5 w-5" />
                             Syllabus Notes
                         </Button>
-                         <Button size="lg" variant="outline" onClick={() => onItemSelect('toc-page', 'toc-page')}>
+                         <Button size="lg" variant="outline" onClick={() => onItemSelect('toc-page', 'paper')}>
                            <Book className="mr-2 h-5 w-5" />
                            Past Papers
                         </Button>
-                        <Button size="lg" variant="outline" onClick={() => onItemSelect('toc-page', 'toc-page')}>
+                        <Button size="lg" variant="outline" onClick={() => onItemSelect('toc-page', 'tool')}>
                             <Construction className="mr-2 h-5 w-5" />
                            Interactive Tools
                         </Button>
