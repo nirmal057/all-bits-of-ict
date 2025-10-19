@@ -361,9 +361,8 @@ export default function ICTNotePage() {
 
 
   return (
-    <div className="flex bg-muted/30 dark:bg-background">
+    <div className="flex h-screen bg-muted/30 dark:bg-background">
       
-      {/* Desktop Sidebar */}
       <aside className="w-80 hidden md:flex flex-col border-r bg-background">
         <TableOfContents 
           data={data} 
@@ -427,8 +426,8 @@ export default function ICTNotePage() {
                 </div>
             </div>
         </header>
-        <div className="page-container">
-          <main className="h-full" ref={mainScrollAreaRef}>
+        <div className="page-container" ref={mainScrollAreaRef}>
+          <main>
             {renderContent()}
           </main>
         </div>
@@ -436,8 +435,4 @@ export default function ICTNotePage() {
     </div>
   );
 }
-    
-
-    
-
     

@@ -94,6 +94,7 @@
   }
 
   .page-container {
+    width: 100%;
     height: 100%;
     overflow-y: auto;
   }
@@ -111,7 +112,7 @@
   }
   
   .page-wrapper {
-    min-height: 100vh;
+    min-height: auto;
   }
 
   .a4-page .prose {
@@ -253,7 +254,7 @@
     display: none !important;
   }
   .page-container {
-    @apply overflow-visible;
+    @apply overflow-visible h-auto;
   }
   .page-wrapper {
     min-height: auto;
