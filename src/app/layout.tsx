@@ -3,9 +3,58 @@ import './globals.css';
 import { Providers } from './providers';
 import { Toaster } from '@/components/ui/toaster';
 
+const siteTitle = "ICTNote: A/L ICT Notes, Past Papers & Resources";
+const siteDescription = "The ultimate digital notebook and study guide for G.C.E. Advanced Level (A/L) ICT students in Sri Lanka. Access detailed notes, past papers, interactive tools, and prepare for your exam.";
+const siteUrl = "https://ictnote.firebaseapp.com"; // Replace with your actual domain
+
 export const metadata: Metadata = {
-  title: 'All Bits of ICT',
-  description: 'Your digital notebook for ICT studies.',
+  title: {
+    default: siteTitle,
+    template: `%s | ICTNote`,
+  },
+  description: siteDescription,
+  keywords: [
+    "A/L ICT", 
+    "Advanced Level ICT Sri Lanka",
+    "ICT Notes Sinhala",
+    "ICT Past Papers",
+    "A/L ICT Syllabus",
+    "ICT Marking Schemes",
+    "ICT Model Papers",
+    "GCE A/L ICT"
+  ],
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    url: siteUrl,
+    siteName: "ICTNote",
+    images: [
+      {
+        url: `${siteUrl}/og-image.png`, // You should create this image
+        width: 1200,
+        height: 630,
+      },
+    ],
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteTitle,
+    description: siteDescription,
+    images: [`${siteUrl}/og-image.png`],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
 };
 
 export default function RootLayout({
