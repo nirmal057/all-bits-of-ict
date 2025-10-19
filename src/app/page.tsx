@@ -393,7 +393,7 @@ export default function ICTNotePage() {
                         </SheetContent>
                     </Sheet>
                       <div className="flex items-center gap-1 md:gap-2 text-sm text-muted-foreground truncate">
-                          <button onClick={handleGoHome} className="font-headline text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-foreground/80 animated-gradient">
+                          <button onClick={handleGoHome} className="p-1">
                               <Logo className="text-xl" />
                           </button>
                           {parentTopic ? (
@@ -446,3 +446,4 @@ export default function ICTNotePage() {
     
 
     
+

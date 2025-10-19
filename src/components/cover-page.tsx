@@ -143,9 +143,7 @@ export const CoverPage = ({
         <RetroGrid />
         <div className="relative z-10">
           <div className="text-center mb-16 py-8 flex flex-col items-center justify-center overflow-hidden">
-            <div className="z-10 font-body text-neutral-900">
-              <Logo className="text-4xl md:text-5xl" />
-            </div>
+            <Logo className="text-4xl md:text-6xl" />
             <p className="z-10 text-muted-foreground mt-6 font-body text-lg md:text-xl max-w-2xl mx-auto">
               Your{" "}
               <Highlighter color="#A7D1AB">digital notebook</Highlighter> for{" "}
