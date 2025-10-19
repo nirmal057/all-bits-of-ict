@@ -366,7 +366,7 @@ export default function ICTNotePage() {
 
   return (
     <div className="flex h-screen bg-muted/30 dark:bg-background relative">
-       {selectedItemId === 'cover-page' && <LightRays color="hsla(var(--primary), 0.2)" />}
+      {selectedItemId === 'cover-page' && <LightRays color="hsla(var(--primary), 0.2)" className="z-[-10]" />}
       
       <aside className="w-80 hidden md:flex flex-col border-r bg-background/80 backdrop-blur-sm z-10">
         <TableOfContents 
@@ -451,3 +451,5 @@ export default function ICTNotePage() {
 
 
   
+
+    
