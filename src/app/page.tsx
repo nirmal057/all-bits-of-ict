@@ -15,6 +15,7 @@ import { CoverPage } from "@/components/cover-page";
 import { TableOfContentsPage } from "@/components/table-of-contents-page";
 import { GlossaryPage } from "@/components/glossary-page";
 import { useProgressStore } from "@/hooks/use-progress-store";
+import { useToast } from "@/hooks/use-toast";
 
 // Helper to check if an item is a Paper
 function isPaper(item: Note | Paper | Topic): item is Paper {
@@ -100,7 +101,8 @@ export default function ICTNotePage() {
   const [scrollTargetId, setScrollTargetId] = useState<string | null>(null);
   const [isScrolling, setIsScrolling] = useState(false);
   const observerRef = useRef<IntersectionObserver | null>(null);
-  const { bookmarks, toggleBookmark } = useProgressStore();
+  const { bookmarks, toggleBookmark, addLastViewed } = useProgressStore();
+  const { toast } = useToast();
 
   useEffect(() => {
     handleItemSelect("cover-page", 'cover-page', true);
@@ -123,17 +125,36 @@ export default function ICTNotePage() {
   useEffect(() => {
     observerRef.current?.disconnect();
     
-    observerRef.current = new IntersectionObserver((entries) => {
-        if (isScrolling) return; 
-        
-        const visibleEntry = entries.find(entry => entry.isIntersecting);
-        if (visibleEntry) {
-            setSelectedItemId(visibleEntry.target.id);
+    const visibleEntries: IntersectionObserverEntry[] = [];
+    
+    const observerCallback = (entries: IntersectionObserverEntry[]) => {
+      if (isScrolling) return;
+
+      entries.forEach(entry => {
+        const index = visibleEntries.findIndex(e => e.target.id === entry.target.id);
+        if (entry.isIntersecting) {
+          if (index === -1) {
+            visibleEntries.push(entry);
+          }
+        } else {
+          if (index !== -1) {
+            visibleEntries.splice(index, 1);
+          }
         }
-    }, {
+      });
+      
+      visibleEntries.sort((a,b) => a.target.getBoundingClientRect().top - b.target.getBoundingClientRect().top);
+
+      if (visibleEntries.length > 0) {
+        const topMostVisibleId = visibleEntries[0].target.id;
+        setSelectedItemId(topMostVisibleId);
+        addLastViewed(topMostVisibleId);
+      }
+    };
+    
+    observerRef.current = new IntersectionObserver(observerCallback, {
         root: mainScrollAreaRef.current,
-        threshold: 0.5,
-        rootMargin: '0px 0px -50% 0px'
+        threshold: 0.1,
     });
 
     const currentObserver = observerRef.current;
@@ -144,7 +165,7 @@ export default function ICTNotePage() {
     });
 
     return () => currentObserver.disconnect();
-  }, [activeContent, isScrolling]);
+  }, [activeContent, isScrolling, addLastViewed]);
 
 
   const { currentSelectedItem, parentTopic, itemType } = useMemo(() => {
@@ -262,6 +283,20 @@ export default function ICTNotePage() {
       handleItemSelect("cover-page", 'cover-page');
   }
 
+  const handleToggleBookmark = () => {
+    if (selectedItemId) {
+      toggleBookmark(selectedItemId);
+      const isBookmarked = bookmarks.includes(selectedItemId);
+      toast({
+        title: isBookmarked ? "Bookmark Removed" : "Bookmark Added",
+        description: isBookmarked
+          ? `"${currentSelectedItem?.title}" was removed from your bookmarks.`
+          : `"${currentSelectedItem?.title}" was added to your bookmarks.`,
+      });
+    }
+  };
+
+
   const renderContent = () => {
     if (selectedItemId === 'cover-page' || (activeContent.length === 0 && ['cover-page', 'toc-page', 'glossary-page'].includes(selectedItemId ?? ''))) {
       if (selectedItemId === 'cover-page') {
@@ -365,7 +400,7 @@ export default function ICTNotePage() {
                     </div>
                     <div className="flex items-center gap-2">
                         {currentSelectedItem && ['note', 'paper'].includes(itemType || '') && (
-                            <Button variant="ghost" size="icon" onClick={() => toggleBookmark(selectedItemId!)} aria-label="Bookmark">
+                            <Button variant="ghost" size="icon" onClick={handleToggleBookmark} aria-label="Bookmark">
                                 <Bookmark className={`h-5 w-5 ${isBookmarked ? 'fill-current text-primary' : ''}`} />
                             </Button>
                         )}

@@ -1,5 +1,5 @@
 
-"use client"
+"use client";
 
 import React from "react";
 import type { DataStructure, Note, Topic } from "@/lib/types";

@@ -315,5 +315,3 @@ export function TableOfContents({ data, isOpen, onOpenChange, onItemSelect, sele
     </div>
   );
 }
-
-    
