@@ -1,14 +1,14 @@
-
 "use client"
 
 import React, { useState, useEffect, useRef } from 'react';
 import Editor from '@monaco-editor/react';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Play, Loader2, RotateCcw, MonitorPlay, Terminal } from 'lucide-react';
+import { Play, Loader2, RotateCcw, MonitorPlay, Terminal, Eye } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { Separator } from '../ui/separator';
 import { ButtonGroup } from '../ui/button-group';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
 
 declare global {
   interface Window {
@@ -77,12 +77,12 @@ export const PythonSandbox = ({ initialCode, isPrintView }: PythonSandboxProps) 
       let consoleOutput = "";
       pyodideRef.current.setStdout({
         batched: (str: string) => {
-          consoleOutput += str + '\\n';
+          consoleOutput += str + '\n';
         }
       });
       pyodideRef.current.setStderr({
         batched: (str: string) => {
-          setError(prev => prev + str + '\\n');
+          setError(prev => prev + str + '\n');
         }
       });
 
@@ -121,16 +121,6 @@ export const PythonSandbox = ({ initialCode, isPrintView }: PythonSandboxProps) 
     <Card className="not-prose my-6">
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="flex items-center gap-2"><MonitorPlay /> Python Sandbox</CardTitle>
-        <ButtonGroup>
-            <Button onClick={executeCode} disabled={isLoading || isRunning}>
-              {(isLoading || isRunning) ? <Loader2 className="animate-spin mr-2" /> : <Play className="mr-2" />}
-              Run
-            </Button>
-            <Button onClick={resetCode} disabled={isLoading || isRunning} variant="outline">
-                <RotateCcw className="mr-2 h-4 w-4" />
-                Reset
-            </Button>
-        </ButtonGroup>
       </CardHeader>
       <CardContent>
         <div>
@@ -152,18 +142,39 @@ export const PythonSandbox = ({ initialCode, isPrintView }: PythonSandboxProps) 
           </div>
         </div>
       </CardContent>
-      <CardFooter className="flex-col items-start gap-2 pt-0">
-        <Separator className="mb-4" />
-        <h4 className="font-semibold text-sm flex items-center gap-2"><Terminal /> Output:</h4>
-        <div className="p-4 rounded-md bg-muted text-sm min-h-[80px] w-full overflow-x-auto">
-          <pre className="whitespace-pre-wrap font-mono text-xs">
-            {isLoading ? <span className="text-muted-foreground flex items-center gap-2"><Loader2 className="animate-spin h-4 w-4" /> Loading Python Runtime...</span> : 
-             isRunning ? <span className="text-muted-foreground">Executing...</span> :
-             error ? <span className="text-destructive">{error}</span> :
-             output ? <span>{output}</span> :
-            <span className="text-muted-foreground">Click "Run" to see the output.</span>}
-          </pre>
-        </div>
+      <CardFooter className="flex-col items-start gap-2 p-0">
+          <div className="p-4 w-full">
+            <ButtonGroup>
+                <Button onClick={executeCode} disabled={isLoading || isRunning}>
+                  {(isLoading || isRunning) ? <Loader2 className="animate-spin mr-2" /> : <Play className="mr-2" />}
+                  Run
+                </Button>
+                <Button onClick={resetCode} disabled={isLoading || isRunning} variant="outline">
+                    <RotateCcw className="mr-2 h-4 w-4" />
+                    Reset
+                </Button>
+            </ButtonGroup>
+          </div>
+           {(output || error || isLoading) && (
+              <Accordion type="single" collapsible className="w-full" defaultValue='item-1'>
+                <AccordionItem value="item-1" className="border-0">
+                    <div className="border-t w-full">
+                        <AccordionTrigger className="p-4 text-sm font-semibold"><Terminal className="mr-2 h-4 w-4" />View Output</AccordionTrigger>
+                    </div>
+                    <AccordionContent className="p-4 pt-0">
+                        <div className="p-4 rounded-md bg-muted text-sm min-h-[80px] w-full overflow-x-auto">
+                          <pre className="whitespace-pre-wrap font-mono text-xs">
+                            {isLoading ? <span className="text-muted-foreground flex items-center gap-2"><Loader2 className="animate-spin h-4 w-4" /> Loading Python Runtime...</span> : 
+                            isRunning ? <span className="text-muted-foreground">Executing...</span> :
+                            error ? <span className="text-destructive">{error}</span> :
+                            output ? <span>{output}</span> :
+                            <span className="text-muted-foreground">Click "Run" to see the output.</span>}
+                          </pre>
+                        </div>
+                    </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+           )}
       </CardFooter>
     </Card>
   );

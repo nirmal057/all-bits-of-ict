@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useState, useMemo } from 'react';
@@ -6,10 +5,11 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/componen
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Type, Binary, Repeat, AlertCircle } from 'lucide-react';
+import { Type, Binary, Repeat, AlertCircle, Eye } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 import { Separator } from '../ui/separator';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
 
 type Encoding = 'ascii' | 'utf-8';
 type ConversionMode = 'text-to-binary' | 'binary-to-text';
@@ -122,10 +122,8 @@ export const TextToBinaryTool = ({ isPrintView }: { isPrintView: boolean }) => {
   const [textInput, setTextInput] = useState('ICT');
   const [binaryInput, setBinaryInput] = useState('01001001 01000011 01010100');
   const [encoding, setEncoding] = useState<Encoding>('ascii');
-  const [showExplanation, setShowExplanation] = useState(false);
 
   const { result, steps, error } = useMemo(() => {
-    setShowExplanation(false);
     if (mode === 'text-to-binary') {
         if (!textInput) return { result: '', steps: [], error: null };
         return textToBinary(textInput, encoding);
@@ -137,7 +135,6 @@ export const TextToBinaryTool = ({ isPrintView }: { isPrintView: boolean }) => {
   
   const switchMode = () => {
       setMode(prev => prev === 'text-to-binary' ? 'binary-to-text' : 'text-to-binary');
-      setShowExplanation(false);
   }
 
   const inputLabel = mode === 'text-to-binary' ? 'Your Text' : 'Binary Input';
@@ -170,7 +167,7 @@ export const TextToBinaryTool = ({ isPrintView }: { isPrintView: boolean }) => {
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="border rounded-lg shadow-lg">
+        <div className="border rounded-lg shadow-sm">
           <div className="p-4 space-y-2">
             <Label htmlFor="input-area" className="flex items-center gap-2 text-sm text-muted-foreground"><Type/> {inputLabel}</Label>
             {mode === 'text-to-binary' ? (
@@ -213,29 +210,31 @@ export const TextToBinaryTool = ({ isPrintView }: { isPrintView: boolean }) => {
       </CardContent>
 
       {(error || (result && steps.length > 0)) && (
-        <CardFooter className="flex-col items-start gap-4 pt-4 border-t">
-           {error && (
-             <Alert variant="destructive" className="w-full">
-                <AlertCircle className="h-4 w-4" />
-                <AlertTitle>Invalid Input</AlertTitle>
-                <AlertDescription>{error}</AlertDescription>
-            </Alert>
-          )}
-
-          {!error && result && (
-            <div className="w-full">
-                 <Button variant="link" className="p-0 h-auto text-sm" onClick={() => setShowExplanation(!showExplanation)}>
-                    {showExplanation ? 'Hide' : 'Show'} Step-by-step Explanation
-                </Button>
-                {showExplanation && (
-                     <div className="text-sm space-y-2 p-4 border rounded-md bg-background mt-2">
-                        {steps.map((step, index) => (
-                            <div key={index} dangerouslySetInnerHTML={{ __html: step }} />
-                        ))}
-                    </div>
-                )}
-            </div>
-          )}
+        <CardFooter className="p-0">
+           <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1" className="border-0">
+                <div className="border-t">
+                    <AccordionTrigger className="p-4 text-sm font-semibold"><Eye className="mr-2 h-4 w-4" />
+                       {error ? "View Error Details" : "Show Step-by-step Explanation"}
+                    </AccordionTrigger>
+                </div>
+                <AccordionContent className="p-4 pt-0">
+                     {error ? (
+                        <Alert variant="destructive" className="w-full">
+                            <AlertCircle className="h-4 w-4" />
+                            <AlertTitle>Invalid Input</AlertTitle>
+                            <AlertDescription>{error}</AlertDescription>
+                        </Alert>
+                     ) : (
+                        <div className="text-sm space-y-2 p-4 border rounded-md bg-background mt-2">
+                            {steps.map((step, index) => (
+                                <div key={index} dangerouslySetInnerHTML={{ __html: step }} />
+                            ))}
+                        </div>
+                     )}
+                </AccordionContent>
+            </AccordionItem>
+          </Accordion>
         </CardFooter>
       )}
     </Card>

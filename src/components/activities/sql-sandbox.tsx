@@ -1,16 +1,16 @@
-
 "use client"
 
 import React, { useState, useEffect, useRef } from 'react';
 import Editor from '@monaco-editor/react';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Play, Loader2, RotateCcw, Database, Server, AlertCircle, Terminal } from 'lucide-react';
+import { Play, Loader2, RotateCcw, Database, AlertCircle, Terminal } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { Alert, AlertTitle, AlertDescription } from '../ui/alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 import { Separator } from '../ui/separator';
 import { ButtonGroup } from '../ui/button-group';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
 
 declare global {
   interface Window {
@@ -119,6 +119,19 @@ export const SQLSandbox = ({ isPrintView }: { isPrintView: boolean }) => {
   };
   
   const ResultsDisplay = () => {
+    if (isLoading) {
+       return <div className="flex items-center gap-2 text-muted-foreground"><Loader2 className="animate-spin h-4 w-4" /> Loading SQL Engine...</div>
+    }
+     if (error) {
+       return (
+            <Alert variant="destructive">
+              <AlertCircle className="h-4 w-4" />
+              <AlertTitle>Error</AlertTitle>
+              <AlertDescription>{error}</AlertDescription>
+            </Alert>
+        )
+     }
+
     if (!results || results.length === 0) {
       return <p className="text-muted-foreground text-sm">No results to display. Click "Run" to execute a query.</p>;
     }
@@ -167,16 +180,6 @@ export const SQLSandbox = ({ isPrintView }: { isPrintView: boolean }) => {
     <Card className="not-prose my-6">
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="flex items-center gap-2"><Database /> SQL Sandbox</CardTitle>
-        <ButtonGroup>
-            <Button onClick={executeCode} disabled={isLoading}>
-              {isLoading ? <Loader2 className="animate-spin mr-2" /> : <Play className="mr-2" />}
-              Run
-            </Button>
-            <Button onClick={resetCode} disabled={isLoading} variant="outline">
-                <RotateCcw className="mr-2 h-4 w-4" />
-                Reset
-            </Button>
-        </ButtonGroup>
       </CardHeader>
       <CardContent>
         <div>
@@ -198,22 +201,33 @@ export const SQLSandbox = ({ isPrintView }: { isPrintView: boolean }) => {
           </div>
         </div>
       </CardContent>
-       <CardFooter className="flex-col items-start gap-2 pt-0">
-        <Separator className="mb-4" />
-        <h4 className="font-semibold text-sm flex items-center gap-2"><Terminal /> Output:</h4>
-        <div className="p-4 rounded-md bg-muted text-sm min-h-[80px] w-full overflow-x-auto">
-            {isLoading ? (
-                <div className="flex items-center gap-2 text-muted-foreground"><Loader2 className="animate-spin h-4 w-4" /> Loading SQL Engine...</div>
-            ) : error ? (
-                <Alert variant="destructive">
-                  <AlertCircle className="h-4 w-4" />
-                  <AlertTitle>Error</AlertTitle>
-                  <AlertDescription>{error}</AlertDescription>
-                </Alert>
-            ) : (
-                <ResultsDisplay />
-            )}
-        </div>
+       <CardFooter className="flex-col items-start gap-2 p-0">
+          <div className="p-4 w-full">
+            <ButtonGroup>
+                <Button onClick={executeCode} disabled={isLoading}>
+                  {isLoading ? <Loader2 className="animate-spin mr-2" /> : <Play className="mr-2" />}
+                  Run
+                </Button>
+                <Button onClick={resetCode} disabled={isLoading} variant="outline">
+                    <RotateCcw className="mr-2 h-4 w-4" />
+                    Reset
+                </Button>
+            </ButtonGroup>
+          </div>
+          {(results.length > 0 || error || isLoading) && (
+            <Accordion type="single" collapsible className="w-full" defaultValue='item-1'>
+                <AccordionItem value="item-1" className="border-0">
+                  <div className="border-t">
+                    <AccordionTrigger className="p-4 text-sm font-semibold"><Terminal className="mr-2 h-4 w-4" />View Output</AccordionTrigger>
+                  </div>
+                  <AccordionContent className="p-4 pt-0">
+                    <div className="p-4 rounded-md bg-muted text-sm min-h-[80px] w-full overflow-x-auto">
+                      <ResultsDisplay />
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+            </Accordion>
+          )}
       </CardFooter>
     </Card>
   );

@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useMemo } from 'react';
@@ -8,8 +7,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
-import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
-import { AlertCircle, Calculator } from 'lucide-react';
+import { Calculator, Eye } from 'lucide-react';
+import { ButtonGroup } from '../ui/button-group';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
 
 type Operation = 'add' | 'subtract' | 'and' | 'or' | 'xor';
 
@@ -96,7 +96,6 @@ const getOpSymbol = (op: Operation) => {
     }
 }
 
-
 export const BinaryCalculator = ({ isPrintView }: { isPrintView: boolean }) => {
   const [valA, setValA] = useState('10110');
   const [valB, setValB] = useState('1101');
@@ -116,7 +115,7 @@ export const BinaryCalculator = ({ isPrintView }: { isPrintView: boolean }) => {
 
   if (isPrintView) {
       return (
-           <div className="p-4 border rounded-lg bg-gray-50">
+           <div className="p-4 border rounded-lg bg-gray-50 not-prose">
               <h4 className="font-semibold mb-2">Binary Calculator</h4>
               <p className="text-sm text-muted-foreground">This is an interactive binary calculator. Please view this content in a web browser to use the simulator.</p>
           </div>
@@ -125,30 +124,28 @@ export const BinaryCalculator = ({ isPrintView }: { isPrintView: boolean }) => {
 
   return (
     <Card className="not-prose my-6">
-      <CardHeader>
+      <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="flex items-center gap-2">
             <Calculator /> Binary Calculator
         </CardTitle>
+         <Select value={operation} onValueChange={(v) => setOperation(v as Operation)}>
+            <SelectTrigger id="operation" className="w-[150px]">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="add">Addition (+)</SelectItem>
+              <SelectItem value="subtract">Subtraction (-)</SelectItem>
+              <SelectItem value="and">AND (&amp;)</SelectItem>
+              <SelectItem value="or">OR (|)</SelectItem>
+              <SelectItem value="xor">XOR (^)</SelectItem>
+            </SelectContent>
+        </Select>
       </CardHeader>
       <CardContent className="space-y-6">
-        <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-end gap-4 p-4 border rounded-lg">
+        <div className="grid grid-cols-1 sm:grid-cols-2 items-end gap-4 p-4 border rounded-lg">
             <div className="grid w-full gap-1.5">
               <Label htmlFor="valA">Binary Number A</Label>
               <Input id="valA" value={valA} onChange={e => setValA(validateInput(e.target.value))} className="font-mono text-lg" />
-            </div>
-             <div className="grid w-full sm:w-auto gap-1.5">
-              <Select value={operation} onValueChange={(v) => setOperation(v as Operation)}>
-                <SelectTrigger id="operation" className="w-full sm:w-[120px]">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="add">Addition (+)</SelectItem>
-                  <SelectItem value="subtract">Subtraction (-)</SelectItem>
-                  <SelectItem value="and">AND (&)</SelectItem>
-                  <SelectItem value="or">OR (|)</SelectItem>
-                  <SelectItem value="xor">XOR (^)</SelectItem>
-                </SelectContent>
-              </Select>
             </div>
             <div className="grid w-full gap-1.5">
               <Label htmlFor="valB">Binary Number B</Label>
@@ -177,24 +174,30 @@ export const BinaryCalculator = ({ isPrintView }: { isPrintView: boolean }) => {
         </div>
       </CardContent>
        {steps.length > 0 &&
-        <CardFooter className="flex-col items-start pt-6 border-t bg-muted/50">
-              <h3 className="font-semibold mb-2 text-base">Step-by-step Calculation</h3>
-              <div className="p-4 border rounded-md space-y-2 text-sm overflow-x-auto w-full bg-background">
-                <p className="text-muted-foreground">Calculation is done from right to left (Least Significant Bit to Most Significant Bit).</p>
-                {steps.map((step, index) => (
-                  <div key={index} className="p-2 bg-muted/50 rounded-md">
-                    <b>Column {steps.length - index}:</b> <span className='font-mono'>{step.stepResult}</span>. Result is <span className='font-bold font-mono'>{step.result}</span>.
-                    { (operation === 'add' || operation === 'subtract') && step.carry && 
-                      (index < steps.length-1 || step.carry.trim() === '1') &&
-                      <span> Carry/borrow is <span className='font-bold font-mono'>{step.carry.trim() || '0'}</span>.</span>
-                    }
-                  </div>
-                ))}
+        <CardFooter className="p-0">
+          <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1" className="border-0">
+              <div className="border-t">
+                  <AccordionTrigger className="p-4 text-sm font-semibold"><Eye className="mr-2 h-4 w-4" />Show Step-by-step</AccordionTrigger>
               </div>
+              <AccordionContent className="p-4 pt-0">
+                  <div className="p-4 border rounded-md space-y-2 text-sm overflow-x-auto w-full bg-background">
+                    <p className="text-muted-foreground">Calculation is done from right to left (Least Significant Bit to Most Significant Bit).</p>
+                    {steps.map((step, index) => (
+                      <div key={index} className="p-2 bg-muted/50 rounded-md">
+                        <b>Column {steps.length - index}:</b> <span className='font-mono'>{step.stepResult}</span>. Result is <span className='font-bold font-mono'>{step.result}</span>.
+                        { (operation === 'add' || operation === 'subtract') && step.carry && 
+                          (index < steps.length-1 || step.carry.trim() === '1') &&
+                          <span> Carry/borrow is <span className='font-bold font-mono'>{step.carry.trim() || '0'}</span>.</span>
+                        }
+                      </div>
+                    ))}
+                  </div>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
         </CardFooter>
       }
     </Card>
   );
 };
-
-    

@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState, useRef } from 'react';
@@ -6,8 +5,9 @@ import { Input } from '../ui/input';
 import { Button } from '../ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
-import { AlertCircle, ArrowRight } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
+import { AlertCircle, ArrowRight, Eye } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '../ui/card';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
 
 type Base = '2' | '8' | '10' | '16';
 
@@ -216,7 +216,7 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
   
   if (isPrintView) {
       return (
-          <div>
+          <div className='not-prose'>
               <h4 className="font-semibold mb-2">Number System Conversions</h4>
               <p className="text-sm text-muted-foreground mb-4">Example: Convert 43₁₀ to Binary.</p>
               <div className="text-sm space-y-2">
@@ -237,12 +237,12 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
   }
 
   return (
-    <Card>
+    <Card className='not-prose'>
       <CardHeader>
         <CardTitle>Number System Converter</CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="shadow-lg border rounded-lg">
+        <div className="shadow-sm border rounded-lg">
           <div 
               className="relative flex items-center justify-center h-20 text-4xl text-center font-mono tracking-wider bg-background rounded-t-lg cursor-text"
               onClick={() => inputRef.current?.focus()}
@@ -290,35 +290,43 @@ export const NumberSystemConverter = ({ isPrintView }: { isPrintView: boolean })
            <Button onClick={handleConvert} className="w-full rounded-t-none rounded-b-lg">Convert</Button>
         </div>
 
-          {error && (
-              <Alert variant="destructive" className="mt-4">
-                  <AlertCircle className="h-4 w-4" />
-                  <AlertTitle>Invalid Input</AlertTitle>
-                  <AlertDescription>{error}</AlertDescription>
-              </Alert>
-          )}
-
         {result && !error && (
-          <Card className="mt-6">
-            <CardHeader>
-              <CardTitle>Result and Steps</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-xl md:text-2xl font-bold font-mono text-center p-4 bg-muted/50 rounded-md mb-6 break-all">
-                  {inputValue}<sub>{fromBase}</sub> = {result.value}<sub>{toBase}</sub>
-              </p>
-              <div className="space-y-4">
-                <h5 className="font-semibold">Step-by-step Explanation:</h5>
-                <div className="text-sm space-y-4 p-4 border rounded-md bg-background/50">
-                  {result.steps.map((step, index) => (
-                    <div key={index} dangerouslySetInnerHTML={{ __html: step }} />
-                  ))}
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+            <div className="mt-6">
+                <h3 className="font-semibold text-center mb-2">Result</h3>
+                <p className="text-xl md:text-2xl font-bold font-mono text-center p-4 bg-muted/50 rounded-md break-all">
+                    {inputValue}<sub>{fromBase}</sub> = {result.value}<sub>{toBase}</sub>
+                </p>
+            </div>
         )}
       </CardContent>
+      {(error || (result && result.steps.length > 0)) && (
+        <CardFooter className="p-0">
+          <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1" className="border-0">
+              <div className="border-t">
+                <AccordionTrigger className="p-4 text-sm font-semibold"><Eye className="mr-2 h-4 w-4" />
+                  {error ? "View Error Details" : "Show Step-by-step Explanation"}
+                </AccordionTrigger>
+              </div>
+              <AccordionContent className="p-4 pt-0">
+                  {error ? (
+                    <Alert variant="destructive" className="mt-4">
+                        <AlertCircle className="h-4 w-4" />
+                        <AlertTitle>Invalid Input</AlertTitle>
+                        <AlertDescription>{error}</AlertDescription>
+                    </Alert>
+                  ) : (
+                    <div className="text-sm space-y-4 p-4 border rounded-md bg-background/50">
+                        {result?.steps.map((step, index) => (
+                            <div key={index} dangerouslySetInnerHTML={{ __html: step }} />
+                        ))}
+                    </div>
+                  )}
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </CardFooter>
+      )}
     </Card>
   );
 };

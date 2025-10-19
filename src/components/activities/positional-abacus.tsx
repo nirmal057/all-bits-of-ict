@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState, useMemo } from 'react';
@@ -158,7 +157,7 @@ export const PositionalAbacus = ({ isPrintView }: { isPrintView: boolean }) => {
           })}
         </div>
       </CardContent>
-      <CardFooter className="flex-col items-center justify-center pt-6 bg-muted/50">
+      <CardFooter className="flex-col items-center justify-center pt-6 border-t bg-muted/50">
         <h3 className="text-lg font-semibold">Decimal Value</h3>
         <p 
             className="text-sm text-muted-foreground break-all"
@@ -169,5 +168,3 @@ export const PositionalAbacus = ({ isPrintView }: { isPrintView: boolean }) => {
     </Card>
   );
 };
-
-    

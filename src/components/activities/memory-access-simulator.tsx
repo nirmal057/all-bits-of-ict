@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from 'react';
@@ -66,8 +65,21 @@ export function MemoryAccessSimulator({ isPrintView }: { isPrintView: boolean })
 
   return (
     <Card className="not-prose my-6">
-      <CardHeader>
+      <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle>Memory Access Method Simulator</CardTitle>
+        <div className='flex items-center gap-2'>
+            <Label htmlFor="target-block" className="flex-shrink-0">Target Block (1-{TAPE_BLOCKS})</Label>
+            <Input 
+                id="target-block"
+                type="number"
+                value={targetBlock}
+                onChange={handleTargetChange}
+                className="w-20"
+                min={1}
+                max={TAPE_BLOCKS}
+                disabled={isAnimating}
+            />
+        </div>
       </CardHeader>
       <CardContent>
         
@@ -143,20 +155,7 @@ export function MemoryAccessSimulator({ isPrintView }: { isPrintView: boolean })
           </div>
         </div>
       </CardContent>
-       <CardFooter className="flex-col md:flex-row gap-4 items-center justify-center border-t pt-6">
-            <div className='flex items-center gap-2'>
-                <Label htmlFor="target-block">Target Block (1-{TAPE_BLOCKS})</Label>
-                <Input 
-                    id="target-block"
-                    type="number"
-                    value={targetBlock}
-                    onChange={handleTargetChange}
-                    className="w-20"
-                    min={1}
-                    max={TAPE_BLOCKS}
-                    disabled={isAnimating}
-                />
-            </div>
+       <CardFooter className="flex-col md:flex-row gap-4 items-center justify-center border-t pt-4">
             <ButtonGroup>
                 <Button onClick={startAnimation} disabled={isAnimating}>
                     <Play className="mr-2 h-4 w-4" /> Start

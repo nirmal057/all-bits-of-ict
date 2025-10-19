@@ -1,11 +1,10 @@
-
 "use client"
 
 import React, { useState, useEffect, useRef } from 'react';
 import Editor from '@monaco-editor/react';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Code, Eye, Loader2, RotateCcw } from 'lucide-react';
+import { Code, Eye, RotateCcw, Terminal } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { Separator } from '../ui/separator';
 import { ButtonGroup } from '../ui/button-group';
@@ -58,16 +57,6 @@ export const HTMLSandbox = ({ initialCode, isPrintView }: HTMLSandboxProps) => {
     <Card className="not-prose my-6">
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="flex items-center gap-2"><Code /> HTML Sandbox</CardTitle>
-        <ButtonGroup>
-            <Button onClick={executeCode}>
-              <Eye className="mr-2"/>
-              Preview
-            </Button>
-            <Button onClick={resetCode} variant="outline">
-                <RotateCcw className="mr-2 h-4 w-4" />
-                Reset
-            </Button>
-        </ButtonGroup>
       </CardHeader>
       <CardContent>
         <div className="grid md:grid-cols-2 gap-4">
@@ -91,7 +80,7 @@ export const HTMLSandbox = ({ initialCode, isPrintView }: HTMLSandboxProps) => {
               </div>
             </div>
             <div>
-              <h4 className="font-semibold text-sm mb-2">Live Preview</h4>
+              <h4 className="font-semibold text-sm mb-2 flex items-center gap-2"><Terminal /> Live Preview</h4>
                <div className="h-[400px] border rounded-md overflow-hidden">
                 <iframe
                     srcDoc={renderedCode}
@@ -106,6 +95,18 @@ export const HTMLSandbox = ({ initialCode, isPrintView }: HTMLSandboxProps) => {
             </div>
         </div>
       </CardContent>
+       <CardFooter className="border-t pt-4">
+        <ButtonGroup>
+            <Button onClick={executeCode}>
+              <Eye className="mr-2"/>
+              Preview
+            </Button>
+            <Button onClick={resetCode} variant="outline">
+                <RotateCcw className="mr-2 h-4 w-4" />
+                Reset
+            </Button>
+        </ButtonGroup>
+      </CardFooter>
     </Card>
   );
 };

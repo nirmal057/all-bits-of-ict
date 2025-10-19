@@ -1,8 +1,7 @@
-
 "use client"
 
 import React, { useState, useMemo, useRef } from 'react';
-import { Card, CardHeader, CardTitle, CardContent } from '../ui/card';
+import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '../ui/card';
 import { Input } from '../ui/input';
 import { Label } from '../ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
@@ -14,7 +13,6 @@ import { Button } from '../ui/button';
 type BitLength = '4' | '8' | '16';
 
 const toBinary = (num: number, bits: number): string => {
-  // Handles the full range of numbers for the given bit length, including negatives for Two's Complement.
   let binaryString = (num >>> 0).toString(2);
   if (binaryString.length > bits) {
     return binaryString.slice(binaryString.length - bits);
@@ -38,13 +36,12 @@ const getSignedRepresentations = (num: number, bits: number) => {
   // Sign-Magnitude
   let signMagnitude = positiveBinary;
   if (isNegative) {
-    if (num < minNegative) { // -0 is not an issue, but values beyond range are
+    if (num < minNegative) { 
         signMagnitude = "Error";
     } else {
         signMagnitude = '1' + positiveBinary.slice(1);
     }
   }
-
 
   // One's Complement
   let onesComplement = positiveBinary;
@@ -206,7 +203,7 @@ export const SignedNumberConverter = ({ isPrintView }: { isPrintView: boolean })
     const bits = 8;
     const reps = getSignedRepresentations(num, bits);
     return (
-      <div>
+      <div className="not-prose">
         <h4 className="font-semibold mb-2">Signed Number Representation</h4>
         <p className="text-sm mb-2">Example for Decimal: <b>{num}</b> using <b>{bits} bits</b></p>
         <ul className="space-y-2 text-sm">
@@ -222,14 +219,25 @@ export const SignedNumberConverter = ({ isPrintView }: { isPrintView: boolean })
   const bits = parseInt(bitLength) || 8;
 
   return (
-    <Card>
-      <CardHeader>
+    <Card className="not-prose">
+      <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle>Signed Number Converter</CardTitle>
+         <div className="flex items-center gap-2">
+            <Label htmlFor="bit-length-select" className="text-sm font-medium">Bit Length:</Label>
+            <Select value={bitLength} onValueChange={(v) => setBitLength(v as BitLength)}>
+              <SelectTrigger id="bit-length-select" className="w-[120px] focus:ring-0 focus:ring-offset-0"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="4">4-bit</SelectItem>
+                <SelectItem value="8">8-bit</SelectItem>
+                <SelectItem value="16">16-bit</SelectItem>
+              </SelectContent>
+            </Select>
+        </div>
       </CardHeader>
       <CardContent>
-         <div className="shadow-lg border rounded-lg mb-6">
+         <div className="shadow-sm border rounded-lg mb-6">
             <div 
-              className="relative flex items-center justify-center h-20 text-4xl text-center font-mono tracking-wider bg-background rounded-t-lg cursor-text"
+              className="relative flex items-center justify-center h-20 text-4xl text-center font-mono tracking-wider bg-background rounded-lg cursor-text"
               onClick={() => inputRef.current?.focus()}
             >
               <div className='absolute inset-0 w-full h-full'>
@@ -243,17 +251,6 @@ export const SignedNumberConverter = ({ isPrintView }: { isPrintView: boolean })
               </div>
               <span className="truncate px-4">{inputValue || '0'}</span>
                <sub className="text-2xl text-muted-foreground font-mono self-end mb-3">10</sub>
-            </div>
-             <div className="flex justify-between items-center bg-background border-input border-t rounded-b-lg p-2">
-                <Label htmlFor="bit-length-select" className="text-sm font-medium pl-2">Bit Length:</Label>
-                <Select value={bitLength} onValueChange={(v) => setBitLength(v as BitLength)}>
-                  <SelectTrigger id="bit-length-select" className="w-[120px] focus:ring-0 focus:ring-offset-0"><SelectValue /></SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="4">4-bit</SelectItem>
-                    <SelectItem value="8">8-bit</SelectItem>
-                    <SelectItem value="16">16-bit</SelectItem>
-                  </SelectContent>
-                </Select>
             </div>
          </div>
         
@@ -276,5 +273,3 @@ export const SignedNumberConverter = ({ isPrintView }: { isPrintView: boolean })
     </Card>
   );
 };
-
-    
