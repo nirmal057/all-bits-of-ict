@@ -148,7 +148,7 @@ export const CoverPage = ({
   ];
 
   return (
-     <div className={cn(isCoverPage ? "bg-transparent shadow-none border-0" : "a4-page")}>
+     <div className={cn("a4-page", isCoverPage && "bg-transparent shadow-none border-0")}>
       <div className="relative">
         <div className="relative flex h-[400px] w-full flex-col items-center justify-center overflow-hidden rounded-lg bg-background mb-16">
             <div className="text-center">
