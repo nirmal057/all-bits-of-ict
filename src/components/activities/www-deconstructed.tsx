@@ -2,117 +2,73 @@
 "use client"
 
 import { useState, useEffect } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Code, Globe, Server, Link2 } from 'lucide-react';
-import { Badge } from '../ui/badge';
 import { Button } from '../ui/button';
+import { Badge } from '../ui/badge';
 import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from '@/components/ui/tooltip';
-
-const htmlExample = `
-<!DOCTYPE html>
-<html>
-<head>
-  <title>My Web Page</title>
-</head>
-<body>
-  <h1>Hello, World!</h1>
-  <p>This is a paragraph.</p>
-</body>
-</html>
-`.trim();
+import { Binary, Link2, Server, FileText } from 'lucide-react';
 
 export function WwwDeconstructed({ isPrintView }: { isPrintView: boolean }) {
   const [url, setUrl] = useState('');
   const [protocol, setProtocol] = useState('');
   const [hostname, setHostname] = useState('');
   const [pathname, setPathname] = useState('');
+  const [isDeconstructed, setIsDeconstructed] = useState(false);
 
   useEffect(() => {
-    // This code runs only on the client, after hydration
+    // This code runs only on the client, after hydration, to get the current URL
     setUrl(window.location.href);
     setProtocol(window.location.protocol);
     setHostname(window.location.hostname);
     setPathname(window.location.pathname);
   }, []);
 
+  const historyText = `1991 දී ටිම් බර්නර්ස්-ලී (Tim Berners-Lee) විසින් WWW නිර්මාණය කරන ලදී. ඔහු විසින් හඳුන්වාදුන් URL (වෙබ් ලිපිනය), HTTP (දත්ත හුවමාරු නියමාවලිය) සහ HTML (වෙබ් පිටු නිර්මාණය කරන භාෂාව) යන තාක්ෂණයන් අදටත් වෙබ් අඩවි ක්‍රියාත්මක වීමේ පදනමයි.`;
+
   if (isPrintView) {
-    return (
-      <div className="space-y-4 not-prose">
-        <h4 className="font-semibold">WWW Deconstructed</h4>
-        <div>
-          <h5 className="font-bold mb-1">URL (Uniform Resource Locator)</h5>
-          <p className="text-sm">A URL is the address of a resource on the web. E.g., `https://www.example.com/path`.</p>
-        </div>
-        <div>
-          <h5 className="font-bold mb-1">HTTP (Hypertext Transfer Protocol)</h5>
-          <p className="text-sm">The protocol used to fetch resources such as HTML documents.</p>
-        </div>
-        <div>
-          <h5 className="font-bold mb-1">HTML (Hypertext Markup Language)</h5>
-          <p className="text-sm">The standard markup language for creating web pages.</p>
-          <pre className="text-xs p-2 bg-gray-100 rounded-md mt-1"><code>{htmlExample}</code></pre>
-        </div>
-      </div>
-    );
+      return (
+          <div className="text-sm">
+            <p>{historyText}</p>
+          </div>
+      )
   }
 
   return (
     <TooltipProvider>
-      <Card className="max-w-2xl mx-auto my-4 not-prose">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 font-headline">
-            <Globe className="h-6 w-6" />
-            WWW Deconstructed
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          
+      <div className="space-y-3">
+        <p className="text-sm">{historyText}</p>
+        
+        {!isDeconstructed ? (
+          <Button variant="outline" size="sm" onClick={() => setIsDeconstructed(true)}>Deconstruct URL</Button>
+        ) : (
           <div className="space-y-2">
-            <h3 className="font-semibold flex items-center gap-2"><Link2 className="h-5 w-5" /> URL (Uniform Resource Locator)</h3>
-            <p className="text-sm text-muted-foreground">A URL is the address of a specific resource on the web. Let's break down the URL of this page:</p>
+            <p className="text-xs text-muted-foreground font-semibold">Let's break down this page's URL:</p>
             {url ? (
-              <div className="flex flex-wrap items-center gap-1 p-2 bg-muted rounded-md text-sm font-mono">
+              <div className="flex flex-wrap items-center gap-1 p-2 bg-background border rounded-md text-sm font-mono shadow-inner">
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <Badge variant="secondary" className="cursor-help">{protocol}</Badge>
                   </TooltipTrigger>
-                  <TooltipContent><p>Protocol: The method for exchanging data.</p></TooltipContent>
+                  <TooltipContent><p className="flex items-center gap-2"><Binary className="h-4 w-4"/> Protocol: The method for exchanging data (e.g., HTTP, HTTPS).</p></TooltipContent>
                 </Tooltip>
                 <span className="text-muted-foreground">//</span>
                 <Tooltip>
                    <TooltipTrigger asChild>
                     <Badge variant="secondary" className="cursor-help">{hostname}</Badge>
                   </TooltipTrigger>
-                  <TooltipContent><p>Hostname: The domain name that identifies the server.</p></TooltipContent>
+                  <TooltipContent><p className="flex items-center gap-2"><Server className="h-4 w-4"/> Hostname: The domain name that identifies the server.</p></TooltipContent>
                 </Tooltip>
                 <Tooltip>
                    <TooltipTrigger asChild>
-                    <Badge variant="outline" className="cursor-help">{pathname}</Badge>
+                    <Badge variant="outline" className="cursor-help truncate max-w-xs">{pathname}</Badge>
                   </TooltipTrigger>
-                  <TooltipContent><p>Path: The specific file or resource on the server.</p></TooltipContent>
+                  <TooltipContent><p className="flex items-center gap-2"><FileText className="h-4 w-4"/> Path: The specific resource or page on the server.</p></TooltipContent>
                 </Tooltip>
               </div>
             ) : <p className="text-sm text-muted-foreground">Loading URL...</p>}
+            <Button variant="link" size="sm" className="p-0 h-auto" onClick={() => setIsDeconstructed(false)}>Hide Deconstruction</Button>
           </div>
-
-          <div className="space-y-2">
-            <h3 className="font-semibold flex items-center gap-2"><Server className="h-5 w-5" /> HTTP (Hypertext Transfer Protocol)</h3>
-            <p className="text-sm text-muted-foreground">
-              HTTP is the foundation of data communication for the World Wide Web. It's the protocol your browser uses to request a web page from a server, and how the server sends that page back to your browser.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <h3 className="font-semibold flex items-center gap-2"><Code className="h-5 w-5" /> HTML (Hypertext Markup Language)</h3>
-            <p className="text-sm text-muted-foreground">HTML is the standard markup language for documents designed to be displayed in a web browser. It forms the structure of a web page.</p>
-            <pre className="p-4 rounded-md bg-muted text-xs overflow-x-auto">
-              <code className="font-mono">{htmlExample}</code>
-            </pre>
-          </div>
-        </CardContent>
-      </Card>
+        )}
+      </div>
     </TooltipProvider>
   );
 }
-
-    
