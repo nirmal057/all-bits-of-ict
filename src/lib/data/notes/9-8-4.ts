@@ -3,7 +3,7 @@ import type { Note } from "../../types";
 
 export const note_9_8_4: Note = {
     id: "note-9-8-4",
-    title: "if-elif-else ප්‍රකාශය",
+    title: "if-elif-else ප්‍රකාශය (බහුවිධ තේරීම)",
     type: "html",
     content: `
       <h2><code>if-elif-else</code> ප්‍රකාශය (Multi-way Selection)</h2>
@@ -15,16 +15,18 @@ export const note_9_8_4: Note = {
       <p>මෙය විවිධ අවස්ථා සඳහා විවිධ ක්‍රියා සිදු කිරීමට අවශ්‍ය විට ඉතා ප්‍රයෝජනවත් වේ.</p>
       
       <h4 class="mt-4">Syntax</h4>
-      <pre class="bg-gray-100 dark:bg-gray-800 p-3 rounded-md mt-2"><code>if condition_A:
+      <pre class="bg-muted p-3 rounded-md mt-2"><code>if condition_A:
     # block of code if condition_A is true
 elif condition_B:
-    # block of code if condition_B is true
+    # block of code if condition_A is false but condition_B is true
+elif condition_C:
+    # block of code if A and B are false but C is true
 else:
     # block of code if all previous conditions are false
 </code></pre>
       
-      <h4 class="mt-4">උදාහරණය: ලකුණු මත පදනම්ව ශ්‍රේණියක් ලබා දීම</h4>
-      <Activity id="python-sandbox" code={\`# Example: Grading system based on score
+      <h4 class="mt-4">උදාහරණය 1: ලකුණු මත පදනම්ව ශ්‍රේණියක් ලබා දීම</h4>
+      <Activity id="python-sandbox" code={\`# Example 1: Grading system based on score
 score = 75
 
 print(f"The score is {score}")
@@ -39,6 +41,22 @@ else:
     print("Grade: F (Fail)")
 
 # Try changing the 'score' value to 90, 70, 55, and 40 to see different outputs!\`} />
+
+      <h4 class="mt-4">උදාහරණය 2: සංඛ්‍යාවක ලකුණ (+, -, 0) පරීක්ෂා කිරීම</h4>
+      <Activity id="python-sandbox" code={\`# Example 2: Checking the sign of a number
+number = -10
+
+print(f"The number is {number}")
+
+if number > 0:
+    print("The number is positive.")
+elif number < 0:
+    print("The number is negative.")
+else:
+    print("The number is zero.")
+\`} />
     `,
     tags: ["control structures", "selection", "if-elif-else", "python"],
 };
+
+    

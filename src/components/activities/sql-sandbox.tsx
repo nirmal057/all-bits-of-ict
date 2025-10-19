@@ -5,7 +5,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Editor from '@monaco-editor/react';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Play, Loader2, RotateCcw, Database, Server, AlertCircle } from 'lucide-react';
+import { Play, Loader2, RotateCcw, Database, Server, AlertCircle, Terminal } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { Alert, AlertTitle, AlertDescription } from '../ui/alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
@@ -126,7 +126,7 @@ export const SQLSandbox = ({ isPrintView }: { isPrintView: boolean }) => {
         <div className="space-y-4">
             {results.map((result, i) => (
                 <div key={i}>
-                    <p className="font-semibold text-sm mb-2">Result {i+1}</p>
+                    <p className="font-semibold text-sm mb-2">Query {i+1} Result:</p>
                     {result.columns.length > 0 ? (
                         <Table>
                             <TableHeader>
@@ -155,7 +155,7 @@ export const SQLSandbox = ({ isPrintView }: { isPrintView: boolean }) => {
     return (
       <div className="not-prose my-6">
         <h4 className="font-semibold mb-2">SQL Example</h4>
-        <pre className="p-4 rounded-md bg-gray-100 text-sm overflow-x-auto">
+        <pre className="p-4 rounded-md bg-slate-100 text-sm overflow-x-auto">
           <code className="font-mono">{initialCode}</code>
         </pre>
       </div>
@@ -199,8 +199,8 @@ export const SQLSandbox = ({ isPrintView }: { isPrintView: boolean }) => {
       </CardContent>
        <CardFooter className="flex-col items-start gap-2 pt-0">
         <Separator className="mb-4" />
-        <h4 className="font-semibold text-sm">Output:</h4>
-        <div className="p-4 rounded-md bg-muted text-sm min-h-[50px] overflow-x-auto w-full">
+        <h4 className="font-semibold text-sm flex items-center gap-2"><Terminal /> Output:</h4>
+        <div className="p-4 rounded-md bg-muted text-sm min-h-[80px] w-full overflow-x-auto">
             {isLoading ? (
                 <div className="flex items-center gap-2 text-muted-foreground"><Loader2 className="animate-spin h-4 w-4" /> Loading SQL Engine...</div>
             ) : error ? (

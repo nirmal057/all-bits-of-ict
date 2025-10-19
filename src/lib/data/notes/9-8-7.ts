@@ -13,11 +13,11 @@ export const note_9_8_7: Note = {
       <p>පහත උදාහරණයේ, පිටත ලූපය (outer loop) එක් වරක් ක්‍රියාත්මක වන විට, ඇතුළත ලූපය (inner loop) සම්පූර්ණයෙන්ම ක්‍රියාත්මක වේ. මෙය ගුණ කිරීමේ වගුවක් වැනි රටා නිර්මාණයට යොදාගත හැක.</p>
       <Activity id="python-sandbox" code={\`# Print a simple pattern using nested loops
 # The outer loop controls the rows
-for i in range(3):
+for i in range(1, 4):  # Rows 1, 2, 3
     # The inner loop controls the columns for each row
-    for j in range(2):
-        print(f"Row {i}, Column {j}")
-    print("--- End of a row ---")\`}/>
+    for j in ['A', 'B']: # Columns A, B
+        print(f"Cell ({i}, {j})")
+    print("--- End of row ---")\`}/>
 
       <h2 class="mt-6">ලූප පාලන ප්‍රකාශ (Loop Control Statements)</h2>
       <p>සමහර විට, ලූපයක සාමාන්‍ය ප්‍රවාහය වෙනස් කිරීමට අවශ්‍ය වේ. මේ සඳහා <code>break</code> සහ <code>continue</code> යන ප්‍රකාශ භාවිතා කරයි.</p>
@@ -34,6 +34,7 @@ for num in numbers:
     if num == 12:
         print("Found 12! Breaking the loop.")
         break  # Exit the loop immediately
+    print(f"{num} is not 12, continuing...")
 
 print("Loop finished.")\`}/>
 
@@ -45,13 +46,16 @@ print("Loop finished.")\`}/>
 for i in range(1, 11):  # Numbers from 1 to 10
     # Check if the number is odd
     if i % 2 != 0:  
-        # If it is odd, skip the rest of this iteration and go to the next number
+        # If it is odd, skip to the next iteration
+        print(f"Skipping odd number: {i}")
         continue  
     
     # This line only runs for even numbers
-    print(i)
+    print(f"Found even number: {i}")
 \`}/>
     `,
     tags: ["nested loops", "loop control", "break", "continue", "python"],
     relatedQuestions: [{ id: "pq-2022-p2-3b", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2022-p2-8a-i", content: "", questionNumber: "", totalMarks: 0}],
 };
+
+    

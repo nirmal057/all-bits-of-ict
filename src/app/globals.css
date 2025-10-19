@@ -256,4 +256,26 @@
       display: block;
   }
 }
+
+/* For diagrams */
+.diamond-shape {
+    transform: rotate(45deg);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.diamond-shape > * {
+    transform: rotate(-45deg);
+}
+
+pre {
+    @apply bg-muted p-4 rounded-md;
+}
+.dark pre {
+    @apply bg-muted/50;
+}
+    
+
     

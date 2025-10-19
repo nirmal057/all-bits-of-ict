@@ -25,6 +25,7 @@ import { SignedNumberConverter } from "./activities/signed-number-converter";
 import { ColorPickerTool } from "./activities/color-picker-tool";
 import { PositionalAbacus } from "./activities/positional-abacus";
 import { VonNeumannArchitectureDiagram } from "./diagrams/von-neumann-architecture";
+import { ControlFlowStructuresDiagram } from "./diagrams/control-flow-structures";
 import { FetchDecodeExecuteCycleSimulator } from "./activities/fetch-decode-execute-simulator";
 import { HTMLSandbox } from "./activities/html-sandbox";
 import { MemoryAccessSimulator } from "./activities/memory-access-simulator";
@@ -156,6 +157,7 @@ export const ActivityRenderer = ({ activity, code, isPrintView }: { activity: Ac
 
 const componentMap: Record<string, React.ComponentType<any>> = {
     'diagram-von-neumann-architecture': VonNeumannArchitectureDiagram,
+    'diagram-control-flow-structures': ControlFlowStructuresDiagram,
 };
 
 // This parser finds and replaces placeholders for interactive components.
@@ -243,4 +245,5 @@ export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewP
         </div>
     );
 }
+
     

@@ -5,10 +5,15 @@ import React, { useState, useEffect, useRef } from 'react';
 import Editor from '@monaco-editor/react';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Play, Loader2, RotateCcw, MonitorPlay } from 'lucide-react';
+import { Play, Loader2, RotateCcw, MonitorPlay, Terminal } from 'lucide-react';
 import { useTheme } from 'next-themes';
-import { usePython } from 'react-py';
 import { Separator } from '../ui/separator';
+
+declare global {
+  interface Window {
+    pyodide: any;
+  }
+}
 
 interface PythonSandboxProps {
   initialCode: string;
@@ -17,35 +22,83 @@ interface PythonSandboxProps {
 
 export const PythonSandbox = ({ initialCode, isPrintView }: PythonSandboxProps) => {
   const [code, setCode] = useState(initialCode);
+  const [output, setOutput] = useState('');
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(true);
+  const [isRunning, setIsRunning] = useState(false);
   const { theme } = useTheme();
 
-  const {
-    runPython,
-    stdout,
-    stderr,
-    isLoading,
-    isRunning,
-  } = usePython();
+  const pyodideRef = useRef<any>(null);
 
-  const editorRef = useRef<any>(null);
+  useEffect(() => {
+    const loadPyodide = async () => {
+      if (window.pyodide) {
+        pyodideRef.current = window.pyodide;
+        setIsLoading(false);
+        return;
+      }
+      
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js';
+      script.onload = async () => {
+        try {
+          // @ts-ignore
+          const pyodide = await window.loadPyodide({
+            indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.25.1/full/'
+          });
+          pyodideRef.current = pyodide;
+          // Make it globally available to avoid reloading
+          window.pyodide = pyodide;
+        } catch (e) {
+            console.error("Pyodide loading failed:", e);
+            setError("Failed to load Python runtime. Please check your network connection and try again.");
+        } finally {
+            setIsLoading(false);
+        }
+      };
+      script.onerror = () => {
+          setError("Failed to load Python script. Ad-blockers might be interfering.");
+          setIsLoading(false);
+      }
+      document.head.appendChild(script);
+    };
 
-  const handleEditorDidMount = (editor: any, monaco: any) => {
-    editorRef.current = editor;
+    loadPyodide();
+  }, []);
+
+  const executeCode = async () => {
+    if (!pyodideRef.current || isRunning) return;
+    setIsRunning(true);
+    setOutput('');
+    setError('');
+
+    try {
+      // Redirect stdout
+      pyodideRef.current.globals.set('print', (s: any, ...args: any[]) => {
+        const message = [s, ...args].map(arg => String(arg)).join(' ');
+        setOutput(prev => prev + message + '\\n');
+      });
+
+      // Execute the code
+      await pyodideRef.current.runPythonAsync(code);
+    } catch (e: any) {
+      setError(e.message);
+    } finally {
+      setIsRunning(false);
+    }
   };
   
-  const executeCode = () => {
-      runPython(code);
-  };
-
   const resetCode = () => {
     setCode(initialCode);
+    setOutput('');
+    setError('');
   };
 
   if (isPrintView) {
     return (
       <div className="not-prose my-6">
         <h4 className="font-semibold mb-2">Python Code Example</h4>
-        <pre className="p-4 rounded-md bg-gray-100 text-sm overflow-x-auto">
+        <pre className="p-4 rounded-md bg-slate-100 text-sm overflow-x-auto">
           <code className="font-mono">{initialCode}</code>
         </pre>
       </div>
@@ -58,7 +111,7 @@ export const PythonSandbox = ({ initialCode, isPrintView }: PythonSandboxProps) 
         <CardTitle className="flex items-center gap-2"><MonitorPlay /> Python Sandbox</CardTitle>
         <div className="flex gap-2">
             <Button onClick={executeCode} disabled={isLoading || isRunning}>
-              {isLoading || isRunning ? <Loader2 className="animate-spin" /> : <Play />}
+              {(isLoading || isRunning) ? <Loader2 className="animate-spin" /> : <Play />}
               Run
             </Button>
             <Button onClick={resetCode} disabled={isLoading || isRunning} variant="outline">
@@ -69,7 +122,7 @@ export const PythonSandbox = ({ initialCode, isPrintView }: PythonSandboxProps) 
       </CardHeader>
       <CardContent>
         <div>
-          <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">Code Editor</h4>
+          <h4 className="font-semibold text-sm mb-2">Code Editor</h4>
           <div className="border rounded-md overflow-hidden">
             <Editor
               height="300px"
@@ -77,7 +130,6 @@ export const PythonSandbox = ({ initialCode, isPrintView }: PythonSandboxProps) 
               theme={theme === 'dark' ? 'vs-dark' : 'light'}
               value={code}
               onChange={(value) => setCode(value || '')}
-              onMount={handleEditorDidMount}
               options={{
                 minimap: { enabled: false },
                 fontSize: 14,
@@ -88,14 +140,15 @@ export const PythonSandbox = ({ initialCode, isPrintView }: PythonSandboxProps) 
           </div>
         </div>
       </CardContent>
-      <CardFooter className="flex-col items-start gap-2">
-        <Separator />
-        <div>
-          <h4 className="font-semibold mb-2 text-sm">Output:</h4>
-          <pre className="p-4 rounded-md bg-muted text-sm min-h-[50px] overflow-x-auto whitespace-pre-wrap">
-            {isLoading || isRunning ? <span className="text-muted-foreground">Executing...</span> : 
-             stderr ? <span className="text-destructive">{stderr}</span> : 
-             stdout ? <span>{stdout}</span> :
+      <CardFooter className="flex-col items-start gap-2 pt-0">
+        <Separator className="mb-4" />
+        <h4 className="font-semibold text-sm flex items-center gap-2"><Terminal /> Output:</h4>
+        <div className="p-4 rounded-md bg-muted text-sm min-h-[80px] w-full overflow-x-auto">
+          <pre className="whitespace-pre-wrap font-mono text-xs">
+            {isLoading ? <span className="text-muted-foreground flex items-center gap-2"><Loader2 className="animate-spin h-4 w-4" /> Loading Python Runtime...</span> : 
+             isRunning ? <span className="text-muted-foreground">Executing...</span> :
+             error ? <span className="text-destructive">{error}</span> :
+             output ? <span>{output}</span> :
             <span className="text-muted-foreground">Click "Run" to see the output.</span>}
           </pre>
         </div>
@@ -103,3 +156,5 @@ export const PythonSandbox = ({ initialCode, isPrintView }: PythonSandboxProps) 
     </Card>
   );
 };
+
+    

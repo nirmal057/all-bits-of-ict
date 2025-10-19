@@ -12,16 +12,20 @@ export const note_9_8_1: Note = {
       <Activity id="python-sandbox" code={\`# Sequential Execution
 # Each line is executed one after the other, from top to bottom.
 
-print("First, this line will be printed.")
-print("Then, this second line will be printed.")
-print("Finally, this is the third line.")
+print("Step 1: Welcome to the program.")
 
 # Variable assignments also happen in sequence
-variable_a = 10
-variable_b = 20
-result = variable_a + variable_b
+item_name = "Book"
+price = 500
+quantity = 2
+print("Step 2: Variables have been assigned.")
 
-print(f"The result of {variable_a} + {variable_b} is {result}.")
+# Calculations are performed in order
+total_cost = price * quantity
+print("Step 3: Calculation is complete.")
+
+# Final output is displayed at the end
+print(f"Step 4: The total cost for {quantity} {item_name}s is Rs. {total_cost}.")
 \`} />
 
       <h2 class="mt-8">Python හි ඉන්ඩෙන්ටේෂන් වල වැදගත්කම</h2>
@@ -32,11 +36,13 @@ print(f"The result of {variable_a} + {variable_b} is {result}.")
 if True:
     print("This is inside the if block.")
     print("This is also inside the if block.")
+    if 10 > 5:
+        print("This is in a nested block, indented further.")
 
 print("This is outside the if block.")
 
 # Incorrect Indentation - This will cause an error!
-# Try running it to see the IndentationError.
+# Try uncommenting the lines below to see the IndentationError.
 # if True:
 # print("This line has incorrect indentation.")
 \`} />
@@ -46,3 +52,5 @@ print("This is outside the if block.")
     tags: ["control structures", "sequence", "indentation", "python"],
     relatedQuestions: [],
 };
+
+    
