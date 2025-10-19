@@ -140,9 +140,7 @@ export const CoverPage = ({
       <div className="relative text-center mb-16 py-8 flex flex-col items-center justify-center overflow-hidden">
         <RetroGrid />
         <h1 className="pointer-events-none z-10 bg-gradient-to-b from-foreground via-foreground/80 to-foreground bg-clip-text text-center text-5xl md:text-6xl font-bold tracking-tight text-transparent font-headline animated-gradient">
-          <span className="text-primary/90">All</span>{" "}
-          <span className="text-primary/70">Bits</span> of{" "}
-          <span className="text-primary">ICT</span>
+          All Bits of ICT
         </h1>
         <p className="z-10 text-muted-foreground mt-4 font-body text-lg md:text-xl max-w-2xl mx-auto">
           Your{" "}
