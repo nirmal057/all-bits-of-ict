@@ -68,7 +68,8 @@ const BentoCard = ({
         {name}
       </h3>
       <p className="max-w-lg text-foreground/60">{description}</p>
-      <div className="mt-2">{children}</div>
+      {/* Enable pointer events for the children container */}
+      <div className="pointer-events-auto mt-2">{children}</div>
     </div>
 
     <div
@@ -95,6 +96,3 @@ const BentoCard = ({
 );
 
 export { BentoCard, BentoGrid };
-
-
-    

@@ -19,9 +19,10 @@ import { useProgressStore } from "@/hooks/use-progress-store";
 import RetroGrid from "./magicui/retro-grid";
 import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
 import { Button } from "./ui/button";
-import { Highlighter } from "./ui/highlighter";
 import { Logo } from "./logo";
 import { cn } from "@/lib/utils";
+import React, { useState } from "react";
+import { ItemListDialog } from "./ui/item-list-dialog";
 
 const isPaper = (item: Note | Paper): item is Paper => "year" in item;
 
@@ -34,11 +35,12 @@ export const CoverPage = ({
   ) => void;
 }) => {
   const { bookmarks, completedTopics, lastViewed } = useProgressStore();
+  const [isRecentModalOpen, setRecentModalOpen] = useState(false);
+  const [isBookmarkModalOpen, setBookmarkModalOpen] = useState(false);
 
   const lastViewedItems = lastViewed
     .map((id) => allContent.find((item) => item.id === id))
-    .filter((item): item is Note | Paper => !!item)
-    .slice(0, 5);
+    .filter((item): item is Note | Paper => !!item);
 
   const bookmarkedItems = bookmarks
     .map((id) => allContent.find((item) => item.id === id))
@@ -92,11 +94,11 @@ export const CoverPage = ({
       cta: "See All",
       background: <img className="absolute -right-20 -top-20 opacity-60" />,
       className: "lg:col-start-1 lg:col-end-2 lg:row-start-2 lg:row-end-3",
-       onClick: () => {},
+       onClick: () => setRecentModalOpen(true),
       children: (
         <ul className="space-y-2 mt-2">
             {lastViewedItems.length > 0 ? (
-                lastViewedItems.map(item => (
+                lastViewedItems.slice(0,5).map(item => (
                     <li key={`recent-${item.id}`}>
                         <Button variant="link" className="p-0 h-auto font-normal text-muted-foreground hover:text-primary justify-start text-left text-sm" onClick={() => onItemSelect(item.id, isPaper(item) ? 'paper' : 'note')}>
                             {isPaper(item) ? <Book className="mr-2 h-4 w-4" /> : <FileText className="mr-2 h-4 w-4" />}
@@ -118,7 +120,7 @@ export const CoverPage = ({
       cta: "View All Bookmarks",
       background: <img className="absolute -right-20 -top-20 opacity-60" />,
       className: "lg:col-start-2 lg:col-end-4 lg:row-start-2 lg:row-end-3",
-      onClick: () => {},
+      onClick: () => setBookmarkModalOpen(true),
         children: (
           <ul className="space-y-2 mt-2">
               {bookmarkedItems.length > 0 ? (
@@ -139,22 +141,14 @@ export const CoverPage = ({
   ];
 
   return (
-    <div className={cn("a4-page bg-transparent shadow-none border-0")}>
+    <div className="a4-page">
       <div className="relative h-full w-full">
         <RetroGrid />
         <div className="relative z-10">
-          <div className="text-center mb-16 py-8 flex flex-col items-center justify-center overflow-hidden">
-             <Logo className="text-4xl md:text-6xl" />
-            <p className="z-10 text-muted-foreground mt-6 font-body text-lg md:text-xl max-w-2xl mx-auto">
-              Your{" "}
-              <Highlighter color="#A7D1AB">digital notebook</Highlighter> for{" "}
-              <Highlighter color="#FFB703">A/L ICT studies</Highlighter>. Track progress,
-              review papers, and{" "}
-              <Highlighter action="underline" color="#77A658">
-                master the curriculum
-              </Highlighter>
-              .
-            </p>
+          <div className="text-center mb-16 py-8">
+             <div className="flex justify-center items-center">
+               <Logo className="text-4xl md:text-6xl" />
+             </div>
           </div>
 
            <h2 className="font-headline text-3xl font-bold mb-4">Dashboard</h2>
@@ -185,6 +179,20 @@ export const CoverPage = ({
             </div>
         </div>
       </div>
+      <ItemListDialog
+        isOpen={isRecentModalOpen}
+        onOpenChange={setRecentModalOpen}
+        title="Recently Viewed Items"
+        items={lastViewedItems}
+        onItemSelect={onItemSelect}
+      />
+      <ItemListDialog
+        isOpen={isBookmarkModalOpen}
+        onOpenChange={setBookmarkModalOpen}
+        title="Bookmarked Items"
+        items={bookmarkedItems}
+        onItemSelect={onItemSelect}
+      />
     </div>
   );
 };
