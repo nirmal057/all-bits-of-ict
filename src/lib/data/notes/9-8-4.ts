@@ -3,55 +3,42 @@ import type { Note } from "../../types";
 
 export const note_9_8_4: Note = {
     id: "note-9-8-4",
-    title: "නීඩිත ව්‍යුහ සහ ලූප පාලනය",
+    title: "if-elif-else ප්‍රකාශය",
     type: "html",
     content: `
-      <h2>නීඩිත පාලන ව්‍යුහ (Nested Control Structures)</h2>
-      <p>එක් පාලන ව්‍යුහයක් (<code>if</code>, <code>for</code>, <code>while</code>) තුළ තවත් පාලන ව්‍යුහයක් යෙදීම "නීඩිත කිරීම" (nesting) ලෙස හැඳින්වේ. මෙමගින් වඩාත් සංකීර්ණ තර්කන සහ ක්‍රියාවලි නිර්මාණය කළ හැක.</p>
+      <h2><code>if-elif-else</code> ප්‍රකාශය (Multi-way Selection)</h2>
+      <p>කොන්දේසි කිහිපයක් එකින් එක පරීක්ෂා කිරීමට මෙම ව්‍යුහය භාවිතා කරයි. Python, පළමු <code>if</code> කොන්දේසියේ සිට පිළිවෙලින් පහළට පරීක්ෂා කරයි. <code>elif</code> යනු "else if" යන්නෙහි කෙටි রূপයයි.</p>
+      <ul>
+        <li>යම් කොන්දේසියක් සත්‍ය (True) වූ විට, ඊට අදාළ කේත කොටස ක්‍රියාත්මක කර, සම්පූර්ණ <code>if-elif-else</code> ව්‍යුහයෙන් ඉවත් වේ.</li>
+        <li>කිසිදු <code>if</code> හෝ <code>elif</code> කොන්දේසියක් සත්‍ය නොවන්නේ නම්, අවසානයේ ඇති <code>else</code> කොටස ක්‍රියාත්මක වේ (<code>else</code> කොටසක් තිබේ නම්).</li>
+      </ul>
+      <p>මෙය විවිධ අවස්ථා සඳහා විවිධ ක්‍රියා සිදු කිරීමට අවශ්‍ය විට ඉතා ප්‍රයෝජනවත් වේ.</p>
+      
+      <h4 class="mt-4">Syntax</h4>
+      <pre class="bg-gray-100 dark:bg-gray-800 p-3 rounded-md mt-2"><code>if condition_A:
+    # block of code if condition_A is true
+elif condition_B:
+    # block of code if condition_B is true
+else:
+    # block of code if all previous conditions are false
+</code></pre>
+      
+      <h4 class="mt-4">උදාහරණය: ලකුණු මත පදනම්ව ශ්‍රේණියක් ලබා දීම</h4>
+      <Activity id="python-sandbox" code={\`# Example: Grading system based on score
+score = 75
 
-      <h4>උදාහරණය: නීඩිත <code>for</code> ලූප</h4>
-      <p>පහත උදාහරණයේ, පිටත ලූපය (outer loop) එක් වරක් ක්‍රියාත්මක වන විට, ඇතුළත ලූපය (inner loop) සම්පූර්ණයෙන්ම ක්‍රියාත්මක වේ. මෙය ගුණ කිරීමේ වගුවක් වැනි රටා නිර්මාණයට යොදාගත හැක.</p>
-      <Activity id="python-sandbox" code={\`# Print a simple pattern using nested loops
-# The outer loop controls the rows
-for i in range(3):
-    # The inner loop controls the columns for each row
-    for j in range(2):
-        print(f"Row {i}, Column {j}")
-    print("--- End of a row ---")\`}/>
+print(f"The score is {score}")
 
-      <h2 class="mt-6">ලූප පාලන ප්‍රකාශ (Loop Control Statements)</h2>
-      <p>සමහර විට, ලූපයක සාමාන්‍ය ප්‍රවාහය වෙනස් කිරීමට අවශ්‍ය වේ. මේ සඳහා <code>break</code> සහ <code>continue</code> යන ප්‍රකාශ භාවිතා කරයි.</p>
+if score >= 80:
+    print("Grade: A")
+elif score >= 65:
+    print("Grade: B")
+elif score >= 50:
+    print("Grade: C")
+else:
+    print("Grade: F (Fail)")
 
-      <h3 class="mt-4"><code>break</code> ප්‍රකාශය</h3>
-      <p><code>break</code> ප්‍රකාශය මගින්, එය අයත් වන ලූපය (<code>for</code> හෝ <code>while</code>) සම්පූර්ණයෙන්ම සහ ක්ෂණිකව නතර කර, ලූපයෙන් පසුව ඇති ඊළඟ ප්‍රකාශයට පාලනය යොමු කරයි. එය කොන්දේසියක් සපුරාලූ විට ලූපයෙන් "පැන යාමට" භාවිතා කරයි.</p>
-
-      <h4>උදාහරණය: ලැයිස්තුවක අංක 12 හමු වූ විට සෙවීම නතර කිරීම</h4>
-      <Activity id="python-sandbox" code={\`numbers = [1, 5, 8, 12, 19, 25]
-
-print("Searching for the number 12...")
-for num in numbers:
-    print(f"Checking {num}...")
-    if num == 12:
-        print("Found 12! Breaking the loop.")
-        break  # Exit the loop immediately
-
-print("Loop finished.")\`}/>
-
-      <h3 class="mt-4"><code>continue</code> ප්‍රකාශය</h3>
-      <p><code>continue</code> ප්‍රකාශය මගින්, ලූපයේ වත්මන් පුනරාවර්තනය (current iteration) පමණක් නතර කර, ඊළඟ පුනරාවර්තනය ආරම්භ කරයි. එනම්, <code>continue</code> ප්‍රකාශයට පසුව ඇති ලූපය තුළ වූ කේත කොටස එම වාරය සඳහා මඟ හැරේ.</p>
-
-      <h4>උදාහරණය: ඉරට්ටේ සංඛ්‍යා පමණක් මුද්‍රණය කිරීම (ඔත්තේ සංඛ්‍යා මඟහැරීම)</h4>
-      <Activity id="python-sandbox" code={\`print("Printing even numbers from 1 to 10:")
-for i in range(1, 11):  # Numbers from 1 to 10
-    # Check if the number is odd
-    if i % 2 != 0:  
-        # If it is odd, skip the rest of this iteration and go to the next number
-        continue  
-    
-    # This line only runs for even numbers
-    print(i)
-\`}/>
+# Try changing the 'score' value to 90, 70, 55, and 40 to see different outputs!\`} />
     `,
-    tags: ["nested loops", "loop control", "break", "continue", "python"],
-    relatedQuestions: [{ id: "pq-2022-p2-3b", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2022-p2-8a-i", content: "", questionNumber: "", totalMarks: 0}],
+    tags: ["control structures", "selection", "if-elif-else", "python"],
 };
