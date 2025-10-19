@@ -412,23 +412,9 @@ export default function ICTNotePage() {
       </aside>
 
       <div className="flex-1 flex flex-col overflow-hidden relative">
-        <header className={cn("sticky top-0 z-20 border-b bg-background/80 backdrop-blur-sm no-print", isDashboard && "bg-transparent border-b-0")}>
+        <header className={cn("sticky top-0 z-20 border-b bg-background/80 backdrop-blur-sm no-print hidden md:flex", isDashboard && "bg-transparent border-b-0")}>
             <div className="container mx-auto flex h-16 items-center justify-between px-4">
                 <div className="flex items-center gap-2 font-semibold">
-                    <Sheet open={isMobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-                        <SheetTrigger asChild className="md:hidden">
-                           <Button variant="ghost" size="icon">
-                              <Menu className="h-6 w-6" />
-                            </Button>
-                        </SheetTrigger>
-                        <SheetContent side="left" className="p-0 w-80">
-                           <TableOfContents 
-                              data={data} 
-                              onItemSelect={(id, type) => handleItemSelect(id, type as any)}
-                              selectedItemId={selectedItemId}
-                            />
-                        </SheetContent>
-                    </Sheet>
                     <div className="flex items-center gap-1">
                         <Button variant="ghost" size="icon" onClick={handleBack} disabled={historyIndex <= 0}>
                             <ArrowLeft className="h-5 w-5" />
@@ -472,7 +458,7 @@ export default function ICTNotePage() {
                 </div>
             </div>
         </header>
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto pb-20 md:pb-0">
           <div 
             className="page-container" 
             ref={mainScrollAreaRef}
@@ -484,6 +470,47 @@ export default function ICTNotePage() {
             </main>
           </div>
           {!isDashboard && <ViewSettingsPanel />}
+        </div>
+        
+        {/* Mobile Bottom Navigation */}
+        <div className="md:hidden fixed bottom-0 left-0 right-0 border-t bg-background/95 backdrop-blur-sm z-50">
+            <div className="container mx-auto flex h-16 items-center justify-between px-4">
+                <Sheet open={isMobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+                    <SheetTrigger asChild>
+                       <Button variant="ghost" size="icon">
+                          <Menu className="h-6 w-6" />
+                        </Button>
+                    </SheetTrigger>
+                    <SheetContent side="left" className="p-0 w-80">
+                       <TableOfContents 
+                          data={data} 
+                          onItemSelect={(id, type) => handleItemSelect(id, type as any)}
+                          selectedItemId={selectedItemId}
+                        />
+                    </SheetContent>
+                </Sheet>
+
+                <div className="flex items-center gap-2">
+                     <Button variant="ghost" size="icon" onClick={handleBack} disabled={historyIndex <= 0}>
+                        <ArrowLeft className="h-5 w-5" />
+                    </Button>
+                    <Button variant="ghost" size="icon" onClick={handleForward} disabled={historyIndex >= history.length - 1}>
+                        <ArrowRight className="h-5 w-5" />
+                    </Button>
+                </div>
+                
+                <Button variant="ghost" size="icon" onClick={handleGoHome} aria-label="Go to Cover Page">
+                    <Home className="h-5 w-5" />
+                </Button>
+
+                {currentSelectedItem && ['note', 'paper'].includes(itemType || '') && !isDashboard && (
+                    <Button variant="ghost" size="icon" onClick={handleToggleBookmark} aria-label="Bookmark">
+                        <Bookmark className={`h-5 w-5 ${isBookmarked ? 'fill-current text-primary' : ''}`} />
+                    </Button>
+                )}
+
+                <ThemeToggle />
+            </div>
         </div>
       </div>
     </div>
