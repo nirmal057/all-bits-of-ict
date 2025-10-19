@@ -20,6 +20,7 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { ViewSettingsPanel } from "@/components/view-settings-panel";
+import { Logo } from "@/components/logo";
 
 
 // Helper to check if an item is a Paper
@@ -393,7 +394,7 @@ export default function ICTNotePage() {
                     </Sheet>
                       <div className="flex items-center gap-1 md:gap-2 text-sm text-muted-foreground truncate">
                           <button onClick={handleGoHome} className="font-headline text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-foreground/80 animated-gradient">
-                              All Bits of ICT
+                              <Logo className="text-xl" />
                           </button>
                           {parentTopic ? (
                               <>

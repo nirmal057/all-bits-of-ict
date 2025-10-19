@@ -20,6 +20,7 @@ import RetroGrid from "./magicui/retro-grid";
 import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
 import { Button } from "./ui/button";
 import { Highlighter } from "./ui/highlighter";
+import { Logo } from "./logo";
 
 const isPaper = (item: Note | Paper): item is Paper => "year" in item;
 
@@ -142,9 +143,8 @@ export const CoverPage = ({
         <RetroGrid />
         <div className="relative z-10">
           <div className="text-center mb-16 py-8 flex flex-col items-center justify-center overflow-hidden">
-            <div className="z-10 font-body font-light">
-              <span className="text-4xl md:text-5xl tracking-tight">All bits of </span>
-              <span className="text-4xl md:text-5xl tracking-tight font-medium text-primary">ICT</span>
+            <div className="z-10 font-body text-neutral-900">
+              <Logo className="text-4xl md:text-5xl" />
             </div>
             <p className="z-10 text-muted-foreground mt-6 font-body text-lg md:text-xl max-w-2xl mx-auto">
               Your{" "}
