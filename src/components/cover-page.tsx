@@ -139,7 +139,7 @@ export const CoverPage = ({
     <div className="a4-page bg-transparent shadow-none border-0">
       <div className="relative text-center mb-16 py-8 flex flex-col items-center justify-center overflow-hidden">
         <RetroGrid />
-        <h1 className="pointer-events-none z-10 bg-gradient-to-b from-foreground via-foreground/80 to-foreground bg-clip-text text-center text-5xl md:text-6xl font-bold tracking-tight text-transparent font-headline animated-gradient">
+        <h1 className="pointer-events-none z-10 animated-gradient bg-gradient-to-b from-foreground via-foreground/80 to-foreground bg-clip-text text-center text-5xl font-bold tracking-tight text-transparent md:text-6xl font-body">
           All Bits of ICT
         </h1>
         <p className="z-10 text-muted-foreground mt-4 font-body text-lg md:text-xl max-w-2xl mx-auto">
