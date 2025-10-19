@@ -263,11 +263,23 @@ export const topics_structure: Topic[] = [
       { id: "topic-8-7", title: "දත්ත සමුදා ප්‍රමතකරණය", notes: [{ id: "note-8-7-0" }] },
     ],
   },
-   {
+  {
     id: "topic-9",
     title: "ක්‍රමලේඛනය",
     subTopics: [
-      { id: "topic-9-1", title: "9.1 ගැටළු විසඳීමේ ක්‍රියාවලිය", notes: [{ id: "note-9-1-0" }] },
+      { 
+        id: "topic-9-1", 
+        title: "9.1 ගැටළු විසඳීමේ ක්‍රියාවලිය", 
+        notes: [{ id: "note-9-1-0" }],
+        subTopics: [
+          { id: "topic-9-1-1", title: "9.1.1 පියවර 1: ගැටලුව හඳුනා ගැනීම", notes: [{ id: "note-9-1-1" }] },
+          { id: "topic-9-1-2", title: "9.1.2 පියවර 2: ගැටලුව නිර්වචනය කිරීම", notes: [{ id: "note-9-1-2" }] },
+          { id: "topic-9-1-3", title: "9.1.3 පියවර 3: විසඳුම සැලසුම් කිරීම", notes: [{ id: "note-9-1-3" }] },
+          { id: "topic-9-1-4", title: "9.1.4 පියවර 4: ක්‍රියාත්මක කිරීම", notes: [{ id: "note-9-1-4" }] },
+          { id: "topic-9-1-5", title: "9.1.5 පියවර 5: පරීක්ෂා කිරීම", notes: [{ id: "note-9-1-5" }] },
+          { id: "topic-9-1-6", title: "9.1.6 පියවර 6: නඩත්තු කිරීම", notes: [{ id: "note-9-1-6" }] }
+        ]
+      },
       { id: "topic-9-2", title: "9.2 මුදුන් සිට පහළට සැලසුම් කිරීම", notes: [{ id: "note-9-2-0" }] },
       { id: "topic-9-3", title: "9.3 ඇල්ගොරිතමික ප්‍රවේශය", notes: [{ id: "note-9-3-0" }] },
       { id: "topic-9-4", title: "9.4 ක්‍රමලේඛන සුසමාදර්ශ", notes: [{ id: "note-9-4-0" }] },
@@ -318,4 +330,5 @@ export const topics_structure: Topic[] = [
 ];
 
   
+
 
