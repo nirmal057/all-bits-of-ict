@@ -16,6 +16,8 @@ export const note_9_8_5: Note = {
     # update the variable in the condition
 </code></pre>
 
+    <h3 class="mt-6 font-semibold">උදාහරණ</h3>
+
       <h4 class="mt-4">උදාහරණය 1: 1 සිට 5 දක්වා සංඛ්‍යා මුද්‍රණය කිරීම</h4>
       <Activity id="python-sandbox" code={\`# Initialize a counter variable
 count = 1
@@ -39,8 +41,28 @@ while countdown >= 0:
     countdown = countdown - 1
 
 print("Blast off!")\`} />
+
+    <h4 class="mt-4">උදාහරණය 3: පරිශීලක ආදානයක් මත පදනම් වූ ලූපය</h4>
+    <p>පරිශීලකයා 'quit' ලෙස යතුරුලියනය කරන තුරු ඔවුන්ගෙන් ආදාන ලබා ගන්නා වැඩසටහනකි.</p>
+       <Activity id="python-sandbox" code={\`# This example uses a simulated input. 
+# In a real program, you would use input()
+simulated_inputs = ["hello", "world", "test", "quit"]
+input_index = 0
+
+command = ""
+while command != "quit":
+    print("Enter a command (or 'quit' to exit):")
+    
+    # Simulate user input
+    command = simulated_inputs[input_index]
+    print(f"> {command}") # Show what the user "typed"
+    input_index += 1
+
+    if command != "quit":
+        print(f"You entered: {command}")
+
+print("Goodbye!")
+\`} />
     `,
     tags: ["control structures", "repetition", "looping", "while", "python"],
 };
-
-    

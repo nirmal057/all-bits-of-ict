@@ -17,7 +17,10 @@ export const note_9_8_2: Note = {
 </code></pre>
       <p>මෙහි <code>condition</code> යනු <code>True</code> හෝ <code>False</code> යන boolean අගයක් ලබා දෙන ඕනෑම ප්‍රකාශනයකි (උදා: <code>age > 18</code>, <code>x == 10</code>).</p>
       
+      <h3 class="mt-6 font-semibold">උදාහරණ</h3>
+
       <h4 class="mt-4">උදාහරණය 1: ඡන්දය ප්‍රකාශ කිරීමේ සුදුසුකම</h4>
+      <p>වයස 18 හෝ ඊට වැඩි නම් පමණක් සුදුසුකම් පණිවිඩය පෙන්වයි.</p>
       <Activity id="python-sandbox" code={\`# Example 1: Simple 'if' statement
 age = 20
 
@@ -49,9 +52,26 @@ if purchase_amount > 5000:
 
 print(f"Final payable amount: Rs. {final_amount:.2f}")
 \`} />
+
+    <h3 class="mt-6 font-semibold">"සත්‍යතාව" (Truthiness) සංකල්පය</h3>
+    <p>Python වලදී, <code>if</code> කොන්දේසියක් සඳහා boolean අගයක් (True/False) පමණක් නොව, වෙනත් දත්ත වර්ගද භාවිතා කළ හැක. Python, මෙම අගයන් "සත්‍ය" (truthy) හෝ "අසත්‍ය" (falsy) ලෙස සලකයි.</p>
+    <ul>
+        <li><b>Falsy අගයන්:</b> <code>False</code>, <code>None</code>, ඕනෑම සංඛ්‍යාත්මක ශුන්‍යයක් (<code>0</code>, <code>0.0</code>), සහ හිස් අනුක්‍රම (<code>""</code>, <code>[]</code>, <code>()</code>, <code>{}</code>).</li>
+        <li><b>Truthy අගයන්:</b> Falsy නොවන අනෙක් සියලුම අගයන්.</li>
+    </ul>
+
+    <h4 class="mt-4">උදාහරණය 3: පරිශීලක නාමයක් හිස් දැයි පරීක්ෂා කිරීම</h4>
+    <p>පරිශීලකයෙකු නමක් ඇතුළත් කර ඇත්දැයි පරීක්ෂා කිරීමට මෙම සංකල්පය භාවිතා කළ හැක.</p>
+    <Activity id="python-sandbox" code={\`# Example 3: Checking for an empty string
+username = "Nimal"
+# username = "" # Try uncommenting this line to see what happens
+
+if username: # This checks if the string is NOT empty (i.e., it's truthy)
+    print(f"Welcome, {username}!")
+else: # This will run if the string is empty (falsy)
+    print("Username cannot be empty.")
+\`} />
     `,
-    tags: ["control structures", "selection", "if", "python"],
+    tags: ["control structures", "selection", "if", "python", "truthiness"],
     relatedQuestions: [{ id: "pq-2022-p1-41", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
 };
-
-    

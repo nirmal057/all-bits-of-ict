@@ -18,6 +18,8 @@ else:
     statement_B
 </code></pre>
 
+    <h3 class="mt-6 font-semibold">උදාහරණ</h3>
+
       <h4 class="mt-4">උදාහරණය 1: ඉරට්ටේ ද ඔත්තේ ද යන්න පරීක්ෂා කිරීම</h4>
       <Activity id="python-sandbox" code={\`# Example 1: Check if a number is even or odd
 number = 7
@@ -51,5 +53,3 @@ else:
     `,
     tags: ["control structures", "selection", "if-else", "python"],
 };
-
-    

@@ -25,6 +25,8 @@ else:
     # block of code if all previous conditions are false
 </code></pre>
       
+      <h3 class="mt-6 font-semibold">උදාහරණ</h3>
+
       <h4 class="mt-4">උදාහරණය 1: ලකුණු මත පදනම්ව ශ්‍රේණියක් ලබා දීම</h4>
       <Activity id="python-sandbox" code={\`# Example 1: Grading system based on score
 score = 75
@@ -43,6 +45,7 @@ else:
 # Try changing the 'score' value to 90, 70, 55, and 40 to see different outputs!\`} />
 
       <h4 class="mt-4">උදාහරණය 2: සංඛ්‍යාවක ලකුණ (+, -, 0) පරීක්ෂා කිරීම</h4>
+      <p>මෙම උදාහරණයෙන් <code>elif</code> කොන්දේසි වල අනුපිළිවෙලෙහි වැදගත්කමද පෙන්වයි. උදාහරණයක් ලෙස, ඔබ <code>score >= 50</code> කොන්දේසිය <code>score >= 80</code> ට පෙර තැබුවොත්, ලකුණු 90ක් ලබාගත් ශිෂ්‍යයෙකුට පවා 'C' ශ්‍රේණිය ලැබෙනු ඇත, මන්ද පළමු සත්‍ය වන කොන්දේසිය 50ට වඩා වැඩි වීමයි.</p>
       <Activity id="python-sandbox" code={\`# Example 2: Checking the sign of a number
 number = -10
 
@@ -58,5 +61,3 @@ else:
     `,
     tags: ["control structures", "selection", "if-elif-else", "python"],
 };
-
-    

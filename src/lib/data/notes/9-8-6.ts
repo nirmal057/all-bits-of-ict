@@ -14,6 +14,8 @@ export const note_9_8_6: Note = {
     # block of code to be executed for each item
 </code></pre>
       
+      <h3 class="mt-6 font-semibold">උදාහරණ</h3>
+
       <h4 class="mt-4">උදාහරණය 1: ලැයිස්තුවක් හරහා පුනරාවර්තනය</h4>
       <p>මෙම ලූපය 'fruits' ලැයිස්තුවේ ඇති සෑම අයිතමයක් සඳහාම වරක් ක්‍රියාත්මක වේ. එක් එක් වාරයේදී, <code>fruit</code> විචල්‍යයට ලැයිස්තුවේ ඊළඟ අයිතමයේ අගය ලැබේ.</p>
       <Activity id="python-sandbox" code={\`fruits = ["apple", "banana", "cherry"]
@@ -35,8 +37,14 @@ print("\\nEven numbers from 2 to 10:")
 for i in range(2, 11, 2):
     print(i)
 \`}/>
+
+    <h4 class="mt-4">උදාහරණය 3: String එකක් හරහා පුනරාවර්තනය</h4>
+    <p>String එකක් යනු අක්ෂර අනුක්‍රමයක් බැවින්, for ලූපයක් භාවිතයෙන් එහි එක් එක් අකුරට ප්‍රවේශ විය හැක.</p>
+    <Activity id="python-sandbox" code={\`message = "ICT"
+
+for character in message:
+    print(f"Letter: {character}")
+\`}/>
     `,
     tags: ["control structures", "repetition", "looping", "for", "python", "range"],
 };
-
-    
