@@ -92,31 +92,15 @@ export const topics_structure: Topic[] = [
       {
         id: "topic-2-4",
         title: "පරිගණක මතක පද්ධතිය",
-        notes: [{ id: "note-2-4-0" }],
-        subTopics: [
-           {
-            id: "topic-2-4-1",
-            title: "මතක වර්ග",
-             notes: [
-                { id: "note-2-4-1" },
-                { id: "note-2-4-2" }
-            ],
-           },
-          {
-            id: "topic-2-4-2",
-            title: "ද්විතීයික ආචයන වර්ග",
-            notes: [
-              { id: "note-2-4-3" },
-              { id: "note-2-4-4" },
-              { id: "note-2-4-5" },
-            ],
-          },
-           {
-            id: "topic-2-4-6",
-            title: "මතක ප්‍රවේශ ක්‍රම",
-            notes: [{ id: "note-2-4-6" }],
-          },
-        ]
+        notes: [
+            { id: "note-2-4-0" },
+            { id: "note-2-4-1" },
+            { id: "note-2-4-2" },
+            { id: "note-2-4-3" },
+            { id: "note-2-4-4" },
+            { id: "note-2-4-5" },
+            { id: "note-2-4-6" },
+        ],
       },
     ],
   },
@@ -136,37 +120,25 @@ export const topics_structure: Topic[] = [
       {
         id: "topic-3-2",
         title: "අනුලක්ෂණ නිරූපණය",
-        notes: [{ id: "note-3-2-0" }],
-        subTopics: [
-            { id: "topic-3-2-1", title: "ASCII", notes: [{id: "note-3-2-1"}]},
-            { id: "topic-3-2-2", title: "EBCDIC", notes: [{id: "note-3-2-2"}]},
-            { id: "topic-3-2-3", title: "Unicode", notes: [{id: "note-3-2-3"}]},
-            { id: "topic-3-2-4", title: "BCD", notes: [{id: "note-3-2-4"}]}
+        notes: [
+            {id: "note-3-2-0"},
+            {id: "note-3-2-1"},
+            {id: "note-3-2-2"},
+            {id: "note-3-2-3"},
+            {id: "note-3-2-4"}
         ]
       },
       {
         id: "topic-3-3",
         title: "ද්විමය අංක ගණිතය සහ තාර්කික මෙහෙයුම්",
-        notes: [{ id: "note-3-3-0" }],
-        subTopics: [
-            {
-                id: "topic-3-3-1",
-                title: "ද්විමය ගණිත මෙහෙයුම්",
-                subTopics: [
-                  {id: "topic-3-3-1-1", title: "ද්විමය එකතු කිරීම", notes: [{id: "note-3-3-1"}]},
-                  {id: "topic-3-3-1-2", title: "ද්විමය අඩු කිරීම", notes: [{id: "note-3-3-2"}]}
-                ]
-            },
-            {
-                id: "topic-3-3-2",
-                title: "බිටු අනුසාරිත තාර්කික මෙහෙයුම්",
-                subTopics: [
-                    { id: "topic-3-3-2-1", title: "NOT මෙහෙයුම", notes: [{id: "note-3-3-3"}]},
-                    { id: "topic-3-3-2-2", title: "AND මෙහෙයුම", notes: [{id: "note-3-3-4"}]},
-                    { id: "topic-3-3-2-3", title: "OR මෙහෙයුම", notes: [{id: "note-3-3-5"}]},
-                    { id: "topic-3-3-2-4", title: "XOR මෙහෙයුම", notes: [{id: "note-3-3-6"}]}
-                ]
-            }
+        notes: [
+            {id: "note-3-3-0"},
+            {id: "note-3-3-1"},
+            {id: "note-3-3-2"},
+            {id: "note-3-3-3"},
+            {id: "note-3-3-4"},
+            {id: "note-3-3-5"},
+            {id: "note-3-3-6"}
         ]
       },
     ],
@@ -270,14 +242,14 @@ export const topics_structure: Topic[] = [
       { 
         id: "topic-9-1", 
         title: "9.1 ගැටළු විසඳීමේ ක්‍රියාවලිය", 
-        notes: [{ id: "note-9-1-0" }],
-        subTopics: [
-          { id: "topic-9-1-1", title: "9.1.1 පියවර 1: ගැටලුව හඳුනා ගැනීම", notes: [{ id: "note-9-1-1" }] },
-          { id: "topic-9-1-2", title: "9.1.2 පියවර 2: ගැටලුව නිර්වචනය කිරීම", notes: [{ id: "note-9-1-2" }] },
-          { id: "topic-9-1-3", title: "9.1.3 පියවර 3: විසඳුම සැලසුම් කිරීම", notes: [{ id: "note-9-1-3" }] },
-          { id: "topic-9-1-4", title: "9.1.4 පියවර 4: ක්‍රියාත්මක කිරීම", notes: [{ id: "note-9-1-4" }] },
-          { id: "topic-9-1-5", title: "9.1.5 පියවර 5: පරීක්ෂා කිරීම", notes: [{ id: "note-9-1-5" }] },
-          { id: "topic-9-1-6", title: "9.1.6 පියවර 6: නඩත්තු කිරීම", notes: [{ id: "note-9-1-6" }] }
+        notes: [
+            { id: "note-9-1-0" },
+            { id: "note-9-1-1" },
+            { id: "note-9-1-2" },
+            { id: "note-9-1-3" },
+            { id: "note-9-1-4" },
+            { id: "note-9-1-5" },
+            { id: "note-9-1-6" }
         ]
       },
       { id: "topic-9-2", title: "9.2 මුදුන් සිට පහළට සැලසුම් කිරීම", notes: [{ id: "note-9-2-0" }] },
@@ -332,3 +304,6 @@ export const topics_structure: Topic[] = [
   
 
 
+
+
+    
