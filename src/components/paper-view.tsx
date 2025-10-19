@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import type { Paper, PaperI, PaperII, MCQQuestion, StructuredQuestion, PaperPart, MarkingComponent } from "@/lib/types";
+import type { Paper, PaperI, PaperII, MCQQuestion, StructuredQuestion, PaperPart, MarkingComponent, Note } from "@/lib/types";
 import { Button } from "./ui/button";
 import { Link, CheckCircle, XCircle, RefreshCcw, Award, Book } from "lucide-react";
 import { RadioGroup, RadioGroupItem } from './ui/radio-group';
@@ -13,7 +13,7 @@ import { Progress } from './ui/progress';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './ui/accordion';
 
 interface PaperViewProps {
-    paper: Paper;
+    paper: Paper | Note; // Allow both Paper and Note for model papers
     onNoteLinkClick: (noteId: string) => void;
 }
 
@@ -228,6 +228,18 @@ const PaperIIView = ({ content, onNoteLinkClick }: { content: PaperII, onNoteLin
 
 
 export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
+    // Type guard to check if it's a full Paper object or a simpler Note (for model papers)
+    const isFullPaper = (p: Paper | Note): p is Paper => 'year' in p && 'content' in p && typeof p.content === 'object';
+    
+    if (!isFullPaper(paper)) {
+        // Render a simple view for model papers (which are of type Note)
+        return (
+             <div className="a4-page">
+                <h1 className="font-headline text-4xl font-bold mb-2">{paper.title}</h1>
+                <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: paper.content }} />
+            </div>
+        )
+    }
 
     const isPaperI = (content: PaperI | PaperII): content is PaperI => {
         return 'questions' in content && Array.isArray((content as PaperI).questions);

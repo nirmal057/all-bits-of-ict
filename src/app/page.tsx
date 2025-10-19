@@ -108,7 +108,7 @@ export default function ICTNotePage() {
   const { bookmarks, toggleBookmark, addLastViewed } = useProgressStore();
   const { toast } = useToast();
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { pageWidth, bgColor, textColor } = useViewSettingsStore();
+  const { pageWidth, bgColor, textColor, fontSize } = useViewSettingsStore();
 
   useEffect(() => {
     handleItemSelect("cover-page", 'cover-page', true);
@@ -182,7 +182,7 @@ export default function ICTNotePage() {
     let parent: Topic | null = null;
 
     if (item) {
-        if (isPaper(item)) {
+        if (isPaper(item) || data.modelPapers.some(p => p.id === item?.id)) {
             type = 'paper';
         } else if (isTopic(item)) {
             type = 'topic';
@@ -230,7 +230,7 @@ export default function ICTNotePage() {
             }
             break;
         case 'paper':
-            const paper = allPapers.find(p => p.id === id);
+            const paper = [...allPapers, ...data.modelPapers].find(p => p.id === id);
             if (paper) contentToShow = [paper];
             finalSelectedId = id;
             break;
@@ -349,8 +349,8 @@ export default function ICTNotePage() {
             );
         }
 
-        const component = isPaper(item) 
-          ? <PaperView paper={item} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
+        const component = ('year' in item || 'relatedNoteId' in item || item.tags.includes('model paper'))
+          ? <PaperView paper={item as Paper} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
           : <NoteView note={item as Note} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />;
 
         return (
@@ -435,7 +435,10 @@ export default function ICTNotePage() {
             ref={mainScrollAreaRef}
             style={{ width: `${pageWidth}%`, margin: '0 auto' }}
           >
-            <main>
+            <main
+              style={{ fontSize: `${fontSize}px` }}
+              className="transition-all duration-300"
+            >
               {renderContent()}
             </main>
           </div>
@@ -445,22 +448,3 @@ export default function ICTNotePage() {
     </div>
   );
 }
-    
-
-    
-
-
-
-
-  
-
-    
-
-    
-
-      
-
-
-    
-
-  
