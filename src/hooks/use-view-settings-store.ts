@@ -1,4 +1,5 @@
 
+
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 
@@ -15,8 +16,8 @@ interface ViewSettingsState {
 }
 
 const defaultState = {
-  backgroundColor: '#FFFFFF',
-  textColor: '#000000',
+  backgroundColor: 'hsl(var(--card))',
+  textColor: 'hsl(var(--card-foreground))',
   fontSize: 16,
   pageWidth: 100,
 };
@@ -37,5 +38,3 @@ export const useViewSettingsStore = create<ViewSettingsState>()(
     }
   )
 );
-
-    

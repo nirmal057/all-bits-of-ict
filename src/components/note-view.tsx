@@ -215,16 +215,16 @@ export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewP
         <div 
             className="a4-page transition-all duration-300"
             style={{
-                backgroundColor: backgroundColor,
-                color: textColor,
+                backgroundColor: isPrinting ? 'white' : backgroundColor,
+                color: isPrinting ? 'black' : textColor,
                 fontSize: `${fontSize}px`,
-                width: `${pageWidth}%`,
+                width: isPrinting ? '100%' : `${pageWidth}%`,
             }}
         >
             
             <h1 className="font-headline text-4xl font-bold mb-2">{note.title}</h1>
 
-            <div style={{color: textColor}}>{parseAndRenderContent(note.content, isPrinting)}</div>
+            <div style={{color: isPrinting ? 'black' : textColor}}>{parseAndRenderContent(note.content, isPrinting)}</div>
 
             {diagramImage && (
                 <div className="my-8">
@@ -254,6 +254,3 @@ export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewP
         </div>
     );
 }
-
-    
-    
