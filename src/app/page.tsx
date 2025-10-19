@@ -429,7 +429,7 @@ export default function ICTNotePage() {
                 </div>
             </div>
         </header>
-        <div className="page-container bg-background/30" ref={mainScrollAreaRef}>
+        <div className="page-container" ref={mainScrollAreaRef}>
           <main>
             {renderContent()}
           </main>
@@ -455,3 +455,5 @@ export default function ICTNotePage() {
     
 
     
+
+      
