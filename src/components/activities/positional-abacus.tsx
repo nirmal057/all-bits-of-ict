@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState, useMemo } from 'react';
@@ -87,9 +88,9 @@ export const PositionalAbacus = ({ isPrintView }: { isPrintView: boolean }) => {
 
   return (
     <Card className="not-prose">
-      <CardHeader className="flex-row items-center justify-between">
+      <CardHeader className="flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
         <CardTitle>Positional Abacus</CardTitle>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-1.5">
                 <Label htmlFor="base-select" className="text-sm">Base</Label>
                 <Select value={base} onValueChange={handleBaseChange} >
