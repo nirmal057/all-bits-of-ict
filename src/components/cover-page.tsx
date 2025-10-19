@@ -1,194 +1,183 @@
 
 "use client";
 
-import { useState, MouseEvent, useEffect } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
-import { Button } from './ui/button';
-import { Bookmark, CheckSquare, Clock, FileText, Book, ArrowRight, BookCopy, Construction } from 'lucide-react';
-import { allContent, data } from '@/lib/data';
-import type { Topic, Note, Paper } from '@/lib/types';
-import { Progress } from './ui/progress';
-import { useProgressStore } from '@/hooks/use-progress-store';
-import { MagicCard } from './magicui/magic-card';
+import {
+  BookCopy,
+  FileText,
+  Clock,
+  Bookmark,
+  CheckSquare,
+  Book,
+  Construction,
+  BookText,
+  ArrowRight,
+} from "lucide-react";
+import { data, allContent } from "@/lib/data";
+import type { Topic, Note, Paper } from "@/lib/types";
+import { useProgressStore } from "@/hooks/use-progress-store";
 import RetroGrid from "./magicui/retro-grid";
-import { Skeleton } from './ui/skeleton';
+import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
+import { Button } from "./ui/button";
 
+const isPaper = (item: Note | Paper): item is Paper => "year" in item;
 
-interface CoverPageProps {
-    onItemSelect: (id: string, type: 'note' | 'paper' | 'topic' | 'cover-page' | 'toc-page' | 'glossary') => void;
-}
+export const CoverPage = ({
+  onItemSelect,
+}: {
+  onItemSelect: (
+    id: string,
+    type: "note" | "paper" | "topic" | "cover-page" | "toc-page" | "glossary"
+  ) => void;
+}) => {
+  const { bookmarks, completedTopics, lastViewed } = useProgressStore();
 
-const flattenTopics = (topics: Topic[]): Topic[] => {
-    let flat: Topic[] = [];
-    topics.forEach(topic => {
-        flat.push(topic);
-        if (topic.subTopics) {
-            flat = flat.concat(flattenTopics(topic.subTopics));
-        }
-    });
-    return flat;
-};
+  const lastViewedItems = lastViewed
+    .map((id) => allContent.find((item) => item.id === id))
+    .filter((item): item is Note | Paper => !!item)
+    .slice(0, 5);
 
-const DashboardCardSkeleton = () => (
-    <Card>
-        <CardHeader>
-            <div className="flex items-center gap-3">
-                <Skeleton className="h-10 w-10 rounded-md" />
-                <Skeleton className="h-6 w-32" />
-            </div>
-        </CardHeader>
-        <CardContent className="space-y-3">
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-5/6" />
-            <Skeleton className="h-4 w-3/4" />
-        </CardContent>
-    </Card>
-);
+  const bookmarkedItems = bookmarks
+    .map((id) => allContent.find((item) => item.id === id))
+    .filter((item): item is Note | Paper => !!item);
 
+  const allTopics = data.topics.flatMap(
+    (topic) =>
+      topic.subTopics?.flatMap((sub) => sub.notes?.map((n) => n.id) ?? []) ?? []
+  );
+  const progress =
+    allTopics.length > 0
+      ? (completedTopics.length / allTopics.length) * 100
+      : 0;
 
-export const CoverPage = ({ onItemSelect }: CoverPageProps) => {
-    const { bookmarks, completedTopics, lastViewed, initialized } = useProgressStore();
-    
-    const lastViewedItems = lastViewed
-        .map(id => allContent.find(item => item.id === id))
-        .filter((item): item is Note | Paper => !!item)
-        .slice(0, 5); 
+  const features = [
+    {
+      Icon: FileText,
+      name: "Syllabus Notes",
+      description: "Dive deep into the A/L ICT curriculum with comprehensive and structured notes for every chapter.",
+      href: "toc-page",
+      cta: "View Notes",
+      background: <img className="absolute -right-20 -top-20 opacity-60" />,
+      className: "lg:col-start-1 lg:col-end-2 lg:row-start-1 lg:row-end-2",
+      onClick: () => onItemSelect("toc-page", "topic"),
+    },
+    {
+      Icon: Book,
+      name: "Past Papers",
+      description: "Practice with a collection of past papers to sharpen your skills and test your knowledge.",
+      href: "toc-page",
+      cta: "View Papers",
+      background: <img className="absolute -right-20 -top-20 opacity-60" />,
+      className: "lg:col-start-2 lg:col-end-3 lg:row-start-1 lg:row-end-2",
+       onClick: () => onItemSelect("toc-page", "paper"),
+    },
+    {
+      Icon: Construction,
+      name: "Interactive Tools",
+      description: "Explore complex concepts with hands-on tools and simulators.",
+      href: "toc-page",
+      cta: "Explore Tools",
+      background: <img className="absolute -right-20 -top-20 opacity-60" />,
+      className: "lg:col-start-3 lg:col-end-4 lg:row-start-1 lg:row-end-2",
+       onClick: () => onItemSelect("toc-page", "tool"),
+    },
+    {
+      Icon: Clock,
+      name: "Recently Viewed",
+      description: "Quickly jump back to the notes and papers you last visited.",
+      href: "/",
+      cta: "See All",
+      background: <img className="absolute -right-20 -top-20 opacity-60" />,
+      className: "lg:col-start-1 lg:col-end-2 lg:row-start-2 lg:row-end-3",
+       onClick: () => {},
+      children: (
+        <ul className="space-y-2 mt-2">
+            {lastViewedItems.length > 0 ? (
+                lastViewedItems.map(item => (
+                    <li key={`recent-${item.id}`}>
+                        <Button variant="link" className="p-0 h-auto font-normal text-muted-foreground hover:text-primary justify-start text-left text-sm" onClick={() => onItemSelect(item.id, isPaper(item) ? 'paper' : 'note')}>
+                            {isPaper(item) ? <Book className="mr-2 h-4 w-4" /> : <FileText className="mr-2 h-4 w-4" />}
+                            <span className="truncate">{item.title}</span>
+                        </Button>
+                    </li>
+                ))
+            ) : (
+                <p className="text-sm text-muted-foreground">No recent items.</p>
+            )}
+        </ul>
+      ),
+    },
+     {
+      Icon: Bookmark,
+      name: "Bookmarks",
+      description: "Access your saved notes and questions for quick review.",
+      href: "/",
+      cta: "View All Bookmarks",
+      background: <img className="absolute -right-20 -top-20 opacity-60" />,
+      className: "lg:col-start-2 lg:col-end-4 lg:row-start-2 lg:row-end-3",
+      onClick: () => {},
+        children: (
+          <ul className="space-y-2 mt-2">
+              {bookmarkedItems.length > 0 ? (
+                  bookmarkedItems.slice(0, 5).map(item => (
+                      <li key={`bookmark-${item.id}`}>
+                          <Button variant="link" className="p-0 h-auto font-normal text-muted-foreground hover:text-primary justify-start text-left text-sm" onClick={() => onItemSelect(item.id, isPaper(item) ? 'paper' : 'note')}>
+                              {isPaper(item) ? <Book className="mr-2 h-4 w-4" /> : <FileText className="mr-2 h-4 w-4" />}
+                              <span className="truncate">{item.title}</span>
+                          </Button>
+                      </li>
+                  ))
+              ) : (
+                  <p className="text-sm text-muted-foreground">No bookmarks yet.</p>
+              )}
+          </ul>
+      ),
+    },
+  ];
 
-    const bookmarkedItems = bookmarks
-        .map(id => allContent.find(item => item.id === id))
-        .filter((item): item is Note | Paper => !!item);
+  return (
+    <div className="a4-page bg-transparent shadow-none border-0">
+      <div className="relative text-center mb-16 py-8 flex flex-col items-center justify-center overflow-hidden">
+        <RetroGrid />
+        <h1 className="pointer-events-none z-10 bg-gradient-to-b from-foreground via-foreground/80 to-foreground bg-clip-text text-center text-5xl md:text-6xl font-bold tracking-tight text-transparent font-headline animated-gradient">
+          <span className="text-primary/90">All</span>{" "}
+          <span className="text-primary/70">Bits</span> of{" "}
+          <span className="text-primary">ICT</span>
+        </h1>
+        <p className="z-10 text-muted-foreground mt-4 font-body text-lg md:text-xl max-w-2xl mx-auto">
+          Your digital notebook for A/L ICT studies. Track progress, review
+          papers, and master the curriculum.
+        </p>
+      </div>
 
-    const allTopics = flattenTopics(data.topics);
-    const progress = allTopics.length > 0 ? (completedTopics.length / allTopics.length) * 100 : 0;
-    
-    const isPaper = (item: Note | Paper): item is Paper => 'year' in item;
+       <h2 className="font-headline text-3xl font-bold mb-4">Dashboard</h2>
+        <BentoGrid className="lg:grid-rows-2">
+            {features.map((feature) => (
+                <BentoCard key={feature.name} {...feature} />
+            ))}
+        </BentoGrid>
 
-    return (
-        <div className="a4-page bg-transparent shadow-none border-0">
-             <div className="relative text-center mb-16 py-8 flex flex-col items-center justify-center overflow-hidden">
-                <RetroGrid />
-                <h1 className="pointer-events-none z-10 bg-gradient-to-b from-foreground via-foreground/80 to-foreground bg-clip-text text-center text-5xl md:text-6xl font-bold tracking-tight text-transparent font-headline animated-gradient">
-                    <span className="text-primary/90">All</span> <span className="text-primary/70">Bits</span> of <span className="text-primary">ICT</span>
-                </h1>
-                <p className="z-10 text-muted-foreground mt-4 font-body text-lg md:text-xl max-w-2xl mx-auto">
-                    Your digital notebook for A/L ICT studies. Track progress, review papers, and master the curriculum.
-                </p>
-                <div className="z-10 flex gap-4 mt-8">
-                    <Button size="lg" onClick={() => onItemSelect('toc-page', 'toc-page')}>
-                        <BookCopy className="mr-2 h-5 w-5" />
-                        Syllabus Notes
-                    </Button>
-                     <Button size="lg" variant="outline" onClick={() => onItemSelect('toc-page', 'paper')}>
-                       <Book className="mr-2 h-5 w-5" />
-                       Past Papers
-                    </Button>
-                    <Button size="lg" variant="outline" onClick={() => onItemSelect('toc-page', 'tool')}>
-                        <Construction className="mr-2 h-5 w-5" />
-                       Interactive Tools
-                    </Button>
-                </div>
-            </div>
-
-            <h2 className="font-headline text-3xl font-bold mb-4">My Learning</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                 {!initialized ? (
-                    <>
-                        <DashboardCardSkeleton />
-                        <DashboardCardSkeleton />
-                        <DashboardCardSkeleton />
-                    </>
-                 ) : (
-                    <>
-                        <MagicCard>
-                            <CardHeader>
-                                <CardTitle className="flex items-center text-lg gap-3">
-                                    <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-md"><Clock className="h-6 w-6 text-blue-600 dark:text-blue-400" /></div>
-                                    Recently Viewed
-                                </CardTitle>
-                            </CardHeader>
-                            <CardContent>
-                                {lastViewedItems.length > 0 ? (
-                                    <ul className="space-y-2">
-                                        {lastViewedItems.map(item => (
-                                            <li key={`recent-${item.id}`}>
-                                                <Button variant="link" className="p-0 h-auto font-normal text-muted-foreground hover:text-primary justify-start text-left" onClick={() => onItemSelect(item.id, isPaper(item) ? 'paper' : 'note')}>
-                                                    {isPaper(item) ? <Book className="mr-2 h-4 w-4" /> : <FileText className="mr-2 h-4 w-4" />}
-                                                    <span className="truncate">{item.title}</span>
-                                                </Button>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                ) : (
-                                    <p className="text-sm text-muted-foreground">No recent items. Start reading to see them here.</p>
-                                )}
-                            </CardContent>
-                        </MagicCard>
-                        
-                        <MagicCard>
-                            <CardHeader>
-                                <CardTitle className="flex items-center text-lg gap-3">
-                                <div className="p-2 bg-yellow-100 dark:bg-yellow-900/30 rounded-md"><Bookmark className="h-6 w-6 text-yellow-600 dark:text-yellow-400" /></div>
-                                Bookmarks
-                                </CardTitle>
-                            </CardHeader>
-                            <CardContent>
-                                {bookmarkedItems.length > 0 ? (
-                                    <ul className="space-y-2">
-                                        {bookmarkedItems.slice(0, 5).map(item => (
-                                            <li key={`bookmark-${item.id}`}>
-                                                <Button variant="link" className="p-0 h-auto font-normal text-muted-foreground hover:text-primary justify-start text-left" onClick={() => onItemSelect(item.id, isPaper(item) ? 'paper' : 'note')}>
-                                                    {isPaper(item) ? <Book className="mr-2 h-4 w-4" /> : <FileText className="mr-2 h-4 w-4" />}
-                                                    <span className="truncate">{item.title}</span>
-                                                </Button>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                ) : (
-                                    <p className="text-sm text-muted-foreground">You have no bookmarks yet.</p>
-                                )}
-                            </CardContent>
-                        </MagicCard>
-
-                        <MagicCard>
-                            <CardHeader>
-                                <CardTitle className="flex items-center text-lg gap-3">
-                                    <div className="p-2 bg-green-100 dark:bg-green-900/30 rounded-md"><CheckSquare className="h-6 w-6 text-green-600 dark:text-green-400" /></div>
-                                    Syllabus Progress
-                                </CardTitle>
-                            </CardHeader>
-                            <CardContent>
-                                <p className="text-sm text-muted-foreground">{completedTopics.length} of {allTopics.length} topics completed.</p>
-                                <Progress value={progress} className="w-full mt-2" />
-                                <p className="text-sm font-bold mt-2 text-right">{Math.round(progress)}%</p>
-                            </CardContent>
-                        </MagicCard>
-                    </>
-                 )}
-            </div>
-
-            <div className="mt-16">
-                 <h2 className="font-headline text-3xl font-bold mb-4">Table of Contents</h2>
-                 <p className="text-muted-foreground mb-6 max-w-2xl">Browse the main chapters of the A/L ICT curriculum. Select a chapter to start learning.</p>
-                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                     {data.topics.map((topic, index) => (
-                         <MagicCard key={topic.id}>
-                             <Card className="flex flex-col h-full bg-transparent shadow-none border-0">
-                                <CardHeader className="flex-grow">
-                                    <CardTitle className="flex items-start gap-3 text-lg">
-                                        <span className="text-2xl font-bold text-primary/70 dark:text-primary/50">{(index + 1).toString().padStart(2, '0')}</span>
-                                        <span>{topic.title}</span>
-                                    </CardTitle>
-                                </CardHeader>
-                                <CardContent>
-                                    <Button variant="outline" className="w-full" onClick={() => onItemSelect(topic.id, 'topic')}>
-                                        Go to Chapter <ArrowRight className="ml-2 h-4 w-4" />
-                                    </Button>
-                                </CardContent>
-                            </Card>
-                         </MagicCard>
-                     ))}
-                 </div>
+        <div className="mt-16">
+            <h2 className="font-headline text-3xl font-bold mb-4">Table of Contents</h2>
+            <p className="text-muted-foreground mb-6 max-w-2xl">Browse the main chapters of the A/L ICT curriculum. Select a chapter to start learning.</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {data.topics.map((topic, index) => (
+                    <div key={topic.id} className="bg-card p-4 rounded-lg border flex flex-col">
+                        <div className="flex-grow">
+                            <h3 className="flex items-start gap-3 text-lg font-headline font-semibold">
+                                <span className="text-2xl font-bold text-primary/70 dark:text-primary/50">{(index + 1).toString().padStart(2, '0')}</span>
+                                <span>{topic.title}</span>
+                            </h3>
+                        </div>
+                        <Button variant="outline" className="w-full mt-4" onClick={() => onItemSelect(topic.id, 'topic')}>
+                            Go to Chapter <ArrowRight className="ml-2 h-4 w-4" />
+                        </Button>
+                    </div>
+                ))}
             </div>
         </div>
-    );
+
+    </div>
+  );
 };
+
+    
