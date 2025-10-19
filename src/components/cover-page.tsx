@@ -11,6 +11,8 @@ import { Progress } from './ui/progress';
 import { useProgressStore } from '@/hooks/use-progress-store';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import RetroGrid from "./magicui/retro-grid";
+
 
 interface CoverPageProps {
     onItemSelect: (id: string, type: 'note' | 'paper' | 'topic' | 'cover-page' | 'toc-page' | 'glossary') => void;
@@ -110,28 +112,27 @@ export const CoverPage = ({ onItemSelect }: CoverPageProps) => {
 
     return (
         <div className="a4-page bg-transparent shadow-none border-0">
-             <div className="text-center mb-16 py-8">
-                <div className="flex flex-col items-center justify-center">
-                    <h1 className="font-headline text-5xl md:text-6xl font-bold tracking-tight text-foreground">
-                        <span className="text-primary/90">All</span> <span className="text-primary/70">Bits</span> of <span className="text-primary">ICT</span>
-                    </h1>
-                    <p className="text-muted-foreground mt-4 font-body text-lg md:text-xl max-w-2xl mx-auto">
-                        Your digital notebook for A/L ICT studies. Track progress, review papers, and master the curriculum.
-                    </p>
-                    <div className="flex gap-4 mt-8">
-                        <Button size="lg" onClick={() => onItemSelect('toc-page', 'toc-page')}>
-                            <BookCopy className="mr-2 h-5 w-5" />
-                            Syllabus Notes
-                        </Button>
-                         <Button size="lg" variant="outline" onClick={() => onItemSelect('toc-page', 'paper')}>
-                           <Book className="mr-2 h-5 w-5" />
-                           Past Papers
-                        </Button>
-                        <Button size="lg" variant="outline" onClick={() => onItemSelect('toc-page', 'tool')}>
-                            <Construction className="mr-2 h-5 w-5" />
-                           Interactive Tools
-                        </Button>
-                    </div>
+             <div className="relative text-center mb-16 py-8 flex flex-col items-center justify-center overflow-hidden">
+                <RetroGrid />
+                <h1 className="pointer-events-none z-10 bg-gradient-to-b from-foreground via-foreground/80 to-foreground bg-clip-text text-center text-5xl md:text-6xl font-bold tracking-tight text-transparent font-headline animated-gradient">
+                    <span className="text-primary/90">All</span> <span className="text-primary/70">Bits</span> of <span className="text-primary">ICT</span>
+                </h1>
+                <p className="z-10 text-muted-foreground mt-4 font-body text-lg md:text-xl max-w-2xl mx-auto">
+                    Your digital notebook for A/L ICT studies. Track progress, review papers, and master the curriculum.
+                </p>
+                <div className="z-10 flex gap-4 mt-8">
+                    <Button size="lg" onClick={() => onItemSelect('toc-page', 'toc-page')}>
+                        <BookCopy className="mr-2 h-5 w-5" />
+                        Syllabus Notes
+                    </Button>
+                     <Button size="lg" variant="outline" onClick={() => onItemSelect('toc-page', 'paper')}>
+                       <Book className="mr-2 h-5 w-5" />
+                       Past Papers
+                    </Button>
+                    <Button size="lg" variant="outline" onClick={() => onItemSelect('toc-page', 'tool')}>
+                        <Construction className="mr-2 h-5 w-5" />
+                       Interactive Tools
+                    </Button>
                 </div>
             </div>
 
