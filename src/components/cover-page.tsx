@@ -142,15 +142,10 @@ export const CoverPage = ({
         <RetroGrid />
         <div className="relative z-10">
           <div className="text-center mb-16 py-8 flex flex-col items-center justify-center overflow-hidden">
-            <div className="z-10 font-body font-bold text-center">
-              <span className="block text-4xl md:text-5xl text-foreground/80 tracking-tight">All bits</span>
-              <div className="flex items-center justify-center my-1 md:my-2">
-                <div className="h-px w-12 bg-border"></div>
-                <Code className="h-8 w-8 mx-4 text-primary" />
-                <div className="h-px w-12 bg-border"></div>
+             <div className="text-foreground font-body font-light">
+                <span className="text-4xl md:text-5xl tracking-tight">All bits of </span>
+                <span className="text-4xl md:text-5xl tracking-tight font-medium">ICT</span>
               </div>
-              <span className="block text-6xl md:text-8xl text-foreground tracking-tighter">ICT</span>
-            </div>
             <p className="z-10 text-muted-foreground mt-6 font-body text-lg md:text-xl max-w-2xl mx-auto">
               Your{" "}
               <Highlighter color="#A7D1AB">digital notebook</Highlighter> for{" "}
