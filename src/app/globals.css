@@ -84,6 +84,7 @@
   }
   body {
     @apply bg-background text-foreground leading-normal;
+    min-height: 100vh;
   }
 
   .bg-grid {
@@ -93,7 +94,8 @@
   }
 
   .page-container {
-    @apply w-full h-full overflow-y-auto;
+    height: 100%;
+    overflow-y: auto;
   }
   .a4-page {
     width: 21cm;
@@ -297,6 +299,8 @@ pre {
 .dark pre {
     @apply bg-muted/50;
 }
+    
+
     
 
     
