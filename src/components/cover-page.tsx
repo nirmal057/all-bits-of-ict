@@ -4,13 +4,14 @@
 import { useState, useEffect, useRef, MouseEvent } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
-import { Bookmark, CheckSquare, Clock, FileText, Book, ArrowRight } from 'lucide-react';
+import { Bookmark, CheckSquare, Clock, FileText, Book, ArrowRight, Notebook } from 'lucide-react';
 import { allContent, data } from '@/lib/data';
 import type { Topic, Note, Paper } from '@/lib/types';
 import { Progress } from './ui/progress';
 import { useProgressStore } from '@/hooks/use-progress-store';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { Logo } from './icons';
 
 interface CoverPageProps {
     onItemSelect: (id: string, type: 'note' | 'paper' | 'topic' | 'cover-page') => void;
@@ -34,40 +35,13 @@ const SpotlightCard = ({
     children: React.ReactNode;
     className?: string;
   }) => {
-    const ref = useRef<HTMLDivElement>(null);
-    const [mousePosition, setMousePosition] = useState({ x: -100, y: -100 });
-  
-    const handleMouseMove = (event: MouseEvent) => {
-      const rect = ref.current?.getBoundingClientRect();
-      if (rect) {
-        setMousePosition({
-          x: event.clientX - rect.left,
-          y: event.clientY - rect.top,
-        });
-      }
-    };
-  
-    const handleMouseLeave = () => {
-      setMousePosition({ x: -100, y: -100 });
-    };
-  
     return (
       <Card
-        ref={ref}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
         className={cn(
-          "relative overflow-hidden transition-all duration-300",
+          "overflow-hidden transition-all duration-300 bg-card hover:bg-card/90 hover:shadow-lg",
           className
         )}
       >
-        <div
-          className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-300"
-          style={{
-            opacity: mousePosition.x > -100 ? 1 : 0,
-            background: `radial-gradient(300px at ${mousePosition.x}px ${mousePosition.y}px, hsla(var(--primary) / 0.1), transparent 80%)`,
-          }}
-        />
         {children}
       </Card>
     );
@@ -96,45 +70,43 @@ export const CoverPage = ({ onItemSelect }: CoverPageProps) => {
     }
 
     return (
-        <div className="a4-page bg-transparent shadow-none">
-            <div className="relative text-center mb-16 py-16 overflow-hidden">
+        <div className="a4-page bg-transparent shadow-none border-0">
+            <div className="text-center mb-16 py-8">
                 <motion.h1 
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
-                    className="font-headline text-5xl md:text-7xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-br from-primary via-foreground/80 to-primary animated-gradient"
-                    style={{
-                        WebkitTextFillColor: 'transparent',
-                        WebkitBackgroundClip: 'text',
-                        textShadow: '0px 0px 15px hsla(var(--primary) / 0.3)',
-                    }}
+                    className="font-headline text-5xl md:text-6xl font-bold tracking-tight text-foreground"
                 >
-                    All Bits of ICT
+                    Hey Friends 👋
                 </motion.h1>
                 <motion.p 
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.2 }}
-                    className="text-muted-foreground mt-4 font-body text-lg md:text-xl"
+                    className="text-muted-foreground mt-4 font-body text-lg md:text-xl max-w-2xl mx-auto"
                 >
-                    Your Digital Notebook for A/L ICT
+                    Welcome to your digital notebook for A/L ICT. Here you can track your progress, review past papers, and master the curriculum. Let's get started!
                 </motion.p>
-                 <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_500px_at_50%_200px,hsl(var(--primary)/0.1),transparent)]" />
             </div>
 
+            <h2 className="font-headline text-3xl font-bold mb-4">My Learning</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <SpotlightCard className="lg:col-span-1">
+                 <SpotlightCard className="md:col-span-1 lg:col-span-1">
                     <CardHeader>
-                        <CardTitle className="flex items-center gap-2"><Clock className="h-5 w-5" /> Recently Viewed</CardTitle>
+                        <CardTitle className="flex items-center text-lg gap-3">
+                            <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-md"><Clock className="h-6 w-6 text-blue-600 dark:text-blue-400" /></div>
+                            Recently Viewed
+                        </CardTitle>
                     </CardHeader>
                     <CardContent>
                         {lastViewedItems.length > 0 ? (
                             <ul className="space-y-2">
                                 {lastViewedItems.map(item => (
                                     <li key={`recent-${item.id}`}>
-                                        <Button variant="link" className="p-0 h-auto font-normal text-muted-foreground hover:text-primary" onClick={() => onItemSelect(item.id, isPaper(item) ? 'paper' : 'note')}>
+                                        <Button variant="link" className="p-0 h-auto font-normal text-muted-foreground hover:text-primary justify-start text-left" onClick={() => onItemSelect(item.id, isPaper(item) ? 'paper' : 'note')}>
                                             {isPaper(item) ? <Book className="mr-2 h-4 w-4" /> : <FileText className="mr-2 h-4 w-4" />}
-                                            {item.title}
+                                            <span className="truncate">{item.title}</span>
                                         </Button>
                                     </li>
                                 ))}
@@ -145,18 +117,21 @@ export const CoverPage = ({ onItemSelect }: CoverPageProps) => {
                     </CardContent>
                 </SpotlightCard>
                 
-                <SpotlightCard className="lg:col-span-1">
+                <SpotlightCard className="md:col-span-1 lg:col-span-1">
                     <CardHeader>
-                        <CardTitle className="flex items-center gap-2"><Bookmark className="h-5 w-5" /> Bookmarks</CardTitle>
+                        <CardTitle className="flex items-center text-lg gap-3">
+                           <div className="p-2 bg-yellow-100 dark:bg-yellow-900/30 rounded-md"><Bookmark className="h-6 w-6 text-yellow-600 dark:text-yellow-400" /></div>
+                           Bookmarks
+                        </CardTitle>
                     </CardHeader>
                     <CardContent>
                          {bookmarkedItems.length > 0 ? (
                             <ul className="space-y-2">
-                                {bookmarkedItems.map(item => (
+                                {bookmarkedItems.slice(0, 5).map(item => (
                                     <li key={`bookmark-${item.id}`}>
-                                        <Button variant="link" className="p-0 h-auto font-normal text-muted-foreground hover:text-primary" onClick={() => onItemSelect(item.id, isPaper(item) ? 'paper' : 'note')}>
+                                        <Button variant="link" className="p-0 h-auto font-normal text-muted-foreground hover:text-primary justify-start text-left" onClick={() => onItemSelect(item.id, isPaper(item) ? 'paper' : 'note')}>
                                              {isPaper(item) ? <Book className="mr-2 h-4 w-4" /> : <FileText className="mr-2 h-4 w-4" />}
-                                            {item.title}
+                                            <span className="truncate">{item.title}</span>
                                         </Button>
                                     </li>
                                 ))}
@@ -167,32 +142,36 @@ export const CoverPage = ({ onItemSelect }: CoverPageProps) => {
                     </CardContent>
                 </SpotlightCard>
 
-                <SpotlightCard className="lg:col-span-1">
-                    <CardHeader>
-                        <CardTitle className="flex items-center gap-2"><CheckSquare className="h-5 w-5" /> Syllabus Progress</CardTitle>
-                        <CardDescription>{completedTopics.length} of {allTopics.length} topics completed.</CardDescription>
+                <SpotlightCard className="md:col-span-2 lg:col-span-1">
+                     <CardHeader>
+                        <CardTitle className="flex items-center text-lg gap-3">
+                             <div className="p-2 bg-green-100 dark:bg-green-900/30 rounded-md"><CheckSquare className="h-6 w-6 text-green-600 dark:text-green-400" /></div>
+                             Syllabus Progress
+                        </CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <Progress value={progress} className="w-full" />
+                        <p className="text-sm text-muted-foreground">{completedTopics.length} of {allTopics.length} topics completed.</p>
+                        <Progress value={progress} className="w-full mt-2" />
                         <p className="text-sm font-bold mt-2 text-right">{Math.round(progress)}%</p>
                     </CardContent>
                 </SpotlightCard>
             </div>
 
             <div className="mt-16">
-                 <h2 className="font-headline text-3xl font-bold text-center mb-8">Table of Contents</h2>
+                 <h2 className="font-headline text-3xl font-bold mb-4">Table of Contents</h2>
+                 <p className="text-muted-foreground mb-6 max-w-2xl">Browse the main chapters of the A/L ICT curriculum. Select a chapter to start learning.</p>
                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                      {data.topics.map((topic, index) => (
-                         <SpotlightCard key={topic.id} className="group">
-                             <CardHeader>
-                                 <CardTitle className="flex items-start gap-3">
-                                      <span className="text-2xl font-bold text-primary/50">{(index + 1).toString().padStart(2, '0')}</span>
+                         <SpotlightCard key={topic.id} className="group flex flex-col">
+                             <CardHeader className="flex-grow">
+                                 <CardTitle className="flex items-start gap-3 text-lg">
+                                      <span className="text-2xl font-bold text-primary/70 dark:text-primary/50">{(index + 1).toString().padStart(2, '0')}</span>
                                       <span>{topic.title}</span>
                                  </CardTitle>
                              </CardHeader>
                              <CardContent>
-                                 <Button variant="link" className="p-0 h-auto font-semibold" onClick={() => onItemSelect(topic.id, 'topic')}>
-                                     Go to Chapter <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                                 <Button variant="outline" className="w-full" onClick={() => onItemSelect(topic.id, 'topic')}>
+                                     Go to Chapter <ArrowRight className="ml-2 h-4 w-4" />
                                  </Button>
                              </CardContent>
                          </SpotlightCard>

@@ -356,10 +356,12 @@ export default function ICTNotePage() {
   };
 
   const isBookmarked = selectedItemId ? bookmarks.includes(selectedItemId) : false;
+  const isDashboard = selectedItemId === 'cover-page' || selectedItemId === 'toc-page' || selectedItemId === 'glossary-page';
+
 
   return (
-    <div className="flex h-screen bg-muted/30">
-       <aside className="hidden lg:block w-[350px] xl:w-[400px] border-r bg-background overflow-y-auto no-print">
+    <div className="flex h-screen bg-muted/30 dark:bg-background">
+       <aside className="hidden lg:block w-[350px] xl:w-[400px] border-r bg-sidebar overflow-y-auto no-print">
              <TableOfContents 
                 data={data} 
                 isOpen={true} 
@@ -370,36 +372,38 @@ export default function ICTNotePage() {
             />
         </aside>
         <div className="flex-1 flex flex-col">
-            <header className="sticky top-0 z-20 border-b bg-background no-print">
+             <header className="sticky top-0 z-20 border-b bg-background/80 backdrop-blur-sm no-print">
                 <div className="container mx-auto flex h-16 items-center justify-between px-4">
                     <div className="flex items-center gap-2 font-semibold">
                         <Button variant="ghost" size="icon" onClick={() => setIsTocOpen(true)} className="lg:hidden">
                             <Menu className="h-6 w-6" />
                         </Button>
-                        <div className="flex items-center gap-1 md:gap-2 text-sm text-muted-foreground truncate">
-                            <Logo className="h-6 w-6 text-foreground" />
-                             {parentTopic ? (
-                                <>
-                                    <ChevronRight className="h-4 w-4" />
-                                    <span className="hidden sm:inline truncate">{parentTopic.title}</span>
-                                    <span className="sm:hidden truncate">...</span>
-                                    <ChevronRight className="h-4 w-4" />
-                                </>
-                            ) : itemType && itemType !== 'note' && itemType !== 'topic' ? (
-                                 <>
-                                    <ChevronRight className="h-4 w-4" />
-                                    {itemType === 'glossary' && <BookText className="h-4 w-4 text-foreground" />}
-                                    {itemType === 'tool' && <Construction className="h-4 w-4 text-foreground" />}
-                                    {itemType === 'paper' && <BookOpen className="h-4 w-4 text-foreground" />}
-                                 </>
-                            ) : null}
-                            <span className="font-semibold text-foreground truncate">
-                                {currentSelectedItem ? currentSelectedItem.title : 'All Bits of ICT'}
-                            </span>
-                        </div>
+                        {!isDashboard && (
+                            <div className="flex items-center gap-1 md:gap-2 text-sm text-muted-foreground truncate">
+                                <Logo className="h-6 w-6 text-foreground" />
+                                {parentTopic ? (
+                                    <>
+                                        <ChevronRight className="h-4 w-4" />
+                                        <span className="hidden sm:inline truncate">{parentTopic.title}</span>
+                                        <span className="sm:hidden truncate">...</span>
+                                        <ChevronRight className="h-4 w-4" />
+                                    </>
+                                ) : itemType && itemType !== 'note' && itemType !== 'topic' ? (
+                                    <>
+                                        <ChevronRight className="h-4 w-4" />
+                                        {itemType === 'glossary' && <BookText className="h-4 w-4 text-foreground" />}
+                                        {itemType === 'tool' && <Construction className="h-4 w-4 text-foreground" />}
+                                        {itemType === 'paper' && <BookOpen className="h-4 w-4 text-foreground" />}
+                                    </>
+                                ) : null}
+                                <span className="font-semibold text-foreground truncate">
+                                    {currentSelectedItem ? currentSelectedItem.title : 'All Bits of ICT'}
+                                </span>
+                            </div>
+                        )}
                     </div>
                     <div className="flex items-center gap-2">
-                        {currentSelectedItem && ['note', 'paper'].includes(itemType || '') && (
+                        {currentSelectedItem && ['note', 'paper'].includes(itemType || '') && !isDashboard && (
                             <Button variant="ghost" size="icon" onClick={handleToggleBookmark} aria-label="Bookmark">
                                 <Bookmark className={`h-5 w-5 ${isBookmarked ? 'fill-current text-primary' : ''}`} />
                             </Button>
