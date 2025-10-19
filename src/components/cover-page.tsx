@@ -156,8 +156,9 @@ export const CoverPage = ({
                     <Logo />
                 </div>
                 <p className="mt-4 text-lg text-muted-foreground">
-                    Your <Highlighter>digital notebook</Highlighter> for A/L{" "}
-                    <Highlighter color="#BEF264">ICT studies</Highlighter>.
+                  Your <Highlighter>digital notebook</Highlighter> for mastering{" "}
+                  <Highlighter>every bit of</Highlighter> A/L{" "}
+                  <Highlighter color="hsl(var(--accent))">ICT studies</Highlighter>.
                 </p>
             </div>
         </div>
