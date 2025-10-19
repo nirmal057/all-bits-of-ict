@@ -150,11 +150,11 @@ export const CoverPage = ({
       <div className="relative h-full w-full">
          <InteractiveGridPattern className="opacity-50" />
         <div className="relative z-10">
-           <div className="text-center mb-16 py-16">
-              <Logo className="text-5xl md:text-6xl" />
-              <p className="mt-4 text-lg text-muted-foreground">
-                  Your <Highlighter>digital notebook</Highlighter> for A/L <Highlighter color="#BEF264">ICT studies</Highlighter>.
-              </p>
+          <div className="text-center mb-16 py-16">
+            <Logo className="text-4xl md:text-5xl" />
+            <p className="mt-4 text-lg text-muted-foreground">
+                Your <Highlighter>digital notebook</Highlighter> for A/L <Highlighter color="#BEF264">ICT studies</Highlighter>.
+            </p>
           </div>
 
            <h2 className="font-headline text-3xl font-bold mb-4">Dashboard</h2>
