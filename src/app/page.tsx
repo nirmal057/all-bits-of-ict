@@ -108,7 +108,7 @@ export default function ICTNotePage() {
   const { bookmarks, toggleBookmark, addLastViewed } = useProgressStore();
   const { toast } = useToast();
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { pageWidth, bgColor, textColor, fontSize } = useViewSettingsStore();
+  const { pageWidth, fontSize } = useViewSettingsStore();
 
   useEffect(() => {
     handleItemSelect("cover-page", 'cover-page', true);
@@ -431,7 +431,7 @@ export default function ICTNotePage() {
                 </div>
             </div>
         </header>
-        <div className="flex-1 overflow-y-auto bg-muted/30" style={{ backgroundColor: bgColor, color: textColor }}>
+        <div className="flex-1 overflow-y-auto">
           <div 
             className="page-container" 
             ref={mainScrollAreaRef}
