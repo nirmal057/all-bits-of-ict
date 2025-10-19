@@ -1,4 +1,3 @@
-
 // CORRECT HIERARCHY - DO NOT FLATTEN OR CHANGE THIS STRUCTURE UNLESS EXPLICITLY TOLD TO.
 // This structure is intentional. Sub-topics should be nested under their main competency.
 import type { Topic } from "../types";
@@ -264,12 +263,33 @@ export const topics_structure: Topic[] = [
       {
         id: "topic-9-8",
         title: "පාලන ව්‍යුහ",
-        notes: [
-          {id: "note-9-8-1"},
-          {id: "note-9-8-2"},
-          {id: "note-9-8-3"},
-          {id: "note-9-8-4"},
-        ]
+        subTopics: [
+           {
+            id: "topic-9-8-0",
+            title: "පාලන ව්‍යුහ හැඳින්වීම",
+            notes: [{ id: "note-9-8-0" }],
+          },
+          {
+            id: "topic-9-8-1",
+            title: "අනුක්‍රමය සහ ඉන්ඩෙන්ටේෂන්",
+            notes: [{ id: "note-9-8-1" }],
+          },
+          {
+            id: "topic-9-8-2",
+            title: "තේරීම් ව්‍යුහ (if, elif, else)",
+            notes: [{ id: "note-9-8-2" }],
+          },
+          {
+            id: "topic-9-8-3",
+            title: "පුනරාවර්තන ව්‍යුහ (Loops)",
+            notes: [{ id: "note-9-8-3" }],
+          },
+          {
+            id: "topic-9-8-4",
+            title: "නීඩිත ව්‍යුහ සහ ලූප පාලනය",
+            notes: [{ id: "note-9-8-4" }],
+          },
+        ],
       },
       { id: "topic-9-9", title: "උප-ක්‍රමලේඛ (ශ්‍රිත)", notes: [{ id: "note-9-9-0" }] },
       { id: "topic-9-10", title: "දත්ත ව්‍යුහ", notes: [{ id: "note-9-10-0" }] },

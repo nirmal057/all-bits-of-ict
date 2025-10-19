@@ -97,6 +97,7 @@ import { note_9_4_0 } from "./9-4-0";
 import { note_9_5_0 } from "./9-5-0";
 import { note_9_6_0 } from "./9-6-0";
 import { note_9_7_0 } from "./9-7-0";
+import { note_9_8_0 } from "./9-8-0";
 import { note_9_8_1 } from "./9-8-1";
 import { note_9_8_2 } from "./9-8-2";
 import { note_9_8_3 } from "./9-8-3";
@@ -214,6 +215,7 @@ export const notes: Note[] = [
     note_9_5_0,
     note_9_6_0,
     note_9_7_0,
+    note_9_8_0,
     note_9_8_1,
     note_9_8_2,
     note_9_8_3,
