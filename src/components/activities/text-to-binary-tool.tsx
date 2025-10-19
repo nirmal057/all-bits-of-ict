@@ -140,33 +140,8 @@ export const TextToBinaryTool = ({ isPrintView }: { isPrintView: boolean }) => {
       setShowExplanation(false);
   }
 
-  const inputArea = mode === 'text-to-binary' ? (
-      <Textarea
-        id="text-input"
-        value={textInput}
-        onChange={(e) => setTextInput(e.target.value)}
-        placeholder="Type text here..."
-        className="h-32 text-lg font-mono"
-        rows={4}
-      />
-  ) : (
-     <Textarea
-        id="binary-input"
-        value={binaryInput}
-        onChange={(e) => setBinaryInput(e.target.value)}
-        placeholder="Enter binary code here (e.g., 01001000 01100101)"
-        className="h-32 text-lg font-mono"
-        rows={4}
-      />
-  );
-  
-  const outputArea = (
-      <div className="p-4 rounded-md bg-muted min-h-[128px] text-lg font-mono break-words">
-          {error ? <span className="text-destructive text-sm">{error}</span> 
-                 : result || <span className="text-muted-foreground text-sm">Output will appear here...</span>}
-      </div>
-  );
-
+  const inputLabel = mode === 'text-to-binary' ? 'Your Text' : 'Binary Input';
+  const outputLabel = mode === 'text-to-binary' ? 'Binary Output' : 'Text Output';
 
   if (isPrintView) {
     return (
@@ -179,45 +154,66 @@ export const TextToBinaryTool = ({ isPrintView }: { isPrintView: boolean }) => {
 
   return (
     <Card className="not-prose my-6">
-      <CardHeader>
+      <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="flex items-center gap-2">Text ↔ Binary Converter</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-4">
-            <div className="space-y-2">
-                <Label htmlFor="text-input" className="flex items-center gap-2"><Type/> {mode === 'text-to-binary' ? 'Your Text' : 'Text Output'}</Label>
-                {mode === 'text-to-binary' ? inputArea : outputArea}
-            </div>
-            
-            <Button variant="outline" size="icon" onClick={switchMode} className="self-center">
-                <Repeat className="h-5 w-5" />
-                <span className="sr-only">Switch conversion direction</span>
-            </Button>
-
-            <div className="space-y-2">
-                <Label htmlFor="binary-output" className="flex items-center gap-2"><Binary /> {mode === 'text-to-binary' ? 'Binary Output' : 'Your Binary'}</Label>
-                 {mode === 'text-to-binary' ? outputArea : inputArea}
-            </div>
-        </div>
-        
-        <Separator />
-        
-        <div className="space-y-2 md:w-1/3">
-            <Label htmlFor="encoding-select">Encoding Scheme</Label>
+        <div className="flex items-center gap-2">
+            <Label htmlFor="encoding-select" className="text-sm font-medium">Encoding:</Label>
             <Select value={encoding} onValueChange={(v) => setEncoding(v as Encoding)}>
-                <SelectTrigger id="encoding-select">
+                <SelectTrigger id="encoding-select" className="w-[150px]">
                     <SelectValue placeholder="Select Encoding" />
                 </SelectTrigger>
                 <SelectContent>
                     <SelectItem value="ascii">ASCII</SelectItem>
-                    <SelectItem value="utf-8">UTF-8 (Unicode)</SelectItem>
+                    <SelectItem value="utf-8">UTF-8</SelectItem>
                 </SelectContent>
             </Select>
         </div>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="border rounded-lg shadow-lg">
+          <div className="p-4 space-y-2">
+            <Label htmlFor="input-area" className="flex items-center gap-2 text-sm text-muted-foreground"><Type/> {inputLabel}</Label>
+            {mode === 'text-to-binary' ? (
+                <Textarea
+                    id="input-area"
+                    value={textInput}
+                    onChange={(e) => setTextInput(e.target.value)}
+                    placeholder="Type text here..."
+                    className="h-28 text-base font-mono resize-none"
+                    rows={3}
+                />
+            ) : (
+                <Textarea
+                    id="input-area"
+                    value={binaryInput}
+                    onChange={(e) => setBinaryInput(e.target.value)}
+                    placeholder="Enter binary code here (e.g., 01001000 01100101)"
+                    className="h-28 text-base font-mono resize-none"
+                    rows={3}
+                />
+            )}
+          </div>
+          <div className="relative border-t border-b">
+              <Separator />
+              <div className="absolute inset-0 flex items-center justify-center">
+                  <Button variant="outline" size="icon" onClick={switchMode} className="rounded-full bg-background z-10">
+                      <Repeat className="h-5 w-5" />
+                      <span className="sr-only">Switch conversion direction</span>
+                  </Button>
+              </div>
+          </div>
+          <div className="p-4 space-y-2 bg-muted/50 rounded-b-lg">
+             <Label htmlFor="output-area" className="flex items-center gap-2 text-sm text-muted-foreground"><Binary /> {outputLabel}</Label>
+             <div className="p-4 rounded-md bg-background min-h-[112px] text-base font-mono break-words">
+                {error ? <span className="text-destructive text-sm">{error}</span> 
+                       : result || <span className="text-muted-foreground text-sm">Output will appear here...</span>}
+            </div>
+          </div>
+        </div>
       </CardContent>
 
-      {(error || result) && (
-        <CardFooter className="flex-col items-start gap-4 pt-4 border-t bg-muted/50">
+      {(error || (result && steps.length > 0)) && (
+        <CardFooter className="flex-col items-start gap-4 pt-4 border-t">
            {error && (
              <Alert variant="destructive" className="w-full">
                 <AlertCircle className="h-4 w-4" />
@@ -245,5 +241,3 @@ export const TextToBinaryTool = ({ isPrintView }: { isPrintView: boolean }) => {
     </Card>
   );
 };
-
-    
