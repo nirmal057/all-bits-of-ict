@@ -21,6 +21,7 @@ import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
 import { Button } from "./ui/button";
 import { Highlighter } from "./ui/highlighter";
 import { Logo } from "./logo";
+import { cn } from "@/lib/utils";
 
 const isPaper = (item: Note | Paper): item is Paper => "year" in item;
 
@@ -138,12 +139,12 @@ export const CoverPage = ({
   ];
 
   return (
-    <div className="a4-page">
+    <div className={cn("a4-page bg-transparent shadow-none border-0")}>
       <div className="relative h-full w-full">
         <RetroGrid />
         <div className="relative z-10">
           <div className="text-center mb-16 py-8 flex flex-col items-center justify-center overflow-hidden">
-            <Logo className="text-4xl md:text-6xl" />
+             <Logo className="text-4xl md:text-6xl" />
             <p className="z-10 text-muted-foreground mt-6 font-body text-lg md:text-xl max-w-2xl mx-auto">
               Your{" "}
               <Highlighter color="#A7D1AB">digital notebook</Highlighter> for{" "}
