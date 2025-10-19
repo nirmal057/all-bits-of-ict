@@ -23,6 +23,7 @@ import { Logo } from "./logo";
 import { cn } from "@/lib/utils";
 import React, { useState } from "react";
 import { ItemListDialog } from "./ui/item-list-dialog";
+import { Highlighter } from "./ui/highlighter";
 
 const isPaper = (item: Note | Paper): item is Paper => "year" in item;
 
@@ -145,10 +146,11 @@ export const CoverPage = ({
       <div className="relative h-full w-full">
         <RetroGrid />
         <div className="relative z-10">
-          <div className="text-center mb-16 py-8">
-             <div className="flex justify-center items-center">
-               <Logo className="text-4xl md:text-6xl" />
-             </div>
+           <div className="text-center mb-16 py-16">
+             <Logo className="text-5xl md:text-6xl" />
+             <p className="mt-4 text-lg text-muted-foreground">
+                Your <Highlighter>digital notebook</Highlighter> for A/L <Highlighter color="#BEF264">ICT studies</Highlighter>.
+             </p>
           </div>
 
            <h2 className="font-headline text-3xl font-bold mb-4">Dashboard</h2>
