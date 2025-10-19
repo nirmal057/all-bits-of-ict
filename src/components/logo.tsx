@@ -9,7 +9,7 @@ export function Logo({ className }: LogoProps) {
   return (
     <div className={cn("font-light", className)}>
         <span className="tracking-tight">All bits of </span>
-        <LineShadowText as="span" className="tracking-tight font-bold text-primary">
+        <LineShadowText as="span" className="tracking-tight font-bold text-primary" shadowColor="hsl(var(--primary-foreground))">
             ICT
         </LineShadowText>
     </div>
