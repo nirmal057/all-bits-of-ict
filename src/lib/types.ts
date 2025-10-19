@@ -1,5 +1,6 @@
 
 
+
 export type Activity =
   | 'activity-data-vs-info-quiz'
   | 'activity-data-processing-animation'
@@ -114,5 +115,3 @@ export interface DataStructure {
   tools: Note[];
   glossary: GlossaryTerm[];
 }
-
-    

@@ -17,6 +17,8 @@ import { useProgressStore } from "@/hooks/use-progress-store";
 import { useToast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { Sidebar, SidebarProvider, SidebarTrigger, SidebarInset } from "@/components/ui/sidebar";
+
 
 // Helper to check if an item is a Paper
 function isPaper(item: Note | Paper | Topic): item is Paper {
@@ -128,7 +130,6 @@ const BackgroundDecorations = () => {
 export default function ICTNotePage() {
   const [selectedItemId, setSelectedItemId] = useState<string | null>("cover-page");
   const [activeContent, setActiveContent] = useState<(Note | Paper | Topic)[]>([]);
-  const [isTocOpen, setIsTocOpen] = useState(false);
   const contentRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const mainScrollAreaRef = useRef<HTMLDivElement>(null);
   const [scrollTargetId, setScrollTargetId] = useState<string | null>(null);
@@ -308,8 +309,6 @@ export default function ICTNotePage() {
     if (shouldScroll && finalSelectedId !== 'cover-page' && finalSelectedId !== 'toc-page' && finalSelectedId !== 'glossary-page') {
       setTimeout(() => setScrollTargetId(finalSelectedId), 50);
     }
-    
-    setIsTocOpen(false);
   };
   
   const handleGoHome = () => {
@@ -393,25 +392,23 @@ export default function ICTNotePage() {
 
 
   return (
-    <div className="flex h-screen bg-muted/30 dark:bg-background relative">
-       <BackgroundDecorations />
-       <aside className="hidden lg:block w-[350px] xl:w-[400px] border-r bg-sidebar overflow-y-auto no-print">
-             <TableOfContents 
-                data={data} 
-                isOpen={true} 
-                onOpenChange={() => {}}
-                onItemSelect={(id, type) => handleItemSelect(id, type as any)}
-                selectedItemId={selectedItemId}
-                isSheet={false}
+    <SidebarProvider>
+      <div className="flex h-screen bg-muted/30 dark:bg-background relative">
+        <BackgroundDecorations />
+        <Sidebar>
+            <TableOfContents 
+              data={data} 
+              onItemSelect={(id, type) => handleItemSelect(id, type as any)}
+              selectedItemId={selectedItemId}
             />
-        </aside>
-        <div className="flex-1 flex flex-col">
-             <header className={cn("sticky top-0 z-20 border-b bg-background/80 backdrop-blur-sm no-print", isDashboard && "bg-transparent border-b-0")}>
+        </Sidebar>
+        <SidebarInset className="flex-1 flex flex-col">
+            <header className={cn("sticky top-0 z-20 border-b bg-background/80 backdrop-blur-sm no-print", isDashboard && "bg-transparent border-b-0")}>
                 <div className="container mx-auto flex h-16 items-center justify-between px-4">
                     <div className="flex items-center gap-2 font-semibold">
-                        <Button variant="ghost" size="icon" onClick={() => setIsTocOpen(true)} className="lg:hidden">
-                            <Menu className="h-6 w-6" />
-                        </Button>
+                        <SidebarTrigger>
+                          <Menu className="h-6 w-6" />
+                        </SidebarTrigger>
                          {!isDashboard && (
                             <div className="flex items-center gap-1 md:gap-2 text-sm text-muted-foreground truncate">
                                 <button onClick={handleGoHome} className="font-headline text-lg font-bold text-foreground">
@@ -463,16 +460,8 @@ export default function ICTNotePage() {
                     {renderContent()}
                 </div>
             </main>
-        </div>
-        {/* Mobile TOC Sheet */}
-        <TableOfContents 
-            data={data} 
-            isOpen={isTocOpen} 
-            onOpenChange={setIsTocOpen}
-            onItemSelect={(id, type) => handleItemSelect(id, type as any)}
-            selectedItemId={selectedItemId}
-            isSheet={true}
-        />
-    </div>
+        </SidebarInset>
+      </div>
+    </SidebarProvider>
   );
 }

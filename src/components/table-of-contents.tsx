@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useMemo, useState, useEffect } from 'react';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import type { DataStructure, Topic, Note, Paper } from "@/lib/types";
@@ -10,14 +10,12 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { FileText, Book, Construction, Home, BookOpen, BookText } from "lucide-react";
 import { cn } from '@/lib/utils';
 import { allNotes } from '@/lib/data';
+import { useSidebar } from './ui/sidebar';
 
 interface TableOfContentsProps {
   data: DataStructure;
-  isOpen: boolean;
-  onOpenChange: (isOpen: boolean) => void;
   onItemSelect: (id: string, type: 'note' | 'paper' | 'tool' | 'cover-page' | 'toc-page' | 'topic' | 'glossary') => void;
   selectedItemId: string | null;
-  isSheet?: boolean;
 }
 
 const findTopicPath = (topics: Topic[], itemId: string): string[] => {
@@ -182,8 +180,9 @@ const ToolsMenu = ({ tools, onItemSelect, selectedItemId }: { tools: Note[], onI
 );
 
 
-const TableOfContentsInner = ({ data, onItemSelect, selectedItemId, isSheet }: Omit<TableOfContentsProps, 'isOpen' | 'onOpenChange'>) => {
+export const TableOfContents = ({ data, onItemSelect, selectedItemId }: TableOfContentsProps) => {
   const [manualExpandedTopics, setManualExpandedTopics] = useState<string[]>([]);
+  const { setOpenMobile } = useSidebar();
   
   const autoExpandedTopics = useMemo(() => {
     if (!selectedItemId) return [];
@@ -212,24 +211,17 @@ const TableOfContentsInner = ({ data, onItemSelect, selectedItemId, isSheet }: O
     setActiveTab(selectedTabValue);
   }, [selectedTabValue]);
 
-  const Header = () => (
-    <>
-      <h2 className="text-2xl font-bold font-headline">Table of Contents</h2>
-      <p className="text-sm text-muted-foreground mt-1">Browse and navigate the syllabus.</p>
-    </>
-  );
+  const handleAndClose = (id: string, type: 'note' | 'paper' | 'tool' | 'cover-page' | 'toc-page' | 'topic' | 'glossary') => {
+      onItemSelect(id, type);
+      setOpenMobile(false);
+  }
 
   return (
     <>
-      {isSheet ? (
-        <SheetHeader className="p-4 pb-2">
-           <SheetTitle>Table of Contents</SheetTitle>
-        </SheetHeader>
-      ) : (
-        <div className="p-4 pb-2">
-            <Header />
-        </div>
-      )}
+      <div className="p-4 pb-2">
+         <h2 className="text-2xl font-bold font-headline">Table of Contents</h2>
+         <p className="text-sm text-muted-foreground mt-1">Browse and navigate the syllabus.</p>
+      </div>
       <div className="px-4 py-2">
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="grid w-full grid-cols-3">
@@ -240,7 +232,7 @@ const TableOfContentsInner = ({ data, onItemSelect, selectedItemId, isSheet }: O
           <ScrollArea className="h-[calc(100vh-160px)] mt-2">
             <TabsContent value="notes" className="pr-2 space-y-1">
               <button 
-                onClick={() => onItemSelect('cover-page', 'cover-page')} 
+                onClick={() => handleAndClose('cover-page', 'cover-page')} 
                 className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-2 rounded hover:bg-muted font-semibold",
                    selectedItemId === 'cover-page' && "bg-primary/10 text-primary"
                 )}
@@ -249,7 +241,7 @@ const TableOfContentsInner = ({ data, onItemSelect, selectedItemId, isSheet }: O
                 <span className="flex-grow">Cover Page</span>
               </button>
                <button 
-                onClick={() => onItemSelect('toc-page', 'toc-page')} 
+                onClick={() => handleAndClose('toc-page', 'toc-page')} 
                 className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-2 rounded hover:bg-muted font-semibold",
                    selectedItemId === 'toc-page' && "bg-primary/10 text-primary"
                 )}
@@ -258,7 +250,7 @@ const TableOfContentsInner = ({ data, onItemSelect, selectedItemId, isSheet }: O
                 <span className="flex-grow">Table of Contents</span>
               </button>
                <button 
-                onClick={() => onItemSelect('glossary-page', 'glossary')} 
+                onClick={() => handleAndClose('glossary-page', 'glossary')} 
                 className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-2 rounded hover:bg-muted font-semibold",
                    selectedItemId === 'glossary-page' && "bg-primary/10 text-primary"
                 )}
@@ -269,49 +261,21 @@ const TableOfContentsInner = ({ data, onItemSelect, selectedItemId, isSheet }: O
               <div className="my-2 border-b"></div>
               <TopicMenu 
                   topics={data.topics} 
-                  onItemSelect={onItemSelect as any} 
+                  onItemSelect={handleAndClose as any} 
                   selectedItemId={selectedItemId} 
                   autoExpandedTopics={combinedExpandedTopics}
                   onManualExpand={setManualExpandedTopics}
               />
             </TabsContent>
             <TabsContent value="papers" className="pr-2">
-              <PapersMenu papers={data.pastPapers} onItemSelect={onItemSelect as any} selectedItemId={selectedItemId} />
+              <PapersMenu papers={data.pastPapers} onItemSelect={handleAndClose as any} selectedItemId={selectedItemId} />
             </TabsContent>
             <TabsContent value="tools" className="pr-2">
-               <ToolsMenu tools={data.tools} onItemSelect={onItemSelect as any} selectedItemId={selectedItemId} />
+               <ToolsMenu tools={data.tools} onItemSelect={handleAndClose as any} selectedItemId={selectedItemId} />
             </TabsContent>
           </ScrollArea>
         </Tabs>
       </div>
     </>
   )
-}
-
-export function TableOfContents({ data, isOpen, onOpenChange, onItemSelect, selectedItemId, isSheet = true }: TableOfContentsProps) {
-  if (isSheet) {
-    return (
-      <Sheet open={isOpen} onOpenChange={onOpenChange}>
-        <SheetContent side="left" className="w-full max-w-sm sm:max-w-md p-0">
-          <TableOfContentsInner 
-            data={data} 
-            onItemSelect={onItemSelect} 
-            selectedItemId={selectedItemId}
-            isSheet={true} 
-          />
-        </SheetContent>
-      </Sheet>
-    );
-  }
-
-  return (
-    <div className="h-full">
-      <TableOfContentsInner 
-        data={data} 
-        onItemSelect={onItemSelect} 
-        selectedItemId={selectedItemId}
-        isSheet={false} 
-      />
-    </div>
-  );
 }
