@@ -24,6 +24,7 @@ import { cn } from "@/lib/utils";
 import React, { useState } from "react";
 import { ItemListDialog } from "./ui/item-list-dialog";
 import { Highlighter } from "./ui/highlighter";
+import { LightRays } from "./ui/light-rays";
 
 const isPaper = (item: Note | Paper): item is Paper => "year" in item;
 
@@ -149,13 +150,16 @@ export const CoverPage = ({
 
   return (
      <div className={cn("a4-page", isCoverPage && "bg-transparent shadow-none border-0")}>
-      <div className="relative z-10">
-        <div className="text-center mb-16 py-16">
-           <Logo className="text-4xl md:text-6xl" />
-          <p className="mt-4 text-lg text-muted-foreground">
-            Your <Highlighter>digital notebook</Highlighter> for A/L{" "}
-            <Highlighter color="#BEF264">ICT studies</Highlighter>.
-          </p>
+      <div className="relative">
+        <div className="relative flex h-[400px] w-full flex-col items-center justify-center overflow-hidden rounded-lg bg-background md:shadow-xl mb-16">
+            <LightRays color="hsla(var(--primary), 0.2)" />
+             <div className="text-center">
+                <Logo className="text-4xl md:text-6xl" />
+                <p className="mt-4 text-lg text-muted-foreground">
+                    Your <Highlighter>digital notebook</Highlighter> for A/L{" "}
+                    <Highlighter color="#BEF264">ICT studies</Highlighter>.
+                </p>
+            </div>
         </div>
 
         <h2 className="font-headline text-3xl font-bold mb-4">Dashboard</h2>
@@ -216,5 +220,3 @@ export const CoverPage = ({
     </div>
   );
 };
-
-      

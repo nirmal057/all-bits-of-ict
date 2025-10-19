@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
@@ -21,8 +20,6 @@ import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { ViewSettingsPanel } from "@/components/view-settings-panel";
 import { Logo } from "@/components/logo";
-import { LightRays } from "@/components/ui/light-rays";
-
 
 // Helper to check if an item is a Paper
 function isPaper(item: Note | Paper | Topic): item is Paper {
@@ -429,9 +426,8 @@ export default function ICTNotePage() {
                 </div>
             </div>
         </header>
-        <div className="page-container relative" ref={mainScrollAreaRef}>
-          {selectedItemId === 'cover-page' && <LightRays color="hsla(var(--primary), 0.2)" className="z-[-10]" />}
-          <main className="relative z-10">
+        <div className="page-container" ref={mainScrollAreaRef}>
+          <main>
             {renderContent()}
           </main>
         </div>
