@@ -5,9 +5,8 @@ import { useState, useEffect } from 'react';
 import { Button } from '../ui/button';
 import { Badge } from '../ui/badge';
 import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from '@/components/ui/tooltip';
-import { Binary, Link2, Server, FileText } from 'lucide-react';
-import { Input } from '../ui/input';
-import { cn } from '@/lib/utils';
+import { Binary, Link2, Server, FileText, Code } from 'lucide-react';
+import { Textarea } from '../ui/textarea';
 
 export function WwwDeconstructed({ isPrintView }: { isPrintView: boolean }) {
   const [url, setUrl] = useState('');
@@ -30,6 +29,7 @@ export function WwwDeconstructed({ isPrintView }: { isPrintView: boolean }) {
   }, []);
 
   const historyText = `1991 දී ටිම් බර්නර්ස්-ලී (Tim Berners-Lee) විසින් WWW නිර්මාණය කරන ලදී. ඔහු විසින් හඳුන්වාදුන් URL (වෙබ් ලිපිනය), HTTP (දත්ත හුවමාරු නියමාවලිය) සහ HTML (වෙබ් පිටු නිර්මාණය කරන භාෂාව) යන තාක්ෂණයන් අදටත් වෙබ් අඩවි ක්‍රියාත්මක වීමේ පදනමයි.`;
+  const historyHtml = `<p class="text-sm">${historyText}</p>`;
 
   if (isPrintView) {
       return (
@@ -45,33 +45,30 @@ export function WwwDeconstructed({ isPrintView }: { isPrintView: boolean }) {
         <p className="text-sm">{historyText}</p>
         
         {!isDeconstructed ? (
-          <Button variant="outline" size="sm" onClick={() => setIsDeconstructed(true)}>Deconstruct URL</Button>
+          <Button variant="outline" size="sm" onClick={() => setIsDeconstructed(true)}>Deconstruct</Button>
         ) : (
-          <div className="space-y-2">
-            <p className="text-xs text-muted-foreground font-semibold">Let's break down this page's URL:</p>
-            {url ? (
-              <div className="flex flex-wrap items-center gap-1 p-2 bg-background border rounded-md text-sm font-mono shadow-inner">
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Badge variant="secondary" className="cursor-help">{protocol}</Badge>
-                  </TooltipTrigger>
-                  <TooltipContent><p className="flex items-center gap-2"><Binary className="h-4 w-4"/> Protocol: The method for exchanging data (e.g., HTTP, HTTPS).</p></TooltipContent>
-                </Tooltip>
-                <span className="text-muted-foreground">//</span>
-                <Tooltip>
-                   <TooltipTrigger asChild>
-                    <Badge variant="secondary" className="cursor-help">{hostname}</Badge>
-                  </TooltipTrigger>
-                  <TooltipContent><p className="flex items-center gap-2"><Server className="h-4 w-4"/> Hostname: The domain name that identifies the server.</p></TooltipContent>
-                </Tooltip>
-                <Tooltip>
-                   <TooltipTrigger asChild>
-                    <Badge variant="outline" className="cursor-help truncate max-w-[200px]">{pathname}</Badge>
-                  </TooltipTrigger>
-                  <TooltipContent><p className="flex items-center gap-2"><FileText className="h-4 w-4"/> Path: The specific resource or page on the server.</p></TooltipContent>
-                </Tooltip>
-              </div>
-            ) : <p className="text-sm text-muted-foreground">Loading URL...</p>}
+          <div className="space-y-4">
+            <div className="space-y-2">
+                <p className="text-xs text-muted-foreground font-semibold flex items-center gap-1.5"><Link2 className="h-3 w-3"/> URL Breakdown:</p>
+                {url ? (
+                <div className="flex flex-wrap items-center gap-1 p-2 bg-background border rounded-md text-sm font-mono shadow-inner">
+                    <Tooltip><TooltipTrigger asChild><Badge variant="secondary" className="cursor-help">{protocol}</Badge></TooltipTrigger><TooltipContent><p className="flex items-center gap-2"><Binary className="h-4 w-4"/> Protocol</p></TooltipContent></Tooltip>
+                    <span className="text-muted-foreground">//</span>
+                    <Tooltip><TooltipTrigger asChild><Badge variant="secondary" className="cursor-help">{hostname}</Badge></TooltipTrigger><TooltipContent><p className="flex items-center gap-2"><Server className="h-4 w-4"/> Hostname</p></TooltipContent></Tooltip>
+                    <Tooltip><TooltipTrigger asChild><Badge variant="outline" className="cursor-help truncate max-w-[150px]">{pathname}</Badge></TooltipTrigger><TooltipContent><p className="flex items-center gap-2"><FileText className="h-4 w-4"/> Path</p></TooltipContent></Tooltip>
+                </div>
+                ) : <p className="text-sm text-muted-foreground">Loading URL...</p>}
+            </div>
+
+            <div className="space-y-2">
+              <p className="text-xs text-muted-foreground font-semibold flex items-center gap-1.5"><Code className="h-3 w-3"/> HTML Source:</p>
+              <Textarea 
+                readOnly 
+                value={historyHtml}
+                className="text-xs font-mono bg-background h-20 resize-none"
+              />
+            </div>
+
             <Button variant="link" size="sm" className="p-0 h-auto" onClick={() => setIsDeconstructed(false)}>Hide Deconstruction</Button>
           </div>
         )}
