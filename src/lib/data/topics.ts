@@ -75,7 +75,7 @@ export const topics_structure: Topic[] = [
         ],
       },
       {
-        id: "topic-2-3",
+        id: "topic-2-2",
         title: "වොන් නියුමාන් නිර්මිතය",
         notes: [
             { id: "note-2-2-1" },
@@ -234,31 +234,27 @@ export const topics_structure: Topic[] = [
     id: "topic-9",
     title: "ක්‍රමලේඛනය",
     subTopics: [
-      { 
-        id: "topic-9-1", 
-        title: "ගැටළු විසඳීමේ ක්‍රියාවලිය", 
+      {
+        id: "topic-9-1",
+        title: "ගැටළු විසඳීමේ ක්‍රියාවලිය",
         subTopics: [
-          { id: "topic-9-1-1", title: "පියවර 1: ගැටලුව හඳුනා ගැනීම", notes: [{id: "note-9-1-1"}] },
-          { id: "topic-9-1-2", title: "පියවර 2: ගැටලුව නිර්වචනය කිරීම", notes: [{id: "note-9-1-2"}] },
-          { id: "topic-9-1-3", title: "පියවර 3: විසඳුම සැලසුම් කිරීම", notes: [{id: "note-9-1-3"}] },
-          { id: "topic-9-1-4", title: "පියවර 4: ක්‍රියාත්මක කිරීම", notes: [{id: "note-9-1-4"}] },
-          { id: "topic-9-1-5", title: "පියවර 5: පරීක්ෂා කිරීම", notes: [{id: "note-9-1-5"}] },
-          { id: "topic-9-1-6", title: "පියවර 6: නඩත්තු කිරීම", notes: [{id: "note-9-1-6"}] }
+          { id: "topic-9-1-1", title: "පියවර 1: ගැටලුව හඳුනා ගැනීම", notes: [{ id: "note-9-1-1" }] },
+          { id: "topic-9-1-2", title: "පියවර 2: ගැටලුව නිර්වචනය කිරීම", notes: [{ id: "note-9-1-2" }] },
+          { id: "topic-9-1-3", title: "පියවර 3: විසඳුම සැලසුම් කිරීම", notes: [{ id: "note-9-1-3" }] },
+          { id: "topic-9-1-4", title: "පියවර 4: ක්‍රියාත්මක කිරීම", notes: [{ id: "note-9-1-4" }] },
+          { id: "topic-9-1-5", title: "පියවර 5: පරීක්ෂා කිරීම සහ නිදොස් කිරීම", notes: [{ id: "note-9-1-5" }] },
+          { id: "topic-9-1-6", title: "පියවර 6: නඩත්තු කිරීම", notes: [{ id: "note-9-1-6" }] }
         ]
       },
-      { id: "topic-9-2", title: "මුදුන් සිට පහළට සැලසුම් කිරීම", notes: [{ id: "note-9-2-0" }] },
+      { id: "topic-9-2", title: "මුදුන් සිට පහළට සැලසුම් කිරීම සහ පියවරාකාර පිරිපහදුව", notes: [{ id: "note-9-2-0" }] },
       { id: "topic-9-3", title: "ඇල්ගොරිතමික ප්‍රවේශය", notes: [{ id: "note-9-3-0" }] },
       { id: "topic-9-4", title: "ක්‍රමලේඛන සුසමාදර්ශ", notes: [{ id: "note-9-4-0" }] },
       { id: "topic-9-5", title: "ක්‍රමලේඛන පරිවර්තනය", notes: [{ id: "note-9-5-0" }] },
       { id: "topic-9-6", title: "සමෝධානික සංවර්ධන පරිසරය (IDE)", notes: [{ id: "note-9-6-0" }] },
-      { 
-        id: "topic-9-7", 
-        title: "Python මූලිකාංග", 
-        notes: [{ id: "note-9-7-0" }]
-      },
-      { 
-        id: "topic-9-8", 
-        title: "පාලන ව්‍යුහ", 
+      { id: "topic-9-7", title: "Python මූලිකාංග", notes: [{ id: "note-9-7-0" }] },
+      {
+        id: "topic-9-8",
+        title: "පාලන ව්‍යුහ",
         subTopics: [
           {id: "topic-9-8-1", title: "හැඳින්වීම සහ අනුක්‍රමය", notes: [{id: "note-9-8-1"}]},
           {id: "topic-9-8-2", title: "තේරීම් ව්‍යුහ (if, elif, else)", notes: [{id: "note-9-8-2"}]},
