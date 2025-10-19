@@ -1,6 +1,7 @@
 
 
 
+
 export type Activity =
   | 'activity-data-vs-info-quiz'
   | 'activity-data-processing-animation'
@@ -31,7 +32,7 @@ export interface Note {
   type: 'markdown' | 'html';
   tags: string[];
   diagram?: string;
-  relatedQuestions: (MCQQuestion | StructuredQuestion)[]; // Will be added dynamically
+  relatedQuestions?: (MCQQuestion | StructuredQuestion)[]; 
   relatedNoteId?: string;
 }
 

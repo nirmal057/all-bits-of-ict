@@ -18,6 +18,7 @@ import { useProgressStore } from "@/hooks/use-progress-store";
 import RetroGrid from "./magicui/retro-grid";
 import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
 import { Button } from "./ui/button";
+import { Highlighter } from "./ui/highlighter";
 
 const isPaper = (item: Note | Paper): item is Paper => "year" in item;
 
@@ -144,8 +145,14 @@ export const CoverPage = ({
           <span className="text-primary">ICT</span>
         </h1>
         <p className="z-10 text-muted-foreground mt-4 font-body text-lg md:text-xl max-w-2xl mx-auto">
-          Your digital notebook for A/L ICT studies. Track progress, review
-          papers, and master the curriculum.
+          Your{" "}
+          <Highlighter color="#A7D1AB">digital notebook</Highlighter> for{" "}
+          <Highlighter color="#FFB703">A/L ICT studies</Highlighter>. Track progress,
+          review papers, and{" "}
+          <Highlighter action="underline" color="#77A658">
+            master the curriculum
+          </Highlighter>
+          .
         </p>
       </div>
 
@@ -179,5 +186,3 @@ export const CoverPage = ({
     </div>
   );
 };
-
-    
