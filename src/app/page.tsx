@@ -17,7 +17,7 @@ import { useProgressStore } from "@/hooks/use-progress-store";
 import { useToast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { Sidebar, SidebarProvider, SidebarTrigger, SidebarInset } from "@/components/ui/sidebar";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 
 // Helper to check if an item is a Paper
@@ -94,39 +94,6 @@ const ChapterPage = ({ topic, chapterNumber }: { topic: Topic, chapterNumber: st
     </div>
 );
 
-
-const BackgroundDecorations = () => {
-    return (
-        <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-grid opacity-30">
-        {[
-            { icon: Book, top: '15%', left: '10%', size: '48px' },
-            { icon: Code, top: '25%', left: '80%', size: '32px' },
-            { icon: FileText, top: '70%', left: '20%', size: '40px' },
-            { icon: Bookmark, top: '85%', left: '90%', size: '36px' },
-            { icon: BookOpen, top: '50%', left: '50%', size: '64px' },
-        ].map((item, index) => (
-            <motion.div
-            key={index}
-            className="absolute text-muted-foreground/30 dark:text-muted-foreground/20"
-            style={{ top: item.top, left: item.left, fontSize: item.size }}
-            animate={{
-                opacity: [0.5, 1, 0.5],
-                scale: [1, 1.05, 1],
-            }}
-            transition={{
-                duration: 5,
-                repeat: Infinity,
-                repeatType: "reverse",
-                delay: index * 1.5,
-            }}
-            >
-            <item.icon className="h-full w-full" />
-            </motion.div>
-        ))}
-        </div>
-    );
-};
-
 export default function ICTNotePage() {
   const [selectedItemId, setSelectedItemId] = useState<string | null>("cover-page");
   const [activeContent, setActiveContent] = useState<(Note | Paper | Topic)[]>([]);
@@ -137,6 +104,7 @@ export default function ICTNotePage() {
   const observerRef = useRef<IntersectionObserver | null>(null);
   const { bookmarks, toggleBookmark, addLastViewed } = useProgressStore();
   const { toast } = useToast();
+  const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     handleItemSelect("cover-page", 'cover-page', true);
@@ -305,6 +273,7 @@ export default function ICTNotePage() {
     
     setActiveContent(contentToShow);
     setSelectedItemId(id); 
+    setMobileMenuOpen(false);
 
     if (shouldScroll && finalSelectedId !== 'cover-page' && finalSelectedId !== 'toc-page' && finalSelectedId !== 'glossary-page') {
       setTimeout(() => setScrollTargetId(finalSelectedId), 50);
@@ -392,78 +361,79 @@ export default function ICTNotePage() {
 
 
   return (
-    <SidebarProvider>
-      <div className="flex h-screen bg-muted/30 dark:bg-background relative">
-        <BackgroundDecorations />
-        <Sidebar variant="floating" collapsible="offcanvas">
-            <TableOfContents 
-              data={data} 
-              onItemSelect={(id, type) => handleItemSelect(id, type as any)}
-              selectedItemId={selectedItemId}
-            />
-        </Sidebar>
-        <SidebarInset className="flex-1 flex flex-col">
-          <div className="flex-1 flex flex-col overflow-hidden">
-            <header className={cn("sticky top-0 z-20 border-b bg-background/80 backdrop-blur-sm no-print", isDashboard && "bg-transparent border-b-0")}>
-                <div className="container mx-auto flex h-16 items-center justify-between px-4">
-                    <div className="flex items-center gap-2 font-semibold">
-                        <SidebarTrigger>
-                          <Menu className="h-6 w-6" />
-                        </SidebarTrigger>
-                         {!isDashboard && (
-                            <div className="flex items-center gap-1 md:gap-2 text-sm text-muted-foreground truncate">
-                                <button onClick={handleGoHome} className="font-headline text-lg font-bold text-foreground">
-                                    <span className="text-primary/90">All</span> <span className="text-primary/70">Bits</span> of <span className="text-primary">ICT</span>
-                                </button>
-                                {parentTopic ? (
-                                    <>
-                                        <ChevronRight className="h-4 w-4" />
-                                        <span className="hidden sm:inline truncate">{parentTopic.title}</span>
-                                        <span className="sm:hidden truncate">...</span>
-                                        <ChevronRight className="h-4 w-4" />
-                                    </>
-                                ) : itemType && itemType !== 'note' && itemType !== 'topic' ? (
-                                    <>
-                                        <ChevronRight className="h-4 w-4" />
-                                        {itemType === 'glossary' && <BookText className="h-4 w-4 text-foreground" />}
-                                        {itemType === 'tool' && <Construction className="h-4 w-4 text-foreground" />}
-                                        {itemType === 'paper' && <BookOpen className="h-4 w-4 text-foreground" />}
-                                    </>
-                                ) : null}
-                                <span className="font-semibold text-foreground truncate">
-                                    {currentSelectedItem ? currentSelectedItem.title : 'All Bits of ICT'}
-                                </span>
-                            </div>
-                        )}
-                         {isDashboard && (
-                            <div className="flex items-center gap-2 font-headline text-2xl font-bold">
-                                <span className="text-primary/90">All</span>
-                                <span className="text-primary/70">Bits</span>
-                                of <span className="text-primary">ICT</span>
-                            </div>
-                         )}
-                    </div>
-                    <div className="flex items-center gap-2">
-                        {currentSelectedItem && ['note', 'paper'].includes(itemType || '') && !isDashboard && (
-                            <Button variant="ghost" size="icon" onClick={handleToggleBookmark} aria-label="Bookmark">
-                                <Bookmark className={`h-5 w-5 ${isBookmarked ? 'fill-current text-primary' : ''}`} />
+    <div className="flex h-screen bg-muted/30 dark:bg-background">
+      
+      {/* Desktop Sidebar */}
+      <aside className="w-80 hidden md:flex flex-col border-r bg-background">
+        <TableOfContents 
+          data={data} 
+          onItemSelect={(id, type) => handleItemSelect(id, type as any)}
+          selectedItemId={selectedItemId}
+        />
+      </aside>
+
+      <div className="flex-1 flex flex-col overflow-hidden">
+        <header className={cn("sticky top-0 z-20 border-b bg-background/80 backdrop-blur-sm no-print", isDashboard && "bg-transparent border-b-0")}>
+            <div className="container mx-auto flex h-16 items-center justify-between px-4">
+                <div className="flex items-center gap-2 font-semibold">
+                    <Sheet open={isMobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+                        <SheetTrigger asChild className="md:hidden">
+                           <Button variant="ghost" size="icon">
+                              <Menu className="h-6 w-6" />
                             </Button>
-                        )}
-                        <Button variant="ghost" size="icon" onClick={handleGoHome} aria-label="Go to Cover Page">
-                            <Home className="h-5 w-5" />
+                        </SheetTrigger>
+                        <SheetContent side="left" className="p-0 w-80">
+                           <TableOfContents 
+                              data={data} 
+                              onItemSelect={(id, type) => handleItemSelect(id, type as any)}
+                              selectedItemId={selectedItemId}
+                            />
+                        </SheetContent>
+                    </Sheet>
+                      <div className="flex items-center gap-1 md:gap-2 text-sm text-muted-foreground truncate">
+                          <button onClick={handleGoHome} className="font-headline text-lg font-bold text-foreground">
+                              <span className="text-primary/90">All</span> <span className="text-primary/70">Bits</span> of <span className="text-primary">ICT</span>
+                          </button>
+                          {parentTopic ? (
+                              <>
+                                  <ChevronRight className="h-4 w-4" />
+                                  <span className="hidden sm:inline truncate">{parentTopic.title}</span>
+                                  <span className="sm:hidden truncate">...</span>
+                                  <ChevronRight className="h-4 w-4" />
+                              </>
+                          ) : itemType && itemType !== 'note' && itemType !== 'topic' && !isDashboard ? (
+                              <>
+                                  <ChevronRight className="h-4 w-4" />
+                                  {itemType === 'glossary' && <BookText className="h-4 w-4 text-foreground" />}
+                                  {itemType === 'tool' && <Construction className="h-4 w-4 text-foreground" />}
+                                  {itemType === 'paper' && <BookOpen className="h-4 w-4 text-foreground" />}
+                              </>
+                          ) : null}
+                          <span className="font-semibold text-foreground truncate">
+                              {!isDashboard && currentSelectedItem ? currentSelectedItem.title : ''}
+                          </span>
+                      </div>
+                </div>
+                <div className="flex items-center gap-2">
+                    {currentSelectedItem && ['note', 'paper'].includes(itemType || '') && !isDashboard && (
+                        <Button variant="ghost" size="icon" onClick={handleToggleBookmark} aria-label="Bookmark">
+                            <Bookmark className={`h-5 w-5 ${isBookmarked ? 'fill-current text-primary' : ''}`} />
                         </Button>
-                        <ThemeToggle />
-                    </div>
+                    )}
+                    <Button variant="ghost" size="icon" onClick={handleGoHome} aria-label="Go to Cover Page">
+                        <Home className="h-5 w-5" />
+                    </Button>
+                    <ThemeToggle />
                 </div>
-            </header>
-            <main className="flex-1 overflow-y-auto" ref={mainScrollAreaRef}>
-                <div className="page-container">
-                    {renderContent()}
-                </div>
-            </main>
-          </div>
-        </SidebarInset>
+            </div>
+        </header>
+        <main className="flex-1 overflow-y-auto" ref={mainScrollAreaRef}>
+            <div className="page-container">
+                {renderContent()}
+            </div>
+        </main>
       </div>
-    </SidebarProvider>
+    </div>
   );
 }
+    

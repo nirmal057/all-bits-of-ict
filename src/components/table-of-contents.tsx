@@ -10,7 +10,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { FileText, Book, Construction, Home, BookOpen, BookText } from "lucide-react";
 import { cn } from '@/lib/utils';
 import { allNotes } from '@/lib/data';
-import { useSidebar } from './ui/sidebar';
 
 interface TableOfContentsProps {
   data: DataStructure;
@@ -182,7 +181,6 @@ const ToolsMenu = ({ tools, onItemSelect, selectedItemId }: { tools: Note[], onI
 
 export const TableOfContents = ({ data, onItemSelect, selectedItemId }: TableOfContentsProps) => {
   const [manualExpandedTopics, setManualExpandedTopics] = useState<string[]>([]);
-  const { setOpenMobile } = useSidebar();
   
   const autoExpandedTopics = useMemo(() => {
     if (!selectedItemId) return [];
@@ -213,7 +211,6 @@ export const TableOfContents = ({ data, onItemSelect, selectedItemId }: TableOfC
 
   const handleAndClose = (id: string, type: 'note' | 'paper' | 'tool' | 'cover-page' | 'toc-page' | 'topic' | 'glossary') => {
       onItemSelect(id, type);
-      setOpenMobile(false);
   }
 
   return (
