@@ -428,12 +428,12 @@ export default function ICTNotePage() {
             </div>
         </header>
         <main className="flex-1 overflow-y-auto" ref={mainScrollAreaRef}>
-            <div className="page-container">
-                {renderContent()}
-            </div>
+          {renderContent()}
         </main>
       </div>
     </div>
   );
 }
+    
+
     

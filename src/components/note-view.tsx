@@ -209,39 +209,39 @@ export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewP
     const isCompleted = completedTopics.includes(note.id);
 
     return (
-        <div className="page-wrapper" id={note.id}>
-            <div className="a4-page">
-                
-                <h1 className="font-headline text-4xl font-bold mb-2">{note.title}</h1>
+        <div className="a4-page">
+            
+            <h1 className="font-headline text-4xl font-bold mb-2">{note.title}</h1>
 
-                <div>{parseAndRenderContent(note.content, isPrinting)}</div>
+            <div>{parseAndRenderContent(note.content, isPrinting)}</div>
 
-                {diagramImage && (
-                    <div className="my-8">
-                        <h3 className="font-headline text-xl font-semibold mb-4">Diagram</h3>
-                        <Image
-                            src={diagramImage.imageUrl}
-                            alt={diagramImage.description}
-                            width={600}
-                            height={400}
-                            className="rounded-lg border shadow-sm"
-                            data-ai-hint={diagramImage.imageHint}
-                        />
-                    </div>
-                )}
-                
-                <div className={isPrinting ? 'hidden' : 'print:hidden'}>
-                    <RelatedQuestions questionIds={relatedQuestionIds || []} onQuestionLinkClick={onQuestionLinkClick} />
+            {diagramImage && (
+                <div className="my-8">
+                    <h3 className="font-headline text-xl font-semibold mb-4">Diagram</h3>
+                    <Image
+                        src={diagramImage.imageUrl}
+                        alt={diagramImage.description}
+                        width={600}
+                        height={400}
+                        className="rounded-lg border shadow-sm"
+                        data-ai-hint={diagramImage.imageHint}
+                    />
                 </div>
-                 {isPrinting && printSettings?.includeQuestions && <RelatedQuestions questionIds={relatedQuestionIds || []} onQuestionLinkClick={onQuestionLinkClick} />}
+            )}
+            
+            <div className={isPrinting ? 'hidden' : 'print:hidden'}>
+                <RelatedQuestions questionIds={relatedQuestionIds || []} onQuestionLinkClick={onQuestionLinkClick} />
+            </div>
+             {isPrinting && printSettings?.includeQuestions && <RelatedQuestions questionIds={relatedQuestionIds || []} onQuestionLinkClick={onQuestionLinkClick} />}
 
-                <div className="mt-8 pt-4 border-t no-print">
-                    <Button onClick={() => toggleTopicComplete(note.id)} variant={isCompleted ? "default" : "outline"}>
-                        <Check className="mr-2 h-4 w-4" />
-                        {isCompleted ? "Completed" : "Mark as Complete"}
-                    </Button>
-                </div>
+            <div className="mt-8 pt-4 border-t no-print">
+                <Button onClick={() => toggleTopicComplete(note.id)} variant={isCompleted ? "default" : "outline"}>
+                    <Check className="mr-2 h-4 w-4" />
+                    {isCompleted ? "Completed" : "Mark as Complete"}
+                </Button>
             </div>
         </div>
     );
 }
+
+    
