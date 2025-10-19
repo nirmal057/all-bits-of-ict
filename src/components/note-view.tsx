@@ -4,7 +4,7 @@
 
 import type { Note, Paper, MCQQuestion, StructuredQuestion, Activity } from "@/lib/types";
 import { Badge } from "./ui/badge";
-import { Tag, Link } from 'lucide-react';
+import { Tag, Link, Check } from 'lucide-react';
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
@@ -24,13 +24,14 @@ import { NumberSystemConverter } from "./activities/number-system-converter";
 import { SignedNumberConverter } from "./activities/signed-number-converter";
 import { ColorPickerTool } from "./activities/color-picker-tool";
 import { PositionalAbacus } from "./activities/positional-abacus";
-import { PythonSandbox } from "./activities/python-sandbox";
 import { VonNeumannArchitectureDiagram } from "./diagrams/von-neumann-architecture";
 import { FetchDecodeExecuteCycleSimulator } from "./activities/fetch-decode-execute-simulator";
 import { HTMLSandbox } from "./activities/html-sandbox";
 import { MemoryAccessSimulator } from "./activities/memory-access-simulator";
 import { TextToBinaryTool } from "./activities/text-to-binary-tool";
 import { BinaryCalculator } from "./activities/binary-calculator";
+import { useProgressStore } from "@/hooks/use-progress-store";
+import { PythonSandbox } from "./activities/python-sandbox";
 
 const SQLSandbox = dynamic(() => import('./activities/sql-sandbox').then(mod => mod.SQLSandbox), { ssr: false });
 
@@ -171,7 +172,7 @@ export const parseAndRenderContent = (htmlContent: string, isPrintView: boolean)
         if (part.startsWith('<Activity')) {
             const idMatch = part.match(/id="([^"]+)"/);
             const activityId = idMatch ? idMatch[1] as Activity : null;
-            const codeMatch = part.match(/code={\`([\s\S]*?)\`}/);
+            const codeMatch = part.match(/code={`([\s\S]*?)`}/);
             const code = codeMatch ? codeMatch[1] : undefined;
             if(activityId) {
                 return (
@@ -199,9 +200,11 @@ export const parseAndRenderContent = (htmlContent: string, isPrintView: boolean)
 };
 
 export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewProps) {
+    const { completedTopics, toggleTopicComplete } = useProgressStore();
     const diagramImage = PlaceHolderImages.find(img => img.id === note.diagram);
     const relatedQuestionIds = (note.relatedQuestions || []).map(q => q.id);
     const isPrinting = !!printSettings;
+    const isCompleted = completedTopics.includes(note.id);
 
     return (
         <div className="page-wrapper" id={note.id}>
@@ -229,6 +232,13 @@ export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewP
                     <RelatedQuestions questionIds={relatedQuestionIds || []} onQuestionLinkClick={onQuestionLinkClick} />
                 </div>
                  {isPrinting && printSettings?.includeQuestions && <RelatedQuestions questionIds={relatedQuestionIds || []} onQuestionLinkClick={onQuestionLinkClick} />}
+
+                <div className="mt-8 pt-4 border-t no-print">
+                    <Button onClick={() => toggleTopicComplete(note.id)} variant={isCompleted ? "default" : "outline"}>
+                        <Check className="mr-2 h-4 w-4" />
+                        {isCompleted ? "Completed" : "Mark as Complete"}
+                    </Button>
+                </div>
             </div>
         </div>
     );

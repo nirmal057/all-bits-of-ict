@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
@@ -7,7 +6,7 @@ import { data, allNotes, allPapers, allContent } from "@/lib/data";
 import type { Note, Paper, Topic } from "@/lib/types";
 import { NoteView } from "@/components/note-view";
 import { PaperView } from "@/components/paper-view";
-import { BookOpen, Menu, Home, BookCopy, ChevronRight, BookText, Construction } from "lucide-react";
+import { BookOpen, Menu, Home, BookCopy, ChevronRight, BookText, Construction, Bookmark } from "lucide-react";
 import { Logo } from "@/components/icons";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { TableOfContents } from "@/components/table-of-contents";
@@ -15,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { CoverPage } from "@/components/cover-page";
 import { TableOfContentsPage } from "@/components/table-of-contents-page";
 import { GlossaryPage } from "@/components/glossary-page";
+import { useProgressStore } from "@/hooks/use-progress-store";
 
 // Helper to check if an item is a Paper
 function isPaper(item: Note | Paper | Topic): item is Paper {
@@ -100,9 +100,9 @@ export default function ICTNotePage() {
   const [scrollTargetId, setScrollTargetId] = useState<string | null>(null);
   const [isScrolling, setIsScrolling] = useState(false);
   const observerRef = useRef<IntersectionObserver | null>(null);
+  const { bookmarks, toggleBookmark } = useProgressStore();
 
   useEffect(() => {
-    // Initially show the cover page
     handleItemSelect("cover-page", 'cover-page', true);
   }, []);
   
@@ -124,7 +124,7 @@ export default function ICTNotePage() {
     observerRef.current?.disconnect();
     
     observerRef.current = new IntersectionObserver((entries) => {
-        if (isScrolling) return; // Don't update sidebar while auto-scrolling
+        if (isScrolling) return; 
         
         const visibleEntry = entries.find(entry => entry.isIntersecting);
         if (visibleEntry) {
@@ -252,7 +252,6 @@ export default function ICTNotePage() {
     setSelectedItemId(id); 
 
     if (shouldScroll && finalSelectedId !== 'cover-page' && finalSelectedId !== 'toc-page' && finalSelectedId !== 'glossary-page') {
-      // Use a timeout to ensure content has rendered before trying to scroll
       setTimeout(() => setScrollTargetId(finalSelectedId), 50);
     }
     
@@ -321,6 +320,7 @@ export default function ICTNotePage() {
     });
   };
 
+  const isBookmarked = selectedItemId ? bookmarks.includes(selectedItemId) : false;
 
   return (
     <div className="flex h-screen bg-muted/30">
@@ -359,11 +359,16 @@ export default function ICTNotePage() {
                                  </>
                             ) : null}
                             <span className="font-semibold text-foreground truncate">
-                                {currentSelectedItem ? currentSelectedItem.title : 'ICTNote'}
+                                {currentSelectedItem ? currentSelectedItem.title : 'All Bits of ICT'}
                             </span>
                         </div>
                     </div>
                     <div className="flex items-center gap-2">
+                        {currentSelectedItem && ['note', 'paper'].includes(itemType || '') && (
+                            <Button variant="ghost" size="icon" onClick={() => toggleBookmark(selectedItemId!)} aria-label="Bookmark">
+                                <Bookmark className={`h-5 w-5 ${isBookmarked ? 'fill-current text-primary' : ''}`} />
+                            </Button>
+                        )}
                         <Button variant="ghost" size="icon" onClick={handleGoHome} aria-label="Go to Cover Page">
                             <Home className="h-5 w-5" />
                         </Button>
@@ -389,5 +394,3 @@ export default function ICTNotePage() {
     </div>
   );
 }
-
-    

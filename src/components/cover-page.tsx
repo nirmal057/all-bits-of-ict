@@ -8,6 +8,7 @@ import { Bookmark, CheckSquare, Clock, FileText, Book } from 'lucide-react';
 import { allContent, data } from '@/lib/data';
 import type { Topic, Note, Paper } from '@/lib/types';
 import { Progress } from './ui/progress';
+import { useProgressStore } from '@/hooks/use-progress-store';
 
 interface CoverPageProps {
     onItemSelect: (id: string, type: 'note' | 'paper' | 'cover-page') => void;
@@ -25,37 +26,12 @@ const flattenTopics = (topics: Topic[]): Topic[] => {
 };
 
 export const CoverPage = ({ onItemSelect }: CoverPageProps) => {
-    const [lastViewed, setLastViewed] = useState<string[]>([]);
-    const [bookmarks, setBookmarks] = useState<string[]>([]);
-    const [completedTopics, setCompletedTopics] = useState<string[]>([]);
-
-    useEffect(() => {
-        const storedLastViewed = localStorage.getItem('lastViewed');
-        if (storedLastViewed) setLastViewed(JSON.parse(storedLastViewed));
-
-        const storedBookmarks = localStorage.getItem('bookmarks');
-        if (storedBookmarks) setBookmarks(JSON.parse(storedBookmarks));
-        
-        const storedCompleted = localStorage.getItem('completedTopics');
-        if (storedCompleted) setCompletedTopics(JSON.parse(storedCompleted));
-
-        // Update last viewed on mount
-         const handleStorageChange = () => {
-            const stored = localStorage.getItem('lastViewed');
-            if (stored) {
-                setLastViewed(JSON.parse(stored));
-            }
-        };
-
-        window.addEventListener('storage', handleStorageChange);
-        return () => window.removeEventListener('storage', handleStorageChange);
-
-    }, []);
+    const { bookmarks, completedTopics, lastViewed, initialized } = useProgressStore();
     
     const lastViewedItems = lastViewed
         .map(id => allContent.find(item => item.id === id))
         .filter((item): item is Note | Paper => !!item)
-        .slice(0, 5); // Limit to 5 items
+        .slice(0, 5); 
 
     const bookmarkedItems = bookmarks
         .map(id => allContent.find(item => item.id === id))
@@ -65,11 +41,15 @@ export const CoverPage = ({ onItemSelect }: CoverPageProps) => {
     const progress = allTopics.length > 0 ? (completedTopics.length / allTopics.length) * 100 : 0;
     
     const isPaper = (item: Note | Paper): item is Paper => 'year' in item;
+    
+    if (!initialized) {
+        return <div className="a4-page flex items-center justify-center"><p>Loading Dashboard...</p></div>
+    }
 
     return (
         <div className="a4-page">
             <div className="text-center mb-12">
-                <h1 className="font-headline text-5xl font-bold tracking-tight">ICTNote</h1>
+                <h1 className="font-headline text-5xl font-bold tracking-tight">All Bits of ICT</h1>
                 <p className="text-muted-foreground mt-2 font-body text-lg">Your Digital Notebook for A/L ICT</p>
             </div>
 

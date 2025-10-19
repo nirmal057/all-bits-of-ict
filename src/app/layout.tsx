@@ -4,7 +4,7 @@ import { Providers } from './providers';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'ICTNote',
+  title: 'All Bits of ICT',
   description: 'Your digital notebook for ICT studies.',
 };
 
