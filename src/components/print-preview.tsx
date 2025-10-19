@@ -2,127 +2,14 @@
 "use client"
 
 import type { Note, Paper, MCQQuestion, StructuredQuestion, Activity } from "@/lib/types";
-import { Badge } from "./ui/badge";
-import { Tag, BookOpen } from 'lucide-react';
-import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { allPapers } from "@/lib/data";
-import { DataVsInfoQuiz } from "./activities/data-vs-info-quiz";
-import { DataProcessingAnimation } from "./activities/data-processing-animation";
-import { ValuableInfoQuiz } from "./activities/valuable-info-quiz";
-import { QualitativeVsQuantitativeQuiz } from "./activities/qualitative-vs-quantitative-quiz";
-import { ErgonomicsQuiz } from "./activities/ergonomics-quiz";
-import { CloudServiceSorter } from "./activities/cloud-service-sorter";
-import { WwwDeconstructed } from "./activities/www-deconstructed";
-import { HardwareSoftwareSorter } from "./activities/hardware-software-sorter";
-import { ProprietaryFossSorter } from "./activities/proprietary-foss-sorter";
-import { NumberSystemConverter } from "./activities/number-system-converter";
-import { SignedNumberConverter } from "./activities/signed-number-converter";
-import { ColorPickerTool } from "./activities/color-picker-tool";
-import { PositionalAbacus } from "./activities/positional-abacus";
+import { BookOpen } from 'lucide-react';
+import { LazyNoteView } from "./lazy-note-view";
 
 
 interface PrintPreviewProps {
   notes: Note[];
   printSettings: { includeQuestions: boolean; includeActivities: boolean };
 }
-
-const getQuestionById = (questionId: string): { question: MCQQuestion | StructuredQuestion, paper: Paper } | null => {
-    for (const paper of allPapers) {
-        const questions = paper.content.hasOwnProperty('questions')
-            ? (paper.content as any).questions
-            : [...(paper.content as any).partA.questions, ...(paper.content as any).partB.questions];
-        
-        const foundQuestion = questions.find((q: any) => q.id === questionId);
-        if (foundQuestion) {
-            return { question: foundQuestion, paper };
-        }
-    }
-    return null;
-}
-
-const RelatedQuestionsPrint = ({ questionIds }: { questionIds?: string[] }) => {
-    if (!questionIds || questionIds.length === 0) return null;
-
-    const questions = questionIds.map(getQuestionById).filter(Boolean) as { question: MCQQuestion | StructuredQuestion, paper: Paper }[];
-    if(questions.length === 0) return null;
-
-    return (
-        <div className="my-8 print:my-4">
-            <div className="pt-4">
-                <h3 className="font-headline text-xl font-semibold mb-4 border-b pb-2">අදාළ පසුගිය විභාග ප්‍රශ්න</h3>
-                 <div className="space-y-4 pt-2">
-                    {questions.map(({ question, paper }) => (
-                        <div key={question.id} className="p-4 border rounded-lg bg-slate-50 break-inside-avoid">
-                            <p className="font-semibold text-sm mb-2">
-                                {paper.title} - Q{typeof question.questionNumber === 'string' ? question.questionNumber : question.questionNumber}
-                            </p>
-                            <div className="prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: question.content }} />
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </div>
-    )
-}
-
-const ActivityRenderer = ({ activity, isPrintView }: { activity: Activity, isPrintView: boolean }) => {
-    switch (activity) {
-        case 'activity-data-vs-info-quiz':
-            return <DataVsInfoQuiz isPrintView={isPrintView} />;
-        case 'activity-data-processing-animation':
-            return <DataProcessingAnimation isPrintView={isPrintView} />;
-        case 'activity-valuable-info-quiz':
-            return <ValuableInfoQuiz isPrintView={isPrintView} />;
-        case 'activity-qual-vs-quan-quiz':
-            return <QualitativeVsQuantitativeQuiz isPrintView={isPrintView} />;
-        case 'activity-ergonomics-quiz':
-            return <ErgonomicsQuiz isPrintView={isPrintView} />;
-        case 'activity-cloud-service-sorter':
-            return <CloudServiceSorter isPrintView={isPrintView} />;
-        case 'activity-www-deconstructed':
-            return <WwwDeconstructed isPrintView={isPrintView} />;
-        case 'activity-hardware-software-sorter':
-            return <HardwareSoftwareSorter isPrintView={isPrintView} />;
-        case 'activity-proprietary-foss-sorter':
-            return <ProprietaryFossSorter isPrintView={isPrintView} />;
-        case 'activity-number-system-converter':
-            return <NumberSystemConverter isPrintView={isPrintView} />;
-        case 'activity-signed-number-converter':
-            return <SignedNumberConverter isPrintView={isPrintView} />;
-        case 'activity-color-picker-tool':
-            return <ColorPickerTool isPrintView={isPrintView} />;
-        case 'activity-positional-abacus':
-            return (
-              <div className="space-y-4">
-                <PositionalAbacus isPrintView={isPrintView} base={2} places={8} />
-                <PositionalAbacus isPrintView={isPrintView} base={8} places={6} />
-                <PositionalAbacus isPrintView={isPrintView} base={16} places={6} />
-              </div>
-            );
-        default:
-            return null;
-    }
-};
-
-const parseAndRenderContentForPrint = (htmlContent: string, includeActivities: boolean) => {
-    const parts = htmlContent.split(/(<Activity\s+id="[^"]+"\s*\/>)/g);
-    return parts.map((part, index) => {
-        if (part.startsWith('<Activity')) {
-             if (!includeActivities) return null;
-            const idMatch = part.match(/id="([^"]+)"/);
-            const activityId = idMatch ? idMatch[1] as Activity : null;
-            if(activityId) {
-                return (
-                  <div key={index} className="my-6 p-4 border rounded-lg bg-slate-50 break-inside-avoid">
-                      <ActivityRenderer activity={activityId} isPrintView={true} />
-                  </div>
-                );
-            }
-        }
-        return <div key={index} className="prose max-w-none" dangerouslySetInnerHTML={{ __html: part }} />;
-    });
-};
 
 
 export function PrintPreview({ notes, printSettings }: PrintPreviewProps) {
@@ -138,33 +25,14 @@ export function PrintPreview({ notes, printSettings }: PrintPreviewProps) {
     
   return (
     <div>
-      {notes.map((note) => {
-        const diagramImage = PlaceHolderImages.find(img => img.id === note.diagram);
-        return (
-            <div key={note.id} className="a4-page">
-                <h1 className="font-headline text-4xl font-bold mb-8">{note.title}</h1>
-                
-                <div>
-                    {parseAndRenderContentForPrint(note.content, printSettings.includeActivities)}
-                </div>
-
-                {diagramImage && (
-                    <div className="my-8">
-                        <h3 className="font-headline text-xl font-semibold mb-4">Diagram</h3>
-                        <Image
-                            src={diagramImage.imageUrl}
-                            alt={diagramImage.description}
-                            width={600}
-                            height={400}
-                            className="rounded-lg border shadow-sm"
-                            data-ai-hint={diagramImage.imageHint}
-                        />
-                    </div>
-                )}
-                {printSettings.includeQuestions && <RelatedQuestionsPrint questionIds={note.relatedQuestions} />}
-            </div>
-        );
-      })}
+      {notes.map((note) => (
+         <LazyNoteView 
+            key={note.id} 
+            note={note} 
+            onQuestionLinkClick={()=>{}} 
+            printSettings={printSettings} 
+          />
+      ))}
     </div>
   );
 }

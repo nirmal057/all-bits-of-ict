@@ -38,6 +38,7 @@ const SQLSandbox = dynamic(() => import('./activities/sql-sandbox').then(mod => 
 interface NoteViewProps {
   note: Note;
   onQuestionLinkClick: (questionId: string) => void;
+  printSettings?: { includeQuestions: boolean, includeActivities: boolean };
 }
 
 const getQuestionById = (questionId: string): { question: MCQQuestion | StructuredQuestion, paper: Paper } | null => {
@@ -105,7 +106,7 @@ const RelatedQuestions = ({ questionIds, onQuestionLinkClick }: { questionIds: s
     )
 }
 
-const ActivityRenderer = ({ activity, code, isPrintView }: { activity: Activity, code?: string, isPrintView: boolean }) => {
+export const ActivityRenderer = ({ activity, code, isPrintView }: { activity: Activity, code?: string, isPrintView: boolean }) => {
     switch (activity) {
         case 'activity-data-vs-info-quiz':
             return <DataVsInfoQuiz isPrintView={isPrintView} />;
@@ -157,7 +158,7 @@ const componentMap: Record<string, React.ComponentType<any>> = {
 };
 
 // This parser finds and replaces placeholders for interactive components.
-const parseAndRenderContent = (htmlContent: string) => {
+export const parseAndRenderContent = (htmlContent: string, isPrintView: boolean) => {
     if (!htmlContent || typeof htmlContent !== 'string') {
         return null;
     }
@@ -170,15 +171,15 @@ const parseAndRenderContent = (htmlContent: string) => {
         if (part.startsWith('<Activity')) {
             const idMatch = part.match(/id="([^"]+)"/);
             const activityId = idMatch ? idMatch[1] as Activity : null;
-            const codeMatch = part.match(/code={`([\s\S]*?)}`/);
+            const codeMatch = part.match(/code={\`([\s\S]*?)\`}/);
             const code = codeMatch ? codeMatch[1] : undefined;
             if(activityId) {
                 return (
                   <div key={index} className="my-6">
-                     <div className="web-view">
+                     <div className={isPrintView ? 'hidden' : 'web-view'}>
                         <ActivityRenderer activity={activityId} code={code} isPrintView={false} />
                      </div>
-                      <div className="print-view p-4 border rounded-lg bg-slate-50 break-inside-avoid">
+                      <div className={isPrintView ? 'print-view p-4 border rounded-lg bg-slate-50 break-inside-avoid' : 'hidden'}>
                         <ActivityRenderer activity={activityId} code={code} isPrintView={true} />
                      </div>
                   </div>
@@ -197,9 +198,10 @@ const parseAndRenderContent = (htmlContent: string) => {
     });
 };
 
-export function NoteView({ note, onQuestionLinkClick }: NoteViewProps) {
+export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewProps) {
     const diagramImage = PlaceHolderImages.find(img => img.id === note.diagram);
     const relatedQuestionIds = (note.relatedQuestions || []).map(q => q.id);
+    const isPrinting = !!printSettings;
 
     return (
         <div className="page-wrapper" id={note.id}>
@@ -207,7 +209,7 @@ export function NoteView({ note, onQuestionLinkClick }: NoteViewProps) {
                 
                 <h1 className="font-headline text-4xl font-bold mb-2">{note.title}</h1>
 
-                <div>{parseAndRenderContent(note.content)}</div>
+                <div>{parseAndRenderContent(note.content, isPrinting)}</div>
 
                 {diagramImage && (
                     <div className="my-8">
@@ -223,9 +225,10 @@ export function NoteView({ note, onQuestionLinkClick }: NoteViewProps) {
                     </div>
                 )}
                 
-                <div className="print:hidden">
+                <div className={isPrinting ? 'hidden' : 'print:hidden'}>
                     <RelatedQuestions questionIds={relatedQuestionIds || []} onQuestionLinkClick={onQuestionLinkClick} />
                 </div>
+                 {isPrinting && printSettings?.includeQuestions && <RelatedQuestions questionIds={relatedQuestionIds || []} onQuestionLinkClick={onQuestionLinkClick} />}
             </div>
         </div>
     );
