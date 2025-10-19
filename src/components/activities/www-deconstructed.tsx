@@ -6,6 +6,8 @@ import { Button } from '../ui/button';
 import { Badge } from '../ui/badge';
 import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from '@/components/ui/tooltip';
 import { Binary, Link2, Server, FileText } from 'lucide-react';
+import { Input } from '../ui/input';
+import { cn } from '@/lib/utils';
 
 export function WwwDeconstructed({ isPrintView }: { isPrintView: boolean }) {
   const [url, setUrl] = useState('');
@@ -16,10 +18,15 @@ export function WwwDeconstructed({ isPrintView }: { isPrintView: boolean }) {
 
   useEffect(() => {
     // This code runs only on the client, after hydration, to get the current URL
-    setUrl(window.location.href);
-    setProtocol(window.location.protocol);
-    setHostname(window.location.hostname);
-    setPathname(window.location.pathname);
+    const currentUrl = window.location.href;
+    const currentProtocol = window.location.protocol;
+    const currentHostname = window.location.hostname;
+    const currentPathname = window.location.pathname;
+    
+    setUrl(currentUrl);
+    setProtocol(currentProtocol);
+    setHostname(currentHostname);
+    setPathname(currentPathname);
   }, []);
 
   const historyText = `1991 දී ටිම් බර්නර්ස්-ලී (Tim Berners-Lee) විසින් WWW නිර්මාණය කරන ලදී. ඔහු විසින් හඳුන්වාදුන් URL (වෙබ් ලිපිනය), HTTP (දත්ත හුවමාරු නියමාවලිය) සහ HTML (වෙබ් පිටු නිර්මාණය කරන භාෂාව) යන තාක්ෂණයන් අදටත් වෙබ් අඩවි ක්‍රියාත්මක වීමේ පදනමයි.`;
@@ -59,7 +66,7 @@ export function WwwDeconstructed({ isPrintView }: { isPrintView: boolean }) {
                 </Tooltip>
                 <Tooltip>
                    <TooltipTrigger asChild>
-                    <Badge variant="outline" className="cursor-help truncate max-w-xs">{pathname}</Badge>
+                    <Badge variant="outline" className="cursor-help truncate max-w-[200px]">{pathname}</Badge>
                   </TooltipTrigger>
                   <TooltipContent><p className="flex items-center gap-2"><FileText className="h-4 w-4"/> Path: The specific resource or page on the server.</p></TooltipContent>
                 </Tooltip>
