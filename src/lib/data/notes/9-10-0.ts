@@ -3,10 +3,10 @@ import type { Note } from "../../types";
 
 export const note_9_10_0: Note = {
     id: "note-9-10-0",
-    title: "9.10 දත්ත ව්‍යුහ",
+    title: "දත්ත ව්‍යුහ",
     type: "html",
     content: `
-      <h2>9.10 දත්ත ව්‍යුහ (Data Structures)</h2>
+      <h2>දත්ත ව්‍යුහ (Data Structures)</h2>
       <p>දත්ත ව්‍යුහයක් යනු දත්ත කාර්යක්ෂමව ගබඩා කිරීමට, සංවිධානය කිරීමට සහ කළමනාකරණය කිරීමට භාවිතා කරන ක්‍රමයකි. Python වල බහුලව භාවිතා වන මූලික දත්ත ව්‍යුහ කිහිපයක් ඇත.</p>
 
       <h3>Strings (තන්තු)</h3>
@@ -63,4 +63,5 @@ print("After adding subject:", my_dict)\`}/>
 };
 
   
+
 

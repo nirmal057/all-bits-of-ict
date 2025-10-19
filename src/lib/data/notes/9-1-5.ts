@@ -2,7 +2,7 @@ import type { Note } from "../../types";
 
 export const note_9_1_5: Note = {
     id: "note-9-1-5",
-    title: "9.1.5 පියවර 5: පරීක්ෂා කිරීම සහ නිදොස් කිරීම",
+    title: "පියවර 5: පරීක්ෂා කිරීම සහ නිදොස් කිරීම",
     type: "html",
     content: `
         <h2>පියවර 5: විසඳුම පරීක්ෂා කිරීම සහ නිදොස් කිරීම (Testing and Debugging)</h2>

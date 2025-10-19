@@ -3,10 +3,10 @@ import type { Note } from "../../types";
 
 export const note_9_8_0: Note = {
     id: "note-9-8-0",
-    title: "9.8 පාලන ව්‍යුහ",
+    title: "පාලන ව්‍යුහ",
     type: "html",
     content: `
-      <h2>9.8 පාලන ව්‍යුහ (Control Structures)</h2>
+      <h2>පාලන ව්‍යුහ (Control Structures)</h2>
       <p>පාලන ව්‍යුහ යනු වැඩසටහනක ප්‍රකාශ (statements) ක්‍රියාත්මක වන අනුපිළිවෙල පාලනය කරන ක්‍රමලේඛන අංගයන් ය. සාමාන්‍යයෙන් කේතය ඉහළ සිට පහළට ක්‍රියාත්මක වුවද, පාලන ව්‍යුහ භාවිතයෙන් එම ප්‍රවාහය වෙනස් කළ හැක.</p>
 
       <h3>1. අනුක්‍රමය (Sequence)</h3>
@@ -60,4 +60,5 @@ for fruit in fruits:
 };
 
   
+
 

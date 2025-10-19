@@ -2,7 +2,7 @@ import type { Note } from "../../types";
 
 export const note_9_1_3: Note = {
     id: "note-9-1-3",
-    title: "9.1.3 පියවර 3: විසඳුම සැලසුම් කිරීම (ඇල්ගොරිතම)",
+    title: "පියවර 3: විසඳුම සැලසුම් කිරීම (ඇල්ගොරිතම)",
     type: "html",
     content: `
         <h2>පියවර 3: විසඳුම සැලසුම් කිරීම (Planning the Solution - Algorithm)</h2>

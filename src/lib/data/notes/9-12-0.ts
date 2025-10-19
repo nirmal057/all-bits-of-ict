@@ -3,10 +3,10 @@ import type { Note } from "../../types";
 
 export const note_9_12_0: Note = {
     id: "note-9-12-0",
-    title: "9.12 දත්ත සමුදා කළමනාකරණය",
+    title: "දත්ත සමුදා කළමනාකරණය",
     type: "html",
     content: `
-      <h2>9.12 දත්ත සමුදා කළමනාකරණය (Database Management with Python)</h2>
+      <h2>දත්ත සමුදා කළමනාකරණය (Database Management with Python)</h2>
       <p>ක්‍රමලේඛනයකදී දත්ත සමුදායක් සමඟ අන්තර් ක්‍රියා කිරීම, දත්ත මත පදනම් වූ යෙදවුම් (data-driven applications) නිර්මාණය කිරීමේදී අත්‍යවශ්‍ය වේ. Python, SQL විමසුම් (queries) ක්‍රියාත්මක කිරීමෙන් දත්ත සමුදායන් කළමනාකරණය කිරීමට ඉඩ සලසයි.</p>
 
       <h3>මූලික මෙහෙයුම් (CRUD Operations)</h3>
@@ -62,4 +62,5 @@ conn.close()
 };
 
   
+
 

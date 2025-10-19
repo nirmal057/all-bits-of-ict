@@ -3,10 +3,10 @@ import type { Note } from "../../types";
 
 export const note_9_7_0: Note = {
     id: "note-9-7-0",
-    title: "9.7 Python ක්‍රමලේඛන මූලිකාංග",
+    title: "Python ක්‍රමලේඛන මූලිකාංග",
     type: "html",
     content: `
-      <h2>9.7 Python ක්‍රමලේඛන මූලිකාංග (Python Fundamentals)</h2>
+      <h2>Python ක්‍රමලේඛන මූලිකාංග (Python Fundamentals)</h2>
       <p>Python යනු ඉගෙනීමට පහසු, ඉතා ජනප්‍රිය ඉහළ මට්ටමේ ක්‍රමලේඛන භාෂාවකි. එහි සරල වාක්‍ය වින්‍යාසය (syntax) නිසා ආරම්භකයින්ට ඉතා යෝග්‍ය වේ. මෙම කොටසේදී, Python ක්‍රමලේඛනයේ මූලිකම සංකල්ප හඳුන්වා දෙනු ලැබේ.</p>
 
       <h3>ක්‍රමලේඛයක ව්‍යුහය (Structure of a Program)</h3>
@@ -88,4 +88,5 @@ print("Hello, " + name + "! You will be " + str(age + 1) + " next year.")\`}/>
 };
 
   
+
 
