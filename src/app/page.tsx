@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
@@ -391,8 +392,8 @@ export default function ICTNotePage() {
                         </SheetContent>
                     </Sheet>
                       <div className="flex items-center gap-1 md:gap-2 text-sm text-muted-foreground truncate">
-                          <button onClick={handleGoHome} className="font-headline text-lg font-bold text-foreground">
-                              <span className="text-primary/90">All</span> <span className="text-primary/70">Bits</span> of <span className="text-primary">ICT</span>
+                          <button onClick={handleGoHome} className="font-headline text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-foreground/80 animated-gradient">
+                              All Bits of ICT
                           </button>
                           {parentTopic ? (
                               <>
