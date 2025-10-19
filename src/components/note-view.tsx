@@ -1,4 +1,5 @@
 
+
 "use client"
 
 import type { Note, Paper, MCQQuestion, StructuredQuestion, Activity } from "@/lib/types";
@@ -37,7 +38,6 @@ const SQLSandbox = dynamic(() => import('./activities/sql-sandbox').then(mod => 
 interface NoteViewProps {
   note: Note;
   onQuestionLinkClick: (questionId: string) => void;
-  printSettings?: { includeQuestions: boolean, includeActivities: boolean };
 }
 
 const getQuestionById = (questionId: string): { question: MCQQuestion | StructuredQuestion, paper: Paper } | null => {
@@ -92,7 +92,7 @@ const RelatedQuestions = ({ questionIds, onQuestionLinkClick }: { questionIds: s
                 <h3 className="font-headline text-xl font-semibold mb-4 border-b pb-2">අදාළ පසුගිය විභාග ප්‍රශ්න</h3>
                  <div className="space-y-4 pt-2">
                     {questions.map(({ question, paper }) => (
-                        <div key={question.id} className="p-4 border rounded-lg bg-slate-50">
+                        <div key={question.id} className="p-4 border rounded-lg bg-slate-50 break-inside-avoid">
                             <p className="font-semibold text-sm mb-2">
                                 {paper.title} - Q{typeof question.questionNumber === 'string' ? question.questionNumber : question.questionNumber}
                             </p>
@@ -132,13 +132,7 @@ const ActivityRenderer = ({ activity, code, isPrintView }: { activity: Activity,
         case 'activity-color-picker-tool':
             return <ColorPickerTool isPrintView={isPrintView} />;
         case 'activity-positional-abacus':
-            return (
-              <div className="space-y-4">
-                <PositionalAbacus isPrintView={isPrintView} base={2} places={8} />
-                <PositionalAbacus isPrintView={isPrintView} base={8} places={6} />
-                <PositionalAbacus isPrintView={isPrintView} base={16} places={6} />
-              </div>
-            );
+            return <PositionalAbacus isPrintView={isPrintView} />;
         case 'python-sandbox':
             return <PythonSandbox initialCode={code || ''} isPrintView={isPrintView} />;
         case 'html-sandbox':
@@ -203,7 +197,7 @@ const parseAndRenderContent = (htmlContent: string) => {
     });
 };
 
-export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQuestions: true, includeActivities: true } }: NoteViewProps) {
+export function NoteView({ note, onQuestionLinkClick }: NoteViewProps) {
     const diagramImage = PlaceHolderImages.find(img => img.id === note.diagram);
     const relatedQuestionIds = (note.relatedQuestions || []).map(q => q.id);
 
@@ -229,12 +223,11 @@ export function NoteView({ note, onQuestionLinkClick, printSettings = { includeQ
                     </div>
                 )}
                 
-                <div className={printSettings.includeQuestions ? '' : 'print:hidden'}>
+                <div className="print:hidden">
                     <RelatedQuestions questionIds={relatedQuestionIds || []} onQuestionLinkClick={onQuestionLinkClick} />
                 </div>
             </div>
         </div>
     );
 }
-
     

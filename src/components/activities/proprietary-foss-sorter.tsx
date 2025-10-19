@@ -115,7 +115,7 @@ export const ProprietaryFossSorter = ({ isPrintView }: { isPrintView: boolean })
       const correctProprietary = initialItems.filter(i => i.type === 'proprietary');
       const correctFoss = initialItems.filter(i => i.type === 'foss');
       return (
-        <div>
+        <div className="not-prose">
             <h4 className="font-semibold mb-2">Proprietary vs Open-Source</h4>
             <p className="text-sm text-muted-foreground mb-4">Sort the following software into the correct categories.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -138,7 +138,7 @@ export const ProprietaryFossSorter = ({ isPrintView }: { isPrintView: boolean })
 
   return (
     <DndContext onDragEnd={handleDragEnd} collisionDetection={closestCenter}>
-      <Card>
+      <Card className="not-prose">
         <CardHeader>
           <CardTitle>හිමිකාර සහ විවෘත මූලාශ්‍ර මෘදුකාංග</CardTitle>
         </CardHeader>
@@ -168,3 +168,5 @@ export const ProprietaryFossSorter = ({ isPrintView }: { isPrintView: boolean })
     </DndContext>
   );
 };
+
+    

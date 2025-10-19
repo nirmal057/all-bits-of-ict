@@ -324,7 +324,7 @@ export default function ICTNotePage() {
 
   return (
     <div className="flex h-screen bg-muted/30">
-       <aside className="hidden lg:block w-[350px] xl:w-[400px] border-r bg-background overflow-y-auto">
+       <aside className="hidden lg:block w-[350px] xl:w-[400px] border-r bg-background overflow-y-auto no-print">
              <TableOfContents 
                 data={data} 
                 isOpen={true} 
@@ -335,7 +335,7 @@ export default function ICTNotePage() {
             />
         </aside>
         <div className="flex-1 flex flex-col">
-            <header className="sticky top-0 z-20 border-b bg-background">
+            <header className="sticky top-0 z-20 border-b bg-background no-print">
                 <div className="container mx-auto flex h-16 items-center justify-between px-4">
                     <div className="flex items-center gap-2 font-semibold">
                         <Button variant="ghost" size="icon" onClick={() => setIsTocOpen(true)} className="lg:hidden">

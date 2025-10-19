@@ -6,7 +6,7 @@ import { DndContext, useDraggable, useDroppable, closestCenter } from '@dnd-kit/
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { CheckCircle, XCircle, Shuffle } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '../ui/card';
 
 const initialItems = [
   { id: 'item-1', text: 'Netflix', type: 'SaaS' },
@@ -119,7 +119,7 @@ export const CloudServiceSorter = ({ isPrintView }: { isPrintView: boolean }) =>
   
   if (isPrintView) {
       return (
-        <div>
+        <div className="not-prose">
             <h4 className="font-semibold mb-2">Cloud Service Models</h4>
             <p className="text-sm text-muted-foreground mb-4">Sort the following services.</p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -148,7 +148,7 @@ export const CloudServiceSorter = ({ isPrintView }: { isPrintView: boolean }) =>
 
   return (
     <DndContext onDragEnd={handleDragEnd} collisionDetection={closestCenter}>
-      <Card>
+      <Card className="not-prose">
         <CardHeader>
           <CardTitle>වලාකුළු සේවා ආකෘති</CardTitle>
         </CardHeader>
@@ -169,12 +169,16 @@ export const CloudServiceSorter = ({ isPrintView }: { isPrintView: boolean }) =>
                 {iaasItems.map(item => <Draggable key={item.id} id={item.id} isCorrect={isChecked ? item.type === 'IaaS' : null} isChecked={isChecked} isPlaced={true}>{item.text}</Draggable>)}
               </Droppable>
             </div>
+          </CardContent>
+          <CardFooter>
             <div className="flex gap-2">
                 <Button onClick={checkAnswers} disabled={items.length > 0 || isChecked}>Check Answers</Button>
                 <Button onClick={resetQuiz} variant="outline"><Shuffle className="mr-2 h-4 w-4" /> Reset</Button>
             </div>
-        </CardContent>
+        </CardFooter>
       </Card>
     </DndContext>
   );
 };
+
+    

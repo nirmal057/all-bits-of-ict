@@ -114,7 +114,7 @@ export const DataVsInfoQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
       const correctData = initialItems.filter(i => i.type === 'data');
       const correctInfo = initialItems.filter(i => i.type === 'info');
       return (
-        <div>
+        <div className="not-prose">
             <h4 className="font-semibold mb-2">Data and Information</h4>
             <p className="text-sm text-muted-foreground mb-4">Sort the following items into the correct categories.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -137,7 +137,7 @@ export const DataVsInfoQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
 
   return (
     <DndContext onDragEnd={handleDragEnd} collisionDetection={closestCenter}>
-      <Card>
+      <Card className="not-prose">
         <CardHeader>
           <CardTitle>දත්ත සහ තොරතුරු</CardTitle>
         </CardHeader>
@@ -167,3 +167,5 @@ export const DataVsInfoQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
     </DndContext>
   );
 };
+
+    

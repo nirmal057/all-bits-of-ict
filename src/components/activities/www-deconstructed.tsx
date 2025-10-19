@@ -37,11 +37,11 @@ export function WwwDeconstructed({ isPrintView }: { isPrintView: boolean }) {
 
   if (isPrintView) {
     return (
-      <div className="space-y-4">
+      <div className="space-y-4 not-prose">
         <h4 className="font-semibold">WWW Deconstructed</h4>
         <div>
           <h5 className="font-bold mb-1">URL (Uniform Resource Locator)</h5>
-          <p className="text-sm">A URL is the address of a resource on the web. E.g., `\'\'\'https://www.example.com/path\'\'\'.</p>
+          <p className="text-sm">A URL is the address of a resource on the web. E.g., `https://www.example.com/path`.</p>
         </div>
         <div>
           <h5 className="font-bold mb-1">HTTP (Hypertext Transfer Protocol)</h5>
@@ -58,7 +58,7 @@ export function WwwDeconstructed({ isPrintView }: { isPrintView: boolean }) {
 
   return (
     <TooltipProvider>
-      <Card className="max-w-2xl mx-auto my-4">
+      <Card className="max-w-2xl mx-auto my-4 not-prose">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 font-headline">
             <Globe className="h-6 w-6" />

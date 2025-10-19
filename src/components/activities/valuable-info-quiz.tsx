@@ -82,7 +82,7 @@ export const ValuableInfoQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
 
   if (isPrintView) {
       return (
-          <div>
+          <div className="not-prose">
               <h4 className="font-semibold mb-2">Characteristics of Valuable Information</h4>
               <p className="text-sm text-muted-foreground mb-4">Match the scenario with the primary characteristic it demonstrates or lacks.</p>
               <ul className="space-y-2">
@@ -173,3 +173,5 @@ export const ValuableInfoQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
     </TooltipProvider>
   );
 };
+
+    

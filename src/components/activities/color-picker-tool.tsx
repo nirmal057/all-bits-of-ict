@@ -50,7 +50,7 @@ export const ColorPickerTool = ({ isPrintView }: { isPrintView: boolean }) => {
 
   if (isPrintView) {
     return (
-      <div>
+      <div className="not-prose">
         <h4 className="font-semibold mb-2">Did you know? Hexadecimal Color Codes</h4>
         <p className="text-sm">Web colors are often represented using 6-digit hexadecimal codes. For example, `#FF0000` represents pure red. The first two digits represent Red, the next two Green, and the last two Blue (RGB).</p>
       </div>
@@ -61,7 +61,7 @@ export const ColorPickerTool = ({ isPrintView }: { isPrintView: boolean }) => {
     <TooltipProvider>
     <div className="my-4">
       <Card 
-        className="w-full transition-colors duration-300" 
+        className="w-full transition-colors duration-300 not-prose" 
         style={{ 
           backgroundColor: color, 
           color: getTextColor(color) 
@@ -141,3 +141,5 @@ export const ColorPickerTool = ({ isPrintView }: { isPrintView: boolean }) => {
     </TooltipProvider>
   );
 };
+
+    

@@ -26,7 +26,7 @@ export function DataProcessingAnimation({ isPrintView }: { isPrintView: boolean 
   
   if (isPrintView) {
     return (
-        <div>
+        <div className="not-prose">
             <h4 className="font-semibold mb-2">Data Processing Cycle</h4>
             <ol className="space-y-2">
                 {steps.map((step, index) => (
@@ -94,3 +94,5 @@ export function DataProcessingAnimation({ isPrintView }: { isPrintView: boolean 
     </Card>
   );
 }
+
+    

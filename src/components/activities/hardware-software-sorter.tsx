@@ -115,7 +115,7 @@ export const HardwareSoftwareSorter = ({ isPrintView }: { isPrintView: boolean }
       const correctHardware = initialItems.filter(i => i.type === 'hardware');
       const correctSoftware = initialItems.filter(i => i.type === 'software');
       return (
-        <div>
+        <div className="not-prose">
             <h4 className="font-semibold mb-2">Hardware and Software</h4>
             <p className="text-sm text-muted-foreground mb-4">Sort the following items into the correct categories.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -138,7 +138,7 @@ export const HardwareSoftwareSorter = ({ isPrintView }: { isPrintView: boolean }
 
   return (
     <DndContext onDragEnd={handleDragEnd} collisionDetection={closestCenter}>
-       <Card>
+       <Card className="not-prose">
         <CardHeader>
           <CardTitle>දෘඪාංග සහ මෘදුකාංග</CardTitle>
         </CardHeader>
@@ -168,3 +168,5 @@ export const HardwareSoftwareSorter = ({ isPrintView }: { isPrintView: boolean }
     </DndContext>
   );
 };
+
+    

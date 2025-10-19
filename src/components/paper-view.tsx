@@ -72,9 +72,9 @@ const MCQQuestionView = ({
                 })}
             </RadioGroup>
             
-            {question.relatedNote && (
+            {question.relatedNoteId && (
                 <div className="mt-4 flex justify-end no-print">
-                    <Button variant="link" size="sm" onClick={() => onNoteLinkClick(question.relatedNote!)}>
+                    <Button variant="link" size="sm" onClick={() => onNoteLinkClick(question.relatedNoteId!)}>
                         <Link className="h-4 w-4 mr-1" />
                         View Related Note
                     </Button>
@@ -109,8 +109,8 @@ const StructuredQuestionView = ({ question, onNoteLinkClick }: { question: Struc
             </div>
 
             <div className="flex justify-end items-center gap-4 mt-4 no-print">
-                 {question.relatedNote && (
-                    <Button variant="link" size="sm" onClick={() => onNoteLinkClick(question.relatedNote!)}>
+                 {question.relatedNoteId && (
+                    <Button variant="link" size="sm" onClick={() => onNoteLinkClick(question.relatedNoteId!)}>
                         <Link className="h-4 w-4 mr-1" />
                         View Related Note
                     </Button>
@@ -173,7 +173,7 @@ const PaperIView = ({ content, onNoteLinkClick }: { content: PaperI; onNoteLinkC
     return (
         <div className="space-y-6 mt-4">
              {isSubmitted && (
-                <Card className="sticky top-[60px] z-10 bg-background/90 backdrop-blur-sm">
+                <Card className="sticky top-[60px] z-10 bg-background/90 backdrop-blur-sm no-print">
                     <CardHeader>
                         <CardTitle>Results</CardTitle>
                     </CardHeader>

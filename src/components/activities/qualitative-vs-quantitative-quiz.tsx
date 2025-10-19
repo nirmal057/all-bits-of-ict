@@ -111,7 +111,7 @@ export const QualitativeVsQuantitativeQuiz = ({ isPrintView }: { isPrintView: bo
       const correctQuantitative = initialItems.filter(i => i.type === 'quantitative');
       const correctQualitative = initialItems.filter(i => i.type === 'qualitative');
       return (
-        <div>
+        <div className="not-prose">
             <h4 className="font-semibold mb-2">Qualitative vs Quantitative Data</h4>
             <p className="text-sm text-muted-foreground mb-4">Sort the following items into the correct categories.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -134,7 +134,7 @@ export const QualitativeVsQuantitativeQuiz = ({ isPrintView }: { isPrintView: bo
 
   return (
     <DndContext onDragEnd={handleDragEnd} collisionDetection={closestCenter}>
-      <Card>
+      <Card className="not-prose">
         <CardHeader>
           <CardTitle>Qualitative vs Quantitative Data</CardTitle>
         </CardHeader>
@@ -164,3 +164,5 @@ export const QualitativeVsQuantitativeQuiz = ({ isPrintView }: { isPrintView: bo
     </DndContext>
   );
 };
+
+    

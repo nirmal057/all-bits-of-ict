@@ -78,7 +78,7 @@ export const ErgonomicsQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
 
   if (isPrintView) {
     return (
-      <div>
+      <div className="not-prose">
         <h4 className="font-semibold mb-2">Ergonomics Quiz</h4>
         <ol className="space-y-4">
           {questions.map((q, index) => (
@@ -93,7 +93,7 @@ export const ErgonomicsQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
   }
 
   return (
-    <Card>
+    <Card className="not-prose">
       <CardHeader>
         <CardTitle>Ergonomics Quiz</CardTitle>
       </CardHeader>
@@ -146,3 +146,5 @@ export const ErgonomicsQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
     </Card>
   );
 };
+
+    

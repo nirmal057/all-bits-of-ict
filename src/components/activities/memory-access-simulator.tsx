@@ -4,7 +4,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '../ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '../ui/card';
 import { cn } from '@/lib/utils';
 import { Play, RotateCcw } from 'lucide-react';
 import { Label } from '../ui/label';
@@ -56,7 +56,7 @@ export function MemoryAccessSimulator({ isPrintView }: { isPrintView: boolean })
   
   if (isPrintView) {
     return (
-        <div className="p-4 border rounded-lg bg-gray-50">
+        <div className="p-4 border rounded-lg bg-gray-50 not-prose">
             <h4 className="font-semibold mb-2">Memory Access Methods</h4>
             <p className="text-sm text-muted-foreground">This is an interactive simulation demonstrating Sequential vs. Random Access. Please view this content in a web browser to use the simulator.</p>
         </div>
@@ -69,27 +69,7 @@ export function MemoryAccessSimulator({ isPrintView }: { isPrintView: boolean })
         <CardTitle>Memory Access Method Simulator</CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="flex flex-col md:flex-row gap-4 items-center justify-center mb-6">
-            <div className='flex items-center gap-2'>
-                <Label htmlFor="target-block">Target Block (1-{TAPE_BLOCKS})</Label>
-                <Input 
-                    id="target-block"
-                    type="number"
-                    value={targetBlock}
-                    onChange={handleTargetChange}
-                    className="w-20"
-                    min={1}
-                    max={TAPE_BLOCKS}
-                    disabled={isAnimating}
-                />
-            </div>
-            <Button onClick={startAnimation} disabled={isAnimating}>
-                <Play className="mr-2 h-4 w-4" /> Start
-            </Button>
-            <Button onClick={resetAnimation} variant="outline" disabled={!isAnimating && seqHeadPos === -1}>
-                 <RotateCcw className="mr-2 h-4 w-4" /> Reset
-            </Button>
-        </div>
+        
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Sequential Access */}
           <div className="space-y-4">
@@ -162,6 +142,29 @@ export function MemoryAccessSimulator({ isPrintView }: { isPrintView: boolean })
           </div>
         </div>
       </CardContent>
+       <CardFooter className="flex-col md:flex-row gap-4 items-center justify-center border-t pt-6">
+            <div className='flex items-center gap-2'>
+                <Label htmlFor="target-block">Target Block (1-{TAPE_BLOCKS})</Label>
+                <Input 
+                    id="target-block"
+                    type="number"
+                    value={targetBlock}
+                    onChange={handleTargetChange}
+                    className="w-20"
+                    min={1}
+                    max={TAPE_BLOCKS}
+                    disabled={isAnimating}
+                />
+            </div>
+            <Button onClick={startAnimation} disabled={isAnimating}>
+                <Play className="mr-2 h-4 w-4" /> Start
+            </Button>
+            <Button onClick={resetAnimation} variant="outline" disabled={!isAnimating && seqHeadPos === -1}>
+                 <RotateCcw className="mr-2 h-4 w-4" /> Reset
+            </Button>
+        </CardFooter>
     </Card>
   );
 }
+
+    

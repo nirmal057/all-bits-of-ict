@@ -78,7 +78,7 @@ export const PositionalAbacus = ({ isPrintView }: { isPrintView: boolean }) => {
 
   if (isPrintView) {
     return (
-       <div className="p-4 border rounded-lg">
+       <div className="p-4 border rounded-lg not-prose">
             <h4 className="font-semibold mb-2">Positional Abacus: {baseName} (Base {base})</h4>
             <p className="text-sm">This shows how positional values work in the {baseName} system. The value of a digit depends on its position.</p>
             <div className="mt-2 text-center text-sm">Example: (1 × {base}²) + (0 × {base}¹) + (1 × {base}⁰)</div>
@@ -87,7 +87,7 @@ export const PositionalAbacus = ({ isPrintView }: { isPrintView: boolean }) => {
   }
 
   return (
-    <Card>
+    <Card className="not-prose">
       <CardHeader className="flex-row items-center justify-between">
         <CardTitle>Positional Abacus</CardTitle>
         <div className="flex items-center gap-4">

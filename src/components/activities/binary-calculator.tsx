@@ -196,3 +196,5 @@ export const BinaryCalculator = ({ isPrintView }: { isPrintView: boolean }) => {
     </Card>
   );
 };
+
+    
