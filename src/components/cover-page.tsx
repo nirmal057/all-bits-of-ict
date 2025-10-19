@@ -4,7 +4,7 @@
 import { useState, useEffect, useRef, MouseEvent } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
-import { Bookmark, CheckSquare, Clock, FileText, Book } from 'lucide-react';
+import { Bookmark, CheckSquare, Clock, FileText, Book, ArrowRight } from 'lucide-react';
 import { allContent, data } from '@/lib/data';
 import type { Topic, Note, Paper } from '@/lib/types';
 import { Progress } from './ui/progress';
@@ -13,7 +13,7 @@ import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 interface CoverPageProps {
-    onItemSelect: (id: string, type: 'note' | 'paper' | 'cover-page') => void;
+    onItemSelect: (id: string, type: 'note' | 'paper' | 'topic' | 'cover-page') => void;
 }
 
 const flattenTopics = (topics: Topic[]): Topic[] => {
@@ -177,6 +177,27 @@ export const CoverPage = ({ onItemSelect }: CoverPageProps) => {
                         <p className="text-sm font-bold mt-2 text-right">{Math.round(progress)}%</p>
                     </CardContent>
                 </SpotlightCard>
+            </div>
+
+            <div className="mt-16">
+                 <h2 className="font-headline text-3xl font-bold text-center mb-8">Table of Contents</h2>
+                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                     {data.topics.map((topic, index) => (
+                         <SpotlightCard key={topic.id} className="group">
+                             <CardHeader>
+                                 <CardTitle className="flex items-start gap-3">
+                                      <span className="text-2xl font-bold text-primary/50">{(index + 1).toString().padStart(2, '0')}</span>
+                                      <span>{topic.title}</span>
+                                 </CardTitle>
+                             </CardHeader>
+                             <CardContent>
+                                 <Button variant="link" className="p-0 h-auto font-semibold" onClick={() => onItemSelect(topic.id, 'topic')}>
+                                     Go to Chapter <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                                 </Button>
+                             </CardContent>
+                         </SpotlightCard>
+                     ))}
+                 </div>
             </div>
         </div>
     );
