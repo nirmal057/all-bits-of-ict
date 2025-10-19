@@ -3,7 +3,7 @@ import type { Note } from "../../types";
 
 export const note_9_1_0: Note = {
     id: "note-9-1-0",
-    title: "ගැටළු විසඳීමේ ක්‍රියාවලිය",
+    title: "9.1 ගැටළු විසඳීමේ ක්‍රියාවලිය",
     type: "html",
     content: `
       <h2>9.1 ගැටළු විසඳීමේ ක්‍රියාවලිය (Problem Solving Process)</h2>
@@ -12,19 +12,19 @@ export const note_9_1_0: Note = {
       <h3>ගැටළු විසඳීමේ මූලික පියවර</h3>
       <ol class="space-y-4">
         <li>
-            <h4 class="font-semibold">1. ගැටලුව හඳුනා ගැනීම (Problem Identification)</h4>
+            <h4 class="font-semibold">1. ගැටලුව හඳුනා ගැනීම සහ අවබෝධ කර ගැනීම (Understanding the problem)</h4>
             <p>පළමු සහ වැදගත්ම පියවර වන්නේ විසඳිය යුතු ගැටලුව කුමක්දැයි පැහැදිලිව හඳුනා ගැනීමයි. මෙහිදී "කුමක්ද කළ යුත්තේ?" සහ "අපේක්ෂිත ප්‍රතිඵලය කුමක්ද?" යන ප්‍රශ්නවලට පිළිතුරු සෙවිය යුතුය.</p>
         </li>
         <li>
-            <h4 class="font-semibold">2. ගැටලුව විශ්ලේෂණය (Problem Analysis)</h4>
-            <p>ගැටලුව හඳුනාගත් පසු, එහි විෂය පථය, අවශ්‍ය ආදානයන් (inputs), අපේක්ෂිත ප්‍රතිදානයන් (outputs), සහ පවතින සීමාවන් (constraints) මොනවාදැයි හොඳින් තේරුම් ගත යුතුය.</p>
+            <h4 class="font-semibold">2. ගැටලුව නිර්වචනය කිරීම සහ සීමා මායිම් හඳුනා ගැනීම (Defining the problem and boundaries)</h4>
+            <p>ගැටලුව හඳුනාගත් පසු, එහි විෂය පථය, අවශ්‍ය ආදානයන් (inputs), අපේක්ෂිත ප්‍රතිදානයන් (outputs), සහ පවතින සීමාවන් (constraints) මොනවාදැයි හොඳින් තේරුම් ගෙන ලිඛිතව නිර්වචනය කළ යුතුය.</p>
         </li>
         <li>
-            <h4 class="font-semibold">3. විසඳුම සැලසුම් කිරීම (Solution Design)</h4>
+            <h4 class="font-semibold">3. විසඳුම සැලසුම් කිරීම (Planning the solution)</h4>
             <p>මෙම අදියරේදී, ගැටලුව විසඳීම සඳහා පියවරෙන් පියවර උපදෙස් මාලාවක් (ඇල්ගොරිතමයක්) නිර්මාණය කෙරේ. ගැලීම් සටහන් (flowcharts) හෝ ව්‍යාජ කේත (pseudocode) වැනි මෙවලම් මේ සඳහා යොදාගත හැක.</p>
         </li>
         <li>
-            <h4 class="font-semibold">4. විසඳුම ක්‍රියාත්මක කිරීම (Solution Implementation)</h4>
+            <h4 class="font-semibold">4. විසඳුම ක්‍රියාත්මක කිරීම (Implementation)</h4>
             <p>සැලසුම් කරන ලද ඇල්ගොරිතමය, පරිගණකයට තේරුම්ගත හැකි ක්‍රමලේඛන භාෂාවක් (උදා: Python) භාවිතයෙන් කේතයක් ලෙස ලිවීම මෙහිදී සිදුවේ.</p>
         </li>
          <li>

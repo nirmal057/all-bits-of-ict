@@ -3,7 +3,7 @@ import type { Note } from "../../types";
 
 export const note_9_3_0: Note = {
     id: "note-9-3-0",
-    title: "ඇල්ගොරිතමික ප්‍රවේශය",
+    title: "9.3 ඇල්ගොරිතමික ප්‍රවේශය",
     type: "html",
     content: `
       <h2>9.3 ඇල්ගොරිතමික ප්‍රවේශය (Algorithmic Approach)</h2>

@@ -277,8 +277,8 @@ export const topics_structure: Topic[] = [
       { id: "topic-9-8", title: "9.8 පාලන ව්‍යුහ", notes: [{ id: "note-9-8-0" }] },
       { id: "topic-9-9", title: "9.9 උප-ක්‍රමලේඛ (ශ්‍රිත)", notes: [{ id: "note-9-9-0" }] },
       { id: "topic-9-10", title: "9.10 දත්ත ව්‍යුහ", notes: [{ id: "note-9-10-0" }] },
-      { id: "topic-9-11", title: "9.11 ගොනු සහ දත්ත සමුදා හැසිරවීම", notes: [{ id: "note-9-11-0" }] },
-      { id: "topic-9-12", title: "9.12 Python සමඟ දත්ත සමුදා කළමනාකරණය", notes: [{id: "note-9-12-0"}] },
+      { id: "topic-9-11", title: "9.11 ගොනු හැසිරවීම", notes: [{ id: "note-9-11-0" }] },
+      { id: "topic-9-12", title: "9.12 දත්ත සමුදා කළමනාකරණය", notes: [{id: "note-9-12-0"}] },
       { id: "topic-9-13", title: "9.13 සෙවුම් සහ තේරීම් ඇල්ගොරිතම", notes: [{ id: "note-9-13-0" }] }
     ],
   },
@@ -318,3 +318,4 @@ export const topics_structure: Topic[] = [
 ];
 
   
+
