@@ -64,7 +64,7 @@ export const HTMLSandbox = ({ initialCode, isPrintView }: HTMLSandboxProps) => {
               Preview
             </Button>
             <Button onClick={resetCode} variant="outline">
-                <RotateCcw />
+                <RotateCcw className="mr-2 h-4 w-4" />
                 Reset
             </Button>
         </ButtonGroup>

@@ -123,11 +123,11 @@ export const PythonSandbox = ({ initialCode, isPrintView }: PythonSandboxProps) 
         <CardTitle className="flex items-center gap-2"><MonitorPlay /> Python Sandbox</CardTitle>
         <ButtonGroup>
             <Button onClick={executeCode} disabled={isLoading || isRunning}>
-              {(isLoading || isRunning) ? <Loader2 className="animate-spin" /> : <Play />}
+              {(isLoading || isRunning) ? <Loader2 className="animate-spin mr-2" /> : <Play className="mr-2" />}
               Run
             </Button>
             <Button onClick={resetCode} disabled={isLoading || isRunning} variant="outline">
-                <RotateCcw />
+                <RotateCcw className="mr-2 h-4 w-4" />
                 Reset
             </Button>
         </ButtonGroup>

@@ -13,6 +13,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { Play, Pause, RefreshCcw, SkipForward, Cpu, MemoryStick, HelpCircle, Save, FolderOpen, Trash2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Separator } from '../ui/separator';
+import { ButtonGroup } from '../ui/button-group';
 
 // --- Types and Constants ---
 
@@ -326,15 +327,15 @@ export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView:
             </CardContent>
             <Separator />
             <CardFooter className="p-4 flex flex-wrap items-center justify-between gap-4 bg-muted/50">
-                <div className="flex items-center gap-2">
-                    <Button onClick={() => dispatch({ type: 'STEP' })} disabled={running} size="sm"><SkipForward /> Step</Button>
+                <ButtonGroup>
+                    <Button onClick={() => dispatch({ type: 'STEP' })} disabled={running} size="sm"><SkipForward className="mr-2 h-4 w-4" /> Step</Button>
                     {running ? (
-                        <Button onClick={() => dispatch({ type: 'PAUSE' })} variant="destructive" size="sm"><Pause /> Pause</Button>
+                        <Button onClick={() => dispatch({ type: 'PAUSE' })} variant="destructive" size="sm"><Pause className="mr-2 h-4 w-4" /> Pause</Button>
                     ) : (
-                        <Button onClick={() => dispatch({ type: 'RUN' })} size="sm"><Play /> Run</Button>
+                        <Button onClick={() => dispatch({ type: 'RUN' })} size="sm"><Play className="mr-2 h-4 w-4" /> Run</Button>
                     )}
-                    <Button onClick={() => dispatch({ type: 'RESET' })} variant="outline" size="sm"><RefreshCcw /> Reset</Button>
-                </div>
+                    <Button onClick={() => dispatch({ type: 'RESET' })} variant="outline" size="sm"><RefreshCcw className="mr-2 h-4 w-4" /> Reset</Button>
+                </ButtonGroup>
                 <div className="flex items-center gap-2">
                     <Label htmlFor="speed" className="text-sm">Speed</Label>
                     <Slider id="speed" min={50} max={2000} step={50} value={[2050 - speed]} onValueChange={(v) => dispatch({ type: 'SET_SPEED', payload: 2050 - v[0]})} className="w-32" />
@@ -344,5 +345,3 @@ export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView:
         </TooltipProvider>
     );
 }
-
-    

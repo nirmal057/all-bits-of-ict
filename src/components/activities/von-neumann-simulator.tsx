@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useReducer, useRef } from 'react';
@@ -327,13 +328,13 @@ export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView:
             <Separator />
             <CardFooter className="p-4 flex flex-wrap items-center justify-between gap-4 bg-muted/50">
                 <ButtonGroup>
-                    <Button onClick={() => dispatch({ type: 'STEP' })} disabled={running} size="sm"><SkipForward /> Step</Button>
+                    <Button onClick={() => dispatch({ type: 'STEP' })} disabled={running} size="sm"><SkipForward className="mr-2 h-4 w-4" /> Step</Button>
                     {running ? (
-                        <Button onClick={() => dispatch({ type: 'PAUSE' })} variant="destructive" size="sm"><Pause /> Pause</Button>
+                        <Button onClick={() => dispatch({ type: 'PAUSE' })} variant="destructive" size="sm"><Pause className="mr-2 h-4 w-4" /> Pause</Button>
                     ) : (
-                        <Button onClick={() => dispatch({ type: 'RUN' })} size="sm"><Play /> Run</Button>
+                        <Button onClick={() => dispatch({ type: 'RUN' })} size="sm"><Play className="mr-2 h-4 w-4" /> Run</Button>
                     )}
-                    <Button onClick={() => dispatch({ type: 'RESET' })} variant="outline" size="sm"><RefreshCcw /> Reset</Button>
+                    <Button onClick={() => dispatch({ type: 'RESET' })} variant="outline" size="sm"><RefreshCcw className="mr-2 h-4 w-4" /> Reset</Button>
                 </ButtonGroup>
                 <div className="flex items-center gap-2">
                     <Label htmlFor="speed" className="text-sm">Speed</Label>

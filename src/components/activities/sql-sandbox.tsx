@@ -169,11 +169,11 @@ export const SQLSandbox = ({ isPrintView }: { isPrintView: boolean }) => {
         <CardTitle className="flex items-center gap-2"><Database /> SQL Sandbox</CardTitle>
         <ButtonGroup>
             <Button onClick={executeCode} disabled={isLoading}>
-              {isLoading ? <Loader2 className="animate-spin" /> : <Play />}
+              {isLoading ? <Loader2 className="animate-spin mr-2" /> : <Play className="mr-2" />}
               Run
             </Button>
             <Button onClick={resetCode} disabled={isLoading} variant="outline">
-                <RotateCcw />
+                <RotateCcw className="mr-2 h-4 w-4" />
                 Reset
             </Button>
         </ButtonGroup>
