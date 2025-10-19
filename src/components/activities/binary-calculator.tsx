@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
-import { AlertCircle } from 'lucide-react';
+import { AlertCircle, Calculator } from 'lucide-react';
 
 type Operation = 'add' | 'subtract' | 'and' | 'or' | 'xor';
 
@@ -126,10 +126,12 @@ export const BinaryCalculator = ({ isPrintView }: { isPrintView: boolean }) => {
   return (
     <Card className="not-prose my-6">
       <CardHeader>
-        <CardTitle>Binary Calculator</CardTitle>
+        <CardTitle className="flex items-center gap-2">
+            <Calculator /> Binary Calculator
+        </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-end gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-end gap-4 p-4 border rounded-lg">
             <div className="grid w-full gap-1.5">
               <Label htmlFor="valA">Binary Number A</Label>
               <Input id="valA" value={valA} onChange={e => setValA(validateInput(e.target.value))} className="font-mono text-lg" />
@@ -158,7 +160,7 @@ export const BinaryCalculator = ({ isPrintView }: { isPrintView: boolean }) => {
           
         <div>
           <h3 className="font-semibold mb-2">Result</h3>
-          <div className="p-4 bg-muted rounded-md font-mono text-lg text-right overflow-x-auto">
+          <div className="p-4 bg-muted rounded-md font-mono text-xl text-right overflow-x-auto">
             {steps.length > 0 && (operation === 'add' || operation === 'subtract') &&
               <div className="text-sm text-muted-foreground">
                 {steps[0].carry === ' ' ? ' ' : steps[0].carry?.padStart(maxLength, ' ')}
@@ -175,13 +177,12 @@ export const BinaryCalculator = ({ isPrintView }: { isPrintView: boolean }) => {
         </div>
       </CardContent>
        {steps.length > 0 &&
-        <CardFooter className="flex-col items-start pt-6">
-             <Separator className="mb-4" />
-              <h3 className="font-semibold mb-2">Step-by-step Calculation</h3>
-              <div className="p-4 border rounded-md space-y-2 text-sm overflow-x-auto w-full">
+        <CardFooter className="flex-col items-start pt-6 border-t bg-muted/50">
+              <h3 className="font-semibold mb-2 text-base">Step-by-step Calculation</h3>
+              <div className="p-4 border rounded-md space-y-2 text-sm overflow-x-auto w-full bg-background">
                 <p className="text-muted-foreground">Calculation is done from right to left (Least Significant Bit to Most Significant Bit).</p>
                 {steps.map((step, index) => (
-                  <div key={index} className="p-2 bg-background rounded-md">
+                  <div key={index} className="p-2 bg-muted/50 rounded-md">
                     <b>Column {steps.length - index}:</b> <span className='font-mono'>{step.stepResult}</span>. Result is <span className='font-bold font-mono'>{step.result}</span>.
                     { (operation === 'add' || operation === 'subtract') && step.carry && 
                       (index < steps.length-1 || step.carry.trim() === '1') &&
