@@ -273,18 +273,13 @@ export const topics_structure: Topic[] = [
       { id: "topic-9-4", title: "9.4 ක්‍රමලේඛන සුසමාදර්ශ", notes: [{ id: "note-9-4-0" }] },
       { id: "topic-9-5", title: "9.5 ක්‍රමලේඛන පරිවර්තනය", notes: [{ id: "note-9-5-0" }] },
       { id: "topic-9-6", title: "9.6 සමෝධානික සංවර්ධන පරිසරය (IDE)", notes: [{ id: "note-9-6-0" }] },
-      { 
-        id: "topic-9-7", 
-        title: "9.7 Python ක්‍රමලේඛන මූලිකාංග", 
-        notes: [{ id: "note-9-7-0" }],
-        subTopics: [
-            { id: "topic-9-8", title: "9.8 පාලන ව්‍යුහ", notes: [{ id: "note-9-8-0" }] },
-            { id: "topic-9-9", title: "9.9 උප-ක්‍රමලේඛ (ශ්‍රිත)", notes: [{ id: "note-9-9-0" }] },
-            { id: "topic-9-10", title: "9.10 දත්ත ව්‍යුහ", notes: [{ id: "note-9-10-0" }] },
-            { id: "topic-9-11", title: "9.11 ගොනු සහ දත්ත සමුදා හැසිරවීම", notes: [{ id: "note-9-11-0" }] },
-            { id: "topic-9-13", title: "9.13 සෙවුම් සහ තේරීම් ඇල්ගොරිතම", notes: [{ id: "note-9-13-0" }] }
-        ]
-      }
+      { id: "topic-9-7", title: "9.7 Python ක්‍රමලේඛන මූලිකාංග", notes: [{ id: "note-9-7-0" }] },
+      { id: "topic-9-8", title: "9.8 පාලන ව්‍යුහ", notes: [{ id: "note-9-8-0" }] },
+      { id: "topic-9-9", title: "9.9 උප-ක්‍රමලේඛ (ශ්‍රිත)", notes: [{ id: "note-9-9-0" }] },
+      { id: "topic-9-10", title: "9.10 දත්ත ව්‍යුහ", notes: [{ id: "note-9-10-0" }] },
+      { id: "topic-9-11", title: "9.11 ගොනු සහ දත්ත සමුදා හැසිරවීම", notes: [{ id: "note-9-11-0" }] },
+      { id: "topic-9-12", title: "9.12 Python සමඟ දත්ත සමුදා කළමනාකරණය", notes: [{id: "note-9-12-0"}] },
+      { id: "topic-9-13", title: "9.13 සෙවුම් සහ තේරීම් ඇල්ගොරිතම", notes: [{ id: "note-9-13-0" }] }
     ],
   },
   {

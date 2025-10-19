@@ -3,7 +3,7 @@ import type { Note } from "../../types";
 
 export const note_9_6_0: Note = {
     id: "note-9-6-0",
-    title: "සමෝධානික සංවර්ධන පරිසරය (IDE)",
+    title: "9.6 සමෝධානික සංවර්ධන පරිසරය (IDE)",
     type: "html",
     content: `
       <h2>9.6 සමෝධානික සංවර්ධන පරිසරය (Integrated Development Environment - IDE)</h2>
