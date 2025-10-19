@@ -16,7 +16,6 @@ import {
 import { data, allContent } from "@/lib/data";
 import type { Topic, Note, Paper } from "@/lib/types";
 import { useProgressStore } from "@/hooks/use-progress-store";
-import RetroGrid from "./magicui/retro-grid";
 import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
 import { Button } from "./ui/button";
 import { Logo } from "./logo";
@@ -24,6 +23,7 @@ import { cn } from "@/lib/utils";
 import React, { useState } from "react";
 import { ItemListDialog } from "./ui/item-list-dialog";
 import { Highlighter } from "./ui/highlighter";
+import { InteractiveGridPattern } from "./ui/interactive-grid-pattern";
 
 const isPaper = (item: Note | Paper): item is Paper => "year" in item;
 
@@ -97,20 +97,22 @@ export const CoverPage = ({
       className: "lg:col-start-1 lg:col-end-2 lg:row-start-2 lg:row-end-3",
        onClick: () => setRecentModalOpen(true),
       children: (
-        <ul className="space-y-2 mt-2">
-            {lastViewedItems.length > 0 ? (
-                lastViewedItems.slice(0,5).map(item => (
-                    <li key={`recent-${item.id}`}>
-                        <Button variant="link" className="p-0 h-auto font-normal text-muted-foreground hover:text-primary justify-start text-left text-sm" onClick={() => onItemSelect(item.id, isPaper(item) ? 'paper' : 'note')}>
-                            {isPaper(item) ? <Book className="mr-2 h-4 w-4" /> : <FileText className="mr-2 h-4 w-4" />}
-                            <span className="truncate">{item.title}</span>
-                        </Button>
-                    </li>
-                ))
-            ) : (
-                <p className="text-sm text-muted-foreground">No recent items.</p>
-            )}
-        </ul>
+        <div className="pointer-events-auto">
+            <ul className="space-y-2 mt-2">
+                {lastViewedItems.length > 0 ? (
+                    lastViewedItems.slice(0,5).map(item => (
+                        <li key={`recent-${item.id}`}>
+                            <Button variant="link" className="p-0 h-auto font-normal text-muted-foreground hover:text-primary justify-start text-left text-sm" onClick={() => onItemSelect(item.id, isPaper(item) ? 'paper' : 'note')}>
+                                {isPaper(item) ? <Book className="mr-2 h-4 w-4" /> : <FileText className="mr-2 h-4 w-4" />}
+                                <span className="truncate">{item.title}</span>
+                            </Button>
+                        </li>
+                    ))
+                ) : (
+                    <p className="text-sm text-muted-foreground">No recent items.</p>
+                )}
+            </ul>
+        </div>
       ),
     },
      {
@@ -123,6 +125,7 @@ export const CoverPage = ({
       className: "lg:col-start-2 lg:col-end-4 lg:row-start-2 lg:row-end-3",
       onClick: () => setBookmarkModalOpen(true),
         children: (
+         <div className="pointer-events-auto">
           <ul className="space-y-2 mt-2">
               {bookmarkedItems.length > 0 ? (
                   bookmarkedItems.slice(0, 5).map(item => (
@@ -137,6 +140,7 @@ export const CoverPage = ({
                   <p className="text-sm text-muted-foreground">No bookmarks yet.</p>
               )}
           </ul>
+        </div>
       ),
     },
   ];
@@ -144,13 +148,13 @@ export const CoverPage = ({
   return (
     <div className="a4-page">
       <div className="relative h-full w-full">
-        <RetroGrid />
+         <InteractiveGridPattern className="opacity-50" />
         <div className="relative z-10">
            <div className="text-center mb-16 py-16">
-             <Logo className="text-5xl md:text-6xl" />
-             <p className="mt-4 text-lg text-muted-foreground">
-                Your <Highlighter>digital notebook</Highlighter> for A/L <Highlighter color="#BEF264">ICT studies</Highlighter>.
-             </p>
+              <Logo className="text-5xl md:text-6xl" />
+              <p className="mt-4 text-lg text-muted-foreground">
+                  Your <Highlighter>digital notebook</Highlighter> for A/L <Highlighter color="#BEF264">ICT studies</Highlighter>.
+              </p>
           </div>
 
            <h2 className="font-headline text-3xl font-bold mb-4">Dashboard</h2>
