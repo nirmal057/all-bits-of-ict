@@ -6,7 +6,7 @@ export const note_9_8_1: Note = {
     title: "අනුක්‍රමය සහ ඉන්ඩෙන්ටේෂන්",
     type: "html",
     content: `
-      <h2>1. අනුක්‍රමය (Sequence)</h2>
+      <h2>අනුක්‍රමය (Sequence)</h2>
       <p>අනුක්‍රමය යනු සරලම පාලන ව්‍යුහයයි. මෙහිදී, කේතයේ ඇති ප්‍රකාශ (statements) කිසිදු මඟහැරීමකින් හෝ නැවත කිරීමකින් තොරව, ලියා ඇති අනුපිළිවෙලටම, එකින් එක, ඉහළ සිට පහළට ක්‍රියාත්මක වේ. මෙය පරිගණක වැඩසටහනක පෙරනිමි (default) හැසිරීමයි.</p>
       
       <Activity id="python-sandbox" code={\`# Sequential Execution
@@ -44,4 +44,5 @@ print("This is outside the if block.")
       <p>මෙම ක්‍රමය, සියලුම Python කේත එකම ශෛලියකට අනුව පිරිසිදුව සහ කියවීමට පහසුව තබා ගැනීමට ක්‍රමලේඛකයින්ට බල කරයි.</p>
     `,
     tags: ["control structures", "sequence", "indentation", "python"],
+    relatedQuestions: [],
 };

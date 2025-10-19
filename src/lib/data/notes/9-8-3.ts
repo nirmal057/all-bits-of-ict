@@ -6,7 +6,7 @@ export const note_9_8_3: Note = {
     title: "පුනරාවර්තන ව්‍යුහ (Loops)",
     type: "html",
     content: `
-      <h2>3. පුනරාවර්තනය / ලූපනය (Repetition / Looping)</h2>
+      <h2>පුනරාවර්තනය / ලූපනය (Repetition / Looping)</h2>
       <p>පුනරාවර්තන ව්‍යුහ, යම් කේත කොටසක් කොන්දේසියක් සපුරාලන තුරු හෝ නිශ්චිත වාර ගණනක් නැවත නැවත ක්‍රියාත්මක කිරීමට භාවිතා කරයි. මෙමගින් කේතය නැවත නැවත ලිවීමෙන් වැළකී, එය වඩාත් සංක්ෂිප්ත සහ කළමනාකරණය කිරීමට පහසු කරයි. Python හි ප්‍රධාන ලූප වර්ග දෙකකි: <code>while</code> සහ <code>for</code>.</p>
 
       <h3 class="mt-4"><code>while</code> ලූපය (Condition-controlled Loop)</h3>
@@ -22,7 +22,7 @@ while count <= 5:
     # IMPORTANT: Update the counter to avoid an infinite loop
     count = count + 1
 
-print("Loop finished!")\`}/>
+print("Loop finished!")\`} />
 
       <h3 class="mt-4"><code>for</code> ලූපය (Count-controlled Loop)</h3>
       <p><code>for</code> ලූපය, අනුක්‍රමයක් (sequence) - එනම් ලැයිස්තුවක් (list), ටියුපලයක් (tuple), ශබ්දකෝෂයක් (dictionary), කට්ටලයක් (set), හෝ තන්තුවක් (string) - හරහා පුනරාවර්තනය වීමට භාවිතා කරයි. මෙය බොහෝ විට "නිශ්චිත පුනරාවර්තනයක්" (definite iteration) ලෙස හැඳින්වේ, මන්ද ලූපය ක්‍රියාත්මක වන වාර ගණන අනුක්‍රමයේ දිග මත තීරණය වන බැවිනි.</p>
@@ -49,4 +49,5 @@ for i in range(2, 11, 2):
 \`}/>
     `,
     tags: ["control structures", "repetition", "looping", "while", "for", "python"],
+    relatedQuestions: [],
 };

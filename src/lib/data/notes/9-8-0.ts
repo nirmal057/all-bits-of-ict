@@ -28,4 +28,5 @@ export const note_9_8_0: Note = {
       <p>මෙම එක් එක් ව්‍යුහය, වැඩසටහන් වලට වඩාත් සංකීර්ණ සහ ගතික හැසිරීම් ලබා දීමට ඉඩ සලසයි.</p>
     `,
     tags: ["control structures", "control flow", "python"],
+    relatedQuestions: [],
 };

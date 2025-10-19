@@ -6,7 +6,7 @@ export const note_9_8_2: Note = {
     title: "තේරීම් ව්‍යුහ (if, elif, else)",
     type: "html",
     content: `
-      <h2>2. තේරීම (Selection)</h2>
+      <h2>තේරීම (Selection)</h2>
       <p>තේරීම් ව්‍යුහ, යම් කොන්දේසියක් (condition) සත්‍ය (True) හෝ අසත්‍ය (False) වීම මත පදනම්ව, වැඩසටහනේ ගමන් මග වෙනස් කිරීමට යොදා ගනී. මෙමගින් වැඩසටහනට "තීරණ" ගැනීමට හැකියාව ලැබේ. Python හි ප්‍රධාන තේරීම් ප්‍රකාශ වන්නේ <code>if</code>, <code>else</code>, සහ <code>elif</code> ය.</p>
 
       <h3 class="mt-4"><code>if</code> ප්‍රකාශය (Simple Selection)</h3>
