@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { Shuffle, CheckCircle, XCircle } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '../ui/card';
 import { Separator } from '../ui/separator';
+import { ButtonGroup } from '../ui/button-group';
 
 const questions = [
   {
@@ -133,7 +134,7 @@ export const ErgonomicsQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
         </div>
       </CardContent>
        <CardFooter>
-        <div className="flex gap-2">
+        <ButtonGroup>
           <Button onClick={handleSubmit} disabled={Object.keys(answers).length !== questions.length || isSubmitted}>
             Check Answers
           </Button>
@@ -141,10 +142,8 @@ export const ErgonomicsQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
             <Shuffle className="mr-2 h-4 w-4" />
             Reset
           </Button>
-        </div>
+        </ButtonGroup>
        </CardFooter>
     </Card>
   );
 };
-
-    

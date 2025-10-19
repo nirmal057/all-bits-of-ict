@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { cn } from '@/lib/utils';
 import { Progress } from './ui/progress';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './ui/accordion';
+import { ButtonGroup } from './ui/button-group';
 
 interface PaperViewProps {
     paper: Paper | Note; // Allow both Paper and Note for model papers
@@ -192,9 +193,11 @@ const PaperIView = ({ content, onNoteLinkClick }: { content: PaperI; onNoteLinkC
                        Check Answers ({Object.keys(answers).length} / {total})
                     </Button>
                 ) : (
-                    <Button onClick={reset} variant="outline">
-                        <RefreshCcw className="mr-2 h-4 w-4" /> Try Again
-                    </Button>
+                    <ButtonGroup>
+                        <Button onClick={reset} variant="outline">
+                            <RefreshCcw className="mr-2 h-4 w-4" /> Try Again
+                        </Button>
+                    </ButtonGroup>
                 )}
             </div>
 
@@ -321,7 +324,3 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         </div>
     );
 }
-
-    
-
-    

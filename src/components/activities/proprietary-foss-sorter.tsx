@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import { CheckCircle, XCircle, Shuffle } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '../ui/card';
 import { Separator } from '../ui/separator';
+import { ButtonGroup } from '../ui/button-group';
 
 const initialItems = [
   { id: 'item-1', text: 'Microsoft Windows', type: 'proprietary' },
@@ -159,14 +160,12 @@ export const ProprietaryFossSorter = ({ isPrintView }: { isPrintView: boolean })
           </div>
         </CardContent>
         <CardFooter>
-            <div className="flex gap-2">
+            <ButtonGroup>
               <Button onClick={checkAnswers} disabled={items.length > 0 || isChecked}>Check Answers</Button>
               <Button onClick={resetQuiz} variant="outline"><Shuffle className="mr-2 h-4 w-4" /> Reset</Button>
-            </div>
+            </ButtonGroup>
         </CardFooter>
       </Card>
     </DndContext>
   );
 };
-
-    

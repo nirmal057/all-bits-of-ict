@@ -10,6 +10,7 @@ import { useTheme } from 'next-themes';
 import { Alert, AlertTitle, AlertDescription } from '../ui/alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 import { Separator } from '../ui/separator';
+import { ButtonGroup } from '../ui/button-group';
 
 declare global {
   interface Window {
@@ -166,7 +167,7 @@ export const SQLSandbox = ({ isPrintView }: { isPrintView: boolean }) => {
     <Card className="not-prose my-6">
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="flex items-center gap-2"><Database /> SQL Sandbox</CardTitle>
-        <div className="flex gap-2">
+        <ButtonGroup>
             <Button onClick={executeCode} disabled={isLoading}>
               {isLoading ? <Loader2 className="animate-spin" /> : <Play />}
               Run
@@ -175,7 +176,7 @@ export const SQLSandbox = ({ isPrintView }: { isPrintView: boolean }) => {
                 <RotateCcw />
                 Reset
             </Button>
-        </div>
+        </ButtonGroup>
       </CardHeader>
       <CardContent>
         <div>
@@ -217,5 +218,3 @@ export const SQLSandbox = ({ isPrintView }: { isPrintView: boolean }) => {
     </Card>
   );
 };
-
-    

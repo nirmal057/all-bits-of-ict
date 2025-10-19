@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useReducer, useRef } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -11,6 +11,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Play, Pause, RefreshCcw, SkipForward, Cpu, MemoryStick, HelpCircle, Save, FolderOpen, Trash2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Separator } from '../ui/separator';
+import { ButtonGroup } from '../ui/button-group';
 
 // --- Types and Constants ---
 
@@ -249,33 +251,11 @@ export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView:
     return (
         <TooltipProvider>
         <Card className="w-full mx-auto my-4 overflow-hidden not-prose">
-            <CardHeader>
-                <CardTitle className="flex items-center gap-2 font-headline">
-                    <Cpu className="h-6 w-6" />
-                    Fetch-Decode-Execute Cycle Simulator
-                </CardTitle>
+             <CardHeader className="bg-muted/50 p-4 border-b">
+                 <p className="text-sm"><b>Current Stage:</b> <span className="font-semibold text-primary">{stage.replace(/_/g, ' ')}</span></p>
+                 <p className="text-sm"><b>Operation:</b> {message}</p>
             </CardHeader>
-            <CardContent className="space-y-4">
-                {/* Controls */}
-                <Card>
-                    <CardContent className="p-4 flex flex-wrap items-center justify-between gap-4">
-                        <div className="flex items-center gap-2">
-                            <Button onClick={() => dispatch({ type: 'STEP' })} disabled={running} size="sm"><SkipForward /> Step</Button>
-                            {running ? (
-                                <Button onClick={() => dispatch({ type: 'PAUSE' })} variant="destructive" size="sm"><Pause /> Pause</Button>
-                            ) : (
-                                <Button onClick={() => dispatch({ type: 'RUN' })} size="sm"><Play /> Run</Button>
-                            )}
-                            <Button onClick={() => dispatch({ type: 'RESET' })} variant="outline" size="sm"><RefreshCcw /> Reset</Button>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <Label htmlFor="speed" className="text-sm">Speed</Label>
-                            <Slider id="speed" min={50} max={2000} step={50} value={[2050 - speed]} onValueChange={(v) => dispatch({ type: 'SET_SPEED', payload: 2050 - v[0]})} className="w-32" />
-                        </div>
-                    </CardContent>
-                </Card>
-
-                {/* Main View */}
+            <CardContent className="p-4 space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr_2fr] gap-4 items-start">
                     {/* CPU */}
                     <Card className={cn('p-4 space-y-2 transition-all duration-300', activeComponents.has('cu') || activeComponents.has('alu') ? 'border-primary ring-2 ring-primary/50' : 'border-border')}>
@@ -343,15 +323,23 @@ export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView:
                          </div>
                     </Card>
                 </div>
-
-                {/* Info Panel */}
-                <Card>
-                    <CardContent className="p-4 text-sm">
-                        <p><b>Current Stage:</b> <span className="font-semibold text-primary">{stage.replace(/_/g, ' ')}</span></p>
-                        <p><b>Operation:</b> {message}</p>
-                    </CardContent>
-                </Card>
             </CardContent>
+            <Separator />
+            <CardFooter className="p-4 flex flex-wrap items-center justify-between gap-4 bg-muted/50">
+                <ButtonGroup>
+                    <Button onClick={() => dispatch({ type: 'STEP' })} disabled={running} size="sm"><SkipForward /> Step</Button>
+                    {running ? (
+                        <Button onClick={() => dispatch({ type: 'PAUSE' })} variant="destructive" size="sm"><Pause /> Pause</Button>
+                    ) : (
+                        <Button onClick={() => dispatch({ type: 'RUN' })} size="sm"><Play /> Run</Button>
+                    )}
+                    <Button onClick={() => dispatch({ type: 'RESET' })} variant="outline" size="sm"><RefreshCcw /> Reset</Button>
+                </ButtonGroup>
+                <div className="flex items-center gap-2">
+                    <Label htmlFor="speed" className="text-sm">Speed</Label>
+                    <Slider id="speed" min={50} max={2000} step={50} value={[2050 - speed]} onValueChange={(v) => dispatch({ type: 'SET_SPEED', payload: 2050 - v[0]})} className="w-32" />
+                </div>
+            </CardFooter>
         </Card>
         </TooltipProvider>
     );

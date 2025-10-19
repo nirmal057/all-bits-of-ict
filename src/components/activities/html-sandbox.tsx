@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Code, Eye, Loader2, RotateCcw } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { Separator } from '../ui/separator';
+import { ButtonGroup } from '../ui/button-group';
 
 interface HTMLSandboxProps {
   initialCode: string;
@@ -57,7 +58,7 @@ export const HTMLSandbox = ({ initialCode, isPrintView }: HTMLSandboxProps) => {
     <Card className="not-prose my-6">
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="flex items-center gap-2"><Code /> HTML Sandbox</CardTitle>
-        <div className="flex gap-2">
+        <ButtonGroup>
             <Button onClick={executeCode}>
               <Eye className="mr-2"/>
               Preview
@@ -66,7 +67,7 @@ export const HTMLSandbox = ({ initialCode, isPrintView }: HTMLSandboxProps) => {
                 <RotateCcw />
                 Reset
             </Button>
-        </div>
+        </ButtonGroup>
       </CardHeader>
       <CardContent>
         <div className="grid md:grid-cols-2 gap-4">
@@ -108,5 +109,3 @@ export const HTMLSandbox = ({ initialCode, isPrintView }: HTMLSandboxProps) => {
     </Card>
   );
 };
-
-    

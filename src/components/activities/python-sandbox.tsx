@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Play, Loader2, RotateCcw, MonitorPlay, Terminal } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { Separator } from '../ui/separator';
+import { ButtonGroup } from '../ui/button-group';
 
 declare global {
   interface Window {
@@ -120,7 +121,7 @@ export const PythonSandbox = ({ initialCode, isPrintView }: PythonSandboxProps) 
     <Card className="not-prose my-6">
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="flex items-center gap-2"><MonitorPlay /> Python Sandbox</CardTitle>
-        <div className="flex gap-2">
+        <ButtonGroup>
             <Button onClick={executeCode} disabled={isLoading || isRunning}>
               {(isLoading || isRunning) ? <Loader2 className="animate-spin" /> : <Play />}
               Run
@@ -129,7 +130,7 @@ export const PythonSandbox = ({ initialCode, isPrintView }: PythonSandboxProps) 
                 <RotateCcw />
                 Reset
             </Button>
-        </div>
+        </ButtonGroup>
       </CardHeader>
       <CardContent>
         <div>

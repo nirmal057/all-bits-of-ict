@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { Play, RotateCcw } from 'lucide-react';
 import { Label } from '../ui/label';
 import { Input } from '../ui/input';
+import { ButtonGroup } from '../ui/button-group';
 
 const TAPE_BLOCKS = 10;
 const DISK_BLOCKS = 10;
@@ -156,15 +157,15 @@ export function MemoryAccessSimulator({ isPrintView }: { isPrintView: boolean })
                     disabled={isAnimating}
                 />
             </div>
-            <Button onClick={startAnimation} disabled={isAnimating}>
-                <Play className="mr-2 h-4 w-4" /> Start
-            </Button>
-            <Button onClick={resetAnimation} variant="outline" disabled={!isAnimating && seqHeadPos === -1}>
-                 <RotateCcw className="mr-2 h-4 w-4" /> Reset
-            </Button>
+            <ButtonGroup>
+                <Button onClick={startAnimation} disabled={isAnimating}>
+                    <Play className="mr-2 h-4 w-4" /> Start
+                </Button>
+                <Button onClick={resetAnimation} variant="outline" disabled={!isAnimating && seqHeadPos === -1}>
+                    <RotateCcw className="mr-2 h-4 w-4" /> Reset
+                </Button>
+            </ButtonGroup>
         </CardFooter>
     </Card>
   );
 }
-
-    

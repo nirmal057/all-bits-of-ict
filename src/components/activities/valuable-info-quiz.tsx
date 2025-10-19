@@ -8,6 +8,7 @@ import { Check, HelpCircle, Shuffle } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '../ui/card';
 import { Separator } from '../ui/separator';
+import { ButtonGroup } from '../ui/button-group';
 
 const scenarios = [
   {
@@ -159,7 +160,7 @@ export const ValuableInfoQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
           </div>
         </CardContent>
          <CardFooter>
-            <div className="flex gap-2">
+            <ButtonGroup>
               <Button onClick={handleSubmit} disabled={Object.keys(selections).length !== scenarios.length || isSubmitted}>
                 Check Answers
               </Button>
@@ -167,11 +168,9 @@ export const ValuableInfoQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
                 <Shuffle className="mr-2 h-4 w-4" />
                 Reset
               </Button>
-            </div>
+            </ButtonGroup>
          </CardFooter>
       </Card>
     </TooltipProvider>
   );
 };
-
-    
