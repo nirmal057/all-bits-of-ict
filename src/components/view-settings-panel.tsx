@@ -4,7 +4,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Dock, DockIcon } from '@/components/ui/dock';
-import { Palette, CaseSensitive, ZoomIn, ZoomOut, Settings, RefreshCcw } from 'lucide-react';
+import { Palette, CaseSensitive, ZoomIn, ZoomOut, Settings, RefreshCcw, Minus, Plus } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { useViewSettingsStore } from '@/hooks/use-view-settings-store';
@@ -17,6 +17,7 @@ export function ViewSettingsPanel() {
     backgroundColor, setBackgroundColor,
     textColor, setTextColor,
     fontSize, setFontSize,
+    pageWidth, setPageWidth,
     resetViewSettings
   } = useViewSettingsStore();
 
@@ -26,8 +27,15 @@ export function ViewSettingsPanel() {
   const MIN_FONT_SIZE = 12;
   const MAX_FONT_SIZE = 24;
 
+  const PAGE_WIDTH_STEP = 10;
+  const MIN_PAGE_WIDTH = 50;
+  const MAX_PAGE_WIDTH = 100;
+
   const increaseFontSize = () => setFontSize(Math.min(fontSize + FONT_STEP, MAX_FONT_SIZE));
   const decreaseFontSize = () => setFontSize(Math.max(fontSize - FONT_STEP, MIN_FONT_SIZE));
+
+  const increasePageWidth = () => setPageWidth(Math.min(pageWidth + PAGE_WIDTH_STEP, MAX_PAGE_WIDTH));
+  const decreasePageWidth = () => setPageWidth(Math.max(pageWidth - PAGE_WIDTH_STEP, MIN_PAGE_WIDTH));
 
 
   return (
@@ -44,16 +52,24 @@ export function ViewSettingsPanel() {
             >
               <Dock>
                  <Tooltip><TooltipTrigger asChild>
-                    <DockIcon onClick={decreaseFontSize}><ZoomOut className="h-5 w-5" /></DockIcon>
-                 </TooltipTrigger><TooltipContent><p>Zoom Out</p></TooltipContent></Tooltip>
+                    <DockIcon onClick={decreasePageWidth}><ZoomOut className="h-5 w-5" /></DockIcon>
+                 </TooltipTrigger><TooltipContent><p>Zoom Out Page</p></TooltipContent></Tooltip>
                  
+                 <Tooltip><TooltipTrigger asChild>
+                    <DockIcon onClick={decreaseFontSize}><Minus className="h-5 w-5" /></DockIcon>
+                 </TooltipTrigger><TooltipContent><p>Decrease Font Size</p></TooltipContent></Tooltip>
+
                  <Tooltip><TooltipTrigger asChild>
                     <DockIcon onClick={() => resetViewSettings()}><RefreshCcw className="h-5 w-5" /></DockIcon>
                  </TooltipTrigger><TooltipContent><p>Reset View</p></TooltipContent></Tooltip>
                  
                  <Tooltip><TooltipTrigger asChild>
-                    <DockIcon onClick={increaseFontSize}><ZoomIn className="h-5 w-5" /></DockIcon>
-                 </TooltipTrigger><TooltipContent><p>Zoom In</p></TooltipContent></Tooltip>
+                    <DockIcon onClick={increaseFontSize}><Plus className="h-5 w-5" /></DockIcon>
+                 </TooltipTrigger><TooltipContent><p>Increase Font Size</p></TooltipContent></Tooltip>
+
+                 <Tooltip><TooltipTrigger asChild>
+                    <DockIcon onClick={increasePageWidth}><ZoomIn className="h-5 w-5" /></DockIcon>
+                 </TooltipTrigger><TooltipContent><p>Zoom In Page</p></TooltipContent></Tooltip>
                  
                  <Tooltip><TooltipTrigger asChild>
                     <DockIcon>

@@ -18,7 +18,7 @@ const defaultState = {
   backgroundColor: 'hsl(var(--card))',
   textColor: 'hsl(var(--card-foreground))',
   fontSize: 16,
-  pageWidth: 100,
+  pageWidth: 70,
 };
 
 export const useViewSettingsStore = create<ViewSettingsState>()(
