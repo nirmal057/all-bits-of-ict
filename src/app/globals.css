@@ -78,7 +78,6 @@
   .page-container {
     height: 100%;
     overflow-y: auto;
-    transition: width 0.3s ease-in-out;
   }
   .a4-page {
     width: 21cm;
@@ -313,3 +312,5 @@ pre {
 .animate-grid {
   animation: grid 10s linear infinite;
 }
+
+  

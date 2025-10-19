@@ -19,9 +19,7 @@ import { useToast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { ViewSettingsPanel } from "@/components/view-settings-panel";
 import { Logo } from "@/components/logo";
-import { useViewSettingsStore } from "@/hooks/use-view-settings-store";
 
 // Helper to check if an item is a Paper
 function isPaper(item: Note | Paper | Topic): item is Paper {
@@ -108,7 +106,6 @@ export default function ICTNotePage() {
   const { bookmarks, toggleBookmark, addLastViewed } = useProgressStore();
   const { toast } = useToast();
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { pageWidth } = useViewSettingsStore();
 
   useEffect(() => {
     handleItemSelect("cover-page", 'cover-page', true);
@@ -433,16 +430,12 @@ export default function ICTNotePage() {
           <div 
             className="page-container" 
             ref={mainScrollAreaRef}
-            style={{ width: `${pageWidth}%`, margin: '0 auto' }}
           >
             <main>
               {renderContent()}
             </main>
           </div>
         </div>
-        {!isDashboard && (
-          <ViewSettingsPanel />
-        )}
       </div>
     </div>
   );
@@ -464,3 +457,5 @@ export default function ICTNotePage() {
 
 
     
+
+  

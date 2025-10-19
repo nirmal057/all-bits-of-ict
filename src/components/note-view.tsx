@@ -1,6 +1,5 @@
 
 
-
 "use client"
 
 import type { Note, Paper, MCQQuestion, StructuredQuestion, Activity } from "@/lib/types";
@@ -34,7 +33,6 @@ import { TextToBinaryTool } from "./activities/text-to-binary-tool";
 import { BinaryCalculator } from "./activities/binary-calculator";
 import { useProgressStore } from "@/hooks/use-progress-store";
 import { PythonSandbox } from "./activities/python-sandbox";
-import { useViewSettingsStore } from "@/hooks/use-view-settings-store";
 
 const SQLSandbox = dynamic(() => import('./activities/sql-sandbox').then(mod => mod.SQLSandbox), { ssr: false });
 
@@ -210,21 +208,15 @@ export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewP
     const isPrinting = !!printSettings;
     const isCompleted = completedTopics.includes(note.id);
     
-    const { backgroundColor, textColor, fontSize } = useViewSettingsStore();
 
     return (
         <div 
             className="a4-page transition-all duration-300"
-            style={{
-                backgroundColor: isPrinting ? 'white' : backgroundColor,
-                color: isPrinting ? 'black' : textColor,
-                fontSize: `${fontSize}px`,
-            }}
         >
             
             <h1 className="font-headline text-4xl font-bold mb-2">{note.title}</h1>
 
-            <div style={{color: isPrinting ? 'black' : textColor}}>{parseAndRenderContent(note.content, isPrinting)}</div>
+            <div>{parseAndRenderContent(note.content, isPrinting)}</div>
 
             {diagramImage && (
                 <div className="my-8">
@@ -254,3 +246,5 @@ export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewP
         </div>
     );
 }
+
+  
