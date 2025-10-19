@@ -137,57 +137,60 @@ export const CoverPage = ({
   ];
 
   return (
-    <div className="a4-page bg-transparent shadow-none border-0">
-      <div className="relative text-center mb-16 py-8 flex flex-col items-center justify-center overflow-hidden">
+    <div className="a4-page">
+      <div className="relative h-full w-full">
         <RetroGrid />
-        <div className="z-10 font-body font-bold text-center">
-          <span className="block text-4xl md:text-5xl text-foreground/80 tracking-tight">All bits</span>
-          <div className="flex items-center justify-center my-1 md:my-2">
-            <div className="h-px w-12 bg-border"></div>
-            <Code className="h-8 w-8 mx-4 text-primary" />
-            <div className="h-px w-12 bg-border"></div>
+        <div className="relative z-10">
+          <div className="text-center mb-16 py-8 flex flex-col items-center justify-center overflow-hidden">
+            <div className="z-10 font-body font-bold text-center">
+              <span className="block text-4xl md:text-5xl text-foreground/80 tracking-tight">All bits</span>
+              <div className="flex items-center justify-center my-1 md:my-2">
+                <div className="h-px w-12 bg-border"></div>
+                <Code className="h-8 w-8 mx-4 text-primary" />
+                <div className="h-px w-12 bg-border"></div>
+              </div>
+              <span className="block text-6xl md:text-8xl text-foreground tracking-tighter">ICT</span>
+            </div>
+            <p className="z-10 text-muted-foreground mt-6 font-body text-lg md:text-xl max-w-2xl mx-auto">
+              Your{" "}
+              <Highlighter color="#A7D1AB">digital notebook</Highlighter> for{" "}
+              <Highlighter color="#FFB703">A/L ICT studies</Highlighter>. Track progress,
+              review papers, and{" "}
+              <Highlighter action="underline" color="#77A658">
+                master the curriculum
+              </Highlighter>
+              .
+            </p>
           </div>
-          <span className="block text-6xl md:text-8xl text-foreground tracking-tighter">ICT</span>
-        </div>
-        <p className="z-10 text-muted-foreground mt-6 font-body text-lg md:text-xl max-w-2xl mx-auto">
-          Your{" "}
-          <Highlighter color="#A7D1AB">digital notebook</Highlighter> for{" "}
-          <Highlighter color="#FFB703">A/L ICT studies</Highlighter>. Track progress,
-          review papers, and{" "}
-          <Highlighter action="underline" color="#77A658">
-            master the curriculum
-          </Highlighter>
-          .
-        </p>
-      </div>
 
-       <h2 className="font-headline text-3xl font-bold mb-4">Dashboard</h2>
-        <BentoGrid className="lg:grid-rows-2">
-            {features.map((feature) => (
-                <BentoCard key={feature.name} {...feature} />
-            ))}
-        </BentoGrid>
-
-        <div className="mt-16">
-            <h2 className="font-headline text-3xl font-bold mb-4">Table of Contents</h2>
-            <p className="text-muted-foreground mb-6 max-w-2xl">Browse the main chapters of the A/L ICT curriculum. Select a chapter to start learning.</p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {data.topics.map((topic, index) => (
-                    <div key={topic.id} className="bg-card p-4 rounded-lg border flex flex-col">
-                        <div className="flex-grow">
-                            <h3 className="flex items-start gap-3 text-lg font-headline font-semibold">
-                                <span className="text-2xl font-bold text-primary/70 dark:text-primary/50">{(index + 1).toString().padStart(2, '0')}</span>
-                                <span>{topic.title}</span>
-                            </h3>
-                        </div>
-                        <Button variant="outline" className="w-full mt-4" onClick={() => onItemSelect(topic.id, 'topic')}>
-                            Go to Chapter <ArrowRight className="ml-2 h-4 w-4" />
-                        </Button>
-                    </div>
+           <h2 className="font-headline text-3xl font-bold mb-4">Dashboard</h2>
+            <BentoGrid className="lg:grid-rows-2">
+                {features.map((feature) => (
+                    <BentoCard key={feature.name} {...feature} />
                 ))}
+            </BentoGrid>
+
+            <div className="mt-16">
+                <h2 className="font-headline text-3xl font-bold mb-4">Table of Contents</h2>
+                <p className="text-muted-foreground mb-6 max-w-2xl">Browse the main chapters of the A/L ICT curriculum. Select a chapter to start learning.</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {data.topics.map((topic, index) => (
+                        <div key={topic.id} className="bg-card p-4 rounded-lg border flex flex-col">
+                            <div className="flex-grow">
+                                <h3 className="flex items-start gap-3 text-lg font-headline font-semibold">
+                                    <span className="text-2xl font-bold text-primary/70 dark:text-primary/50">{(index + 1).toString().padStart(2, '0')}</span>
+                                    <span>{topic.title}</span>
+                                </h3>
+                            </div>
+                            <Button variant="outline" className="w-full mt-4" onClick={() => onItemSelect(topic.id, 'topic')}>
+                                Go to Chapter <ArrowRight className="ml-2 h-4 w-4" />
+                            </Button>
+                        </div>
+                    ))}
+                </div>
             </div>
         </div>
-
+      </div>
     </div>
   );
 };
