@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
@@ -7,7 +6,7 @@ import { data, allNotes, allPapers, allContent } from "@/lib/data";
 import type { Note, Paper, Topic } from "@/lib/types";
 import { NoteView } from "@/components/note-view";
 import { PaperView } from "@/components/paper-view";
-import { BookOpen, Menu, Home, BookCopy, ChevronRight, BookText, Construction, Bookmark, Code, FileText, Book } from "lucide-react";
+import { BookOpen, Menu, Home, BookCopy, ChevronRight, BookText, Construction, Bookmark, Code, FileText, Book, ArrowLeft, ArrowRight } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { TableOfContents } from "@/components/table-of-contents";
 import { Button } from "@/components/ui/button";
@@ -109,9 +108,11 @@ export default function ICTNotePage() {
   const { toast } = useToast();
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { pageWidth, fontSize } = useViewSettingsStore();
+  const [history, setHistory] = useState<string[]>(["cover-page"]);
+  const [historyIndex, setHistoryIndex] = useState(0);
 
   useEffect(() => {
-    handleItemSelect("cover-page", 'cover-page', true);
+    handleItemSelect("cover-page", 'cover-page', true, false);
   }, []);
   
  useEffect(() => {
@@ -153,8 +154,10 @@ export default function ICTNotePage() {
 
       if (visibleEntries.length > 0) {
         const topMostVisibleId = visibleEntries[0].target.id;
-        setSelectedItemId(topMostVisibleId);
-        addLastViewed(topMostVisibleId);
+        if(topMostVisibleId !== selectedItemId){
+            setSelectedItemId(topMostVisibleId);
+            addLastViewed(topMostVisibleId);
+        }
       }
     };
     
@@ -171,7 +174,7 @@ export default function ICTNotePage() {
     });
 
     return () => currentObserver.disconnect();
-  }, [activeContent, isScrolling, addLastViewed]);
+  }, [activeContent, isScrolling, addLastViewed, selectedItemId]);
 
 
   const { currentSelectedItem, parentTopic, itemType } = useMemo(() => {
@@ -200,7 +203,7 @@ export default function ICTNotePage() {
     return { currentSelectedItem: item, parentTopic: parent, itemType: type };
   }, [selectedItemId]);
 
- const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question' | 'tool' | 'cover-page' | 'toc-page' | 'topic' | 'glossary', shouldScroll = true) => {
+ const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question' | 'tool' | 'cover-page' | 'toc-page' | 'topic' | 'glossary', shouldScroll = true, isNewHistoryEntry = true) => {
     let contentToShow: (Note | Paper | Topic)[] = [];
     let finalSelectedId = id;
 
@@ -279,6 +282,13 @@ export default function ICTNotePage() {
     setSelectedItemId(id); 
     setMobileMenuOpen(false);
 
+    if (isNewHistoryEntry && id !== history[historyIndex]) {
+        const newHistory = history.slice(0, historyIndex + 1);
+        newHistory.push(id);
+        setHistory(newHistory);
+        setHistoryIndex(newHistory.length - 1);
+    }
+
     if (shouldScroll && finalSelectedId !== 'cover-page' && finalSelectedId !== 'toc-page' && finalSelectedId !== 'glossary-page') {
       setTimeout(() => setScrollTargetId(finalSelectedId), 50);
     }
@@ -301,6 +311,29 @@ export default function ICTNotePage() {
     }
   };
 
+  const handleBack = () => {
+    if (historyIndex > 0) {
+      const newIndex = historyIndex - 1;
+      const prevId = history[newIndex];
+      const prevItem = allContent.find(item => item.id === prevId);
+      if (prevItem) {
+        handleItemSelect(prevId, ('year' in prevItem ? 'paper' : 'note') as any, true, false);
+        setHistoryIndex(newIndex);
+      }
+    }
+  };
+
+  const handleForward = () => {
+    if (historyIndex < history.length - 1) {
+      const newIndex = historyIndex + 1;
+      const nextId = history[newIndex];
+      const nextItem = allContent.find(item => item.id === nextId);
+      if (nextItem) {
+        handleItemSelect(nextId, ('year' in nextItem ? 'paper' : 'note') as any, true, false);
+        setHistoryIndex(newIndex);
+      }
+    }
+  };
 
   const renderContent = () => {
     const isCover = selectedItemId === 'cover-page';
@@ -396,8 +429,16 @@ export default function ICTNotePage() {
                             />
                         </SheetContent>
                     </Sheet>
+                    <div className="flex items-center gap-1">
+                        <Button variant="ghost" size="icon" onClick={handleBack} disabled={historyIndex <= 0}>
+                            <ArrowLeft className="h-5 w-5" />
+                        </Button>
+                        <Button variant="ghost" size="icon" onClick={handleForward} disabled={historyIndex >= history.length - 1}>
+                            <ArrowRight className="h-5 w-5" />
+                        </Button>
+                    </div>
                       <div className="flex items-center gap-1 md:gap-2 text-sm text-muted-foreground truncate">
-                         <Logo className="text-xl" />
+                         <Logo className="text-xl hidden sm:flex" />
                           {parentTopic ? (
                               <>
                                   <ChevronRight className="h-4 w-4" />
@@ -435,10 +476,8 @@ export default function ICTNotePage() {
           <div 
             className="page-container" 
             ref={mainScrollAreaRef}
-            style={{ width: `${pageWidth}%`, margin: '0 auto' }}
           >
             <main
-              style={{ fontSize: `${fontSize}px` }}
               className="transition-all duration-300"
             >
               {renderContent()}
