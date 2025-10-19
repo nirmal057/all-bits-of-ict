@@ -11,11 +11,13 @@ export const note_9_8_4: Note = {
 
       <h4>උදාහරණය: නීඩිත <code>for</code> ලූප</h4>
       <p>පහත උදාහරණයේ, පිටත ලූපය (outer loop) එක් වරක් ක්‍රියාත්මක වන විට, ඇතුළත ලූපය (inner loop) සම්පූර්ණයෙන්ම ක්‍රියාත්මක වේ. මෙය ගුණ කිරීමේ වගුවක් වැනි රටා නිර්මාණයට යොදාගත හැක.</p>
-      <Activity id="python-sandbox" code={\`# Print a simple pattern
-for i in range(3):  # Outer loop
-    for j in range(2):  # Inner loop
-        print(f"i={i}, j={j}")
-    print("--- Inner loop finished ---")\`}/>
+      <Activity id="python-sandbox" code={\`# Print a simple pattern using nested loops
+# The outer loop controls the rows
+for i in range(3):
+    # The inner loop controls the columns for each row
+    for j in range(2):
+        print(f"Row {i}, Column {j}")
+    print("--- End of a row ---")\`}/>
 
       <h2 class="mt-6">ලූප පාලන ප්‍රකාශ (Loop Control Statements)</h2>
       <p>සමහර විට, ලූපයක සාමාන්‍ය ප්‍රවාහය වෙනස් කිරීමට අවශ්‍ය වේ. මේ සඳහා <code>break</code> සහ <code>continue</code> යන ප්‍රකාශ භාවිතා කරයි.</p>
@@ -26,6 +28,7 @@ for i in range(3):  # Outer loop
       <h4>උදාහරණය: ලැයිස්තුවක අංක 12 හමු වූ විට සෙවීම නතර කිරීම</h4>
       <Activity id="python-sandbox" code={\`numbers = [1, 5, 8, 12, 19, 25]
 
+print("Searching for the number 12...")
 for num in numbers:
     print(f"Checking {num}...")
     if num == 12:
@@ -38,10 +41,16 @@ print("Loop finished.")\`}/>
       <p><code>continue</code> ප්‍රකාශය මගින්, ලූපයේ වත්මන් පුනරාවර්තනය (current iteration) පමණක් නතර කර, ඊළඟ පුනරාවර්තනය ආරම්භ කරයි. එනම්, <code>continue</code> ප්‍රකාශයට පසුව ඇති ලූපය තුළ වූ කේත කොටස එම වාරය සඳහා මඟ හැරේ.</p>
 
       <h4>උදාහරණය: ඉරට්ටේ සංඛ්‍යා පමණක් මුද්‍රණය කිරීම (ඔත්තේ සංඛ්‍යා මඟහැරීම)</h4>
-      <Activity id="python-sandbox" code={\`for i in range(1, 11):  # Numbers from 1 to 10
-    if i % 2 != 0:  # Check if the number is odd
-        continue  # If odd, skip the rest of this iteration and go to the next number
-    print(i)  # This line only runs for even numbers\`}/>
+      <Activity id="python-sandbox" code={\`print("Printing even numbers from 1 to 10:")
+for i in range(1, 11):  # Numbers from 1 to 10
+    # Check if the number is odd
+    if i % 2 != 0:  
+        # If it is odd, skip the rest of this iteration and go to the next number
+        continue  
+    
+    # This line only runs for even numbers
+    print(i)
+\`}/>
     `,
     tags: ["nested loops", "loop control", "break", "continue", "python"],
     relatedQuestions: [{ id: "pq-2022-p2-3b", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2022-p2-8a-i", content: "", questionNumber: "", totalMarks: 0}],

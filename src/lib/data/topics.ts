@@ -1,11 +1,6 @@
-// CORRECT HIERARCHY - DO NOT FLATTEN
-// This structure is intentional. Each main topic (e.g., 9.1) should be a container
-// for its related sub-topics/notes, without redundant intermediate layers.
-// Example of correct structure:
-// Topic 9
-//   - Sub-topic 9.1 (contains notes 9.1.1, 9.1.2...)
-//   - Sub-topic 9.2 (contains note 9.2.0)
 
+// CORRECT HIERARCHY - DO NOT FLATTEN OR CHANGE THIS STRUCTURE UNLESS EXPLICITLY TOLD TO.
+// This structure is intentional. Sub-topics should be nested under their main competency.
 import type { Topic } from "../types";
 
 export const topics_structure: Topic[] = [
@@ -254,7 +249,7 @@ export const topics_structure: Topic[] = [
       },
       {
         id: "topic-9-2",
-        title: "මුදුන් සිට පහළට සැලසුම් කිරීම සහ පියවරාකාර පිරිපහදුව",
+        title: "මුදුන් සිට පහළට සැලසුම් කිරීම",
         notes: [
             { id: "note-9-2-1" },
             { id: "note-9-2-2" },
@@ -265,7 +260,7 @@ export const topics_structure: Topic[] = [
       { id: "topic-9-4", title: "ක්‍රමලේඛන සුසමාදර්ශ", notes: [{ id: "note-9-4-0" }] },
       { id: "topic-9-5", title: "ක්‍රමලේඛන පරිවර්තනය", notes: [{ id: "note-9-5-0" }] },
       { id: "topic-9-6", title: "සමෝධානික සංවර්ධන පරිසරය (IDE)", notes: [{ id: "note-9-6-0" }] },
-      { id: "topic-9-7", title: "Python ක්‍රමලේඛන මූලිකාංග", notes: [{ id: "note-9-7-0" }] },
+      { id: "topic-9-7", title: "Python මූලිකාංග", notes: [{ id: "note-9-7-0" }] },
       {
         id: "topic-9-8",
         title: "පාලන ව්‍යුහ",
