@@ -4,7 +4,7 @@
 import React, { useState } from 'react';
 import type { Paper, PaperI, PaperII, MCQQuestion, StructuredQuestion, PaperPart, MarkingComponent } from "@/lib/types";
 import { Button } from "./ui/button";
-import { Link, CheckCircle, XCircle, RefreshCcw, Award } from "lucide-react";
+import { Link, CheckCircle, XCircle, RefreshCcw, Award, Book } from "lucide-react";
 import { RadioGroup, RadioGroupItem } from './ui/radio-group';
 import { Label } from './ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
@@ -247,13 +247,13 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
             <div className="paper-container">
                  <div className="paper-main-header">
                     <div className="paper-top-strip">
-                        <div className="logo-placeholder" />
+                        <div className="logo-placeholder"><Book className="h-6 w-6 text-muted-foreground"/></div>
                         <div className="text-center leading-tight">
                             <p className="font-bold">ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව</p>
                             <p className="font-bold">இலங்கைப் பரீட்சைத் திணைக்களம்</p>
                             <p className="font-bold">Department of Examinations, Sri Lanka</p>
                         </div>
-                        <div className="logo-placeholder" />
+                        <div className="logo-placeholder"><Book className="h-6 w-6 text-muted-foreground"/></div>
                     </div>
 
                      <div className="paper-title-section text-center justify-center">
@@ -309,5 +309,7 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         </div>
     );
 }
+
+    
 
     
