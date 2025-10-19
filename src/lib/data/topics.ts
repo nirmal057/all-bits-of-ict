@@ -1,4 +1,3 @@
-
 // CORRECT HIERARCHY - DO NOT FLATTEN OR CHANGE THIS STRUCTURE UNLESS EXPLICITLY TOLD TO.
 // This structure is intentional. Sub-topics should be nested under their main competency.
 import type { Topic } from "../types";
