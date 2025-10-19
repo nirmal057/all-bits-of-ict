@@ -53,7 +53,7 @@ export const ControlFlowStructuresDiagram = () => (
                   <div className="w-full h-10 border-r-2 border-b-2 border-l-2 border-muted-foreground rounded-b-lg relative">
                       <ArrowDown className="h-6 w-6 text-muted-foreground absolute -bottom-3 left-1/2 -translate-x-1/2 rotate-180" />
                   </div>
-                 <div className="w-full flex justify-end">
+                 <div className="w-full flex justify-end relative">
                       <ArrowDown className="h-6 w-6 text-muted-foreground -rotate-90" />
                       <span className="text-xs font-bold text-red-600 absolute right-0 mt-2 mr-2">False</span>
                  </div>
@@ -61,5 +61,3 @@ export const ControlFlowStructuresDiagram = () => (
         </Card>
     </div>
 );
-
-    
