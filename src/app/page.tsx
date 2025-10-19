@@ -426,10 +426,12 @@ export default function ICTNotePage() {
                 </div>
             </div>
         </header>
-        <div className="page-container" ref={mainScrollAreaRef}>
-          <main>
-            {renderContent()}
-          </main>
+        <div className="flex-1 overflow-y-auto bg-muted/30">
+          <div className="page-container" ref={mainScrollAreaRef}>
+            <main>
+              {renderContent()}
+            </main>
+          </div>
         </div>
         {!isDashboard && (
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30">
@@ -454,3 +456,6 @@ export default function ICTNotePage() {
     
 
       
+
+
+    
