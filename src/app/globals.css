@@ -220,6 +220,21 @@
   .page-container > .page-wrapper:not(:last-child) {
     page-break-after: always;
   }
+
+  .animated-gradient {
+    background-size: 300%;
+    animation: gradient-animation 5s infinite alternate;
+  }
+
+  @keyframes gradient-animation {
+    0% {
+      background-position: left;
+    }
+    100% {
+      background-position: right;
+    }
+  }
+
 }
 
 @media print {
