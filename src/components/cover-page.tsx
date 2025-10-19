@@ -29,11 +29,13 @@ const isPaper = (item: Note | Paper): item is Paper => "year" in item;
 
 export const CoverPage = ({
   onItemSelect,
+  isCoverPage,
 }: {
   onItemSelect: (
     id: string,
     type: "note" | "paper" | "topic" | "cover-page" | "toc-page" | "glossary"
   ) => void;
+  isCoverPage: boolean;
 }) => {
   const { bookmarks, completedTopics, lastViewed } = useProgressStore();
   const [isRecentModalOpen, setRecentModalOpen] = useState(false);
@@ -146,7 +148,7 @@ export const CoverPage = ({
   ];
 
   return (
-     <div className="a4-page bg-transparent shadow-none border-0">
+     <div className={cn("a4-page", isCoverPage && "bg-transparent shadow-none border-0")}>
       <div className="relative z-10">
         <div className="text-center mb-16 py-16">
            <Logo className="text-4xl md:text-6xl" />

@@ -303,11 +303,12 @@ export default function ICTNotePage() {
 
 
   const renderContent = () => {
-    if (selectedItemId === 'cover-page' || (activeContent.length === 0 && ['cover-page', 'toc-page', 'glossary-page'].includes(selectedItemId ?? ''))) {
+    const isCover = selectedItemId === 'cover-page';
+    if (isCover || (activeContent.length === 0 && ['cover-page', 'toc-page', 'glossary-page'].includes(selectedItemId ?? ''))) {
       if (selectedItemId === 'cover-page') {
         return (
           <div ref={el => { contentRefs.current['cover-page'] = el }} id="cover-page" className="page-wrapper">
-            <CoverPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} />
+            <CoverPage onItemSelect={(id, type) => handleItemSelect(id, type as any)} isCoverPage={isCover} />
           </div>
         );
       }
@@ -365,8 +366,7 @@ export default function ICTNotePage() {
 
 
   return (
-    <div className="flex h-screen bg-background relative">
-      {selectedItemId === 'cover-page' && <LightRays color="hsla(var(--primary), 0.2)" className="z-[-10]" />}
+    <div className="flex h-screen bg-background">
       
       <aside className="w-80 hidden md:flex flex-col border-r bg-background/80 backdrop-blur-sm z-10">
         <TableOfContents 
@@ -376,7 +376,7 @@ export default function ICTNotePage() {
         />
       </aside>
 
-      <div className="flex-1 flex flex-col overflow-hidden relative z-0">
+      <div className="flex-1 flex flex-col overflow-hidden relative">
         <header className={cn("sticky top-0 z-20 border-b bg-background/80 backdrop-blur-sm no-print", isDashboard && "bg-transparent border-b-0")}>
             <div className="container mx-auto flex h-16 items-center justify-between px-4">
                 <div className="flex items-center gap-2 font-semibold">
@@ -429,8 +429,9 @@ export default function ICTNotePage() {
                 </div>
             </div>
         </header>
-        <div className="page-container" ref={mainScrollAreaRef}>
-          <main>
+        <div className="page-container relative" ref={mainScrollAreaRef}>
+          {selectedItemId === 'cover-page' && <LightRays color="hsla(var(--primary), 0.2)" className="z-[-10]" />}
+          <main className="relative z-10">
             {renderContent()}
           </main>
         </div>
