@@ -3,7 +3,7 @@ import type { Note } from "../../types";
 
 export const note_9_13_0: Note = {
     id: "note-9-13-0",
-    title: "සෙවුම් සහ තේරීම් ඇල්ගොරිතම",
+    title: "9.13 සෙවුම් සහ තේරීම් ඇල්ගොරිතම",
     type: "html",
     content: `
       <h2>9.13 සෙවුම් සහ තේරීම් ඇල්ගොරිතම (Searching and Sorting Algorithms)</h2>

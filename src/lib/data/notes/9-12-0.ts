@@ -3,7 +3,7 @@ import type { Note } from "../../types";
 
 export const note_9_12_0: Note = {
     id: "note-9-12-0",
-    title: "Python සමඟ දත්ත සමුදා කළමනාකරණය",
+    title: "9.12 Python සමඟ දත්ත සමුදා කළමනාකරණය",
     type: "html",
     content: `
       <h2>9.12 Python සමඟ දත්ත සමුදා කළමනාකරණය (Database Management with Python)</h2>

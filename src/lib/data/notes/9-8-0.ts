@@ -3,7 +3,7 @@ import type { Note } from "../../types";
 
 export const note_9_8_0: Note = {
     id: "note-9-8-0",
-    title: "පාලන ව්‍යුහ",
+    title: "9.8 පාලන ව්‍යුහ",
     type: "html",
     content: `
       <h2>9.8 පාලන ව්‍යුහ (Control Structures)</h2>
@@ -56,7 +56,7 @@ for fruit in fruits:
       <p>Python හිදී, <code>if</code>, <code>while</code>, <code>for</code> වැනි පාලන ව්‍යුහයන්ට අයත් කේත කුට්ටි (code blocks) හඳුනා ගන්නේ වරහන් වලින් නොව, පේළියේ ආරම්භයේ ඇති හිස්තැන් (indentation) මගිනි. එකම කුට්ටියකට අයත් සියලුම ප්‍රකාශ එකම මට්ටමකින් indent කළ යුතුය.</p>
     `,
     tags: ["control structures", "if", "for", "while", "python", "selection", "repetition"],
-    relatedQuestions: ["pq-2022-p1-41", "pq-2022-p2-3b", "pq-2022-p2-8a-i"],
+    relatedQuestions: [{ id: "pq-2022-p1-41", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-3b", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2022-p2-8a-i", content: "", questionNumber: "", totalMarks: 0}],
 };
 
   

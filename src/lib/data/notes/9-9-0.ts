@@ -3,7 +3,7 @@ import type { Note } from "../../types";
 
 export const note_9_9_0: Note = {
     id: "note-9-9-0",
-    title: "උප-ක්‍රමලේඛ (ශ්‍රිත)",
+    title: "9.9 උප-ක්‍රමලේඛ (ශ්‍රිත)",
     type: "html",
     content: `
       <h2>9.9 උප-ක්‍රමලේඛ (Subprograms) / ශ්‍රිත (Functions)</h2>
@@ -72,7 +72,7 @@ my_func()
 
     `,
     tags: ["functions", "procedures", "subprograms", "python", "scope"],
-    relatedQuestions: ["pq-2022-p1-38", "pq-2022-p1-39", "pq-2022-p1-42", "pq-2022-p2-8b"],
+    relatedQuestions: [{ id: "pq-2022-p1-38", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p1-39", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p1-42", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-8b", content: "", questionNumber: "", totalMarks: 0}],
 };
 
   

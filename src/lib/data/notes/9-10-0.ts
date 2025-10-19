@@ -3,7 +3,7 @@ import type { Note } from "../../types";
 
 export const note_9_10_0: Note = {
     id: "note-9-10-0",
-    title: "දත්ත ව්‍යුහ",
+    title: "9.10 දත්ත ව්‍යුහ",
     type: "html",
     content: `
       <h2>9.10 දත්ත ව්‍යුහ (Data Structures)</h2>
@@ -59,7 +59,7 @@ my_dict["subject"] = "ICT"
 print("After adding subject:", my_dict)\`}/>
     `,
     tags: ["data structures", "python", "lists", "tuples", "dictionaries", "strings"],
-    relatedQuestions: ["pq-2022-p1-40"],
+    relatedQuestions: [{ id: "pq-2022-p1-40", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
 };
 
   
