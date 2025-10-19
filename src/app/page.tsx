@@ -349,10 +349,12 @@ export default function ICTNotePage() {
             );
         }
 
-        const component = ('year' in item || 'relatedNoteId' in item || item.tags.includes('model paper'))
+        const isTool = 'relatedNoteId' in item;
+
+        const component = ('year' in item || (isTool && item.tags.includes('model paper')))
           ? <PaperView paper={item as Paper} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
           : <NoteView note={item as Note} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />;
-
+        
         return (
             <div ref={el => { contentRefs.current[keyId] = el }} id={keyId} key={keyId} className="page-wrapper">
                 {component}
