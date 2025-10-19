@@ -11,7 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Slider } from '@/components/ui/slider';
 import { useViewSettingsStore } from '@/hooks/use-view-settings-store';
 import { Button } from './ui/button';
-import { Tooltip, TooltipProvider, TooltipTrigger } from './ui/tooltip';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 export function ViewSettingsPanel() {
   const [panelOpen, setPanelOpen] = useState(false);
