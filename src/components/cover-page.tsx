@@ -1,17 +1,16 @@
 
 "use client";
 
-import { useState, useEffect, useRef, MouseEvent } from 'react';
+import { useState, MouseEvent } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
-import { Bookmark, CheckSquare, Clock, FileText, Book, ArrowRight, Notebook, BookCopy, Construction } from 'lucide-react';
+import { Bookmark, CheckSquare, Clock, FileText, Book, ArrowRight, BookCopy, Construction } from 'lucide-react';
 import { allContent, data } from '@/lib/data';
 import type { Topic, Note, Paper } from '@/lib/types';
 import { Progress } from './ui/progress';
 import { useProgressStore } from '@/hooks/use-progress-store';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
-import { Logo } from './icons';
 
 interface CoverPageProps {
     onItemSelect: (id: string, type: 'note' | 'paper' | 'topic' | 'cover-page' | 'toc-page' | 'glossary') => void;
@@ -113,9 +112,8 @@ export const CoverPage = ({ onItemSelect }: CoverPageProps) => {
         <div className="a4-page bg-transparent shadow-none border-0">
              <div className="text-center mb-16 py-8">
                 <div className="flex flex-col items-center justify-center">
-                    <Logo className="h-16 w-16 mb-4 text-primary" />
                     <h1 className="font-headline text-5xl md:text-6xl font-bold tracking-tight text-foreground">
-                        All Bits of ICT
+                        <span className="text-primary/90">All</span> <span className="text-primary/70">Bits</span> of <span className="text-primary">ICT</span>
                     </h1>
                     <p className="text-muted-foreground mt-4 font-body text-lg md:text-xl max-w-2xl mx-auto">
                         Your digital notebook for A/L ICT studies. Track progress, review papers, and master the curriculum.

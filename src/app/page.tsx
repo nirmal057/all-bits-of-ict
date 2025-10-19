@@ -7,7 +7,6 @@ import type { Note, Paper, Topic } from "@/lib/types";
 import { NoteView } from "@/components/note-view";
 import { PaperView } from "@/components/paper-view";
 import { BookOpen, Menu, Home, BookCopy, ChevronRight, BookText, Construction, Bookmark, Code, FileText, Book } from "lucide-react";
-import { Logo } from "@/components/icons";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { TableOfContents } from "@/components/table-of-contents";
 import { Button } from "@/components/ui/button";
@@ -415,7 +414,9 @@ export default function ICTNotePage() {
                         </Button>
                          {!isDashboard && (
                             <div className="flex items-center gap-1 md:gap-2 text-sm text-muted-foreground truncate">
-                                <button onClick={handleGoHome}><Logo className="h-6 w-6 text-foreground" /></button>
+                                <button onClick={handleGoHome} className="font-headline text-lg font-bold text-foreground">
+                                    <span className="text-primary/90">All</span> <span className="text-primary/70">Bits</span> of <span className="text-primary">ICT</span>
+                                </button>
                                 {parentTopic ? (
                                     <>
                                         <ChevronRight className="h-4 w-4" />
@@ -437,9 +438,10 @@ export default function ICTNotePage() {
                             </div>
                         )}
                          {isDashboard && (
-                            <div className="flex items-center gap-2">
-                                <Logo className="h-8 w-8 text-foreground" />
-                                <span className="font-bold text-xl font-headline">All Bits of ICT</span>
+                            <div className="flex items-center gap-2 font-headline text-2xl font-bold">
+                                <span className="text-primary/90">All</span>
+                                <span className="text-primary/70">Bits</span>
+                                of <span className="text-primary">ICT</span>
                             </div>
                          )}
                     </div>
