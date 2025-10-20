@@ -104,12 +104,14 @@ export default function ICTNotePage() {
   const [scrollTargetId, setScrollTargetId] = useState<string | null>(null);
   const [isScrolling, setIsScrolling] = useState(false);
   const observerRef = useRef<IntersectionObserver | null>(null);
-  const { bookmarks, toggleBookmark, addLastViewed } = useProgressStore();
+  const { activeTrack, toggleBookmark, addLastViewed } = useProgressStore();
   const { toast } = useToast();
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { pageWidth, fontSize } = useViewSettingsStore();
   const [history, setHistory] = useState<string[]>(["cover-page"]);
   const [historyIndex, setHistoryIndex] = useState(0);
+
+  const bookmarks = activeTrack?.bookmarks || [];
 
   useEffect(() => {
     handleItemSelect("cover-page", 'cover-page', true, false);
@@ -253,12 +255,6 @@ export default function ICTNotePage() {
             const toolNote = data.tools.find(n => n.id === id);
             if (toolNote) {
               contentToShow = [toolNote];
-              if (toolNote.relatedNoteId) {
-                const relatedNote = allNotes.find(n => n.id === toolNote.relatedNoteId);
-                if (relatedNote) {
-                  contentToShow.push(relatedNote);
-                }
-              }
             }
             finalSelectedId = id;
             break;
@@ -382,9 +378,9 @@ export default function ICTNotePage() {
             );
         }
 
-        const isTool = 'relatedNoteId' in item;
+        const isTool = item.tags.includes('tool');
 
-        const component = ('year' in item || (isTool && item.tags.includes('model paper')))
+        const component = isPaper(item)
           ? <PaperView paper={item as Paper} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
           : <NoteView note={item as Note} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />;
         

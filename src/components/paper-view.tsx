@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils';
 import { Progress } from './ui/progress';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './ui/accordion';
 import { ButtonGroup } from './ui/button-group';
+import { NoteView } from './note-view';
 
 interface PaperViewProps {
     paper: Paper | Note; // Allow both Paper and Note for model papers
@@ -235,13 +236,9 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
     const isFullPaper = (p: Paper | Note): p is Paper => 'year' in p && 'content' in p && typeof p.content === 'object';
     
     if (!isFullPaper(paper)) {
-        // Render a simple view for model papers (which are of type Note)
-        return (
-             <div className="a4-page">
-                <h1 className="font-headline text-4xl font-bold mb-2">{paper.title}</h1>
-                <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: paper.content }} />
-            </div>
-        )
+        // This handles simple "Note" types that might be used for model papers
+        // It passes them to NoteView to render the content, which might include an Activity.
+        return <NoteView note={paper as Note} onQuestionLinkClick={onNoteLinkClick} />;
     }
 
     const isPaperI = (content: PaperI | PaperII): content is PaperI => {

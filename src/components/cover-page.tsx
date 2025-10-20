@@ -37,17 +37,19 @@ export const CoverPage = ({
   ) => void;
   isCoverPage: boolean;
 }) => {
-  const { bookmarks, completedTopics, lastViewed } = useProgressStore();
+  const { activeTrack } = useProgressStore();
   const [isRecentModalOpen, setRecentModalOpen] = useState(false);
   const [isBookmarkModalOpen, setBookmarkModalOpen] = useState(false);
 
-  const lastViewedItems = lastViewed
+  const lastViewedItems = (activeTrack?.lastViewed || [])
     .map((id) => allContent.find((item) => item.id === id))
     .filter((item): item is Note | Paper => !!item);
 
-  const bookmarkedItems = bookmarks
+  const bookmarkedItems = (activeTrack?.bookmarks || [])
     .map((id) => allContent.find((item) => item.id === id))
     .filter((item): item is Note | Paper => !!item);
+    
+  const completedTopics = activeTrack?.completedTopics || [];
 
   const allTopics = data.topics.flatMap(
     (topic) =>

@@ -203,13 +203,32 @@ export const parseAndRenderContent = (htmlContent: string, isPrintView: boolean)
 };
 
 export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewProps) {
-    const { completedTopics, toggleTopicComplete } = useProgressStore();
+    const { activeTrack, toggleTopicComplete } = useProgressStore();
     const diagramImage = PlaceHolderImages.find(img => img.id === note.diagram);
     const relatedQuestionIds = (note.relatedQuestions || []).map(q => q.id);
     const isPrinting = !!printSettings;
-    const isCompleted = completedTopics.includes(note.id);
+    const isCompleted = activeTrack?.completedTopics.includes(note.id) || false;
     const { fontSize } = useViewSettingsStore();
     
+    // Handle tools which are also passed as 'note' prop
+    const isTool = note.tags.includes("tool");
+    if(isTool) {
+         const activityId = note.content.match(/id="([^"]+)"/)?.[1] as Activity | undefined;
+         if (activityId) {
+            return (
+                 <div 
+                    className="a4-page transition-all duration-300"
+                    style={{ fontSize: `${fontSize}px` }}
+                >
+                    <h1 className="font-headline text-4xl font-bold mb-2">{note.title}</h1>
+                    <div className="my-6">
+                        <ActivityRenderer activity={activityId} isPrintView={false} />
+                    </div>
+                </div>
+            )
+         }
+    }
+
 
     return (
         <div 
@@ -249,5 +268,3 @@ export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewP
         </div>
     );
 }
-
-  

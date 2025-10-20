@@ -10,6 +10,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { FileText, Book, Construction, Home, BookOpen, BookText } from "lucide-react";
 import { cn } from '@/lib/utils';
 import { allNotes } from '@/lib/data';
+import { TrackManager } from './track-manager';
 
 interface TableOfContentsProps {
   data: DataStructure;
@@ -269,7 +270,9 @@ export const TableOfContents = ({ data, onItemSelect, selectedItemId }: TableOfC
     <>
       <div className="p-4 pb-2">
          <h2 className="text-2xl font-bold font-headline">Table of Contents</h2>
-         <p className="text-sm text-muted-foreground mt-1">Browse and navigate the syllabus.</p>
+         <div className="mt-4">
+            <TrackManager />
+         </div>
       </div>
       <div className="px-4 py-2">
         <Tabs value={activeTab} onValueChange={setActiveTab}>
@@ -278,7 +281,7 @@ export const TableOfContents = ({ data, onItemSelect, selectedItemId }: TableOfC
             <TabsTrigger value="papers">Papers</TabsTrigger>
             <TabsTrigger value="tools">Tools</TabsTrigger>
           </TabsList>
-          <ScrollArea className="h-[calc(100vh-160px)] mt-2">
+          <ScrollArea className="h-[calc(100vh-230px)] mt-2">
             <TabsContent value="notes" className="pr-2 space-y-1">
               <button 
                 onClick={() => handleAndClose('cover-page', 'cover-page')} 
