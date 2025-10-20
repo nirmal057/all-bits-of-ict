@@ -112,6 +112,10 @@
     white-space: pre-wrap;
     word-break: break-all;
   }
+  
+  .a4-page .prose pre code {
+    @apply text-foreground;
+  }
 
   /* New Authentic Paper Styling */
   .paper-container {
@@ -295,7 +299,7 @@
 }
 
 pre {
-    @apply bg-muted p-4 rounded-md;
+    @apply bg-muted p-4 rounded-md text-foreground;
 }
 .dark pre {
     @apply bg-muted/50;
@@ -314,3 +318,4 @@ pre {
 }
 
   
+

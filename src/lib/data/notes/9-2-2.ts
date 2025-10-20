@@ -15,19 +15,16 @@ export const note_9_2_2: Note = {
         <p>අපි අපගේ "ශිෂ්‍ය සාමාර්ථය ගණනය කිරීමේ" ගැටලුවට මෙම ක්‍රමය යොදා ගනිමු.</p>
 
         <h5 class="font-semibold mt-4">පිරිපහදු මට්ටම 1 (ඉතා වියුක්ත)</h5>
-        <pre class="bg-gray-100 dark:bg-gray-900 p-3 rounded-md mt-2"><code>
-Begin
+        <pre class="bg-gray-100 dark:bg-gray-900 p-3 rounded-md mt-2 text-black dark:text-white"><code>Begin
     1. අවශ්‍ය ලකුණු ලබාගන්න.
     2. සාමාන්‍යය ගණනය කරන්න.
     3. තත්ත්වය තීරණය කර පෙන්වන්න.
-End
-        </code></pre>
+End</code></pre>
         <p class="text-sm mt-2 text-muted-foreground">මෙම මට්ටමේදී, අපට විසඳුම පිළිබඳ ඉහළ මට්ටමේ අදහසක් ලැබේ, නමුත් එය ක්‍රියාත්මක කිරීමට තරම් විස්තරාත්මක නැත.</p>
 
         <h5 class="font-semibold mt-4">පිරිපහදු මට්ටම 2 (තරමක් විස්තරාත්මක)</h5>
         <p>දැන්, අපි 1 වන මට්ටමේ එක් එක් පියවර තවදුරටත් විස්තර කරමු.</p>
-         <pre class="bg-gray-100 dark:bg-gray-900 p-3 rounded-md mt-2"><code>
-Begin
+         <pre class="bg-gray-100 dark:bg-gray-900 p-3 rounded-md mt-2 text-black dark:text-white"><code>Begin
     // පියවර 1 පිරිපහදු කිරීම
     Read mark1, mark2, mark3
 
@@ -41,14 +38,12 @@ Begin
     Else
         Display "Fail"
     Endif
-End
-        </code></pre>
+End</code></pre>
         <p class="text-sm mt-2 text-muted-foreground">මෙම මට්ටම, ව්‍යාජ කේතයකට (Pseudocode) බෙහෙවින් සමාන වන අතර, ක්‍රමලේඛකයෙකුට මෙය කේතයක් බවට පත් කිරීමට තරම් පැහැදිලිය.</p>
 
         <h5 class="font-semibold mt-4">පිරිපහදු මට්ටම 3 (ක්‍රමලේඛයට ආසන්න)</h5>
         <p>අවශ්‍ය නම්, අපට මෙය තවදුරටත්, නිශ්චිත ක්‍රමලේඛන භාෂාවක ශ්‍රිත සහ විචල්‍යයන්ට සමාන වන සේ පිරිපහදු කළ හැක.</p>
-         <pre class="bg-gray-100 dark:bg-gray-900 p-3 rounded-md mt-2"><code>
-Function CalculateStatus()
+         <pre class="bg-gray-100 dark:bg-gray-900 p-3 rounded-md mt-2 text-black dark:text-white"><code>Function CalculateStatus()
     Declare Integer mark1, mark2, mark3
     Declare Real average
     Declare String status
@@ -66,10 +61,10 @@ Function CalculateStatus()
     Endif
 
     Print "The final status is: " + status
-End Function
-        </code></pre>
+End Function</code></pre>
         <p class="mt-4">පියවරාකාර පිරිපහදුව මගින්, සංකීර්ණ ගැටලුවක්, පාලනය කළ හැකි, තාර්කික පියවර මාලාවක් බවට පත් කර, දෝෂ රහිත සහ කාර්යක්ෂම විසඳුමක් කරා ළඟා වීමට මග පෙන්වයි.</p>
       </div>
     `,
     tags: ["stepwise refinement", "top-down design", "problem solving", "algorithm design"],
 };
+
