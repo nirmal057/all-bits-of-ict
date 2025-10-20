@@ -5,8 +5,10 @@ import { useState, useEffect } from 'react';
 import { Button } from '../ui/button';
 import { Badge } from '../ui/badge';
 import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from '@/components/ui/tooltip';
-import { Binary, Link2, Server, FileText, Code } from 'lucide-react';
+import { Binary, Link2, Server, FileText, Code, Globe } from 'lucide-react';
 import { Textarea } from '../ui/textarea';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '../ui/card';
+import { Separator } from '../ui/separator';
 
 export function WwwDeconstructed({ isPrintView }: { isPrintView: boolean }) {
   const [url, setUrl] = useState('');
@@ -33,46 +35,53 @@ export function WwwDeconstructed({ isPrintView }: { isPrintView: boolean }) {
 
   if (isPrintView) {
       return (
-          <div className="text-sm">
+          <div className="text-sm not-prose p-4 border rounded-lg bg-slate-50">
+            <h4 className="font-semibold mb-2 flex items-center gap-2"><Globe className="h-4 w-4"/>ඉතිහාසයෙන්: WWW හි උපත</h4>
             <p>{historyText}</p>
           </div>
       )
   }
 
   return (
-    <TooltipProvider>
-      <div className="space-y-3">
+    <Card className="not-prose">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2"><Globe className="h-5 w-5" />ඉතිහාසයෙන්: WWW හි උපත</CardTitle>
+      </CardHeader>
+      <CardContent>
         <p className="text-sm">{historyText}</p>
-        
-        {!isDeconstructed ? (
-          <Button variant="outline" size="sm" onClick={() => setIsDeconstructed(true)}>Deconstruct</Button>
-        ) : (
-          <div className="space-y-4">
-            <div className="space-y-2">
-                <p className="text-xs text-muted-foreground font-semibold flex items-center gap-1.5"><Link2 className="h-3 w-3"/> URL Breakdown:</p>
-                {url ? (
-                <div className="flex flex-wrap items-center gap-1 p-2 bg-background border rounded-md text-sm font-mono shadow-inner">
-                    <Tooltip><TooltipTrigger asChild><Badge variant="secondary" className="cursor-help">{protocol}</Badge></TooltipTrigger><TooltipContent><p className="flex items-center gap-2"><Binary className="h-4 w-4"/> Protocol</p></TooltipContent></Tooltip>
-                    <span className="text-muted-foreground">//</span>
-                    <Tooltip><TooltipTrigger asChild><Badge variant="secondary" className="cursor-help">{hostname}</Badge></TooltipTrigger><TooltipContent><p className="flex items-center gap-2"><Server className="h-4 w-4"/> Hostname</p></TooltipContent></Tooltip>
-                    <Tooltip><TooltipTrigger asChild><Badge variant="outline" className="cursor-help truncate max-w-[150px]">{pathname}</Badge></TooltipTrigger><TooltipContent><p className="flex items-center gap-2"><FileText className="h-4 w-4"/> Path</p></TooltipContent></Tooltip>
+      </CardContent>
+       <CardFooter className="flex-col items-start gap-2 p-0">
+          <div className="p-4 w-full">
+             {!isDeconstructed ? (
+              <Button variant="outline" size="sm" onClick={() => setIsDeconstructed(true)}>Deconstruct Current URL</Button>
+            ) : (
+              <div className="space-y-4">
+                <div className="space-y-2">
+                    <p className="text-xs text-muted-foreground font-semibold flex items-center gap-1.5"><Link2 className="h-3 w-3"/> URL Breakdown:</p>
+                    {url ? (
+                    <div className="flex flex-wrap items-center gap-1 p-2 bg-background border rounded-md text-sm font-mono shadow-inner">
+                        <TooltipProvider><Tooltip><TooltipTrigger asChild><Badge variant="secondary" className="cursor-help">{protocol}</Badge></TooltipTrigger><TooltipContent><p className="flex items-center gap-2"><Binary className="h-4 w-4"/> Protocol</p></TooltipContent></Tooltip></TooltipProvider>
+                        <span className="text-muted-foreground">//</span>
+                        <TooltipProvider><Tooltip><TooltipTrigger asChild><Badge variant="secondary" className="cursor-help">{hostname}</Badge></TooltipTrigger><TooltipContent><p className="flex items-center gap-2"><Server className="h-4 w-4"/> Hostname</p></TooltipContent></Tooltip></TooltipProvider>
+                        <TooltipProvider><Tooltip><TooltipTrigger asChild><Badge variant="outline" className="cursor-help truncate max-w-[150px]">{pathname}</Badge></TooltipTrigger><TooltipContent><p className="flex items-center gap-2"><FileText className="h-4 w-4"/> Path</p></TooltipContent></Tooltip></TooltipProvider>
+                    </div>
+                    ) : <p className="text-sm text-muted-foreground">Loading URL...</p>}
                 </div>
-                ) : <p className="text-sm text-muted-foreground">Loading URL...</p>}
-            </div>
 
-            <div className="space-y-2">
-              <p className="text-xs text-muted-foreground font-semibold flex items-center gap-1.5"><Code className="h-3 w-3"/> HTML Source:</p>
-              <Textarea 
-                readOnly 
-                value={historyHtml}
-                className="text-xs font-mono bg-background h-20 resize-none"
-              />
-            </div>
+                <div className="space-y-2">
+                  <p className="text-xs text-muted-foreground font-semibold flex items-center gap-1.5"><Code className="h-3 w-3"/> HTML Source:</p>
+                  <Textarea 
+                    readOnly 
+                    value={historyHtml}
+                    className="text-xs font-mono bg-background h-20 resize-none"
+                  />
+                </div>
 
-            <Button variant="link" size="sm" className="p-0 h-auto" onClick={() => setIsDeconstructed(false)}>Hide Deconstruction</Button>
+                <Button variant="link" size="sm" className="p-0 h-auto" onClick={() => setIsDeconstructed(false)}>Hide Deconstruction</Button>
+              </div>
+            )}
           </div>
-        )}
-      </div>
-    </TooltipProvider>
+      </CardFooter>
+    </Card>
   );
 }
