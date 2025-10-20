@@ -7,10 +7,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import type { DataStructure, Topic, Note, Paper } from "@/lib/types";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { FileText, Book, Construction, Home, BookOpen, BookText } from "lucide-react";
+import { FileText, Book, Construction, Home, BookOpen, BookText, Check } from "lucide-react";
 import { cn } from '@/lib/utils';
 import { allNotes } from '@/lib/data';
 import { TrackManager } from './track-manager';
+import { useProgressStore } from '@/hooks/use-progress-store';
 
 interface TableOfContentsProps {
   data: DataStructure;
@@ -42,7 +43,7 @@ const findTopicPath = (topics: Topic[], itemId: string): string[] => {
 };
 
 
-const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, onManualExpand, level = 0, prefix = '' }: { topics: Topic[], onItemSelect: (id: string, type: 'note' | 'topic') => void, selectedItemId: string | null, autoExpandedTopics: string[], onManualExpand: (value: string[]) => void, level?: number, prefix?: string }) => {
+const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, onManualExpand, level = 0, prefix = '', completedTopics }: { topics: Topic[], onItemSelect: (id: string, type: 'note' | 'topic') => void, selectedItemId: string | null, autoExpandedTopics: string[], onManualExpand: (value: string[]) => void, level?: number, prefix?: string, completedTopics: string[] }) => {
     const getNoteById = (id: string) => allNotes.find(note => note.id === id);
     
     const renderTopics = (topicsToRender: Topic[], currentLevel: number, currentPrefix: string) => {
@@ -78,16 +79,19 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
                     {topic.notes && topic.notes.map(noteRef => {
                         const note = getNoteById((noteRef as any).id);
                         if (!note) return null;
+                        const isCompleted = completedTopics.includes(note.id);
                         return (
                             <button 
                                 key={note.id}
                                 onClick={() => onItemSelect(note.id, 'note')} 
                                 className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-1 rounded hover:bg-muted",
-                                    selectedItemId === note.id && "bg-primary/10 text-primary font-semibold"
+                                    selectedItemId === note.id && "bg-primary/10 text-primary font-semibold",
+                                    isCompleted && "text-foreground/80"
                                 )}
                                 >
                                 <FileText className="h-4 w-4 flex-shrink-0" />
                                 <span className="flex-grow">{note.title}</span>
+                                {isCompleted && <Check className="h-4 w-4 text-green-500 flex-shrink-0" />}
                             </button>
                         )
                     })}
@@ -233,7 +237,10 @@ const ToolsMenu = ({ tools, onItemSelect, selectedItemId }: { tools: Note[], onI
 
 export const TableOfContents = ({ data, onItemSelect, selectedItemId }: TableOfContentsProps) => {
   const [manualExpandedTopics, setManualExpandedTopics] = useState<string[]>([]);
+  const { activeTrack } = useProgressStore();
   
+  const completedTopics = activeTrack?.completedTopics || [];
+
   const autoExpandedTopics = useMemo(() => {
     if (!selectedItemId) return [];
     return findTopicPath(data.topics, selectedItemId);
@@ -317,6 +324,7 @@ export const TableOfContents = ({ data, onItemSelect, selectedItemId }: TableOfC
                   selectedItemId={selectedItemId} 
                   autoExpandedTopics={combinedExpandedTopics}
                   onManualExpand={setManualExpandedTopics}
+                  completedTopics={completedTopics}
               />
             </TabsContent>
             <TabsContent value="papers" className="pr-2">
