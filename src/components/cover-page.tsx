@@ -13,6 +13,10 @@ import {
   ArrowRight,
   Code,
   TrendingUp,
+  MoreVertical,
+  PlusCircle,
+  Pen,
+  Trash2,
 } from "lucide-react";
 import { data, allContent, allNotes } from "@/lib/data";
 import type { Topic, Note, Paper } from "@/lib/types";
@@ -21,11 +25,24 @@ import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
 import { Button } from "./ui/button";
 import { Logo } from "./logo";
 import { cn } from "@/lib/utils";
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { ItemListDialog } from "./ui/item-list-dialog";
 import { Highlighter } from "./ui/highlighter";
-import { LineShadowText } from "./ui/line-shadow-text";
 import { Progress } from "./ui/progress";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "./ui/alert-dialog";
+import { Input } from "./ui/input";
+import { Label } from "./ui/label";
+
 
 const isPaper = (item: Note | Paper): item is Paper => "year" in item;
 
@@ -64,15 +81,46 @@ export const CoverPage = ({
   ) => void;
   isCoverPage: boolean;
 }) => {
-  const { activeTrack, tracks } = useProgressStore();
+  const { tracks, createTrack, editTrack, deleteTrack } = useProgressStore();
   const [isRecentModalOpen, setRecentModalOpen] = useState(false);
   const [isBookmarkModalOpen, setBookmarkModalOpen] = useState(false);
 
-  const lastViewedItems = (activeTrack?.lastViewed || [])
+  const [dialogState, setDialogState] = useState<'create' | 'rename' | 'delete' | null>(null);
+  const [trackName, setTrackName] = useState('');
+  const [selectedTrackId, setSelectedTrackId] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const activeTrack = tracks.find(t => t.id === selectedTrackId);
+
+
+  const handleCreate = () => {
+      if(trackName) {
+          createTrack(trackName);
+          setTrackName('');
+          setDialogState(null);
+      }
+  }
+
+  const handleRename = () => {
+      if(trackName && selectedTrackId) {
+          editTrack(selectedTrackId, trackName);
+          setTrackName('');
+          setDialogState(null);
+      }
+  }
+
+  const handleDelete = () => {
+      if(selectedTrackId) {
+          deleteTrack(selectedTrackId);
+          setDialogState(null);
+      }
+  }
+
+  const lastViewedItems = (tracks.find(t => t.id === useProgressStore.getState().activeTrackId)?.lastViewed || [])
     .map((id) => allContent.find((item) => item.id === id))
     .filter((item): item is Note | Paper => !!item);
 
-  const bookmarkedItems = (activeTrack?.bookmarks || [])
+  const bookmarkedItems = (tracks.find(t => t.id === useProgressStore.getState().activeTrackId)?.bookmarks || [])
     .map((id) => allContent.find((item) => item.id === id))
     .filter((item): item is Note | Paper => !!item);
 
@@ -189,17 +237,51 @@ export const CoverPage = ({
         </BentoGrid>
 
         <div className="mt-16">
-          <h2 className="font-headline text-3xl font-bold mb-4">Your Learning Tracks</h2>
-          <p className="text-muted-foreground mb-6 max-w-2xl">
-            Tracks help you organize your studies. You can create separate tracks for your first-time learning, revision, or past papers. Each track saves its own progress, bookmarks, and history.
-          </p>
+          <div className="flex justify-between items-center mb-4">
+              <div className="flex-grow">
+                 <h2 className="font-headline text-3xl font-bold">Your Learning Tracks</h2>
+                 <p className="text-muted-foreground mt-2 max-w-2xl">
+                    Tracks help you organize your studies. Create separate tracks for first-time learning, revision, or past papers. Each track saves its own progress and bookmarks.
+                 </p>
+              </div>
+              <Button variant="outline" onClick={() => setDialogState('create')}>
+                  <PlusCircle className="mr-2 h-4 w-4" />
+                  Create New Track
+              </Button>
+          </div>
            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {tracks.map(track => {
                 const progress = (track.completedTopics.length / syllabusOrder.length) * 100;
                 const nextLesson = findNextLesson(track.completedTopics);
                 
                 return (
-                  <div key={track.id} className="bg-card p-4 rounded-lg border flex flex-col">
+                  <div key={track.id} className="bg-card p-4 rounded-lg border flex flex-col relative">
+                      <div className="absolute top-2 right-2">
+                         <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                                <Button variant="ghost" size="icon" className="h-8 w-8">
+                                    <MoreVertical className="h-4 w-4" />
+                                </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                                <DropdownMenuItem onSelect={() => {
+                                    setSelectedTrackId(track.id);
+                                    setTrackName(track.name);
+                                    setDialogState('rename');
+                                }}>
+                                    <Pen className="mr-2 h-4 w-4"/>
+                                    <span>Rename</span>
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onSelect={() => {
+                                    setSelectedTrackId(track.id);
+                                    setDialogState('delete');
+                                }} disabled={tracks.length <= 1} variant='destructive'>
+                                    <Trash2 className="mr-2 h-4 w-4"/>
+                                    <span>Delete</span>
+                                </DropdownMenuItem>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
                       <div className="flex-grow">
                           <h3 className="flex items-center gap-3 text-lg font-headline font-semibold">
                               <TrendingUp className="h-6 w-6 text-primary/70" />
@@ -269,6 +351,49 @@ export const CoverPage = ({
           </div>
         </div>
       </div>
+       <AlertDialog open={dialogState === 'create' || dialogState === 'rename'} onOpenChange={() => setDialogState(null)}>
+          <AlertDialogContent>
+              <AlertDialogHeader>
+                  <AlertDialogTitle>{dialogState === 'create' ? 'Create New Track' : 'Rename Track'}</AlertDialogTitle>
+                  <AlertDialogDescription>
+                      {dialogState === 'create' ? 'Enter a name for your new learning track.' : `Enter a new name for the track "${activeTrack?.name}".`}
+                  </AlertDialogDescription>
+              </AlertDialogHeader>
+              <div className="py-4">
+                  <Label htmlFor="track-name" className="sr-only">Track Name</Label>
+                  <Input 
+                      id="track-name"
+                      ref={inputRef}
+                      value={trackName}
+                      onChange={(e) => setTrackName(e.target.value)}
+                      placeholder="e.g., Revision, Theory..."
+                      onKeyDown={(e) => e.key === 'Enter' && (dialogState === 'create' ? handleCreate() : handleRename())}
+                  />
+              </div>
+              <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction onClick={dialogState === 'create' ? handleCreate : handleRename}>
+                      {dialogState === 'create' ? 'Create' : 'Rename'}
+                  </AlertDialogAction>
+              </AlertDialogFooter>
+          </AlertDialogContent>
+      </AlertDialog>
+            
+      <AlertDialog open={dialogState === 'delete'} onOpenChange={() => setDialogState(null)}>
+          <AlertDialogContent>
+              <AlertDialogHeader>
+                  <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                      This will permanently delete the track "{activeTrack?.name}" and all its progress. This action cannot be undone.
+                  </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction onClick={handleDelete} variant="destructive">Delete</AlertDialogAction>
+              </AlertDialogFooter>
+          </AlertDialogContent>
+      </AlertDialog>
+
       <ItemListDialog
         isOpen={isRecentModalOpen}
         onOpenChange={setRecentModalOpen}
