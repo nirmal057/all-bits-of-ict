@@ -1,6 +1,7 @@
+
 "use client"
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -145,11 +146,16 @@ const binaryToText = (binary: string, encoding: Encoding): { result: string, ste
     }
 };
 
-export const CharacterEncoder = ({ isPrintView }: { isPrintView: boolean }) => {
+export const CharacterEncoder = ({ isPrintView, defaultEncoding = 'ascii' }: { isPrintView: boolean, defaultEncoding?: Encoding }) => {
   const [mode, setMode] = useState<ConversionMode>('text-to-binary');
   const [textInput, setTextInput] = useState('ICT');
   const [binaryInput, setBinaryInput] = useState('01001001 01000011 01010100');
-  const [encoding, setEncoding] = useState<Encoding>('ascii');
+  const [encoding, setEncoding] = useState<Encoding>(defaultEncoding);
+
+  useEffect(() => {
+    setEncoding(defaultEncoding);
+  }, [defaultEncoding]);
+
 
   const { result, steps, error } = useMemo(() => {
     if (encoding === 'ebcdic') {
@@ -185,31 +191,29 @@ export const CharacterEncoder = ({ isPrintView }: { isPrintView: boolean }) => {
 
   return (
     <Card className="not-prose my-6">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">Character Encoder</CardTitle>
+      <CardHeader className="flex-col sm:flex-row items-start sm:items-center justify-between">
+        <CardTitle className="flex items-center gap-2 mb-2 sm:mb-0">Character Encoder</CardTitle>
+         <div className="flex flex-wrap items-center gap-2">
+            <Label htmlFor="encoding-select" className="text-sm">Encoding Standard</Label>
+            <Select value={encoding} onValueChange={(v) => setEncoding(v as Encoding)}>
+                <SelectTrigger id="encoding-select" className="w-full sm:w-[180px] bg-background">
+                    <SelectValue placeholder="Select Encoding" />
+                </SelectTrigger>
+                <SelectContent>
+                    <SelectItem value="ascii">ASCII</SelectItem>
+                    <SelectItem value="utf-8">UTF-8</SelectItem>
+                    <SelectItem value="bcd">BCD (Digits 0-9 only)</SelectItem>
+                    <SelectItem value="ebcdic">EBCDIC (Table only)</SelectItem>
+                </SelectContent>
+            </Select>
+        </div>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 p-4 border rounded-lg bg-muted/50">
-            <div className="grid w-full sm:w-auto gap-1.5">
-                <Label htmlFor="encoding-select">Encoding Standard</Label>
-                <Select value={encoding} onValueChange={(v) => setEncoding(v as Encoding)}>
-                    <SelectTrigger id="encoding-select" className="w-full sm:w-[180px] bg-background">
-                        <SelectValue placeholder="Select Encoding" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="ascii">ASCII</SelectItem>
-                        <SelectItem value="utf-8">UTF-8</SelectItem>
-                        <SelectItem value="bcd">BCD (Digits 0-9 only)</SelectItem>
-                        <SelectItem value="ebcdic">EBCDIC (Table only)</SelectItem>
-                    </SelectContent>
-                </Select>
-            </div>
-            <div className="w-full sm:w-auto text-sm text-muted-foreground p-2 rounded-md max-w-md">
-                {encoding === 'ascii' && '7-bit standard for English characters, commonly used in 8-bit bytes.'}
-                {encoding === 'utf-8' && 'A variable-length encoding for all world languages. The web standard.'}
-                {encoding === 'bcd' && 'Represents each decimal digit with a 4-bit binary number.'}
-                {encoding === 'ebcdic' && 'An 8-bit encoding used mainly on IBM mainframe systems.'}
-            </div>
+        <div className="w-full text-sm text-muted-foreground p-2 rounded-md max-w-md">
+            {encoding === 'ascii' && '7-bit standard for English characters, commonly used in 8-bit bytes.'}
+            {encoding === 'utf-8' && 'A variable-length encoding for all world languages. The web standard.'}
+            {encoding === 'bcd' && 'Represents each decimal digit with a 4-bit binary number.'}
+            {encoding === 'ebcdic' && 'An 8-bit encoding used mainly on IBM mainframe systems.'}
         </div>
         
         <div className="border rounded-lg shadow-sm">
@@ -284,3 +288,5 @@ export const CharacterEncoder = ({ isPrintView }: { isPrintView: boolean }) => {
     </Card>
   );
 };
+
+    

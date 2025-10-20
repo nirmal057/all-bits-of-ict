@@ -10,6 +10,8 @@ export const note_3_2_2: Note = {
       <p>EBCDIC යනු IBM සමාගම විසින් ඔවුන්ගේ мэයින්ෆ්‍රේම් (mainframe) සහ මධ්‍ය පරිගණක (minicomputer) පද්ධති සඳහා විශේෂයෙන් නිර්මාණය කරන ලද 8-bit ආකේතන ක්‍රමයකි. එයට ASCII මෙන්ම අනුලක්ෂණ 256 (2⁸) ක් නිරූපණය කළ හැකිය.</p>
       <p>EBCDIC හි ප්‍රධාන වෙනස වන්නේ එහි අනුලක්ෂණ සැකැස්මයි. ASCII මෙන් නොව, EBCDIC හි අක්ෂර අනුපිළිවෙල එක දිගට නොමැත; උදාහරණයක් ලෙස, 'I' සහ 'J' අක්ෂර අතර කේත පරාසයේ හිඩැසක් පවතී. මෙය IBM පද්ධති වලින් පිටත බහුලව භාවිතා නොවූ අතර, ASCII ක්‍රමය පුද්ගලික පරිගණක සහ වෙබ් සඳහා වූ ගෝලීය සම්මතය බවට පත්විය.</p>
 
+      <Activity id="activity-character-encoder" defaultEncoding="ebcdic" />
+
       <h3 class="mt-6">ASCII සහ EBCDIC සැසඳීම</h3>
       <div class="overflow-x-auto"><table class="w-full my-4 border">
         <thead>
@@ -30,4 +32,6 @@ export const note_3_2_2: Note = {
     tags: ["ebcdic", "character encoding", "8-bit", "ibm"],
     relatedQuestions: [],
 };
+    
+
     

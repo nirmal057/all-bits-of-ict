@@ -15,6 +15,8 @@ export const note_3_2_3: Note = {
           <p>Unicode නොතිබුණා නම්, සිංහලෙන් වෙබ් අඩවියක් හෝ ලියවිල්ලක් සෑදීමට අපට අපේම "සිංහල ASCII" වැනි ප්‍රමිතියක් සාදා ගැනීමට සිදුවනු ඇත. එවිට එම ලියවිල්ල වෙනත් රටක පරිගණකයක විවෘත කළ විට තේරුමක් නැති සංකේත ලෙස පෙනෙනු ඇත. Unicode, මෙම ගැටලුව විසඳා, ඕනෑම භාෂාවකින් යුත් දත්ත ලෝකයේ ඕනෑම පරිගණකයක එකම ආකාරයට පෙන්වීම සහතික කරයි.</p>
       </div>
 
+      <Activity id="activity-character-encoder" defaultEncoding="utf-8" />
+
       <h3>Unicode Transformation Format (UTF)</h3>
       <p>Unicode code point එකක්, ද්විමය කේතයක් බවට පත් කරන ක්‍රමය UTF ලෙස හැඳින්වේ.</p>
       <ul>
@@ -27,4 +29,6 @@ export const note_3_2_3: Note = {
     tags: ["unicode", "utf-8", "character encoding", "globalization"],
     relatedQuestions: [],
 };
+    
+
     

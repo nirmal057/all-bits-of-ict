@@ -13,6 +13,8 @@ export const note_3_2_1: Note = {
         <li><b>විස්තෘත ASCII (Extended ASCII):</b> පරිගණක මතකය බයිට (8-bit) ලෙස සංවිධානය වූ නිසා, 7-bit ASCII කේතයේ භාවිතා නොවූ අටවන බිටුව ද ප්‍රයෝජනයට ගන්නා ලදී. මෙමගින් තවත් අනුලක්ෂණ 128 ක් (2⁸ = 256) නිරූපණය කිරීමට ඉඩ ලැබුණි. මෙම අමතර ඉඩ, යුරෝපීය භාෂාවල ඇති විශේෂ අක්ෂර (උදා: é, ä), ග්‍රැෆික් සංකේත, සහ ගණිතමය සංකේත නිරූපණය කිරීමට යොදා ගැනිණි.</li>
       </ul>
       
+      <Activity id="activity-character-encoder" defaultEncoding="ascii" />
+
       <div class="my-6 p-4 border rounded-lg bg-background">
         <h4 class="font-bold text-lg mb-2">පෙළ ASCII බවට පරිවර්තනය කිරීම</h4>
         <p>"ICT" යන වචනය 8-bit ASCII කේතයට හරවන ආකාරය බලමු.</p>
@@ -64,4 +66,6 @@ export const note_3_2_1: Note = {
     tags: ["ascii", "character encoding", "8-bit", "text conversion"],
     relatedQuestions: [],
 };
+    
+
     

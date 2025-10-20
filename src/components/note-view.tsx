@@ -1,5 +1,4 @@
 
-
 "use client"
 
 import type { Note, Paper, MCQQuestion, StructuredQuestion, Activity } from "@/lib/types";
@@ -109,7 +108,7 @@ const RelatedQuestions = ({ questionIds, onQuestionLinkClick }: { questionIds: s
     )
 }
 
-export const ActivityRenderer = ({ activity, code, isPrintView }: { activity: Activity, code?: string, isPrintView: boolean }) => {
+export const ActivityRenderer = ({ activity, code, isPrintView, defaultEncoding }: { activity: Activity, code?: string, isPrintView: boolean, defaultEncoding?: any }) => {
     switch (activity) {
         case 'activity-data-vs-info-quiz':
             return <DataVsInfoQuiz isPrintView={isPrintView} />;
@@ -148,7 +147,7 @@ export const ActivityRenderer = ({ activity, code, isPrintView }: { activity: Ac
         case 'activity-memory-access-simulator':
             return <MemoryAccessSimulator isPrintView={isPrintView} />;
         case 'activity-character-encoder':
-            return <CharacterEncoder isPrintView={isPrintView} />;
+            return <CharacterEncoder isPrintView={isPrintView} defaultEncoding={defaultEncoding}/>;
         case 'activity-binary-calculator':
             return <BinaryCalculator isPrintView={isPrintView} />;
         default:
@@ -166,7 +165,7 @@ export const parseAndRenderContent = (htmlContent: string, isPrintView: boolean)
     if (!htmlContent || typeof htmlContent !== 'string') {
         return null;
     }
-    const regex = /(<Activity\s+id="[^"]+"(?:\s+code={`([^`]*|[\s\S]*?)}`)?\s*\/>)|(<Component\s+id="[^"]+"\s*\/>)/g;
+    const regex = /(<Activity\s+id="[^"]+"(?:\s+code={`([^`]*|[\s\S]*?)}`)?(?:\s+defaultEncoding="([^"]+)")?\s*\/>)|(<Component\s+id="[^"]+"\s*\/>)/g;
     const parts = htmlContent.split(regex);
 
     return parts.map((part, index) => {
@@ -177,14 +176,17 @@ export const parseAndRenderContent = (htmlContent: string, isPrintView: boolean)
             const activityId = idMatch ? idMatch[1] as Activity : null;
             const codeMatch = part.match(/code={`([\s\S]*?)`}/);
             const code = codeMatch ? codeMatch[1] : undefined;
+            const encodingMatch = part.match(/defaultEncoding="([^"]+)"/);
+            const defaultEncoding = encodingMatch ? encodingMatch[1] : undefined;
+            
             if(activityId) {
                 return (
                   <div key={index} className="my-6">
                      <div className={isPrintView ? 'hidden' : 'web-view'}>
-                        <ActivityRenderer activity={activityId} code={code} isPrintView={false} />
+                        <ActivityRenderer activity={activityId} code={code} isPrintView={false} defaultEncoding={defaultEncoding} />
                      </div>
                       <div className={isPrintView ? 'print-view p-4 border rounded-lg bg-slate-50 break-inside-avoid' : 'hidden'}>
-                        <ActivityRenderer activity={activityId} code={code} isPrintView={true} />
+                        <ActivityRenderer activity={activityId} code={code} isPrintView={true} defaultEncoding={defaultEncoding} />
                      </div>
                   </div>
                 );
@@ -268,3 +270,5 @@ export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewP
         </div>
     );
 }
+
+    
