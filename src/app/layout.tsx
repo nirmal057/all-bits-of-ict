@@ -3,14 +3,14 @@ import './globals.css';
 import { Providers } from './providers';
 import { Toaster } from '@/components/ui/toaster';
 
-const siteTitle = "ICTNote: A/L ICT Notes, Past Papers & Resources";
+const siteTitle = "All bits of ICT: A/L ICT Notes, Past Papers & Resources";
 const siteDescription = "The ultimate digital notebook and study guide for G.C.E. Advanced Level (A/L) ICT students in Sri Lanka. Access detailed notes, past papers, interactive tools, and prepare for your exam.";
-const siteUrl = "https://ictnote.firebaseapp.com"; // Replace with your actual domain
+const siteUrl = "https://all-bits-of-ict.web.app"; // Replace with your actual domain
 
 export const metadata: Metadata = {
   title: {
     default: siteTitle,
-    template: `%s | ICTNote`,
+    template: `%s | All bits of ICT`,
   },
   description: siteDescription,
   keywords: [
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     url: siteUrl,
-    siteName: "ICTNote",
+    siteName: "All bits of ICT",
     images: [
       {
         url: `${siteUrl}/og-image.png`, // You should create this image

@@ -96,7 +96,7 @@ const ChapterPage = ({ topic, chapterNumber }: { topic: Topic, chapterNumber: st
     </div>
 );
 
-export default function ICTNotePage() {
+export default function AppHomePage() {
   const [selectedItemId, setSelectedItemId] = useState<string | null>("cover-page");
   const [activeContent, setActiveContent] = useState<(Note | Paper | Topic)[]>([]);
   const contentRefs = useRef<Record<string, HTMLDivElement | null>>({});

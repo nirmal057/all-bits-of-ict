@@ -1,4 +1,3 @@
-
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { v4 as uuidv4 } from 'uuid';
@@ -173,7 +172,7 @@ export const useProgressStore = create<ProgressState>()(
         }),
     }),
     {
-      name: 'ict-note-progress-v2', // Changed name to avoid conflicts with old structure
+      name: 'all-bits-of-ict-progress-v2', // Changed name to avoid conflicts with old structure
       storage: createJSONStorage(() => localStorage),
       onRehydrateStorage: () => (state) => {
         if (state) state.setInitialized(true);
