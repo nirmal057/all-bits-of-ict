@@ -29,7 +29,6 @@ import { ControlFlowStructuresDiagram } from "./diagrams/control-flow-structures
 import { FetchDecodeExecuteCycleSimulator } from "./activities/fetch-decode-execute-simulator";
 import { HTMLSandbox } from "./activities/html-sandbox";
 import { MemoryAccessSimulator } from "./activities/memory-access-simulator";
-import { TextToBinaryTool } from "./activities/text-to-binary-tool";
 import { CharacterEncoder } from "./activities/character-encoder";
 import { BinaryCalculator } from "./activities/binary-calculator";
 import { useProgressStore } from "@/hooks/use-progress-store";
@@ -148,8 +147,6 @@ export const ActivityRenderer = ({ activity, code, isPrintView }: { activity: Ac
             return <SQLSandbox isPrintView={isPrintView} />;
         case 'activity-memory-access-simulator':
             return <MemoryAccessSimulator isPrintView={isPrintView} />;
-        case 'activity-text-to-binary-tool':
-            return <TextToBinaryTool isPrintView={isPrintView} />;
         case 'activity-character-encoder':
             return <CharacterEncoder isPrintView={isPrintView} />;
         case 'activity-binary-calculator':
@@ -178,7 +175,7 @@ export const parseAndRenderContent = (htmlContent: string, isPrintView: boolean)
         if (part.startsWith('<Activity')) {
             const idMatch = part.match(/id="([^"]+)"/);
             const activityId = idMatch ? idMatch[1] as Activity : null;
-            const codeMatch = part.match(/code={\`([\s\S]*?)\`}/);
+            const codeMatch = part.match(/code={`([\s\S]*?)`}/);
             const code = codeMatch ? codeMatch[1] : undefined;
             if(activityId) {
                 return (
