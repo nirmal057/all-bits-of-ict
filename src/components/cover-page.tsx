@@ -223,8 +223,8 @@ export const CoverPage = ({
                 </div>
                 <p className="mt-4 text-lg text-muted-foreground">
                   Your <Highlighter>digital notebook</Highlighter> for mastering{" "}
-                  <Highlighter>every bit of</Highlighter> A/L{" "}
-                  <Highlighter color="hsl(var(--accent))">ICT studies</Highlighter>.
+                  <Highlighter color="hsl(var(--accent))">every bit of</Highlighter> A/L{" "}
+                  <Highlighter>ICT studies</Highlighter>.
                 </p>
             </div>
         </div>
@@ -237,17 +237,11 @@ export const CoverPage = ({
         </BentoGrid>
 
         <div className="mt-16">
-          <div className="flex justify-between items-center mb-4">
-              <div className="flex-grow">
-                 <h2 className="font-headline text-3xl font-bold">Your Learning Tracks</h2>
-                 <p className="text-muted-foreground mt-2 max-w-2xl">
-                    Tracks help you organize your studies. Create separate tracks for first-time learning, revision, or past papers. Each track saves its own progress and bookmarks.
-                 </p>
-              </div>
-              <Button variant="outline" onClick={() => setDialogState('create')}>
-                  <PlusCircle className="mr-2 h-4 w-4" />
-                  Create New Track
-              </Button>
+          <div className="mb-4">
+              <h2 className="font-headline text-3xl font-bold">Your Learning Tracks</h2>
+              <p className="text-muted-foreground mt-2 max-w-2xl">
+                  Tracks help you organize your studies. Create separate tracks for first-time learning, revision, or past papers. Each track saves its own progress and bookmarks.
+              </p>
           </div>
            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {tracks.map(track => {
@@ -314,6 +308,10 @@ export const CoverPage = ({
                   </div>
                 )
               })}
+              <button onClick={() => setDialogState('create')} className="bg-transparent p-4 rounded-lg border-2 border-dashed flex flex-col items-center justify-center text-muted-foreground hover:bg-accent hover:border-solid hover:text-accent-foreground transition-all">
+                  <PlusCircle className="h-8 w-8 mb-2" />
+                  <span className="font-semibold">Create New Track</span>
+              </button>
            </div>
         </div>
 
