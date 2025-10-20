@@ -30,6 +30,7 @@ import { FetchDecodeExecuteCycleSimulator } from "./activities/fetch-decode-exec
 import { HTMLSandbox } from "./activities/html-sandbox";
 import { MemoryAccessSimulator } from "./activities/memory-access-simulator";
 import { TextToBinaryTool } from "./activities/text-to-binary-tool";
+import { CharacterEncoder } from "./activities/character-encoder";
 import { BinaryCalculator } from "./activities/binary-calculator";
 import { useProgressStore } from "@/hooks/use-progress-store";
 import { PythonSandbox } from "./activities/python-sandbox";
@@ -149,6 +150,8 @@ export const ActivityRenderer = ({ activity, code, isPrintView }: { activity: Ac
             return <MemoryAccessSimulator isPrintView={isPrintView} />;
         case 'activity-text-to-binary-tool':
             return <TextToBinaryTool isPrintView={isPrintView} />;
+        case 'activity-character-encoder':
+            return <CharacterEncoder isPrintView={isPrintView} />;
         case 'activity-binary-calculator':
             return <BinaryCalculator isPrintView={isPrintView} />;
         default:

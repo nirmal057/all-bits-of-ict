@@ -2,6 +2,7 @@
 
 
 
+
 export type Activity =
   | 'activity-data-vs-info-quiz'
   | 'activity-data-processing-animation'
@@ -22,6 +23,7 @@ export type Activity =
   | 'tool-sql-sandbox'
   | 'activity-memory-access-simulator'
   | 'activity-text-to-binary-tool'
+  | 'activity-character-encoder'
   | 'activity-binary-calculator';
 
 
