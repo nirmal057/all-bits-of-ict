@@ -4,14 +4,15 @@
 import React from "react";
 import type { DataStructure, Note, Topic } from "@/lib/types";
 import { data, allNotes } from "@/lib/data";
-import { FileText, Book, Construction, BookText } from "lucide-react";
+import { FileText, Book, Construction, BookText, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useProgressStore } from "@/hooks/use-progress-store";
 
 interface TableOfContentsPageProps {
     onItemSelect: (id: string, type: 'note' | 'paper' | 'tool' | 'glossary') => void;
 }
 
-const TopicList = ({ topics, onItemSelect, level = 0 }: { topics: Topic[], onItemSelect: (id: string, type: 'note') => void, level?: number }) => {
+const TopicList = ({ topics, onItemSelect, level = 0, completedTopics }: { topics: Topic[], onItemSelect: (id: string, type: 'note') => void, level?: number, completedTopics: string[] }) => {
     
     const getNoteById = (id: string): Note | undefined => {
         return allNotes.find(note => note.id === id);
@@ -31,14 +32,19 @@ const TopicList = ({ topics, onItemSelect, level = 0 }: { topics: Topic[], onIte
                         {topic.notes.map(noteRef => {
                             const note = getNoteById(noteRef.id);
                             if (!note) return null;
+                            const isCompleted = completedTopics.includes(note.id);
                             return (
                                 <li key={note.id}>
                                     <button
                                         onClick={() => onItemSelect(note.id, 'note')}
-                                        className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-1 rounded hover:bg-muted"
+                                        className={cn(
+                                            "flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-1 rounded hover:bg-muted",
+                                            isCompleted && "text-foreground/80"
+                                        )}
                                     >
                                         <FileText className="h-4 w-4 flex-shrink-0" />
                                         <span className="flex-grow">{note.title}</span>
+                                        {isCompleted && <Check className="h-4 w-4 text-green-500 flex-shrink-0" />}
                                     </button>
                                 </li>
                             );
@@ -47,7 +53,7 @@ const TopicList = ({ topics, onItemSelect, level = 0 }: { topics: Topic[], onIte
                 )}
                 {topic.subTopics && topic.subTopics.length > 0 && (
                     <div className="mt-2">
-                       <TopicList topics={topic.subTopics} onItemSelect={onItemSelect} level={level + 1} />
+                       <TopicList topics={topic.subTopics} onItemSelect={onItemSelect} level={level + 1} completedTopics={completedTopics} />
                     </div>
                 )}
             </li>
@@ -57,6 +63,9 @@ const TopicList = ({ topics, onItemSelect, level = 0 }: { topics: Topic[], onIte
 };
 
 export const TableOfContentsPage = ({ onItemSelect }: TableOfContentsPageProps) => {
+    const { activeTrack } = useProgressStore();
+    const completedTopics = activeTrack?.completedTopics || [];
+
     return (
         <div className="a4-page">
             <h1 className="font-headline text-4xl font-bold tracking-tight text-center mb-8">Table of Contents</h1>
@@ -64,7 +73,7 @@ export const TableOfContentsPage = ({ onItemSelect }: TableOfContentsPageProps) 
             <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr] gap-8">
                 <section>
                     <h2 className="font-headline text-2xl font-bold mb-4 border-b-2 border-primary pb-2">Syllabus Notes</h2>
-                    <TopicList topics={data.topics} onItemSelect={(id, type) => onItemSelect(id, type)} />
+                    <TopicList topics={data.topics} onItemSelect={(id, type) => onItemSelect(id, type)} completedTopics={completedTopics} />
                 </section>
                 
                 <div className="space-y-8">
