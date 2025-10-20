@@ -35,7 +35,7 @@ const CHARS_EBCDIC: Record<number, string> = Object.fromEntries(Object.entries(E
 
 const EBCDIC_PREVIEW = [
     { dec: '193', hex: 'C1', char: 'A' }, { dec: '194', hex: 'C2', char: 'B' }, { dec: '195', hex: 'C3', char: 'C' },
-    { dec: '129', hex: '81', char: 'a' }, { dec: '130', hex: '82', char: 'b' }, { dec '131', hex: '83', char: 'c' },
+    { dec: '129', hex: '81', char: 'a' }, { dec: '130', hex: '82', char: 'b' }, { dec: '131', hex: '83', char: 'c' },
     { dec: '209', hex: 'D1', char: 'J' }, { dec: '210', hex: 'D2', char: 'K' }, { dec: '145', hex: '91', char: 'j' },
     { dec: '240', hex: 'F0', char: '0' }, { dec: '241', hex: 'F1', char: '1' }, { dec: '242', hex: 'F2', char: '2' },
 ];
