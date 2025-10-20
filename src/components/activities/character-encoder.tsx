@@ -22,9 +22,21 @@ const ASCII_PREVIEW = [
     { dec: '48', hex: '30', char: '0' }, { dec: '49', hex: '31', char: '1' }, { dec: '50', hex: '32', char: '2' },
 ];
 
+const EBCDIC_CHARS: Record<string, number> = {
+  ' ': 64, 'a': 129, 'b': 130, 'c': 131, 'd': 132, 'e': 133, 'f': 134, 'g': 135, 'h': 136, 'i': 137,
+  'j': 145, 'k': 146, 'l': 147, 'm': 148, 'n': 149, 'o': 150, 'p': 151, 'q': 152, 'r': 153,
+  's': 162, 't': 163, 'u': 164, 'v': 165, 'w': 166, 'x': 167, 'y': 168, 'z': 169,
+  'A': 193, 'B': 194, 'C': 195, 'D': 196, 'E': 197, 'F': 198, 'G': 199, 'H': 200, 'I': 201,
+  'J': 209, 'K': 210, 'L': 211, 'M': 212, 'N': 213, 'O': 214, 'P': 215, 'Q': 216, 'R': 217,
+  'S': 226, 'T': 227, 'U': 228, 'V': 229, 'W': 230, 'X': 231, 'Y': 232, 'Z': 233,
+  '0': 240, '1': 241, '2': 242, '3': 243, '4': 244, '5': 245, '6': 246, '7': 247, '8': 248, '9': 249
+};
+const CHARS_EBCDIC: Record<number, string> = Object.fromEntries(Object.entries(EBCDIC_CHARS).map(([k, v]) => [v, k]));
+
 const EBCDIC_PREVIEW = [
     { dec: '193', hex: 'C1', char: 'A' }, { dec: '194', hex: 'C2', char: 'B' }, { dec: '195', hex: 'C3', char: 'C' },
-    { dec: '129', hex: '81', char: 'a' }, { dec: '130', hex: '82', char: 'b' }, { dec: '131', hex: '83', char: 'c' },
+    { dec: '129', hex: '81', char: 'a' }, { dec: '130', hex: '82', char: 'b' }, { dec '131', hex: '83', char: 'c' },
+    { dec: '209', hex: 'D1', char: 'J' }, { dec: '210', hex: 'D2', char: 'K' }, { dec: '145', hex: '91', char: 'j' },
     { dec: '240', hex: 'F0', char: '0' }, { dec: '241', hex: 'F1', char: '1' }, { dec: '242', hex: 'F2', char: '2' },
 ];
 
@@ -41,6 +53,16 @@ const textToBinary = (text: string, encoding: Encoding): { result: string, steps
         binaryString += bin + ' ';
         steps.push(`Digit '${char}' → 4-bit binary <b>${bin}</b>`);
       }
+    } else if (encoding === 'ebcdic') {
+        for (const char of text) {
+            const charCode = EBCDIC_CHARS[char];
+            if (charCode === undefined) {
+                 return { result: '', steps: [], error: `Character "${char}" is not supported in this simplified EBCDIC table.` };
+            }
+            const charBinary = charCode.toString(2).padStart(8, '0');
+            binaryString += charBinary + ' ';
+            steps.push(`The EBCDIC code for '${char}' is ${charCode}, which is <b>${charBinary}</b> in 8-bit binary.`);
+        }
     } else { // ASCII or UTF-8
       for (let i = 0; i < text.length; i++) {
         const char = text[i];
@@ -100,6 +122,16 @@ const binaryToText = (binary: string, encoding: Encoding): { result: string, ste
                 text += dec.toString();
                 steps.push(`Binary <b>${chunk}</b> is decimal <b>${dec}</b>.`);
             }
+        } else if(encoding === 'ebcdic') {
+             for (const byte of chunks) {
+                const charCode = parseInt(byte, 2);
+                const char = CHARS_EBCDIC[charCode];
+                 if (!char) {
+                     return { result: '', steps: [], error: `Binary code "${byte}" has no corresponding character in this simplified EBCDIC table.` };
+                }
+                text += char;
+                steps.push(`Binary <b>${byte}</b> is decimal ${charCode}, which corresponds to the EBCDIC character '<b>${char}</b>'.`);
+            }
         } else if (encoding === 'ascii') {
             for (const byte of chunks) {
                 const charCode = parseInt(byte, 2);
@@ -158,9 +190,6 @@ export const CharacterEncoder = ({ isPrintView, defaultEncoding = 'ascii' }: { i
 
 
   const { result, steps, error } = useMemo(() => {
-    if (encoding === 'ebcdic') {
-      return { result: '', steps: [], error: 'EBCDIC conversion is not supported for live calculation. Please refer to the lookup table.' };
-    }
     if (mode === 'text-to-binary') {
         if (!textInput) return { result: '', steps: [], error: null };
         return textToBinary(textInput, encoding);
@@ -203,7 +232,7 @@ export const CharacterEncoder = ({ isPrintView, defaultEncoding = 'ascii' }: { i
                     <SelectItem value="ascii">ASCII</SelectItem>
                     <SelectItem value="utf-8">UTF-8</SelectItem>
                     <SelectItem value="bcd">BCD (Digits 0-9 only)</SelectItem>
-                    <SelectItem value="ebcdic">EBCDIC (Table only)</SelectItem>
+                    <SelectItem value="ebcdic">EBCDIC</SelectItem>
                 </SelectContent>
             </Select>
         </div>
@@ -288,5 +317,3 @@ export const CharacterEncoder = ({ isPrintView, defaultEncoding = 'ascii' }: { i
     </Card>
   );
 };
-
-    
