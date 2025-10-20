@@ -12,8 +12,9 @@ import {
   BookText,
   ArrowRight,
   Code,
+  TrendingUp,
 } from "lucide-react";
-import { data, allContent } from "@/lib/data";
+import { data, allContent, allNotes } from "@/lib/data";
 import type { Topic, Note, Paper } from "@/lib/types";
 import { useProgressStore } from "@/hooks/use-progress-store";
 import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
@@ -24,8 +25,34 @@ import React, { useState } from "react";
 import { ItemListDialog } from "./ui/item-list-dialog";
 import { Highlighter } from "./ui/highlighter";
 import { LineShadowText } from "./ui/line-shadow-text";
+import { Progress } from "./ui/progress";
 
 const isPaper = (item: Note | Paper): item is Paper => "year" in item;
+
+// Helper to get all note IDs in syllabus order
+const getSyllabusNoteOrder = (topics: Topic[]): string[] => {
+  let noteIds: string[] = [];
+  topics.forEach(topic => {
+    if (topic.notes) {
+      noteIds.push(...topic.notes.map(n => n.id));
+    }
+    if (topic.subTopics) {
+      noteIds.push(...getSyllabusNoteOrder(topic.subTopics));
+    }
+  });
+  return noteIds;
+};
+const syllabusOrder = getSyllabusNoteOrder(data.topics);
+
+// Helper to find the next lesson
+const findNextLesson = (completedTopics: string[]): Note | null => {
+    for (const noteId of syllabusOrder) {
+        if (!completedTopics.includes(noteId)) {
+            return allNotes.find(note => note.id === noteId) || null;
+        }
+    }
+    return null; // All lessons completed
+};
 
 export const CoverPage = ({
   onItemSelect,
@@ -37,7 +64,7 @@ export const CoverPage = ({
   ) => void;
   isCoverPage: boolean;
 }) => {
-  const { activeTrack } = useProgressStore();
+  const { activeTrack, tracks } = useProgressStore();
   const [isRecentModalOpen, setRecentModalOpen] = useState(false);
   const [isBookmarkModalOpen, setBookmarkModalOpen] = useState(false);
 
@@ -48,17 +75,6 @@ export const CoverPage = ({
   const bookmarkedItems = (activeTrack?.bookmarks || [])
     .map((id) => allContent.find((item) => item.id === id))
     .filter((item): item is Note | Paper => !!item);
-    
-  const completedTopics = activeTrack?.completedTopics || [];
-
-  const allTopics = data.topics.flatMap(
-    (topic) =>
-      topic.subTopics?.flatMap((sub) => sub.notes?.map((n) => n.id) ?? []) ?? []
-  );
-  const progress =
-    allTopics.length > 0
-      ? (completedTopics.length / allTopics.length) * 100
-      : 0;
 
   const features = [
     {
@@ -171,6 +187,53 @@ export const CoverPage = ({
             <BentoCard key={feature.name} {...feature} />
           ))}
         </BentoGrid>
+
+        <div className="mt-16">
+          <h2 className="font-headline text-3xl font-bold mb-4">Your Learning Tracks</h2>
+          <p className="text-muted-foreground mb-6 max-w-2xl">
+            Tracks help you organize your studies. You can create separate tracks for your first-time learning, revision, or past papers. Each track saves its own progress, bookmarks, and history.
+          </p>
+           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {tracks.map(track => {
+                const progress = (track.completedTopics.length / syllabusOrder.length) * 100;
+                const nextLesson = findNextLesson(track.completedTopics);
+                
+                return (
+                  <div key={track.id} className="bg-card p-4 rounded-lg border flex flex-col">
+                      <div className="flex-grow">
+                          <h3 className="flex items-center gap-3 text-lg font-headline font-semibold">
+                              <TrendingUp className="h-6 w-6 text-primary/70" />
+                              <span>{track.name}</span>
+                          </h3>
+                          <div className="my-3">
+                              <Progress value={progress} />
+                              <p className="text-xs text-muted-foreground mt-1 text-right">{Math.round(progress)}% Complete</p>
+                          </div>
+                          {nextLesson ? (
+                            <p className="text-sm text-muted-foreground">
+                                Next up: <span className="font-semibold text-foreground">{nextLesson.title}</span>
+                            </p>
+                          ) : (
+                            <p className="text-sm font-semibold text-green-600">Congratulations! You've completed all lessons in this track.</p>
+                          )}
+                      </div>
+                      <Button
+                          variant={nextLesson ? "outline" : "default"}
+                          className="w-full mt-4"
+                          onClick={() => nextLesson && onItemSelect(nextLesson.id, "note")}
+                          disabled={!nextLesson}
+                      >
+                         {nextLesson ? (
+                           <>Continue Learning <ArrowRight className="ml-2 h-4 w-4" /></>
+                         ) : (
+                            "Track Completed!"
+                         )}
+                      </Button>
+                  </div>
+                )
+              })}
+           </div>
+        </div>
 
         <div className="mt-16">
           <h2 className="font-headline text-3xl font-bold mb-4">
