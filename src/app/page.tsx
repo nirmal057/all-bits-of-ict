@@ -21,7 +21,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "@/components/logo";
 import { ViewSettingsPanel } from "@/components/view-settings-panel";
 import { useViewSettingsStore } from "@/hooks/use-view-settings-store";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 
 // Helper to check if an item is a Paper
 function isPaper(item: Note | Paper | Topic): item is Paper {
@@ -111,11 +111,18 @@ export default function AppHomePage() {
   const { pageWidth, fontSize } = useViewSettingsStore();
   const [history, setHistory] = useState<string[]>(["cover-page"]);
   const [historyIndex, setHistoryIndex] = useState(0);
+  const [showUpdateNotice, setShowUpdateNotice] = useState(false);
 
   const bookmarks = activeTrack?.bookmarks || [];
 
   useEffect(() => {
+    const noticeShown = sessionStorage.getItem('updateNoticeShown');
+    if (!noticeShown) {
+      setShowUpdateNotice(true);
+      sessionStorage.setItem('updateNoticeShown', 'true');
+    }
     handleItemSelect("cover-page", 'cover-page', true, false);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   
  useEffect(() => {
@@ -399,6 +406,21 @@ export default function AppHomePage() {
 
   return (
     <div className="flex h-screen bg-background">
+
+       <AlertDialog open={showUpdateNotice} onOpenChange={setShowUpdateNotice}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2"><Info className="h-6 w-6 text-primary"/> Welcome to All bits of ICT!</AlertDialogTitle>
+            <AlertDialogDescription className="pt-4">
+              Thank you for visiting. Please note that this website is still under active development. Content is being updated and proofread continuously.
+              Enjoy your visit!
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogAction onClick={() => setShowUpdateNotice(false)}>Continue</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       
       <aside className="w-80 hidden md:flex flex-col border-r bg-background/80 backdrop-blur-sm z-10">
         <TableOfContents 
@@ -409,13 +431,6 @@ export default function AppHomePage() {
       </aside>
 
       <div className="flex-1 flex flex-col overflow-hidden relative">
-        <Alert className="m-2 md:m-4 rounded-lg border-primary/50 text-primary-foreground bg-primary/90 [&>svg]:text-primary-foreground no-print">
-            <Info className="h-4 w-4" />
-            <AlertTitle>Under Construction!</AlertTitle>
-            <AlertDescription>
-                This website is still being updated. Content may be incomplete or change.
-            </AlertDescription>
-        </Alert>
         <header className={cn("sticky top-0 z-20 border-b bg-background/80 backdrop-blur-sm no-print hidden md:flex", isDashboard && "bg-transparent border-b-0")}>
             <div className="container mx-auto flex h-16 items-center justify-between px-4">
                 <div className="flex items-center gap-2 font-semibold">
