@@ -6,7 +6,7 @@ import { data, allNotes, allPapers, allContent } from "@/lib/data";
 import type { Note, Paper, Topic } from "@/lib/types";
 import { NoteView } from "@/components/note-view";
 import { PaperView } from "@/components/paper-view";
-import { BookOpen, Menu, Home, BookCopy, ChevronRight, BookText, Construction, Bookmark, Code, FileText, Book, ArrowLeft, ArrowRight } from "lucide-react";
+import { BookOpen, Menu, Home, BookCopy, ChevronRight, BookText, Construction, Bookmark, Code, FileText, Book, ArrowLeft, ArrowRight, Info } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { TableOfContents } from "@/components/table-of-contents";
 import { Button } from "@/components/ui/button";
@@ -21,6 +21,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "@/components/logo";
 import { ViewSettingsPanel } from "@/components/view-settings-panel";
 import { useViewSettingsStore } from "@/hooks/use-view-settings-store";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 // Helper to check if an item is a Paper
 function isPaper(item: Note | Paper | Topic): item is Paper {
@@ -408,6 +409,13 @@ export default function AppHomePage() {
       </aside>
 
       <div className="flex-1 flex flex-col overflow-hidden relative">
+        <Alert className="m-2 md:m-4 rounded-lg border-primary/50 text-primary-foreground bg-primary/90 [&>svg]:text-primary-foreground no-print">
+            <Info className="h-4 w-4" />
+            <AlertTitle>Under Construction!</AlertTitle>
+            <AlertDescription>
+                This website is still being updated. Content may be incomplete or change.
+            </AlertDescription>
+        </Alert>
         <header className={cn("sticky top-0 z-20 border-b bg-background/80 backdrop-blur-sm no-print hidden md:flex", isDashboard && "bg-transparent border-b-0")}>
             <div className="container mx-auto flex h-16 items-center justify-between px-4">
                 <div className="flex items-center gap-2 font-semibold">
