@@ -99,7 +99,7 @@ export const paper2024: Paper = {
         {
             id: "pq-2024-p1-9",
             questionNumber: 9,
-            content: "<p>දී ඇති කානෝ සිතියම සහ ඒ මත පදනම්ව ගොඩනඟා ඇති තර්කන පරිපථය සලකන්න. එහි A, B හා C ආදාන වන අතර Z ප්‍රතිදානය වේ. </p>[DIAGRAM:k-map-and-circuit-2024-9]<p>කානෝ සිතියමෙන් නියෝජනය වන තර්කන කාර්යය, තර්කන පරිපථයේ නිවැරදිව ක්‍රියාත්මක වීමට e, f, g හා h හි අගයයන් කුමක් විය යුතු ද?</p>",
+            content: "<p>දී ඇති කානෝ සිතියම සහ ඒ මත පදනම්ව ගොඩනඟා ඇති තර්කන පරිපථය සලකන්න. එහි A, B හා C ආදාන වන අතර Z ප්‍රතිදානය වේ.</p>[DIAGRAM:k-map-and-circuit-2024-9]<p>කානෝ සිතියමෙන් නියෝජනය වන තර්කන කාර්යය, තර්කන පරිපථයේ නිවැරදිව ක්‍රියාත්මක වීමට e, f, g හා h හි අගයයන් කුමක් විය යුතු ද?</p>",
             options: ["e=0, f=0, g=1, h=1", "e=0, f=1, g=1, h=1", "e=1, f=0, g=1, h=1", "e=1, f=1, g=0, h=0", "e=1, f=1, g=0, h=1"],
             correctAnswer: 4,
             relatedNoteId: "note-4-2-0"
@@ -347,7 +347,7 @@ export const paper2024: Paper = {
         {
           id: "pq-2024-p1-40",
           questionNumber: 40,
-          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]def list_operation(nlist):\n  for i in range(len(nlist)):\n    if i % 2 == 0:\n      nlist[i] = nlist[i] ** 2\n    else:\n      nlist[i] = nlist[i] + 3\n  return nlist\nnumbers = [1,2,3,4,5]\noutput = list_operation(numbers)\nprint(output)[/CODE]",
+          content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]def list_operation(nlist):\n  for i in range(len(nlist)):\n    if i % 2 == 0:\n      nlist[i] = nlist[i] ** 2\n    else:\n      nlist[i] = nlist[i] + 3\n  return nlist\nnumbers = [1,2,3,4,5]\noutput = list_operation(numbers)\nprint(output)[/CODE]",
           options: ["[1, 5, 9, 7, 25]", "[1, 5, 9, 4, 25]", "[1, 2, 9, 4, 25]", "[4, 5, 12, 7, 30]", "[25, 5, 9, 7, 1]"],
           correctAnswer: 1,
           relatedNoteId: "note-9-9-0"
@@ -355,7 +355,7 @@ export const paper2024: Paper = {
         {
           id: "pq-2024-p1-41",
           questionNumber: 41,
-          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]marks = [(1, \"amara\", 96), (2, \"rajah\", 34), (3, \"rani\", 49), (4, \"fahim\", 68)]\ni = -1\nwhile i < (len(marks) - 1):\n  i += 1\n  if marks[i][2] < 50:\n    continue\n  print(marks[i][1], end=\" \")[/CODE]",
+          content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]marks = [(1, \"amara\", 96), (2, \"rajah\", 34), (3, \"rani\", 49), (4, \"fahim\", 68)]\ni = -1\nwhile i < (len(marks) - 1):\n  i += 1\n  if marks[i][2] < 50:\n    continue\n  print(marks[i][1], end=\" \")[/CODE]",
           options: ["14", "1 amara 4 fahim", "amara fahim", "rajah", "rajah rani"],
           correctAnswer: 3,
           relatedNoteId: "note-9-8-7"
@@ -443,4 +443,5 @@ P.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආ�
       ]
     }
   };
+
     
