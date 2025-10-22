@@ -24,9 +24,9 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-2",
           questionNumber: 2,
-          content: "<p>පරිගණකයකට ලබා දී ඇති විදුලි බලය විසන්ධි කළ විට පහත කුමන දෘඪාංග සංරචකවල ඇති දත්ත අහිමි වේ ද?</p><p>A - රෙජිස්තර</p><p>B - නිහිත මතක</p><p>C - ප්‍රධාන මතකය</p><p>D - ROM</p><p>E - RAM</p><p>F - දෘඪ ඩිස්කය</p>",
-          options: [ "A, B සහ C පමණි", "A, B, C සහ E පමණි", "A සහ C පමණි", "A සහ B පමණි", "A, B, C, D, E, F සියල්ලම" ],
-          correctAnswer: 2,
+          content: "<p>පරිගණකයකට ලබා දී ඇති විදුලි බලය විසන්ධි කළ විට පහත කුමන දෘඪාංග සංරචකවල ඇති දත්ත අහිමි වේ ද?</p><p>A - රෙජිස්තර</p><p>B - නිහිත මතක</p><p>C - ප්‍රධාන මතකය</p>",
+          options: [ "A හි පමණි", "A සහ B හි පමණි", "A සහ C හි පමණි", "B සහ C හි පමණි", "A, B සහ C සියල්ලෙහි ම" ],
+          correctAnswer: 5,
           relatedNoteId: "note-2-4-1"
         },
         {
@@ -240,7 +240,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-29",
           questionNumber: 29,
-          content: "<p>පහත දැක්වෙන SQL ප්‍රකාශය සලකන්න.<br/><code>Alter table subject add primary key (Subject_Id);</code><br/>මෙම SQL ප්‍රකාශය සම්බන්ධව පහත සඳහන් කුමක් සාවද්‍ය වේ ද?</p>",
+          content: "<p>පහත දැක්වෙන SQL ප්‍රකාශය සලකන්න.</p><pre><code>Alter table subject add primary key (Subject_Id);</code></pre><p>මෙම SQL ප්‍රකාශය සම්බන්ධව පහත සඳහන් කුමක් සාවද්‍ය වේ ද?</p>",
           options: ["එය subject නම් වන වගුවට ප්‍රාථමික යතුරු සංරෝධකයක් එකතු කරයි.", "subject නමින් වන වගුව මේ වන විට පැවතිය යුතු ය.", "Subject_Id නම් ක්ෂේත්‍රය අභිශුන්‍ය (null) නොවිය යුතු ය.", "එය Subject_Id නම් වූ ප්‍රාථමික යතුරක් සහිත subject නම් වූ වගුවක් නිර්මාණය කරයි.", "subject වගුවෙහි Subject_Id නම් ක්ෂේත්‍රයෙහි ඇති අගයන් පුණර්කරණය (repeat) විය නොහැක."],
           correctAnswer: 4,
           relatedNoteId: "note-8-6-0",
@@ -288,7 +288,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-35",
           questionNumber: 35,
-          content: "<p>පහත දැක්වෙන පයිතන් කේතයෙහි ආදානය 17 වූ විට ප්‍රතිදානය කුමක් ද?<br/><code>n = float(input())\nm = (n // (n % 5)) ** 3\nprint(m)</code></p>",
+          content: "<p>පහත දැක්වෙන පයිතන් කේතයෙහි ආදානය 17 වූ විට ප්‍රතිදානය කුමක් ද?</p><pre><code>n = float(input())\nm = (n // (n % 5)) ** 3\nprint(m)</code></pre>",
           options: ["24.0", "25.5", "512.0", "614.125", "දෝෂ පණිවුඩයක්"],
           correctAnswer: 3,
           relatedNoteId: "note-9-7-0",
@@ -296,7 +296,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-36",
           questionNumber: 36,
-          content: "<p>යම් පයිතන් ක්‍රමලේඛයක S යනු තන්තුවක් (string) ද, L යනු ලැයිස්තුවක් (list) ද, T යනු ටියුපලයක් (tuple) ද වේ. ඒ එක එකෙහි දිග (length) 10 කි.<br/>පහත පයිතන් ප්‍රකාශ සලකන්න.<br/>I. S = '2'<br/>II. L = '2'<br/>III. T = '2'<br/>ඉහත ප්‍රකාශ තුනෙන් කවරක් දෝෂයක් ජනනය (generate) කරනු ලබයි ද?</p>",
+          content: "<p>යම් පයිතන් ක්‍රමලේඛයක S යනු තන්තුවක් (string) ද, L යනු ලැයිස්තුවක් (list) ද, T යනු උපලැකියනයක් (tuple) ද වේ. ඒ එක එකෙහි දිග (length) 10 කි.<br/>පහත පයිතන් ප්‍රකාශ සලකන්න.<br/>I S = '2'<br/>II L = '2'<br/>III T = '2'<br/>ඉහත ප්‍රකාශ තුනෙන් කවරක් දෝෂයක් ජනනය (generate) කරනු ලබයි ද?</p>",
           options: ["I පමණි", "II පමණි", "I සහ II පමණි", "I සහ III පමණි", "I, II සහ III සියල්ලම"],
           correctAnswer: 4,
           relatedNoteId: "note-9-10-0",
@@ -304,7 +304,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-37",
           questionNumber: 37,
-          content: "<p>පහත දැක්වෙන පයිතන් කේත ඛණ්ඩයෙහි ප්‍රතිදානය කුමක් ද?<br/><code>S = \"corona virus pandemic\"<br/>V = \"aeiou\"<br/>count = 0<br/>for i in range(len(S)):<br/>  if (S[i] in V):<br/>    count = count + 1<br/>print(count)</code></p>",
+          content: "<p>පහත දැක්වෙන පයිතන් කේත ඛණ්ඩයෙහි ප්‍රතිදානය කුමක් ද?</p><pre><code>S = \"corona virus pandemic\"\nV = \"aeiou\"\ncount = 0\nfor i in range(len(S)):\n  if (S[i] in V):\n    count = count + 1\nprint(count)</code></pre>",
           options: ["0", "5", "8", "19", "21"],
           correctAnswer: 3,
           relatedNoteId: "note-9-10-0",
@@ -312,7 +312,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-38",
           questionNumber: 38,
-          content: "<p>පහත දැක්වෙන පයිතන් කේතය ක්‍රියාත්මක කළ විට ප්‍රතිදානය කුමක් වේ ද?<br/><code>x = 1<br/>def myfunc(p, q):<br/>  global x<br/>  p, q = q, p<br/>  x = x + p<br/>myfunc(x,3)<br/>print(x)</code></p>",
+          content: "<p>පහත දැක්වෙන පයිතන් කේතය ක්‍රියාත්මක කළ විට ප්‍රතිදානය කුමක් වේ ද?</p><pre><code>x = 1\ndef myfunc(p, q):\n  global x\n  p, q = q, p\n  x = x + p\nmyfunc(x,3)\nprint(x)</code></pre>",
           options: ["1", "2", "3", "4", "දෝෂ පණිවුඩයක්"],
           correctAnswer: 4,
           relatedNoteId: "note-9-9-0",
@@ -320,7 +320,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-39",
           questionNumber: 39,
-          content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ආදානය 100 විට, ප්‍රතිදානය කුමක්ද?<br/><code>n = int(input())<br/>if (n > 0):<br/>  m = \"Z\"<br/>  if (n > 10):<br/>    if (n > 100):<br/>      m = \"A\"<br/>    elif (n < 50):<br/>      m = \"B\"<br/>    else:<br/>      m = \"C\"<br/>  else:<br/>    m = \"D\"<br/>print(m)</code></p>",
+          content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ආදානය 100 විට, ප්‍රතිදානය කුමක්ද?</p><pre><code>n = int(input())\nif (n > 0):\n  m = \"Z\"\n  if (n > 10):\n    if (n > 100):\n      m = \"A\"\n    elif (n < 50):\n      m = \"B\"\n    else:\n      m = \"C\"\n  else:\n    m = \"D\"\nprint(m)</code></pre>",
           options: ["A", "B", "C", "D", "Z"],
           correctAnswer: 3,
           relatedNoteId: "note-9-8-4",
@@ -328,7 +328,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-40",
           questionNumber: 40,
-          content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ප්‍රතිදානය කුමක්ද?<br/><code>x = 1<br/>y = 100<br/>while (x < 100):<br/>  y = y - x<br/>  x = x + 1<br/>  if (x + y) < 90:<br/>    break<br/>print(y)</code></p>",
+          content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ප්‍රතිදානය කුමක්ද?</p><pre><code>x = 1\ny = 100\nwhile (x < 100):\n  y = y - x\n  x = x + 1\n  if (x + y) < 90:\n    break\nprint(y)</code></pre>",
           options: ["100", "85", "79", "72", "7"],
           correctAnswer: 2,
           relatedNoteId: "note-9-8-5",
@@ -336,7 +336,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-41",
           questionNumber: 41,
-          content: "<p>පහත දැක්වෙන පයිතන් ක්‍රමලේඛය සලකන්න.<br/><code>f1 = open(\"inFile.txt\", \"r\")<br/>f2 = open(\"outFile.txt\", \"w\")<br/>checkString = \"No\"<br/>for line in f1:<br/>  if (checkString not in line):<br/>    f2.write(line)<br/>f1.close()<br/>f2.close()</code><br/>ඉහත ක්‍රමලේඛය සම්බන්ධයෙන් පහත කවර ප්‍රකාශ සත්‍ය වේ ද?<br/>A - ආදාන ගොනුවේ (inFile.txt) අන්තර්ගතය, වරකට එක පේළිය බැගින්, ලූපයක් තුළ පරීක්ෂාවකට බඳුන් වේ.<br/>B - එක ගොනුවක මුළු අන්තර්ගතය, තවත් ගොනුවක ලියැවේ.<br/>C - ගොනු දෙකෙන් එක ගොනුවක් හෝ නොමැති විට, ක්‍රමලේඛය එහි මුල් පේළි දෙක ක්‍රියාත්මක කිරීමේදී නතර වී ඉවත්වීම සිදු වේ.</p>",
+          content: "<p>පහත දැක්වෙන පයිතන් ක්‍රමලේඛය සලකන්න.</p><pre><code>f1 = open(\"inFile.txt\", \"r\")\nf2 = open(\"outFile.txt\", \"w\")\ncheckString = \"No\"\nfor line in f1:\n  if (checkString not in line):\n    f2.write(line)\nf1.close()\nf2.close()</code></pre><p>ඉහත ක්‍රමලේඛය සම්බන්ධයෙන් පහත කවර ප්‍රකාශ සත්‍ය වේ ද?<br/>A - ආදාන ගොනුවේ (inFile.txt) අන්තර්ගතය, වරකට එක පේළිය බැගින්, ලූපයක් තුළ පරීක්ෂාවකට බඳුන් වේ (processed).<br/>B - එක ගොනුවක මුළු අන්තර්ගතය, තවත් ගොනුවක ලියැවේ.<br/>C - ගොනු දෙකෙන් එක ගොනුවක් හෝ නොමැති විට, ක්‍රමලේඛය එහි මුල් පේළි දෙක ක්‍රියාත්මක කිරීමේදී නතර වී ඉවත්වීම (stop and exit) සිදු වේ.</p>",
           options: ["A පමණි", "B පමණි", "A සහ B පමණි", "A සහ C පමණි", "A, B සහ C සියල්ලම"],
           correctAnswer: 4,
           relatedNoteId: "note-9-11-0",
@@ -360,7 +360,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-44",
           questionNumber: 44,
-          content: "<p>පහත PHP කේත කොටසෙන් බලාපොරොත්තු වන ප්‍රතිදානය කුමක් ද?<br/><code><?php<br/>$one = \"Welcome\";<br/>$two = \"2020\";<br/>echo $one.$two ;<br/>?></code></p>",
+          content: "<p>පහත PHP කේත කොටසෙන් බලාපොරොත්තු වන ප්‍රතිදානය කුමක් ද?</p><pre><code>&lt;?php\n$one = \"Welcome\";\n$two = \"2020\";\necho $one.$two ;\n?&gt;</code></pre>",
           options: ["Welcome.2020", "Welcome2020", "Welcome 2020", "Welcome;2020;", "Welcome.2020;"],
           correctAnswer: 2,
           relatedNoteId: "note-10-7-0",
@@ -376,7 +376,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-46",
           questionNumber: 46,
-          content: "<p>පහත කේතය සම්බන්ධයෙන්, දී ඇති කවර වගන්තියක් සත්‍ය වේ ද?<br/><code><style><br/>.title {<br/>text-align: center;<br/>color: blue;<br/>}<br/></style></code></p>",
+          content: "<p>පහත කේතය සම්බන්ධයෙන්, දී ඇති කවර වගන්තියක් සත්‍ය වේ ද?</p><pre><code>&lt;style&gt;\n.title {\ntext-align: center;\ncolor: blue;\n}\n&lt;/style&gt;</code></pre>",
           options: ["ඉන් අභ්‍යන්තර විලාසයක් (internal style) අර්ථ දැක්වෙන අතර එය CSS ‘class’ සංකල්පය භාවිත කරයි.", "ඉන් අභ්‍යන්තර විලාසයක් අර්ථ දැක්වෙන අතර එය CSS ‘group’ සංකල්පය භාවිත කරයි.", "ඉන් පේළිගත විලාසයක් (inline style) අර්ථ දැක්වෙන අතර එය CSS ‘group’ සංකල්පය භාවිත කරයි.", "කේතය තුළ දැක්වෙන විලාස, එක් අවයව (element) ප්‍රවර්ගයකට පමණක් භාවිත කළ හැකි ය.", "එය CSS ‘Id’ සංකල්පයට උදාහරණයක් වන අතර Id නාමය ‘title’ වේ."],
           correctAnswer: 1,
           relatedNoteId: "note-10-5-0",
@@ -384,7 +384,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-47",
           questionNumber: 47,
-          content: "<p>පහත HTML කේත පේළිය සලකන්න:<br/><code><a href=\"#PartA\"> Go to Part A </a></code><br/>ඉහත කේත පේළියේ ප්‍රතිඵලය පහත වගුවේ කුමන පේළියෙන් විස්තර කෙරේ ද?</p>",
+          content: "<p>පහත HTML කේත පේළිය සලකන්න:<br/><code>&lt;a href=\"#PartA\"&gt; Go to Part A &lt;/a&gt;</code><br/>ඉහත කේත පේළියේ ප්‍රතිඵලය පහත වගුවේ කුමන පේළියෙන් විස්තර කෙරේ ද?</p>",
           options: ["#PartA | \"Go to Part A\" ලෙස නම් කළ නව වෙබ් පිටුවකට", "#PartA | \"Go to Part A\" Id ලෙස නම් කළ එම වෙබ් පිටුවේම වෙනත් කොටසකට", "Go to Part A | \"#PartA\" ලෙස නම් කළ නව වෙබ් පිටුවකට", "Go to Part A | \"#PartA\" Id ලෙස නම් කළ එම වෙබ් පිටුවේම තවත් කොටසකට", "Go to Part A | \"Part A\" Id ලෙස නම් කළ එම වෙබ් පිටුවේම තවත් කොටසකට"],
           correctAnswer: 5,
           relatedNoteId: "note-10-4-0",
@@ -416,3 +416,5 @@ export const paper2020: Paper = {
       ]
     }
   };
+
+    
