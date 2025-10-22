@@ -1,5 +1,4 @@
 
-
 import type { Paper } from "../../types";
 
 export const paper2024: Paper = {
@@ -322,8 +321,7 @@ export const paper2024: Paper = {
         {
           id: "pq-2024-p1-38",
           questionNumber: 38,
-          content: `<p>පහත පයිතන් කේතයේ a = 5, b = 3, c = 2 සහ d = 6 නම් එහි ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]x = (a - b) ** c + d % c
-print(x)[/CODE]`,
+          content: "<p>පහත පයිතන් කේතයේ a = 5, b = 3, c = 2 සහ d = 6 නම් එහි ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]x = (a - b) ** c + d % c\nprint(x)[/CODE]",
           options: ["-22", "0", "1", "4", "7"],
           correctAnswer: 4,
           relatedNoteId: "note-9-7-0"
@@ -331,10 +329,7 @@ print(x)[/CODE]`,
         {
           id: "pq-2024-p1-39",
           questionNumber: 39,
-          content: `<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]qns = ["a", "b"]
-for x in range (1,3):
-  for y in qns:
-    print(x,y, end=' ')[/CODE]`,
+          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]qns = [\"a\", \"b\"]\nfor x in range (1,3):\n  for y in qns:\n    print(x,y, end=' ')[/CODE]",
           options: ["0a 2b", "1a 3b", "1a 1b 2a 2b", "1a 1b 3a 3b", "1a 3a 1b 3b"],
           correctAnswer: 3,
           relatedNoteId: "note-9-8-7"
@@ -342,16 +337,7 @@ for x in range (1,3):
         {
           id: "pq-2024-p1-40",
           questionNumber: 40,
-          content: `<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]def list_operation(nlist):
-  for i in range(len(nlist)):
-    if i % 2 == 0:
-      nlist[i] = nlist[i] ** 2
-    else:
-      nlist[i] = nlist[i] + 3
-  return nlist
-numbers = [1,2,3,4,5]
-output = list_operation(numbers)
-print(output)[/CODE]`,
+          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]def list_operation(nlist):\n  for i in range(len(nlist)):\n    if i % 2 == 0:\n      nlist[i] = nlist[i] ** 2\n    else:\n      nlist[i] = nlist[i] + 3\n  return nlist\nnumbers = [1,2,3,4,5]\noutput = list_operation(numbers)\nprint(output)[/CODE]",
           options: ["[1, 5, 9, 7, 25]", "[1, 5, 9, 4, 25]", "[1, 2, 9, 4, 25]", "[4, 5, 12, 7, 30]", "[25, 5, 9, 7, 1]"],
           correctAnswer: 1,
           relatedNoteId: "note-9-9-0"
@@ -359,13 +345,7 @@ print(output)[/CODE]`,
         {
           id: "pq-2024-p1-41",
           questionNumber: 41,
-          content: `<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]marks = [(1, "amara", 96), (2, "rajah", 34), (3, "rani", 49), (4, "fahim", 68)]
-i = -1
-while i < (len(marks) - 1):
-  i += 1
-  if marks[i][2] < 50:
-    continue
-  print(marks[i][1], end=" ")[/CODE]`,
+          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]marks = [(1, \"amara\", 96), (2, \"rajah\", 34), (3, \"rani\", 49), (4, \"fahim\", 68)]\ni = -1\nwhile i < (len(marks) - 1):\n  i += 1\n  if marks[i][2] < 50:\n    continue\n  print(marks[i][1], end=\" \")[/CODE]",
           options: ["14", "1 amara 4 fahim", "amara fahim", "rajah", "rajah rani"],
           correctAnswer: 3,
           relatedNoteId: "note-9-8-7"
@@ -373,22 +353,7 @@ while i < (len(marks) - 1):
         {
           id: "pq-2024-p1-42",
           questionNumber: 42,
-          content: `<p>පහත කේතයේ P – U ලේබලවලින් දැක්වෙන හිස්තැන් සඳහා සුදුසු ආදේශක යොදා එය ක්‍රියාත්මක කිරීමෙන්, exports_imports.txt ගොනුව භාවිත කොට පහත ප්‍රතිදානය ලබාගත හැක.</p><p><b>exports_imports.txt:</b></p><pre><code>Garments E 45%
-Fuel I 20%
-Machinery I 15%
-Tea E 20%
-Chemicals I 10%
-Rubber E 15%</code></pre><p><b>ප්‍රතිදානය:</b></p><pre><code>Garments : 45%
-Tea : 20%
-Rubber : 15%</code></pre><p><b>Python කේතය:</b></p>[CODE:python]P = open('exports_imports.txt','r')
-while True:
-  Q = P.readline()
-  if not Q:
-    R
-  item = Q.split()
-  if item[S] == "E":
-    print(item[T],":",item[U])
-P.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආදේශක දැක්වෙන වරණය කුමක් ද?</p>`,
+          content: "<p>පහත කේතයේ P – U ලේබලවලින් දැක්වෙන හිස්තැන් සඳහා සුදුසු ආදේශක යොදා එය ක්‍රියාත්මක කිරීමෙන්, exports_imports.txt ගොනුව භාවිත කොට පහත ප්‍රතිදානය ලබාගත හැක.</p><p><b>exports_imports.txt:</b></p><pre><code>Garments E 45%\nFuel I 20%\nMachinery I 15%\nTea E 20%\nChemicals I 10%\nRubber E 15%</code></pre><p><b>ප්‍රතිදානය:</b></p><pre><code>Garments : 45%\nTea : 20%\nRubber : 15%</code></pre><p><b>Python කේතය:</b></p>[CODE:python]P = open('exports_imports.txt','r')\nwhile True:\n  Q = P.readline()\n  if not Q:\n    R\n  item = Q.split()\n  if item[S] == \"E\":\n    print(item[T],\":\",item[U])\nP.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආදේශක දැක්වෙන වරණය කුමක් ද?</p>",
           options: ["P-file Q-line R-break S-1 T-0 U-2", "P-file Q-line R-continue S-2 T-1 U-3", "P-file Q-line R-continue S-1 T-0 U-2", "P-line Q-file R-continue S-1 T-0 U-2", "P-line Q-file R-break S-1 T-0 U-2"],
           correctAnswer: 1,
           relatedNoteId: "note-9-11-0"
@@ -461,4 +426,3 @@ P.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආ�
     }
   };
     
-
