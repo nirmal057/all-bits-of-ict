@@ -3,7 +3,7 @@ import type { Note } from "../../types";
 
 export const note_2_2_0: Note = {
     id: "note-2-2-0",
-    title: "වොන් නියුමාන් නිර්මිතය",
+    title: "වොන් නියුමාන් නිර්මිතය හැඳින්වීම",
     type: "html",
     content: `
       <h2>හැඳින්වීම: නූතන පරිගණකයේ මූල සැලැස්ම (The Master Blueprint)</h2>
@@ -17,5 +17,5 @@ export const note_2_2_0: Note = {
       <p>මෙම මූලධර්ම දෙක නිසා, පරිගණක තනි කාර්යයක් සඳහා පමණක් වූ යන්ත්‍ර වෙනුවට, ඕනෑම කාර්යයක් සඳහා නැවත ක්‍රමලේඛනය කළ හැකි (reprogrammable) විශ්වීය යන්ත්‍ර බවට පත් විය.</p>
     `,
     tags: ["von neumann", "architecture", "stored-program concept", "fetch-execute"],
-    relatedQuestions: []
+    relatedQuestions: ["pq-2024-p1-5"]
 };

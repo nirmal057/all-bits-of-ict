@@ -1,3 +1,4 @@
+
 import type { Note } from "../../types";
 
 export const note_9_10_0: Note = {
@@ -9,7 +10,7 @@ export const note_9_10_0: Note = {
       <p>දත්ත ව්‍යුහයක් යනු දත්ත කාර්යක්ෂමව ගබඩා කිරීමට, සංවිධානය කිරීමට සහ කළමනාකරණය කිරීමට භාවිතා කරන ක්‍රමයකි. Python වල බහුලව භාවිතා වන මූලික දත්ත ව්‍යුහ කිහිපයක් ඇත.</p>
 
       <h3>Strings (තන්තු)</h3>
-      <p>අක්ෂර අනුක්‍රමයකි. Python වල තනි උද්ධෘත (' ') හෝ ද්විත්ව උද්ධෘත (" ") භාවිතයෙන් තන්තු නිර්මාණය කරයි. මේවා වෙනස් කළ නොහැකි (immutable) දත්ත වර්ගයකි.</p>
+      <p>අක්ෂර අනුක්‍රමයකි. Python වල තනි උද්ධෘත (' ') හෝ ද්විත්ව උද්ධෘත (" ") භාවිතයෙන් තන්තු නිර්මාණය කරයි. මේවා <b>වෙනස් කළ නොහැකි (immutable)</b> දත්ත වර්ගයකි. එනම්, තන්තුවක් නිර්මාණය කළ පසු, එහි එක් අක්ෂරයක් වෙනස් කළ නොහැක. (උදා: <code>my_string[0] = 'H'</code> දෝෂයක් ඇති කරයි).</p>
       <Activity id="python-sandbox" code={\`my_string = "Hello, ICT!"
 print(my_string)
 # Accessing a single character
@@ -18,7 +19,7 @@ print("First character:", my_string[0])
 print("Slice:", my_string[7:10])\`} />
 
       <h3>Lists (ලැයිස්තු)</h3>
-      <p>වෙනස් කළ හැකි (mutable), ඇණවුම් කළ (ordered) අයිතම එකතුවකි. හතරැස් වරහන් ([ ]) භාවිතයෙන් ලැයිස්තු නිර්මාණය කෙරේ. විවිධ දත්ත වර්ගවල අයිතම අඩංගු විය හැක.</p>
+      <p><b>වෙනස් කළ හැකි (mutable)</b>, ඇණවුම් කළ (ordered) අයිතම එකතුවකි. හතරැස් වරහන් ([ ]) භාවිතයෙන් ලැයිස්තු නිර්මාණය කෙරේ. විවිධ දත්ත වර්ගවල අයිතම අඩංගු විය හැක. නිර්මාණය කළ පසු අංග එකතු කිරීමට, ඉවත් කිරීමට, සහ වෙනස් කිරීමට හැකිය.</p>
       <Activity id="python-sandbox" code={\`# Creating a list
 my_list = [10, "Python", 3.14, True]
 print("Original list:", my_list)
@@ -32,7 +33,7 @@ my_list[1] = "Java"
 print("After change:", my_list)\`} />
 
       <h3>Tuples (ටියුපල්)</h3>
-      <p>වෙනස් කළ නොහැකි (immutable), ඇණවුම් කළ (ordered) අයිතම එකතුවකි. සාමාන්‍ය වරහන් (( )) භාවිතයෙන් නිර්මාණය කෙරේ. ලැයිස්තුවක් මෙන් වුවද, නිර්මාණය කළ පසු එහි අංග වෙනස් කළ නොහැක.</p>
+      <p><b>වෙනස් කළ නොහැකි (immutable)</b>, ඇණවුම් කළ (ordered) අයිතම එකතුවකි. සාමාන්‍ය වරහන් (( )) භාවිතයෙන් නිර්මාණය කෙරේ. ලැයිස්තුවක් මෙන් වුවද, නිර්මාණය කළ පසු එහි අංග වෙනස් කළ නොහැක. මෙය දත්තවල ආරක්ෂාව සහතික කරයි.</p>
       <Activity id="python-sandbox" code={\`# Creating a tuple
 my_tuple = (10, "Python", 3.14, True)
 print(my_tuple)
@@ -45,7 +46,7 @@ print("Second item:", my_tuple[1])
 # my_tuple[1] = "Java"\`} />
 
       <h3>Dictionaries (ශබ්දකෝෂ)</h3>
-      <p>යතුරු-අගය (key-value) යුගල වලින් සමන්විත, වෙනස් කළ හැකි (mutable), ඇණවුම් නොකළ (unordered - Python 3.7+ වල ඇණවුම් කර ඇත) එකතුවකි. සෑම යතුරක්ම අනන්‍ය විය යුතුය. වක් වරහන් ({ }) භාවිතයෙන් නිර්මාණය කෙරේ.</p>
+      <p>යතුරු-අගය (key-value) යුගල වලින් සමන්විත, <b>වෙනස් කළ හැකි (mutable)</b>, ඇණවුම් නොකළ (unordered - Python 3.7+ වල ඇණවුම් කර ඇත) එකතුවකි. සෑම යතුරක්ම අනන්‍ය විය යුතුය. වක් වරහන් ({ }) භාවිතයෙන් නිර්මාණය කෙරේ.</p>
       <Activity id="python-sandbox" code={\`# Creating a dictionary
 my_dict = {"name": "Nimal", "age": 25, "city": "Kandy"}
 print("Original dictionary:", my_dict)
@@ -58,12 +59,5 @@ my_dict["subject"] = "ICT"
 print("After adding subject:", my_dict)\`} />
     `,
     tags: ["data structures", "python", "lists", "tuples", "dictionaries", "strings"],
-    relatedQuestions: [{ id: "pq-2022-p1-40", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2023-p1-42", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2023-p1-44", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
+    relatedQuestions: ["pq-2022-p1-40", "pq-2023-p1-42", "pq-2023-p1-44", "pq-2020-p1-36", "pq-2020-p1-37"],
 };
-
-  
-
-
-
-
-

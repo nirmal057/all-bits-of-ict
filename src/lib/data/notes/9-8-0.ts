@@ -31,7 +31,5 @@ export const note_9_8_0: Note = {
       <p>ඊළඟ සටහන් වලදී, අපි මෙම එක් එක් ව්‍යුහය Python භාෂාව තුළ ක්‍රියාත්මක කරන ආකාරය විස්තරාත්මකව ඉගෙන ගනිමු.</p>
     `,
     tags: ["control structures", "control flow", "python", "introduction"],
-    relatedQuestions: [],
+    relatedQuestions: ["pq-2024-p1-39", "pq-2024-p1-41"],
 };
-
-    

@@ -15,4 +15,5 @@ export const note_3_3_0: Note = {
       <Activity id="activity-binary-calculator"/>
     `,
     tags: ["binary arithmetic", "logic operations", "introduction", "alu"],
+    relatedQuestions: ["pq-2019-p1-5"]
 };

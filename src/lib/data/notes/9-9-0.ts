@@ -1,3 +1,4 @@
+
 import type { Note } from "../../types";
 
 export const note_9_9_0: Note = {
@@ -51,14 +52,15 @@ print("Another sum is:", another_sum)\`} />
       <p>විචල්‍යයක විෂය පථය යනු එම විචල්‍යයට ප්‍රවේශ විය හැකි වැඩසටහනේ කොටසයි.</p>
       <ul>
         <li><b>දේශීය විචල්‍ය (Local Variables):</b> ශ්‍රිතයක් තුළ නිර්වචනය කරන ලද විචල්‍යයන් වේ. ඒවාට ප්‍රවේශ විය හැක්කේ එම ශ්‍රිතය තුළ සිට පමණි.</li>
-        <li><b>ගෝලීය විචල්‍ය (Global Variables):</b> සියලුම ශ්‍රිත වලින් පිටත, වැඩසටහනේ ප්‍රධාන කොටසේ නිර්වචනය කරන ලද විචල්‍යයන් වේ. වැඩසටහන පුරාම ඕනෑම ශ්‍රිතයකට මෙම විචල්‍යයන්ට ප්‍රවේශ විය හැක.</li>
+        <li><b>ගෝලීය විචල්‍ය (Global Variables):</b> සියලුම ශ්‍රිත වලින් පිටත, වැඩසටහනේ ප්‍රධාන කොටසේ නිර්වචනය කරන ලද විචල්‍යයන් වේ. වැඩසටහන පුරාම ඕනෑම ශ්‍රිතයකට මෙම විචල්‍යයන්ට ප්‍රවේශ විය හැක. ශ්‍රිතයක් තුළ ගෝලීය විචල්‍යයක අගය වෙනස් කිරීමට නම්, <code>global</code> මූල පදය භාවිතා කළ යුතුය.</li>
       </ul>
       <Activity id="python-sandbox" code={\`global_var = "I am global"
 
 def my_func():
+    # To modify the global variable, you would need: global global_var
     local_var = "I am local"
     print("Inside the function:")
-    print(global_var) # Can access global variable
+    print(global_var) # Can access (read) global variable
     print(local_var)
 
 print("Outside the function:")
@@ -68,15 +70,7 @@ my_func()
 # The following line will cause an error because local_var is not accessible here.
 # Try uncommenting it to see the error!
 # print(local_var)\`} />
-
     `,
     tags: ["functions", "procedures", "subprograms", "python", "scope"],
-    relatedQuestions: [{ id: "pq-2022-p1-38", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p1-39", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p1-42", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-8b", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2023-p1-40", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2023-p1-41", content: "", questionNumber: 0, correctAnswer: 0, options: []}, {id: "pq-2020-p1-38"}, {id: "pq-2020-p1-40"}],
+    relatedQuestions: ["pq-2022-p1-38", "pq-2022-p1-39", "pq-2022-p1-42", "pq-2022-p2-8b", "pq-2023-p1-40", "pq-2023-p1-41", "pq-2020-p1-38", "pq-2020-p1-40"],
 };
-
-  
-
-
-
-
-

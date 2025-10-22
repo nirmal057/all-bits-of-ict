@@ -84,6 +84,7 @@ export const topics_structure: Topic[] = [
             { id: "note-2-2-1" },
             { id: "note-2-2-2" },
             { id: "note-2-2-3" },
+            { id: "note-2-2-4" },
         ]
       },
       {
@@ -265,24 +266,24 @@ export const topics_structure: Topic[] = [
       {
         id: "topic-9-8",
         title: "පාලන ව්‍යුහ",
+        notes: [{ id: "note-9-8-0" }],
         subTopics: [
-           { id: "topic-9-8-0", title: "පාලන ව්‍යුහ හැඳින්වීම", notes: [{ id: "note-9-8-0" }] },
            { id: "topic-9-8-1", title: "අනුක්‍රමය සහ ඉන්ඩෙන්ටේෂන්", notes: [{ id: "note-9-8-1" }] },
           {
             id: "topic-9-8-2",
             title: "තේරීම් ව්‍යුහ (Selection)",
-            subTopics: [
-                { id: "topic-9-8-2-1", title: "if ප්‍රකාශය", notes: [{id: "note-9-8-2"}] },
-                { id: "topic-9-8-2-2", title: "if-else ප්‍රකාශය", notes: [{id: "note-9-8-3"}] },
-                { id: "topic-9-8-2-3", title: "if-elif-else ප්‍රකාශය", notes: [{id: "note-9-8-4"}] },
+            notes: [
+                {id: "note-9-8-2"},
+                {id: "note-9-8-3"},
+                {id: "note-9-8-4"},
             ]
           },
           {
             id: "topic-9-8-3",
             title: "පුනරාවර්තන ව්‍යුහ (Repetition)",
-            subTopics: [
-                 { id: "topic-9-8-3-1", title: "while ලූපය", notes: [{id: "note-9-8-5"}] },
-                 { id: "topic-9-8-3-2", title: "for ලූපය", notes: [{id: "note-9-8-6"}] },
+            notes: [
+                 {id: "note-9-8-5"},
+                 {id: "note-9-8-6"},
             ]
           },
           {
@@ -333,5 +334,3 @@ export const topics_structure: Topic[] = [
     ]
   }
 ];
-
-    

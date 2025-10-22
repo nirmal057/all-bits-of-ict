@@ -9,7 +9,7 @@ export const note_1_3_3: Note = {
       <h2>හිමිකාරී මෘදුකාංග (Proprietary) vs. විවෘත මූලාශ්‍ර මෘදුකාංග (FOSS)</h2>
       <p>මෘදුකාංග ඒවායේ බලපත්‍ර සහ බෙදාහැරීමේ අයිතිය අනුව ප්‍රධාන වර්ග දෙකකට බෙදිය හැක.</p>
 
-      <div class="overflow-x-auto"><table class="w-full my-4 border">
+      <div class="overflow-x-auto my-4"><table class="w-full border">
         <thead>
           <tr class="bg-muted">
             <th class="p-2 border">ගුණාංගය</th>

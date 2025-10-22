@@ -30,7 +30,7 @@ export const note_2_1_3: Note = {
         </li>
         <li>
           <b>මහා පරිගණක (Mainframe Computers):</b>
-          <p>එකවර පරිශීලකයින් දහස් ගණනකට සහාය දැක්විය හැකි, විශාල, බලවත් පරිගණක වේ. බැංකු, ගුවන් සේවා වැනි විශාල ආයතනවල මධ්‍යගත දත්ත සැකසීම සඳහා භාවිතා කරයි.</p>
+          <p>එකවර පරිශීලකයින් දහස් ගණනකට සහාය දැක්විය හැකි, විශාල, බලවත් පරිගණක වේ. බැංකු, ගුවන් සේවා වැනි විශාල ආයතනවල මධ්‍යගත දත්ත සැකසීම සඳහා භාවිතා කරයි. ඒවායේ ඉහළ විශ්වසනීයත්වය (reliability) සහ දීර්ඝකාලීන ක්‍රියාකාරීත්වය සඳහා ප්‍රසිද්ධය.</p>
         </li>
         <li>
           <b>මධ්‍ය පරිගණක (Minicomputers):</b>
@@ -57,5 +57,5 @@ export const note_2_1_3: Note = {
       </ul>
     `,
     tags: ["classification", "supercomputer", "mainframe", "microcomputer", "mobile devices"],
-    relatedQuestions: []
+    relatedQuestions: ["pq-2024-p1-3"]
 };

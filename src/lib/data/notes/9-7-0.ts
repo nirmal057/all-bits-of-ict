@@ -1,3 +1,4 @@
+
 import type { Note } from "../../types";
 
 export const note_9_7_0: Note = {
@@ -69,7 +70,7 @@ print("Is passing:", is_passing, type(is_passing))\`} />
       
       <h3>ආදාන/ප්‍රතිදාන (Input/Output)</h3>
       <ul>
-          <li><b>ආදානය:</b> පරිශීලකයාගෙන් දත්ත ලබා ගැනීමට <code>input()</code> ශ්‍රිතය භාවිතා කරයි. මෙය සැමවිටම string එකක් ලෙස දත්ත ලබා දෙයි.</li>
+          <li><b>ආදානය:</b> පරිශීලකයාගෙන් දත්ත ලබා ගැනීමට <code>input()</code> ශ්‍රිතය භාවිතා කරයි. මෙය සැමවිටම string එකක් ලෙස දත්ත ලබා දෙයි. එය ගණිත කර්ම සඳහා යොදා ගැනීමට පෙර <code>int()</code> හෝ <code>float()</code> වැනි ශ්‍රිතයකින් පරිවර්තනය කළ යුතුය.</li>
           <li><b>ප්‍රතිදානය:</b> තිරය මත අගයන් පෙන්වීමට <code>print()</code> ශ්‍රිතය භාවිතා කරයි.</li>
       </ul>
        <Activity id="python-sandbox" code={\`# In this sandbox, input() is disabled. 
@@ -88,7 +89,5 @@ age = int(age_str) # convert string to integer
 print("Hello, " + name + "! You will be " + str(age + 1) + " next year.")\`}/>
     `,
     tags: ["python", "variables", "operators", "data types", "fundamentals"],
-    relatedQuestions: [{ id: "pq-2022-p1-37", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2023-p1-39", content: "", questionNumber: 0, correctAnswer: 0, options: []}, {id: "pq-2020-p1-35"}],
+    relatedQuestions: ["pq-2022-p1-37", "pq-2023-p1-39", "pq-2020-p1-35"],
 };
-
-
