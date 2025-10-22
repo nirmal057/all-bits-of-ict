@@ -534,6 +534,164 @@ export const ComputerArchitectureBlockDiagram = () => (
     </svg>
 );
 
+export const MemoryHierarchyPyramid = () => (
+    <div className="my-6 p-4 flex justify-center">
+        <svg viewBox="0 0 320 220" className="w-full max-w-sm h-auto">
+            <polygon points="160,10 290,210 30,210" className="fill-background stroke-border" strokeWidth="1"/>
+            
+            <text x="160" y="45" text-anchor="middle" font-size="14" font-weight="bold" fill="hsl(var(--primary))">A</text>
+            <line x1="70" y1="60" x2="250" y2="60" className="stroke-border" stroke-dasharray="2,2"/>
+            
+            <text x="160" y="85" text-anchor="middle" font-size="14" font-weight="bold" fill="hsl(var(--primary))">B</text>
+            <line x1="55" y1="105" x2="265" y2="105" className="stroke-border" stroke-dasharray="2,2"/>
+            
+            <text x="160" y="130" text-anchor="middle" font-size="14" font-weight="bold" fill="hsl(var(--primary))">C</text>
+            <line x1="45" y1="150" x2="275" y2="150" className="stroke-border" stroke-dasharray="2,2"/>
+
+            <text x="160" y="175" text-anchor="middle" font-size="14" font-weight="bold" fill="hsl(var(--primary))">D</text>
+            <line x1="35" y1="190" x2="285" y2="190" className="stroke-border" stroke-dasharray="2,2"/>
+
+            <text x="160" y="205" text-anchor="middle" font-size="14" font-weight="bold" fill="hsl(var(--primary))">E</text>
+
+            {/* Arrow for Capacity */}
+            <line x1="20" y1="210" x2="20" y2="10" stroke="currentColor" marker-end="url(#arrow)"/>
+            <text x="10" y="110" writing-mode="vertical-rl" text-anchor="middle" font-size="10">ධාරිතාව</text>
+
+            {/* Arrow for Access Speed */}
+            <line x1="300" y1="10" x2="300" y2="210" stroke="currentColor" marker-end="url(#arrow)"/>
+            <text x="310" y="110" writing-mode="vertical-rl" text-anchor="middle" font-size="10">ප්‍රවේශ වේගය</text>
+            
+            <defs><marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" /></marker></defs>
+        </svg>
+    </div>
+);
+
+export const KMapAndCircuit2024Q9 = () => (
+    <div className="flex flex-wrap justify-center gap-8 items-center">
+        <svg viewBox="0 0 250 150" className="w-full max-w-xs h-auto">
+            <title>Karnaugh Map</title>
+            <text x="125" y="10" textAnchor="middle" className="text-sm font-bold">(a) කානෝ සිතියම</text>
+            <rect x="50" y="50" width="200" height="80" className="fill-none stroke-foreground" stroke-width="1.5" />
+            <line x1="50" y1="90" x2="250" y2="90" className="stroke-foreground" />
+            <line x1="100" y1="50" x2="100" y2="130" className="stroke-foreground" />
+            <line x1="150" y1="50" x2="150" y2="130" className="stroke-foreground" />
+            <line x1="200" y1="50" x2="200" y2="130" className="stroke-foreground" />
+            <text x="25" y="70" textAnchor="middle">C</text>
+            <text x="25" y="110" textAnchor="middle">1</text>
+            <text x="125" y="35" textAnchor="middle">AB</text>
+            <text x="75" y="45" textAnchor="middle">00</text>
+            <text x="125" y="45" textAnchor="middle">01</text>
+            <text x="175" y="45" textAnchor="middle">11</text>
+            <text x="225" y="45" textAnchor="middle">10</text>
+            <text x="35" y="70" textAnchor="middle">0</text>
+            <KMapCell val="0" x="75" y="70" />
+            <KMapCell val="0" x="125" y="70" />
+            <KMapCell val="f" x="175" y="70" />
+            <KMapCell val="e" x="225" y="70" />
+            <KMapCell val="1" x="75" y="110" />
+            <KMapCell val="h" x="125" y="110" />
+            <KMapCell val="g" x="175" y="110" />
+            <KMapCell val="1" x="225" y="110" />
+        </svg>
+        <svg viewBox="0 0 250 150" className="w-full max-w-xs h-auto">
+            <title>Logic Circuit</title>
+            <text x="125" y="10" textAnchor="middle" className="text-sm font-bold">(b) තර්කන පරිපථය</text>
+            <line x1="20" y1="30" x2="80" y2="30" className="stroke-foreground" /><text x="10" y="35">A</text>
+            <line x1="20" y1="60" x2="80" y2="60" className="stroke-foreground" /><text x="10" y="65">B</text>
+            <line x1="20" y1="90" x2="160" y2="90" className="stroke-foreground" /><text x="10" y="95">C</text>
+            <path d="M 80 20 C 100 20, 100 70, 80 70 L 80 20 Z" className="fill-card stroke-foreground" strokeWidth="1.5" />
+            <line x1="110" y1="45" x2="160" y2="45" className="stroke-foreground" />
+            <path d="M 80 80 C 100 80, 100 110, 80 110 L 80 80 Z" className="fill-card stroke-foreground" transform="translate(0, -30)" strokeWidth="1.5" />
+            <line x1="110" y1="65" x2="160" y2="65" className="stroke-foreground" />
+            <path d="M 160 40 L 160 95 C 180 95, 180 40, 160 40 Z" className="fill-card stroke-foreground" strokeWidth="1.5" />
+            <line x1="190" y1="67.5" x2="220" y2="67.5" className="stroke-foreground" /><text x="225" y="72.5">Z</text>
+        </svg>
+    </div>
+);
+
+export const ProcessStateTransition2024Q10 = () => (
+    <svg viewBox="0 0 400 300" className="w-full max-w-lg h-auto">
+         <defs>
+            <marker id="arrow-state" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" className="fill-foreground" /></marker>
+        </defs>
+        <g className="text-center" textAnchor="middle">
+            <rect x="20" y="130" width="80" height="40" rx="5" className="fill-card stroke-foreground"/>
+            <text x="60" y="155" className="text-sm">නව (New)</text>
+            <line x1="100" y1="150" x2="140" y2="150" marker-end="url(#arrow-state)" className="stroke-foreground"/>
+            <text x="120" y="145" className="text-xs">ඇතුළු කිරීම</text>
+
+            <rect x="140" y="130" width="80" height="40" rx="5" className="fill-card stroke-foreground"/>
+            <text x="180" y="155" className="text-sm">සූදානම් (Ready)</text>
+
+            <rect x="280" y="50" width="80" height="40" rx="5" className="fill-card stroke-foreground"/>
+            <text x="320" y="75" className="text-sm">ධාවනය වන (Running)</text>
+
+            <rect x="280" y="210" width="80" height="40" rx="5" className="fill-card stroke-foreground"/>
+            <text x="320" y="235" className="text-sm">අවහිර කළ (Blocked)</text>
+
+            <rect x="420" y="50" width="80" height="40" rx="5" className="fill-card stroke-foreground"/>
+            <text x="460" y="75" className="text-sm">අවසන් (Terminated)</text>
+
+            <path d="M 220 150 L 280 80" marker-end="url(#arrow-state)" className="stroke-foreground fill-none"/>
+            <text x="250" y="105" className="text-xs">B</text>
+
+            <path d="M 280 60 L 220 130" marker-end="url(#arrow-state)" className="stroke-foreground fill-none"/>
+            <text x="250" y="85" className="text-xs">A (මුදා හැරීම)</text>
+
+            <path d="M 300 90 L 300 210" marker-end="url(#arrow-state)" className="stroke-foreground fill-none"/>
+            <text x="305" y="150" className="text-xs">C</text>
+
+             <path d="M 280 220 L 200 170" marker-end="url(#arrow-state)" className="stroke-foreground fill-none"/>
+            <text x="240" y="185" className="text-xs">D</text>
+
+            <line x1="360" y1="70" x2="420" y2="70" marker-end="url(#arrow-state)" className="stroke-foreground"/>
+            <text x="390" y="65" className="text-xs">අවසන්</text>
+        </g>
+    </svg>
+);
+
+export const FATTable2024Q12 = () => (
+    <div className="overflow-x-auto">
+        <table className="border-collapse border border-foreground text-center">
+            <caption className="caption-bottom text-sm text-muted-foreground mt-2">ගොනු විභජන වගුව (FAT)</caption>
+            <thead className="bg-muted">
+                <tr><th className="p-2 border">කාණ්ඩ අංකය</th><th className="p-2 border">ඊළඟ කාණ්ඩය</th></tr>
+            </thead>
+            <tbody>
+                <tr><td className="p-2 border">100</td><td className="p-2 border">101</td></tr>
+                <tr><td className="p-2 border">101</td><td className="p-2 border">-1</td></tr>
+                <tr><td className="p-2 border">102</td><td className="p-2 border"></td></tr>
+                <tr><td className="p-2 border">103</td><td className="p-2 border">100</td></tr>
+                <tr><td className="p-2 border">104</td><td className="p-2 border"></td></tr>
+            </tbody>
+        </table>
+    </div>
+);
+
+export const SystemTypesMatch2024Q21 = () => (
+    <div className="overflow-x-auto text-sm">
+        <table className="border-collapse border border-foreground">
+            <thead className="bg-muted">
+                <tr><th className="border p-2" colSpan={2}>A ලැයිස්තුව</th><th className="border p-2" colSpan={2}>B ලැයිස්තුව</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td className="border p-2">A1</td><td className="border p-2">ව්‍යවසාය සම්පත් සැලසුම් (ERP) පද්ධතිය</td>
+                    <td className="border p-2">B1</td><td className="border p-2">බැංකුවක පවතින පාරිභෝගික ගිණුම් පද්ධතියක්</td>
+                </tr>
+                 <tr>
+                    <td className="border p-2">A2</td><td className="border p-2">විශේෂඥ (expert) පද්ධතිය</td>
+                    <td className="border p-2">B2</td><td className="border p-2">නිමි ඇඳුම් ව්‍යාපාරයක නිෂ්පාදනය, අලෙවිකරණය හා වෙළෙඳාම පහසු කෙරෙන පද්ධතියක්</td>
+                </tr>
+                 <tr>
+                    <td className="border p-2">A3</td><td className="border p-2">ගනුදෙනු (transaction) සැකසුම් පද්ධතිය</td>
+                    <td className="border p-2">B3</td><td className="border p-2">දැනුම් ගබඩාවක් (knowledge base) භාවිත කර ආයුර්වේද ඖෂධ නියම කෙරෙන පද්ධතියක්</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+);
+
 
 const diagrams: Record<string, React.FC> = {
     "computer-architecture-block": ComputerArchitectureBlockDiagram,
@@ -550,6 +708,12 @@ const diagrams: Record<string, React.FC> = {
     "2019-p1-q10": SequentialLogicCircuit2019Q10,
     "2019-p1-q11": NANDGateCircuit2019Q11,
     "2019-p1-q32": Flowchart2019Q32,
+    // New diagrams for 2024 paper from user prompt
+    "memory-hierarchy-pyramid": MemoryHierarchyPyramid,
+    "k-map-and-circuit-2024-9": KMapAndCircuit2024Q9,
+    "process-state-transition-2024-10": ProcessStateTransition2024Q10,
+    "fat-table-2024-12": FATTable2024Q12,
+    "system-types-match-2024-21": SystemTypesMatch2024Q21,
 };
 
 export const PastPaperDiagram = ({ id }: { id: string }) => {
@@ -564,3 +728,4 @@ export const PastPaperDiagram = ({ id }: { id: string }) => {
 
 
     
+
