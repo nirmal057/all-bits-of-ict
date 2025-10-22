@@ -6,7 +6,11 @@ export const modelPaper1: Paper = {
     id: "model-paper-1",
     title: "ආදර්ශ ප්‍රශ්න පත්‍රය 1 (ඒකකය 1)",
     year: 2024,
-    issuer: "ආදර්ශ ප්‍රශ්න පත්‍ර දෙපාර්තමේන්තුව",
+    issuer: {
+      sinhala: "ආදර්ශ ප්‍රශ්න පත්‍ර දෙපාර්තමේන්තුව",
+      tamil: "மாதிரி வினாத்தாள் திணைக்களம்",
+      english: "Model Paper Department",
+    },
     subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය",
     subjectCode: 24,
     time: "පැය දෙකයි/இரண்டு மணித்தியாலம்/Two hours",
@@ -17,9 +21,9 @@ export const modelPaper1: Paper = {
         instructions: "A - පහත ප්‍රශ්න සඳහා වඩාත් ගැලපෙන පිළිතුර තෝරන්න",
         questions: [
            {
-                id: "mp1-1a-16",
+                id: "mp1-1a-1",
                 questionNumber: 1,
-                content: `<p>“75, 80, 65” යනු ශිෂ්‍යයෙකුගේ විෂයයන් තුනක ලකුණු වේ. “ශිෂ්‍යයාගේ සාමාන්‍ය ලකුණු 73.3 කි” යන්න සලකන්න. මෙම ප්‍රකාශ දෙක නිවැරදිව ගැලපෙන්නේ කුමන පිළිතුරේද?</p>`,
+                content: "<p>“75, 80, 65” යනු ශිෂ්‍යයෙකුගේ විෂයයන් තුනක ලකුණු වේ. “ශිෂ්‍යයාගේ සාමාන්‍ය ලකුණු 73.3 කි” යන්න සලකන්න. මෙම ප්‍රකාශ දෙක නිවැරදිව ගැලපෙන්නේ කුමන පිළිතුරේද?</p>",
                 options: [
                     "දත්ත, දත්ත",
                     "තොරතුරු, තොරතුරු",
@@ -31,7 +35,7 @@ export const modelPaper1: Paper = {
                 relatedNoteId: "note-1-1-1"
             },
             {
-                id: "mp1-1a-1",
+                id: "mp1-1a-2",
                 questionNumber: 2,
                 content: "<p>වටිනා තොරතුරුවල ලක්ෂණ නිවැරදිව දක්වා ඇත්තේ කුමන පිළිතුරේද?</p>",
                 options: [
@@ -45,7 +49,7 @@ export const modelPaper1: Paper = {
                 relatedNoteId: "note-1-1-5"
             },
             {
-                id: "mp1-1a-10",
+                id: "mp1-1a-3",
                 questionNumber: 3,
                 content: `<p>තොරතුරු සම්බන්ධයෙන් පහත ප්‍රකාශ සලකා බලන්න.</p>
                 <p>A. තොරතුරුවල වටිනාකම එහි අදාලත්වය මත රඳා නොපවතී.</p>
@@ -57,7 +61,7 @@ export const modelPaper1: Paper = {
                 relatedNoteId: "note-1-1-5"
             },
             {
-                id: "mp1-1a-13",
+                id: "mp1-1a-4",
                 questionNumber: 4,
                 content: "<p>දත්ත සැකසීමේ ජීවන චක්‍රයේ නිවැරදි අනුපිළිවෙල තෝරන්න.</p>",
                 options: [
@@ -71,7 +75,7 @@ export const modelPaper1: Paper = {
                 relatedNoteId: "note-1-1-4"
             },
             {
-                id: "mp1-1a-8",
+                id: "mp1-1a-5",
                 questionNumber: 5,
                 content: `<p>තොරතුරු සම්බන්ධයෙන් පහත ප්‍රකාශ සලකා බලන්න.</p>
                 <p>A. පද්ධතියක් යනු පොදු අරමුණක් ඉටුකර ගැනීම සඳහා එකට ක්‍රියා කරන අන්තර් සම්බන්ධිත සංරචක ලෙස අර්ථ දැක්විය හැක.</p>
@@ -83,7 +87,7 @@ export const modelPaper1: Paper = {
                 relatedNoteId: "note-7-1-0"
             },
             {
-                id: "mp1-1a-2",
+                id: "mp1-1a-6",
                 questionNumber: 6,
                 content: "<p>පහත දැක්වෙන ආදාන උපාංග කාණ්ඩයෙන් නිවැරදි කාණ්ඩය තෝරන්න.</p>",
                 options: [
@@ -97,7 +101,7 @@ export const modelPaper1: Paper = {
                 relatedNoteId: "note-1-3-1"
             },
             {
-                id: "mp1-1a-3",
+                id: "mp1-1a-7",
                 questionNumber: 7,
                 content: "<p>පහත දැක්වෙන ප්‍රතිදාන උපාංග කාණ්ඩයෙන් නිවැරදි කාණ්ඩය තෝරන්න.</p>",
                 options: [
@@ -111,7 +115,7 @@ export const modelPaper1: Paper = {
                 relatedNoteId: "note-1-3-1"
             },
             {
-                id: "mp1-1a-9",
+                id: "mp1-1a-8",
                 questionNumber: 8,
                 content: "<p>දත්ත රැස් කිරීමේ ක්‍රම සඳහා භාවිතා වන මෙවලම් අතරින් වැරදි උදාහරණය තෝරන්න.</p>",
                 options: ["සංවේදක.", "තීරු කේත කියවනය.", "ප්‍රකාශ අනුලක්ෂණ කියවනය (OCR).", "චුම්බක තීරු කියවනය.", "ද්‍රව ස්ඵටික සංදර්ශක."],
@@ -119,7 +123,7 @@ export const modelPaper1: Paper = {
                 relatedNoteId: "note-1-3-1"
             },
              {
-                id: "mp1-1a-12",
+                id: "mp1-1a-9",
                 questionNumber: 9,
                 content: `<p>පරිගණක සකසන පිළිබඳව පහත සඳහන් දෑ සලකා බලන්න.</p>
                 <p>A - වේගය</p><p>B - ධාරිතාව</p><p>C- සකසනයේ ඇති පින් ගණන</p>
@@ -129,7 +133,7 @@ export const modelPaper1: Paper = {
                 relatedNoteId: "note-1-3-1"
             },
             {
-                id: "mp1-1a-14",
+                id: "mp1-1a-10",
                 questionNumber: 10,
                 content: `<p>පහත වාක්‍ය සලකා බලන්න,</p>
                 <p>A - දෘඪාංග සහ මෘදුකාංග කළමනාකරණය සඳහා මෙහෙයුම් පද්ධතියක් අවශ්‍ය වේ.</p>
@@ -141,7 +145,7 @@ export const modelPaper1: Paper = {
                 relatedNoteId: "note-1-3-2"
             },
             {
-                id: "mp1-1a-7",
+                id: "mp1-1a-11",
                 questionNumber: 11,
                 content: "<p>ස්ථීරාංග (firmware) සඳහා නිවැරදි උදාහරණය තෝරන්න.</p>",
                 options: [
@@ -155,7 +159,7 @@ export const modelPaper1: Paper = {
                 relatedNoteId: "note-1-3-2"
             },
             {
-                id: "mp1-1a-15",
+                id: "mp1-1a-12",
                 questionNumber: 12,
                 content: `<p>පහත වාක්‍ය සලකා බලන්න,</p>
                 <p>A - ස්ථීරාංග යනු දෘඪාංග උපාංගයක "කාවැද්බූ" පරිගණක වැඩසටහනකි.</p>
@@ -167,7 +171,7 @@ export const modelPaper1: Paper = {
                 relatedNoteId: "note-1-3-2"
             },
             {
-                id: "mp1-1a-11",
+                id: "mp1-1a-13",
                 questionNumber: 13,
                 content: "<p>විවෘත මූලාශ්‍ර මෘදුකාංගයක් සඳහා නිවැරදි උදාහරණය තෝරන්න.</p>",
                 options: ["Microsoft Word", "Ubuntu", "Microsoft Powerpoint", "Mac OS", "Auto CAD"],
@@ -175,7 +179,7 @@ export const modelPaper1: Paper = {
                 relatedNoteId: "note-1-3-3"
             },
              {
-                id: "mp1-1a-5",
+                id: "mp1-1a-14",
                 questionNumber: 14,
                 content: `<p>සෑම් හිමිකාර බලපත්‍රයක් සහිත මෘදුකාංගයක් මිලදී ගත්තේය. ඔහුගේ මිතුරා වන නිමල් එම මෘදුකාංගය ලබාගෙන CD තැටියකට පිටපත් කළේය.</p>
                 <p>පහත ප්‍රකාශ සලකා බලන්න:</p>
@@ -188,8 +192,8 @@ piracy.</p>
                 correctAnswer: 4,
                 relatedNoteId: "note-1-3-3"
             },
-             {
-                id: "mp1-1a-17",
+            {
+                id: "mp1-1a-15",
                 questionNumber: 15,
                 content: "<p>බැංකුවක දෛනික ගනුදෙනු දවස අවසානයේදී සාරාංශගත කර වාර්තා සැකසීම, කුමන දත්ත සැකසුම් ක්‍රමයට අයත් වේ ද?</p>",
                 options: [
@@ -203,9 +207,10 @@ piracy.</p>
                 relatedNoteId: "note-1-5-1"
             },
             {
-                id: "mp1-1a-4",
+                id: "mp1-1a-16",
                 questionNumber: 16,
-                content: `<p>“වලාකුළු පරිගණනය පදනම් වූ මූලික යොමු ආකෘති තුනට .......................... සහ ..................... අයත් නොවේ.”</p>
+                content: `<p>“.......................... සහ ..................... is not one of the three basic reference model on
+which cloud computing was based.”</p>
                 <p>A. යටිතල පහසුකම් සේවාවක් ලෙස (IaaS)</p>
                 <p>B. වේදිකාවක් සේවාවක් ලෙස (PaaS)</p>
                 <p>C. මෘදුකාංග සේවාවක් ලෙස (SaaS)</p>
@@ -217,7 +222,7 @@ piracy.</p>
                 relatedNoteId: "note-1-2-6"
             },
             {
-                id: "mp1-1a-18",
+                id: "mp1-1a-17",
                 questionNumber: 17,
                 content: "<p>පරිගණකයක් දිගු වේලාවක් භාවිතා කිරීමේදී, සෑම මිනිත්තු 20කට වරක්ම, අඩි 20ක් දුරින් ඇති වස්තුවක් දෙස තත්පර 20ක් බැලීම නිර්දේශ කරන්නේ කුමන සෞඛ්‍ය ගැටලුව වළක්වා ගැනීමටද?</p>",
                 options: [
@@ -231,7 +236,7 @@ piracy.</p>
                 relatedNoteId: "note-1-2-5"
             },
             {
-                id: "mp1-1a-19",
+                id: "mp1-1a-18",
                 questionNumber: 18,
                 content: "<p>පුද්ගලයෙකු තමා සතු පැරණි, භාවිත කළ භාණ්ඩයක් ikman.lk වෙබ් අඩවිය හරහා වෙනත් පුද්ගලයෙකුට විකිණීම, කුමන E-commerce ව්‍යාපාර ආකෘතියට අයත් වේ ද?</p>",
                 options: ["B2C", "B2B", "C2C", "G2C", "B2G"],
@@ -239,7 +244,7 @@ piracy.</p>
                 relatedNoteId: "note-12-1-0"
             },
             {
-                id: "mp1-1a-20",
+                id: "mp1-1a-19",
                 questionNumber: 19,
                 content: `<p>ICT (තොරතුරු හා සන්නිවේදන තාක්ෂණය) වෙත ප්‍රවේශ වීමේ හැකියාව ඇති සහ නැති පුද්ගලයන් අතර පවතින පරතරය හැඳින්වීමට භාවිතා කරන යෙදුම කුමක්ද?</p>`,
                 options: [
@@ -253,7 +258,7 @@ piracy.</p>
                 relatedNoteId: "note-1-7-2"
             },
             {
-                id: "mp1-1a-21",
+                id: "mp1-1a-20",
                 questionNumber: 20,
                 content: `<p>හිමිකරුගේ අවසරයකින් තොරව, ප්‍රකාශන හිමිකම සහිත මෘදුකාංග, චිත්‍රපට, හෝ සංගීතය පිටපත් කිරීම සහ බෙදාහැරීම හැඳින්වෙන්නේ කුමන නමකින් ද?</p>`,
                 options: [

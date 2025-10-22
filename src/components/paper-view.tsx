@@ -299,6 +299,9 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
     
     const subjectCode = paper.subjectCode?.toString() || 'S';
 
+    const [mainTitle, subTitle, englishTitle] = (isModelPaper && paper.content.title) ? paper.content.title.split('/') : [null, null, null];
+
+
     return (
         <div className="a4-page">
              <div className="text-xs font-mono flex justify-between">
@@ -320,9 +323,9 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                         <div className="text-center leading-tight">
                             {isModelPaper ? (
                                 <>
-                                 <p className="font-bold">ආදර්ශ ප්‍රශ්න පත්‍රය</p>
-                                 <p className="font-bold">மாதிரி வினாத்தாள்</p>
-                                 <p className="font-bold">Model Paper</p>
+                                 <p className="font-bold">{mainTitle}</p>
+                                 <p className="font-bold">{subTitle}</p>
+                                 <p className="font-bold">{englishTitle}</p>
                                 </>
                              ) : (
                                 <>
@@ -353,14 +356,6 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                         </div>
                     </div>
                 </div>
-
-                { isModelPaper && paper.content.title &&
-                    <div className="text-center my-4">
-                        <h2 className="font-headline font-bold text-xl">{paper.content.title.split('/')[0]}</h2>
-                        <p className="font-headline text-lg">{paper.content.title.split('/')[1]}</p>
-                        <p className="font-headline text-lg">{paper.content.title.split('/')[2]}</p>
-                    </div>
-                }
 
                 <div className="paper-instructions-section mt-2">
                     <p className="font-bold mb-2">උපදෙස්:</p>
