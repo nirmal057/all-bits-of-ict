@@ -5,7 +5,7 @@
 import React, { useState } from 'react';
 import type { Paper, PaperI, PaperII, MCQQuestion, StructuredQuestion, PaperPart, MarkingComponent, Note } from "@/lib/types";
 import { Button } from "./ui/button";
-import { Link, CheckCircle, XCircle, RefreshCcw, Award, Book } from "lucide-react";
+import { Link, CheckCircle, XCircle, RefreshCcw, Award } from "lucide-react";
 import { RadioGroup, RadioGroupItem } from './ui/radio-group';
 import { Label } from './ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
@@ -24,6 +24,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { ScrollArea } from './ui/scroll-area';
+import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from './ui/tooltip';
 
 
 const parseQuestionContent = (content: string) => {
@@ -130,9 +131,9 @@ const MCQQuestionView = ({
 const MarkingSchemeView = ({ scheme, totalMarks }: { scheme: MarkingComponent[], totalMarks: number }) => (
     <DialogContent className="sm:max-w-[600px]">
         <DialogHeader>
-            <DialogTitle>Marking Scheme</DialogTitle>
+            <DialogTitle>ලකුණු දීමේ පටිපාටිය</DialogTitle>
              <DialogDescription>
-                The marking criteria for the question are detailed below.
+                ප්‍රශ්නය සඳහා ලකුණු ලබා දෙන ආකාරය පහත විස්තර කෙරේ.
             </DialogDescription>
         </DialogHeader>
         <ScrollArea className="max-h-[60vh] pr-4">
@@ -143,11 +144,11 @@ const MarkingSchemeView = ({ scheme, totalMarks }: { scheme: MarkingComponent[],
                             <p>{item.description}</p>
                             {item.notes && <p className="text-xs text-muted-foreground mt-1">({item.notes})</p>}
                         </div>
-                        <span className="font-bold text-primary whitespace-nowrap">{item.marks} Mark{item.marks > 1 && 's'}</span>
+                        <span className="font-bold text-primary whitespace-nowrap">ලකුණු {item.marks}</span>
                     </div>
                 ))}
             </div>
-             <div className="text-right font-bold mt-4 border-t pt-2">Total: {totalMarks} Marks</div>
+             <div className="text-right font-bold mt-4 border-t pt-2">එකතුව: ලකුණු {totalMarks}</div>
         </ScrollArea>
     </DialogContent>
 );
@@ -165,17 +166,25 @@ const StructuredQuestionView = ({ question, onNoteLinkClick }: { question: Struc
                  {question.relatedNoteId && (
                     <Button variant="link" size="sm" onClick={() => onNoteLinkClick(question.relatedNoteId!)}>
                         <Link className="h-4 w-4 mr-1" />
-                        View Related Note
+                        අදාළ සටහන බලන්න
                     </Button>
                 )}
                 {question.markingScheme && (
-                    <Dialog>
-                        <DialogTrigger asChild>
-                            <Button variant="outline" size="sm">
-                                <Award className="mr-2 h-4 w-4" />
-                                Show Marking Scheme
-                            </Button>
-                        </DialogTrigger>
+                     <Dialog>
+                        <TooltipProvider>
+                            <Tooltip>
+                                <TooltipTrigger asChild>
+                                    <DialogTrigger asChild>
+                                        <Button variant="ghost" size="icon">
+                                            <Award className="h-5 w-5" />
+                                        </Button>
+                                    </DialogTrigger>
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                    <p>ලකුණු දීමේ පටිපාටිය</p>
+                                </TooltipContent>
+                            </Tooltip>
+                        </TooltipProvider>
                         <MarkingSchemeView scheme={question.markingScheme} totalMarks={question.totalMarks} />
                     </Dialog>
                 )}
@@ -237,7 +246,7 @@ const PaperPartView = ({ part, onNoteLinkClick }: { part: PaperPart, onNoteLinkC
                     {isSubmitted && (
                         <Card className="p-4 flex-grow">
                             <CardHeader className="p-0 pb-2">
-                            <CardTitle className="text-lg">Results</CardTitle>
+                            <CardTitle className="text-lg">ප්‍රතිඵල</CardTitle>
                             </CardHeader>
                             <CardContent className="p-0 flex items-center gap-4">
                                 <p className="text-2xl font-bold">{score} / {total}</p>
@@ -249,11 +258,11 @@ const PaperPartView = ({ part, onNoteLinkClick }: { part: PaperPart, onNoteLinkC
                     <div className="flex-grow flex justify-end">
                         <ButtonGroup>
                             <Button onClick={checkAnswers} disabled={Object.keys(answers).length !== total || isSubmitted}>
-                                {isSubmitted ? 'Answers Checked' : `Check Answers (${Object.keys(answers).length}/${total})`}
+                                {isSubmitted ? 'පිළිතුරු පරීක්ෂා කරන ලදී' : `පිළිතුරු පරීක්ෂා කරන්න (${Object.keys(answers).length}/${total})`}
                             </Button>
                             {isSubmitted && (
                                 <Button onClick={reset} variant="outline">
-                                    <RefreshCcw className="mr-2 h-4 w-4" /> Try Again
+                                    <RefreshCcw className="mr-2 h-4 w-4" /> නැවත උත්සහ කරන්න
                                 </Button>
                             )}
                         </ButtonGroup>
@@ -279,12 +288,9 @@ const PaperIIView = ({ content, onNoteLinkClick }: { content: PaperII, onNoteLin
 
 
 export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
-    // Type guard to check if it's a full Paper object or a simpler Note (for model papers)
     const isFullPaper = (p: Paper | Note): p is Paper => 'year' in p && 'content' in p && typeof p.content === 'object';
     
     if (!isFullPaper(paper)) {
-        // This handles simple "Note" types that might be used for model papers
-        // It passes them to NoteView to render the content, which might include an Activity.
         return <NoteView note={paper as Note} onQuestionLinkClick={onNoteLinkClick} />;
     }
 
@@ -303,10 +309,7 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
     };
     
     const getIssuer = (p: Paper) => {
-        if (!p.issuer) return defaultIssuer;
-        if (typeof p.issuer === 'string') {
-            return { sinhala: p.issuer, tamil: p.issuer, english: p.issuer };
-        }
+        if (!p.issuer || typeof p.issuer !== 'object') return defaultIssuer;
         return { ...defaultIssuer, ...p.issuer };
     };
 
@@ -314,10 +317,13 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
     
     const subjectCode = paper.subjectCode?.toString() || 'S';
 
-    const [mainTitle, subTitle, englishTitle] = (isModelPaper && typeof paper.title === 'string' && paper.title.includes('/')) 
-    ? paper.title.split('/') 
-    : [paper.title, '', ''];
-
+    const { mainTitle, subTitle, englishTitle } = React.useMemo(() => {
+        if (isModelPaper && typeof paper.title === 'string' && paper.title.includes('/')) {
+            const parts = paper.title.split('/');
+            return { mainTitle: parts[0], subTitle: parts[1], englishTitle: parts[2] };
+        }
+        return { mainTitle: paper.title, subTitle: '', englishTitle: '' };
+    }, [paper.title, isModelPaper]);
 
     return (
         <div className="a4-page">
@@ -327,13 +333,13 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
             <div className="paper-container">
                  <div className="paper-main-header">
                     <div className="paper-top-strip">
-                        <div className="logo-placeholder"><Book className="h-6 w-6 text-muted-foreground"/></div>
+                        <div className="logo-placeholder"><Award className="h-6 w-6 text-muted-foreground"/></div>
                         <div className="text-center leading-tight">
                             <p className="font-bold">{issuer.sinhala}</p>
                             <p className="font-bold">{issuer.tamil}</p>
                             <p className="font-bold">{issuer.english}</p>
                         </div>
-                        <div className="logo-placeholder"><Book className="h-6 w-6 text-muted-foreground"/></div>
+                        <div className="logo-placeholder"><Award className="h-6 w-6 text-muted-foreground"/></div>
                     </div>
 
                      <div className="paper-title-section text-center justify-center">
@@ -377,7 +383,7 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                 <div className="paper-instructions-section mt-2">
                     <p className="font-bold mb-2">උපදෙස්:</p>
                     <div className="italic text-sm space-y-1">
-                        {instructions.split('\\n').map((line, index) => (
+                        {instructions && instructions.split('\\n').map((line, index) => (
                             <p key={index}>{line}</p>
                         ))}
                     </div>

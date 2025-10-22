@@ -4,7 +4,7 @@ import type { Paper } from "../../types";
 
 export const modelPaper1: Paper = {
     id: "model-paper-1",
-    title: "ආදර්ශ ප්‍රශ්න පත්‍රය 1 (ඒකකය 1)",
+    title: "ආදර්ශ ප්‍රශ්න පත්‍රය 1/மாதிரி வினாத்தாள் 1/Model Paper 1",
     year: 2024,
     issuer: {
       sinhala: "ආදර්ශ ප්‍රශ්න පත්‍ර දෙපාර්තමේන්තුව",
@@ -20,7 +20,7 @@ export const modelPaper1: Paper = {
         title: "Part 1",
         instructions: "A - පහත ප්‍රශ්න සඳහා වඩාත් ගැලපෙන පිළිතුර තෝරන්න",
         questions: [
-           {
+            {
                 id: "mp1-1a-1",
                 questionNumber: 1,
                 content: "<p>“75, 80, 65” යනු ශිෂ්‍යයෙකුගේ විෂයයන් තුනක ලකුණු වේ. “ශිෂ්‍යයාගේ සාමාන්‍ය ලකුණු 73.3 කි” යන්න සලකන්න. මෙම ප්‍රකාශ දෙක නිවැරදිව ගැලපෙන්නේ කුමන පිළිතුරේද?</p>",
@@ -243,7 +243,7 @@ which cloud computing was based.”</p>
                 correctAnswer: 3,
                 relatedNoteId: "note-12-1-0"
             },
-            {
+             {
                 id: "mp1-1a-19",
                 questionNumber: 19,
                 content: `<p>ICT (තොරතුරු හා සන්නිවේදන තාක්ෂණය) වෙත ප්‍රවේශ වීමේ හැකියාව ඇති සහ නැති පුද්ගලයන් අතර පවතින පරතරය හැඳින්වීමට භාවිතා කරන යෙදුම කුමක්ද?</p>`,
@@ -284,9 +284,9 @@ which cloud computing was based.”</p>
             totalMarks: 3,
             relatedNoteId: "note-1-2-1",
             markingScheme: [
-                {id: "ms-mp1-2-1-a", description: "වේගය / කාර්යක්ෂමතාව (Speed/Efficiency)", marks: 1},
-                {id: "ms-mp1-2-1-b", description: "නිරවද්‍යතාව / දෝෂ අවම වීම (Accuracy/Reduced Errors)", marks: 1},
-                {id: "ms-mp1-2-1-c", description: "විශාල දත්ත ප්‍රමාණයක් හැසිරවීමේ හැකියාව / ගබඩා කිරීමේ පහසුව (Ability to handle large volumes of data/Easy storage)", marks: 1}
+                {id: "ms-mp1-2-1-a", description: "වේගය / කාර්යක්ෂමතාව", marks: 1},
+                {id: "ms-mp1-2-1-b", description: "නිරවද්‍යතාව / දෝෂ අවම වීම", marks: 1},
+                {id: "ms-mp1-2-1-c", description: "විශාල දත්ත ප්‍රමාණයක් හැසිරවීමේ හැකියාව / ගබඩා කිරීමේ පහසුව", marks: 1}
             ]
           },
           {
@@ -296,9 +296,9 @@ which cloud computing was based.”</p>
             totalMarks: 3,
             relatedNoteId: "note-1-1-5",
              markingScheme: [
-                {id: "ms-mp1-2-2-a", description: "Definition: Value of information decreases over time.", marks: 1},
-                {id: "ms-mp1-2-2-b", description: "Example 1 (e.g., Weather forecast, Stock market prices)", marks: 1},
-                {id: "ms-mp1-2-2-c", description: "Example 2 (e.g., Exam timetable, News report)", marks: 1}
+                {id: "ms-mp1-2-2-a", description: "අර්ථ දැක්වීම: කාලයත් සමඟ තොරතුරුවල වටිනාකම අඩු වේ.", marks: 1},
+                {id: "ms-mp1-2-2-b", description: "උදාහරණ 1 (උදා: කාලගුණ අනාවැකි, කොටස් වෙළෙඳපොළ මිල)", marks: 1},
+                {id: "ms-mp1-2-2-c", description: "උදාහරණ 2 (උදා: විභාග කාලසටහන, ප්‍රවෘත්ති වාර්තාවක්)", marks: 1}
             ]
           },
           {
@@ -308,8 +308,8 @@ which cloud computing was based.”</p>
             totalMarks: 2,
             relatedNoteId: "note-1-1-1",
             markingScheme: [
-                {id: "ms-mp1-2-3-a", description: "Correctly identifying Data, Process, Information components.", marks: 1.5},
-                {id: "ms-mp1-2-3-b", description: "Correctly showing the flow (arrows).", marks: 0.5}
+                {id: "ms-mp1-2-3-a", description: "දත්ත, සැකසීම, තොරතුරු සංරචක නිවැරදිව හඳුනාගැනීම.", marks: 1.5},
+                {id: "ms-mp1-2-3-b", description: "ප්‍රවාහය නිවැරදිව පෙන්වීම (ඊතල).", marks: 0.5}
             ]
           },
           {
@@ -332,9 +332,9 @@ which cloud computing was based.”</p>
             totalMarks: 3,
             relatedNoteId: "note-2-4-0",
              markingScheme: [
-                {id: "ms-mp1-2-5-a", description: "Registers: Fastest, smallest, inside CPU.", marks: 1},
-                {id: "ms-mp1-2-5-b", description: "Cache Memory: Faster than RAM, bridge between CPU and RAM.", marks: 1},
-                {id: "ms-mp1-2-5-c", description: "Main Memory (RAM): Volatile, working memory for active programs.", marks: 1}
+                {id: "ms-mp1-2-5-a", description: "රෙජිස්තර: වේගවත්ම, කුඩාම, CPU තුළ.", marks: 1},
+                {id: "ms-mp1-2-5-b", description: "නිහිත මතකය: RAM එකට වඩා වේගවත්, CPU සහ RAM අතර පාලමක්.", marks: 1},
+                {id: "ms-mp1-2-5-c", description: "ප්‍රධාන මතකය (RAM): නශ්‍ය මතකයකි, ක්‍රියාත්මක වන වැඩසටහන් සඳහා ක්‍රියාකාරී මතකය.", marks: 1}
             ]
           }
         ]
