@@ -103,6 +103,12 @@
   .a4-page .prose h1, .a4-page .prose h2, .a4-page .prose h3, .a4-page .prose h4, .a4-page .prose h5, .a4-page .prose h6 {
     @apply text-foreground mt-4 mb-1;
   }
+  
+  .a4-page .prose p {
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+    line-height: 1.4;
+  }
 
   .a4-page .prose th {
     @apply text-foreground;
@@ -299,10 +305,10 @@
 }
 
 pre {
-    @apply bg-muted p-4 rounded-md text-foreground;
+    @apply p-4 rounded-md text-foreground bg-muted/30;
 }
 .dark pre {
-    @apply bg-muted/50;
+    @apply bg-muted/20;
 }
     
 @keyframes grid {
@@ -318,4 +324,5 @@ pre {
 }
 
   
+
 

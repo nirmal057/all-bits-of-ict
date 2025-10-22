@@ -32,6 +32,6 @@ export const note_12_1_0: Note = {
       </ul>
     `,
     tags: ["ecommerce", "ebusiness", "b2b", "b2c", "payment gateway"],
-    relatedQuestions: ["pq-2022-p1-50"],
+    relatedQuestions: ["pq-2022-p1-50", {id: "pq-2020-p1-48"}],
 };
     

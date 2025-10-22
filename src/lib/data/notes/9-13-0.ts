@@ -34,7 +34,7 @@ my_numbers = [1, 5, 8, 12, 19, 25, 30]
 print("List:", my_numbers)
 print("Is 12 in the list?", sequential_search(my_numbers, 12))
 print("Is 7 in the list?", sequential_search(my_numbers, 7))
-\`}/>
+\`} />
 
       <h3>තේරීම් ශිල්පීය ක්‍රම (Sorting Techniques)</h3>
       <h4>බුබුළු තේරීම (Bubble Sort)</h4>
@@ -60,12 +60,13 @@ print("Unsorted list:", my_list)
 
 bubble_sort(my_list)
 
-print("Sorted list is:", my_list)\`}/>
+print("Sorted list is:", my_list)\`} />
     `,
     tags: ["searching", "sorting", "sequential search", "bubble sort", "algorithms"],
 };
 
   
+
 
 
 

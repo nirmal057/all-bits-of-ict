@@ -17,7 +17,7 @@ export const note_9_1_6: Note = {
             <li><b>වැළැක්වීමේ නඩත්තුව (Preventive Maintenance):</b> අනාගතයේදී ඇතිවිය හැකි ගැටලු වළක්වා ගැනීම සඳහා, කේතය නැවත සකස් කිරීම (refactoring) හෝ යාවත්කාලීන කිරීම.</li>
         </ul>
 
-        <div class="my-6 p-4 border rounded-lg bg-slate-50 dark:bg-gray-800">
+        <div class="my-6 p-4 border rounded-lg bg-background">
             <h4 class="font-bold text-lg mb-2">ප්‍රායෝගික උදාහරණය: ශිෂ්‍ය සාමාර්ථය ගණනය කිරීම</h4>
             <p>අපගේ සරල වැඩසටහන සඳහා වුවද නඩත්තුව අවශ්‍ය විය හැක.</p>
             <p><b>උදාහරණ නඩත්තු අවශ්‍යතා:</b></p>
@@ -32,3 +32,4 @@ export const note_9_1_6: Note = {
     tags: ["problem solving", "maintenance", "corrective", "adaptive", "perfective"],
     relatedQuestions: [],
 };
+

@@ -60,4 +60,6 @@ else:
 \`} />
     `,
     tags: ["control structures", "selection", "if-elif-else", "python"],
+    relatedQuestions: [{id: "pq-2020-p1-39"}]
 };
+

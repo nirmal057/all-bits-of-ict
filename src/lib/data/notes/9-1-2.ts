@@ -15,7 +15,7 @@ export const note_9_1_2: Note = {
             <li><b>සීමාවන් (Constraints):</b> විසඳුම සෑදීමේදී අප විසින් පිළිපැදිය යුතු නීති හෝ සීමාවන් මොනවාද?</li>
         </ul>
 
-        <div class="my-6 p-4 border rounded-lg bg-slate-50 dark:bg-gray-800">
+        <div class="my-6 p-4 border rounded-lg bg-background">
             <h4 class="font-bold text-lg mb-2">ප්‍රායෝගික උදාහරණය: ශිෂ්‍ය සාමාර්ථය ගණනය කිරීම</h4>
             <blockquote class="border-l-4 border-primary pl-4 italic my-2">
                 "ශිෂ්‍යයෙකුගේ විෂයයන් තුනක ලකුණු සඳහා සාමාන්‍යය ගණනය කර, එම ශිෂ්‍යයා සමත් ද අසමත් ද යන්න තීරණය කරන්න. සාමාන්‍ය ලකුණු 50 හෝ ඊට වැඩි නම් ශිෂ්‍යයා සමත් වේ."
@@ -48,3 +48,4 @@ export const note_9_1_2: Note = {
     tags: ["problem solving", "defining", "input", "output", "constraints"],
     relatedQuestions: [],
 };
+

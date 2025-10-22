@@ -313,7 +313,7 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                 </div>
 
                 <div className="paper-instructions-section mt-2">
-                    <p className="font-bold mb-2">Instructions:</p>
+                    <p className="font-bold mb-2">උපදෙස්:</p>
                     <div className="italic text-sm space-y-1">
                         {instructions.split('\\n').map((line, index) => (
                             <p key={index}>{line}</p>
@@ -330,7 +330,6 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                     <hr className="paper-hr" />
                     <div className="flex justify-between items-center text-xs font-mono">
                         <span>- {paper.subjectCode} -</span>
-                        <span>[See page two]</span>
                     </div>
                 </div>
             </div>

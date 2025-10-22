@@ -25,6 +25,6 @@ export const note_13_3_0: Note = {
       <p>මෙම හැකියාව නිසා, ක්වොන්ටම් පරිගණකවලට, සාම්ප්‍රදායික පරිගණකවලට වසර දහස් ගණනක් ගතවන ඇතැම් සංකීර්ණ ගැටලු (උදා: නව ඖෂධ නිර්මාණය, ද්‍රව්‍ය විද්‍යාව, සහ ගුප්ත කේතනය බිඳ දැමීම) ඉතා කෙටි කාලයකින් විසඳීමේ විභවයක් ඇත.</p>
     `,
     tags: ["new computing models", "quantum computing", "nature-inspired computing", "neural networks"],
-    relatedQuestions: ["pq-2022-p1-49"],
+    relatedQuestions: ["pq-2022-p1-49", {id: "pq-2020-p1-49"}, {id: "pq-2020-p1-50"}],
 };
     

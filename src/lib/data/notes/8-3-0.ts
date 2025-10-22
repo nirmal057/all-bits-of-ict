@@ -50,5 +50,6 @@ export const note_8_3_0: Note = {
       </ul>
     `,
     tags: ["logical schema", "normalization", "1nf", "2nf", "3nf"],
-    relatedQuestions: ["pq-2022-p1-30"],
+    relatedQuestions: ["pq-2022-p1-30", {id: "pq-2020-p1-28"}],
 };
+

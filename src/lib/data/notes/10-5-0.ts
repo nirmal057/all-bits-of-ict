@@ -53,8 +53,9 @@ export const note_10_5_0: Note = {
 \`} />
     `,
     tags: ["css", "stylesheets", "inline", "internal", "external"],
-    relatedQuestions: [{ id: "pq-2022-p1-45", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-1b", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2023-p1-46", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
+    relatedQuestions: [{ id: "pq-2022-p1-45", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-1b", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2023-p1-46", content: "", questionNumber: 0, correctAnswer: 0, options: []}, {id: "pq-2020-p1-46"}],
 };
     
+
 
 

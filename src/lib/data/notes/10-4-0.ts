@@ -61,6 +61,7 @@ export const note_10_4_0: Note = {
 \`} />
     `,
     tags: ["html", "links", "hyperlinks", "lists", "ul", "ol", "dl"],
-    relatedQuestions: [{ id: "pq-2022-p1-46", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
+    relatedQuestions: [{ id: "pq-2022-p1-46", content: "", questionNumber: 0, correctAnswer: 0, options: []}, {id: "pq-2020-p1-42"}, {id: "pq-2020-p1-47"}],
 };
     
+

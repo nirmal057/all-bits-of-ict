@@ -31,12 +31,13 @@ print("Reading the content of myfile.txt:")
 with open("myfile.txt", "r") as f:
     content = f.read()
     print(content)
-\`}/>
+\`} />
     `,
     tags: ["file handling", "python", "io"],
 };
 
   
+
 
 
 

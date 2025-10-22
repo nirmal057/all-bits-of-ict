@@ -8,7 +8,7 @@ export const note_9_1_3: Note = {
         <h2>පියවර 3: විසඳුම සැලසුම් කිරීම (Planning the Solution - Algorithm)</h2>
         <p>ගැටලුව පැහැදිලිව නිර්වචනය කළ පසු, එය විසඳීම සඳහා අවශ්‍ය පියවර මාලාව පිළිවෙලට සැලසුම් කළ යුතුය. මෙම පියවරෙන්-පියවර උපදෙස් මාලාව <b>ඇල්ගොරිතමයක් (Algorithm)</b> ලෙස හැඳින්වේ. ඇල්ගොරිතමයක් යනු පරිගණක කේතයක් ලිවීමට පෙර නිර්මාණය කරන "නිල් පිරිසැලසුම" (blueprint) වේ. එය නිරූපණය කිරීමට ගැලීම් සටහන් (Flowcharts) සහ ව්‍යාජ කේත (Pseudocode) යන ක්‍රම දෙකම බහුලව භාවිතා වේ.</p>
 
-        <div class="my-6 p-4 border rounded-lg bg-slate-50 dark:bg-gray-800">
+        <div class="my-6 p-4 border rounded-lg bg-background">
             <h4 class="font-bold text-lg mb-2">ප්‍රායෝගික උදාහරණය: ශිෂ්‍ය සාමාර්ථය ගණනය කිරීම</h4>
             <p>අපගේ උදාහරණය සඳහා ඇල්ගොරිතමය සැලසුම් කරමු.</p>
             
@@ -46,3 +46,4 @@ End
     tags: ["problem solving", "planning", "algorithm", "flowchart", "pseudocode"],
     relatedQuestions: [],
 };
+

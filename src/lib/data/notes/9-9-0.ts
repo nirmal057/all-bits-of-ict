@@ -26,7 +26,7 @@ print("Calling the function for 'Nimal'")
 greet("Nimal")
 
 print("Calling the function for 'Saman'")
-greet("Saman")\`}/>
+greet("Saman")\`} />
       
       <h3>පරාමිතීන් සහ තර්ක (Parameters and Arguments)</h3>
       <ul>
@@ -45,7 +45,7 @@ sum_result = add(5, 3)
 print("The sum is:", sum_result)
 
 another_sum = add(10, 20)
-print("Another sum is:", another_sum)\`}/>
+print("Another sum is:", another_sum)\`} />
 
       <h3>විචල්‍යයන්ගේ විෂය පථය (Scope of Variables)</h3>
       <p>විචල්‍යයක විෂය පථය යනු එම විචල්‍යයට ප්‍රවේශ විය හැකි වැඩසටහනේ කොටසයි.</p>
@@ -67,14 +67,15 @@ my_func()
 
 # The following line will cause an error because local_var is not accessible here.
 # Try uncommenting it to see the error!
-# print(local_var)\`}/>
+# print(local_var)\`} />
 
     `,
     tags: ["functions", "procedures", "subprograms", "python", "scope"],
-    relatedQuestions: [{ id: "pq-2022-p1-38", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p1-39", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p1-42", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-8b", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2023-p1-40", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2023-p1-41", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
+    relatedQuestions: [{ id: "pq-2022-p1-38", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p1-39", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p1-42", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-8b", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2023-p1-40", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2023-p1-41", content: "", questionNumber: 0, correctAnswer: 0, options: []}, {id: "pq-2020-p1-38"}, {id: "pq-2020-p1-40"}],
 };
 
   
+
 
 
 

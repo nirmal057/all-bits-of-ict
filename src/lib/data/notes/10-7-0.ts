@@ -45,8 +45,9 @@ export const note_10_7_0: Note = {
 \`} />
     `,
     tags: ["php", "mysql", "dynamic web", "server-side"],
-    relatedQuestions: [{ id: "pq-2022-p1-47", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p1-48", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-1c", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2022-p2-1d", content: "", questionNumber: "", totalMarks: 0}, {id: "pq-2023-p1-48", questionNumber: 0, correctAnswer: 0, options: []}],
+    relatedQuestions: [{ id: "pq-2022-p1-47", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p1-48", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-1c", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2022-p2-1d", content: "", questionNumber: "", totalMarks: 0}, {id: "pq-2023-p1-48", questionNumber: 0, correctAnswer: 0, options: []}, {id: "pq-2020-p1-44"}],
 };
     
+
 
 

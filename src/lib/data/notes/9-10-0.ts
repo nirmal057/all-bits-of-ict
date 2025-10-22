@@ -15,7 +15,7 @@ print(my_string)
 # Accessing a single character
 print("First character:", my_string[0]) 
 # Slicing the string
-print("Slice:", my_string[7:10])\`}/>
+print("Slice:", my_string[7:10])\`} />
 
       <h3>Lists (ලැයිස්තු)</h3>
       <p>වෙනස් කළ හැකි (mutable), ඇණවුම් කළ (ordered) අයිතම එකතුවකි. හතරැස් වරහන් ([ ]) භාවිතයෙන් ලැයිස්තු නිර්මාණය කෙරේ. විවිධ දත්ත වර්ගවල අයිතම අඩංගු විය හැක.</p>
@@ -29,7 +29,7 @@ print("After append:", my_list)
 
 # Changing an item
 my_list[1] = "Java"
-print("After change:", my_list)\`}/>
+print("After change:", my_list)\`} />
 
       <h3>Tuples (ටියුපල්)</h3>
       <p>වෙනස් කළ නොහැකි (immutable), ඇණවුම් කළ (ordered) අයිතම එකතුවකි. සාමාන්‍ය වරහන් (( )) භාවිතයෙන් නිර්මාණය කෙරේ. ලැයිස්තුවක් මෙන් වුවද, නිර්මාණය කළ පසු එහි අංග වෙනස් කළ නොහැක.</p>
@@ -42,7 +42,7 @@ print("Second item:", my_tuple[1])
 
 # The following line will cause an error because tuples are immutable.
 # Try uncommenting it to see!
-# my_tuple[1] = "Java"\`}/>
+# my_tuple[1] = "Java"\`} />
 
       <h3>Dictionaries (ශබ්දකෝෂ)</h3>
       <p>යතුරු-අගය (key-value) යුගල වලින් සමන්විත, වෙනස් කළ හැකි (mutable), ඇණවුම් නොකළ (unordered - Python 3.7+ වල ඇණවුම් කර ඇත) එකතුවකි. සෑම යතුරක්ම අනන්‍ය විය යුතුය. වක් වරහන් ({ }) භාවිතයෙන් නිර්මාණය කෙරේ.</p>
@@ -55,13 +55,14 @@ print("Name:", my_dict["name"])
 
 # Adding a new key-value pair
 my_dict["subject"] = "ICT"
-print("After adding subject:", my_dict)\`}/>
+print("After adding subject:", my_dict)\`} />
     `,
     tags: ["data structures", "python", "lists", "tuples", "dictionaries", "strings"],
     relatedQuestions: [{ id: "pq-2022-p1-40", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2023-p1-42", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2023-p1-44", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
 };
 
   
+
 
 
 

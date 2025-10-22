@@ -15,7 +15,7 @@ export const note_9_1_1: Note = {
             <li><b>අවසානයේදී මා ලබා දිය යුතු ප්‍රතිඵලය කුමක්ද?</b> (What is the final output I need to produce?)</li>
         </ul>
 
-        <div class="my-6 p-4 border rounded-lg bg-slate-50 dark:bg-gray-800">
+        <div class="my-6 p-4 border rounded-lg bg-background">
             <h4 class="font-bold text-lg mb-2">ප්‍රායෝගික උදාහරණය: ශිෂ්‍ය සාමාර්ථය ගණනය කිරීම</h4>
             <p>අපගේ උදාහරණ ගැටලුව සලකා බලමු:</p>
             <blockquote class="border-l-4 border-primary pl-4 italic my-2">
@@ -32,3 +32,4 @@ export const note_9_1_1: Note = {
     tags: ["problem solving", "understanding", "analysis"],
     relatedQuestions: [],
 };
+

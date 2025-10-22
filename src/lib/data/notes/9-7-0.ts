@@ -88,6 +88,7 @@ age = int(age_str) # convert string to integer
 print("Hello, " + name + "! You will be " + str(age + 1) + " next year.")\`}/>
     `,
     tags: ["python", "variables", "operators", "data types", "fundamentals"],
-    relatedQuestions: [{ id: "pq-2022-p1-37", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2023-p1-39", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
+    relatedQuestions: [{ id: "pq-2022-p1-37", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2023-p1-39", content: "", questionNumber: 0, correctAnswer: 0, options: []}, {id: "pq-2020-p1-35"}],
 };
+
 
