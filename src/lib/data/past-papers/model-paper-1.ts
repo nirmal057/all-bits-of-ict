@@ -5,14 +5,15 @@ export const modelPaper1: Paper = {
     id: "model-paper-1",
     title: "ආදර්ශ ප්‍රශ්න පත්‍රය 1 (ඒකකය 1)",
     year: 2024,
+    issuer: "ආදර්ශ ප්‍රශ්න පත්‍ර දෙපාර්තමේන්තුව",
     subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය",
     subjectCode: 24,
     time: "පැය දෙකයි/இரண்டு மணித்தியாலம்/Two hours",
     content: {
-      title: "ඒකකය 1: තොරතුරු හා සන්නිවේදන තාක්ෂණයේ මූලික සංකල්ප",
+      title: "ඒකකය 1: තොරතුරු හා සන්නිවේදන තාක්ෂණයේ මූලික සංකල්ප/அலகு 1: தகவல் மற்றும் தொடர்பாடல் தொழில்நுட்பத்தின் அடிப்படைக் கருத்துக்கள்/Unit 1: Fundamental Concepts of Information and Communication Technology",
       partA: {
         title: "Part 1",
-        instructions: "පහත ප්‍රශ්න සඳහා වඩාත් ගැලපෙන පිළිතුර තෝරන්න.",
+        instructions: "A - පහත ප්‍රශ්න සඳහා වඩාත් ගැලපෙන පිළිතුර තෝරන්න",
         questions: [
             {
                 id: "mp1-1a-1",
@@ -198,6 +199,70 @@ export const modelPaper1: Paper = {
                 options: ["A පමණි", "B සහ C පමණි", "B පමණි", "ඉහත A, B සහ C සියල්ල", "A සහ B පමණි"],
                 correctAnswer: 4,
                 relatedNoteId: "note-1-3-2"
+            },
+            {
+                id: "mp1-1a-16",
+                questionNumber: 16,
+                content: `<p>“75, 80, 65” යනු ශිෂ්‍යයෙකුගේ විෂයයන් තුනක ලකුණු වේ. “ශිෂ්‍යයාගේ සාමාන්‍ය ලකුණු 73.3 කි” යන්න සලකන්න. මෙම ප්‍රකාශ දෙක නිවැරදිව ගැලපෙන්නේ කුමන පිළිතුරේද?</p>`,
+                options: [
+                    "දත්ත, දත්ත",
+                    "තොරතුරු, තොරතුරු",
+                    "දත්ත, තොරතුරු",
+                    "තොරතුරු, දත්ත",
+                    "දැනුම, දත්ත"
+                ],
+                correctAnswer: 3,
+                relatedNoteId: "note-1-1-1"
+            },
+            {
+                id: "mp1-1a-17",
+                questionNumber: 17,
+                content: "<p>බැංකුවක දෛනික ගනුදෙනු දවස අවසානයේදී සාරාංශගත කර වාර්තා සැකසීම, කුමන දත්ත සැකසුම් ක්‍රමයට අයත් වේ ද?</p>",
+                options: [
+                    "තථ්‍ය කාලීන සැකසුම (Real-time Processing)",
+                    "මාර්ගගත සැකසුම (Online Processing)",
+                    "කාණ්ඩ සැකසුම (Batch Processing)",
+                    "ගනුදෙනු සැකසුම (Transaction Processing)",
+                    "බහු-කාර්ය සැකසුම (Multi-tasking)"
+                ],
+                correctAnswer: 3,
+                relatedNoteId: "note-1-5-1"
+            },
+            {
+                id: "mp1-1a-18",
+                questionNumber: 18,
+                content: "<p>පරිගණකයක් දිගු වේලාවක් භාවිතා කිරීමේදී, සෑම මිනිත්තු 20කට වරක්ම, අඩි 20ක් දුරින් ඇති වස්තුවක් දෙස තත්පර 20ක් බැලීම නිර්දේශ කරන්නේ කුමන සෞඛ්‍ය ගැටලුව වළක්වා ගැනීමටද?</p>",
+                options: [
+                    "පුනරාවර්තන වික්‍රියා ආබාධ (RSI)",
+                    "කොන්දේ වේදනාව",
+                    "ඇස් වලට ඇතිවන වෙහෙස (Eye Strain)",
+                    "හිසරදය",
+                    "නින්ද නොයාම"
+                ],
+                correctAnswer: 3,
+                relatedNoteId: "note-1-2-5"
+            },
+            {
+                id: "mp1-1a-19",
+                questionNumber: 19,
+                content: "<p>පුද්ගලයෙකු තමා සතු පැරණි, භාවිත කළ භාණ්ඩයක් ikman.lk වෙබ් අඩවිය හරහා වෙනත් පුද්ගලයෙකුට විකිණීම, කුමන E-commerce ව්‍යාපාර ආකෘතියට අයත් වේ ද?</p>",
+                options: ["B2C", "B2B", "C2C", "G2C", "B2G"],
+                correctAnswer: 3,
+                relatedNoteId: "note-12-1-0"
+            },
+            {
+                id: "mp1-1a-20",
+                questionNumber: 20,
+                content: `<p>ICT (තොරතුරු හා සන්නිවේදන තාක්ෂණය) වෙත ප්‍රවේශ වීමේ හැකියාව ඇති සහ නැති පුද්ගලයන් අතර පවතින පරතරය හැඳින්වීමට භාවිතා කරන යෙදුම කුමක්ද?</p>`,
+                options: [
+                    "සමාජ බෙදීම (Social Divide)",
+                    "ආර්ථික බෙදීම (Economic Divide)",
+                    "ඩිජිටල් බෙදීම (Digital Divide)",
+                    "දැනුම් පරතරය (Knowledge Gap)",
+                    "තාක්ෂණික පරතරය (Technology Gap)"
+                ],
+                correctAnswer: 3,
+                relatedNoteId: "note-1-7-2"
             }
         ]
       },
