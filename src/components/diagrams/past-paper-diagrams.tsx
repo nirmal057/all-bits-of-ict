@@ -45,20 +45,21 @@ export const KMap2024Q14 = () => (
 
 
 export const LogicGate2024Q12 = () => (
-    <svg viewBox="0 0 300 100" className="w-full max-w-[200px] h-auto">
-        <line x1="20" y1="30" x2="80" y2="30" className="stroke-foreground" />
-        <text x="10" y="35">A</text>
-        <line x1="20" y1="70" x2="80" y2="70" className="stroke-foreground" />
-        <text x="10" y="75">B</text>
+    <svg viewBox="0 0 300 100" className="w-full max-w-[250px] h-auto">
+      <text x="10" y="25">X</text><line x1="20" y1="20" x2="50" y2="20" className="stroke-foreground"/>
+      <text x="10" y="55">Y</text><line x1="20" y1="50" x2="50" y2="50" className="stroke-foreground"/>
+      <text x="10" y="85">Z</text><line x1="20" y1="80" x2="160" y2="80" className="stroke-foreground"/>
 
-        <rect x="80" y="20" width="60" height="60" rx="5" className="fill-card stroke-foreground" strokeWidth="1.5" />
-        <text x="110" y="55" textAnchor="middle" className="font-bold text-2xl">X</text>
+      <path d="M 50 10 C 70 10, 70 60, 50 60 L 50 10 Z" className="fill-card stroke-foreground" strokeWidth="1.5" />
+      <circle cx="80" cy="35" r="3" className="fill-card stroke-foreground" strokeWidth="1.5"/>
+      <line x1="83" y1="35" x2="120" y2="35" className="stroke-foreground"/>
 
-        <line x1="140" y1="50" x2="200" y2="50" className="stroke-foreground" />
-
-        <text x="210" y="55">C</text>
+      <path d="M 160 30 L 160 85 C 180 85, 180 30, 160 30 Z" transform="translate(-20,0)" className="fill-card stroke-foreground" strokeWidth="1.5"/>
+      <line x1="183" y1="57.5" x2="220" y2="57.5" className="stroke-foreground"/>
+      <text x="230" y="62.5">F</text>
     </svg>
-)
+);
+
 
 export const MotherboardDiagram2024Q5 = () => (
     <svg viewBox="0 0 400 300" className="w-full max-w-md h-auto bg-muted/10 p-2 border rounded-lg">
