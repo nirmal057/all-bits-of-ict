@@ -20,7 +20,13 @@ export const note_10_5_0: Note = {
         <li>
           <b>බාහිර CSS (External CSS):</b> වෙනම <code>.css</code> ගොනුවක විලාසිතා නිර්වචනය කර, <code>&lt;link&gt;</code> ටැගය භාවිතයෙන් එය HTML පිටු එකකට හෝ කිහිපයකට සම්බන්ධ කිරීම. වෙබ් අඩවියක් පුරාම එකම පෙනුමක් පවත්වාගෙන යාමට මෙය හොඳම ක්‍රමයයි.</li>
       </ol>
-      
+      <h3>CSS වරක (Selectors)</h3>
+      <p>විලාස යෙදිය යුතු HTML මූලද්‍රව්‍ය තෝරාගැනීමට වරක භාවිතා කරයි.</p>
+      <ul>
+        <li><b>Element Selector:</b> ටැග් නාමය අනුව තෝරාගැනීම (e.g., <code>p { color: blue; }</code>).</li>
+        <li><b>Class Selector:</b> <code>.</code> ලකුණ සමඟ class නාමය භාවිතා කරයි (e.g., <code>.my-class { font-size: 14px; }</code>). එකම class එක මූලද්‍රව්‍ය කිහිපයකට යෙදිය හැක.</li>
+        <li><b>ID Selector:</b> <code>#</code> ලකුණ සමඟ id නාමය භාවිතා කරයි (e.g., <code>#header { background-color: grey; }</code>). ID එකක් පිටුව තුළ අනන්‍ය විය යුතුය.</li>
+      </ul>
       <Activity id="html-sandbox" code={\`<!DOCTYPE html>
 <html>
 <head>
@@ -34,9 +40,10 @@ export const note_10_5_0: Note = {
     color: navy;
     text-align: center;
   }
-  p {
-    font-family: verdana;
-    font-size: 20px;
+  /* This is a class selector */
+  .special-paragraph {
+    color: green;
+    font-size: 18px;
   }
 </style>
 </head>
@@ -44,6 +51,8 @@ export const note_10_5_0: Note = {
 
 <h1>This is a Heading</h1>
 <p>This is a paragraph.</p>
+
+<p class="special-paragraph">This paragraph has a special style.</p>
 
 <!-- Inline CSS (will override the internal CSS for this element) -->
 <p style="color:red;">This paragraph is red.</p>
@@ -56,6 +65,7 @@ export const note_10_5_0: Note = {
     relatedQuestions: [{ id: "pq-2022-p1-45", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-1b", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2023-p1-46", content: "", questionNumber: 0, correctAnswer: 0, options: []}, {id: "pq-2020-p1-46"}],
 };
     
+
 
 
 

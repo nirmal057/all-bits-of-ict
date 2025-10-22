@@ -60,7 +60,7 @@ print("Is passing:", is_passing, type(is_passing))\`} />
       <h3>කාරක (Operators)</h3>
       <p>විචල්‍ය සහ අගයන් මත මෙහෙයුම් සිදු කිරීමට කාරක භාවිතා කරයි.</p>
       <ul>
-        <li><b>ගණිතමය (Arithmetic):</b> <code>+</code> (එකතු කිරීම), <code>-</code> (අඩු කිරීම), <code>*</code> (ගුණ කිරීම), <code>/</code> (බෙදීම), <code>%</code> (මොඩියුලස් - ඉතිරිය), <code>**</code> (ඝාතනය), <code>//</code> (පූර්ණ සංඛ්‍යා බෙදීම).</li>
+        <li><b>ගණිතමය (Arithmetic):</b> <code>+</code> (එකතු කිරීම), <code>-</code> (අඩු කිරීම), <code>*</code> (ගුණ කිරීම), <code>/</code> (බෙදීම), <code>%</code> (මොඩියුලස් - ඉතිරිය), <code>**</code> (ඝාතනය), <code>//</code> (පූර්ණ සංඛ්‍යා බෙදීම - Floor Division).</li>
         <li><b>පැවරුම් (Assignment):</b> <code>=</code>, <code>+=</code>, <code>-=</code>, etc.</li>
         <li><b>සම්බන්ධක (Relational/Comparison):</b> <code>==</code> (සමානද?), <code>!=</code> (අසමානද?), <code>></code>, <code><</code>, <code>>=</code>, <code><=</code>. මෙමගින් boolean අගයක් (True/False) ලැබේ.</li>
         <li><b>තාර්කික (Logical):</b> <code>and</code>, <code>or</code>, <code>not</code>. Boolean අගයන් සම්බන්ධ කිරීමට භාවිතා කරයි.</li>

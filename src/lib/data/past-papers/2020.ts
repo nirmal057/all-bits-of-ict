@@ -14,6 +14,34 @@ export const paper2020: Paper = {
       instructions: "* මෙම ප්‍රශ්න පත්‍රයේ සියලුම ප්‍රශ්නවලට පිළිතුරු සපයන්න.\n* පිළිතුරු පත්‍රයෙහි නියමිත ස්ථානයේ ඔබගේ විභාග අංකය ලියන්න.\n* පිළිතුරු පත්‍රයේ පිටුපස ඇති උපදෙස් ද කියවා බලන්න. එම උපදෙස් ප්‍රවේශමෙන් පිළිපදින්න.\n* 1 සිට 50 දක්වා එක් එක් ප්‍රශ්නය සඳහා, (1), (2), (3), (4), (5) යන විකල්ප අතුරින් නිවැරදි හෝ වඩාත් සුදුසු පිළිතුර තෝරා පිළිතුරු පත්‍රයේ පිටුපස ඇති උපදෙස් අනුව, ඔබේ පිළිතුර (x) ලකුණකින් සලකුණු කරන්න.\n* ගණක යන්ත්‍ර භාවිතය තහනම්.",
       questions: [
         {
+          id: "pq-2020-p1-1",
+          questionNumber: 1,
+          content: "<p>පරිගණකයක මතක ධූරාවලියක් පහත දැක්වේ. ... A, B හා C මගින් පිළිවෙළින් නිරූපණය විය හැක්කේ පහත කවරක් ද?</p>",
+          options: [
+            "A – ප්‍රධාන මතකය, B – රෙජිස්තර, C – දෘඪ ඩිස්කය",
+            "A – රෙජිස්තර, B – නිහිත මතකය, C – ප්‍රධාන මතකය",
+            "A – දෘඪ ඩිස්කය, B – ප්‍රධාන මතකය, C – නිහිත මතකය",
+            "A – රෙජිස්තර, B – දෘඪ ඩිස්කය, C – ප්‍රධාන මතකය",
+            "A – නිහිත මතකය, B – රෙජිස්තර, C – ප්‍රධාන මතකය"
+          ],
+          correctAnswer: 2,
+          relatedNoteId: "note-2-4-0"
+        },
+        {
+          id: "pq-2020-p1-2",
+          questionNumber: 2,
+          content: "<p>පරිගණකයක ප්‍රාථමික මතකයෙහි ප්‍රධාන කාර්යය වන්නේ කුමක්ද?</p>",
+          options: [
+            "සකසනයට (processor) සෘජුවම ප්‍රවේශ විය හැකි දත්ත සහ ක්‍රමලේඛ ගබඩා කිරීම",
+            "සකසනය ක්‍රියා විරහිත කළ විට දත්ත සහ ක්‍රමලේඛ ගබඩා කිරීම",
+            "සකසනය සඳහා ආරම්භක (start-up) උපදෙස් ගබඩා කිරීම",
+            "සකසනය මගින් නිතර භාවිත කෙරෙන දත්ත සහ ක්‍රමලේඛ ගබඩා කිරීම",
+            "සකසනයට දත්ත සහ ක්‍රමලේඛ උපස්ථ (backup) කිරීම"
+          ],
+          correctAnswer: 1,
+          relatedNoteId: "note-2-4-1"
+        },
+        {
           id: "pq-2020-p1-26",
           questionNumber: 26,
           content: "<p>‘ALdb’ ලෙස හැඳින්වෙන දත්ත සමුදාය (database) මකාදැමීම (delete) සඳහා නිවැරදි SQL ප්‍රකාශය කුමක් ද?</p>",
@@ -40,7 +68,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-29",
           questionNumber: 29,
-          content: "<p>පහත දැක්වෙන SQL ප්‍රකාශය සලකන්න.</p>[CODE:python]Alter table subject add primary key (Subject_Id);[/CODE]<p>මෙම SQL ප්‍රකාශය සම්බන්ධව පහත සඳහන් කුමක් සාවද්‍ය වේ ද?</p>",
+          content: "<p>පහත දැක්වෙන SQL ප්‍රකාශය සලකන්න.</p><pre><code>Alter table subject add primary key (Subject_Id);</code></pre><p>මෙම SQL ප්‍රකාශය සම්බන්ධව පහත සඳහන් කුමක් සාවද්‍ය වේ ද?</p>",
           options: ["එය subject නම් වන වගුවට ප්‍රාථමික යතුරු සංරෝධකයක් එකතු කරයි.", "subject නමින් වන වගුව මේ වන විට පැවතිය යුතු ය.", "Subject_Id නම් ක්ෂේත්‍රය අභිශුන්‍ය (null) නොවිය යුතු ය.", "එය Subject_Id නම් වූ ප්‍රාථමික යතුරක් සහිත subject නම් වූ වගුවක් නිර්මාණය කරයි.", "subject වගුවෙහි Subject_Id නම් ක්ෂේත්‍රයෙහි ඇති අගයන් පුණර්කරණය (repeat) විය නොහැක."],
           correctAnswer: 4,
           relatedNoteId: "note-8-6-0",
@@ -48,7 +76,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-30",
           questionNumber: 30,
-          content: "<p>ප්‍රශ්න 30 සහ 31 සඳහා පහත විස්තරය සහ රූපසටහන භාවිතා කරන්න...<br/> ඉහත සංසිද්ධිය සඳහා වන වඩාත් ම සුදුසු භූතාර්ථ සම්බන්ධතා (ER) නිරූපණය පහත ඒවායින් කවරක් ද?</p>",
+          content: "<p>ප්‍රශ්න 30 සහ 31 සඳහා පිළිතුරු සැපයීමට ‘කර්තෘවරුන්’ සහ ‘ග්‍රන්ථ’ පිළිබඳ පහත සංසිද්ධිය සලකන්න.<br/>“කර්තෘවරයකුට (author) ග්‍රන්ථ (book) ලිවිය (writes) හැකි ය. ග්‍රන්ථයක් සඳහා නමක් (title) සහ ISBN නමින් අනන්‍ය වූ කේතයක් තිබේ. ග්‍රන්ථයක් එක් කර්තෘවරයකු හෝ කර්තෘවරු කිහිපදෙනකු විසින් හෝ ලිවිය හැකි ය. කර්තෘවරයකුට නමක් (name) සහ අනන්‍ය වූ අංකයක් (ID) තිබේ. කර්තෘවරයකුට කිසියම් ග්‍රන්ථයක් සඳහා ප්‍රධාන කර්තෘ හෝ සමකර්තෘ ලෙස හෝ ප්‍රවර්ගයක් (type ) තිබිය හැකි ය.”<br/>ඉහත සංසිද්ධිය සඳහා වන වඩාත් ම සුදුසු භූතාර්ථ සම්බන්ධතා (ER) නිරූපණය පහත ඒවායින් කවරක් ද?</p>",
           options: ["(1)", "(2)", "(3)", "(4)", "(5)"],
           correctAnswer: 2,
           relatedNoteId: "note-8-2-0",
@@ -64,7 +92,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-32",
           questionNumber: 32,
-          content: "<p>ප්‍රශ්න 32 සහ 33 සඳහා පහත ගැලීම් සටහන භාවිතා කරන්න...<br/>ඇල්ගොරිතමය නිවැරදිව ක්‍රියාත්මක වීම සඳහා P නම් හිස්තැනට කුමක් ඇතුළත් කළ යුතු ද?</p>",
+          content: "<p>ඇල්ගොරිතමය නිවැරදිව ක්‍රියාත්මක වීම සඳහා P නම් හිස්තැනට කුමක් ඇතුළත් කළ යුතු ද?</p>",
           options: ["n = n-1", "n = n+1", "count = count + 1", "count = count + i", "count = count + n"],
           correctAnswer: 3,
           relatedNoteId: "note-9-3-0",
@@ -80,7 +108,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-34",
           questionNumber: 34,
-          content: "<p>පහත I, II සහ III මගින් දැක්වෙන පයිතන් ක්‍රමලේඛ සලකන්න.<br/>ඉහත කුමන ක්‍රමලේඛය/ක්‍රමලේඛ මගින් දී ඇති ඇල්ගොරිතමය ක්‍රියාත්මක වන්නේද?</p>",
+          content: "<p>පහත I, II සහ III මගින් දැක්වෙන පයිතන් ක්‍රමලේඛ සලකන්න... ඉහත කුමන ක්‍රමලේඛය/ක්‍රමලේඛ මගින් දී ඇති ඇල්ගොරිතමය ක්‍රියාත්මක වන්නේද?</p>",
           options: ["I මගින් පමණි", "II මගින් පමණි", "I සහ II මගින් පමණි", "I සහ III මගින් පමණි", "I, II සහ III සියල්ලම මගින්"],
           correctAnswer: 3,
           relatedNoteId: "note-9-3-0",
@@ -88,7 +116,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-35",
           questionNumber: 35,
-          content: "<p>පහත දැක්වෙන පයිතන් කේතයෙහි ආදානය 17 වූ විට ප්‍රතිදානය කුමක් ද?</p>[CODE:python]n = float(input())\nm = (n // (n % 5)) ** 3\nprint(m)[/CODE]",
+          content: "<p>පහත දැක්වෙන පයිතන් කේතයෙහි ආදානය 17 වූ විට ප්‍රතිදානය කුමක් ද?</p><pre><code>n = float(input())\nm = (n // (n % 5)) ** 3\nprint(m)</code></pre>",
           options: ["24.0", "25.5", "512.0", "614.125", "දෝෂ පණිවුඩයක්"],
           correctAnswer: 3,
           relatedNoteId: "note-9-7-0",
@@ -96,7 +124,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-36",
           questionNumber: 36,
-          content: "<p>යම් පයිතන් ක්‍රමලේඛයක S යනු තන්තුවක් (string) ද, L යනු ලැයිස්තුවක් (list) ද, T යනු උපලැකියනයක් (tuple) ද වේ. ඒ එක එකෙහි දිග (length) 10 කි.<br/>පහත පයිතන් ප්‍රකාශ සලකන්න.<br/>I S = '2'<br/>II L = '2'<br/>III T = '2'<br/>ඉහත ප්‍රකාශ තුනෙන් කවරක් දෝෂයක් ජනනය (generate) කරනු ලබයි ද?</p>",
+          content: "<p>යම් පයිතන් ක්‍රමලේඛයක S යනු තන්තුවක් (string) ද, L යනු ලැයිස්තුවක් (list) ද, T යනු උපලැකියනයක් (tuple) ද වේ. ඒ එක එකෙහි දිග (length) 10 කි.<br/>පහත පයිතන් ප්‍රකාශ සලකන්න.<br/>I S[2] = '2'<br/>II L[2] = '2'<br/>III T[2] = '2'<br/>ඉහත ප්‍රකාශ තුනෙන් කවරක් දෝෂයක් ජනනය (generate) කරනු ලබයි ද?</p>",
           options: ["I පමණි", "II පමණි", "I සහ II පමණි", "I සහ III පමණි", "I, II සහ III සියල්ලම"],
           correctAnswer: 4,
           relatedNoteId: "note-9-10-0",
@@ -104,7 +132,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-37",
           questionNumber: 37,
-          content: "<p>පහත දැක්වෙන පයිතන් කේත ඛණ්ඩයෙහි ප්‍රතිදානය කුමක් ද?</p>[CODE:python]S = \"corona virus pandemic\"\nV = \"aeiou\"\ncount = 0\nfor i in range(len(S)):\n  if (S[i] in V):\n    count = count + 1\nprint(count)[/CODE]",
+          content: "<p>පහත දැක්වෙන පයිතන් කේත ඛණ්ඩයෙහි ප්‍රතිදානය කුමක් ද?</p><pre><code>S = \"corona virus pandemic\"\nV = \"aeiou\"\ncount = 0\nfor i in range(len(S)):\n  if (S[i] in V):\n    count = count + 1\nprint(count)</code></pre>",
           options: ["0", "5", "8", "19", "21"],
           correctAnswer: 3,
           relatedNoteId: "note-9-10-0",
@@ -112,7 +140,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-38",
           questionNumber: 38,
-          content: "<p>පහත දැක්වෙන පයිතන් කේතය ක්‍රියාත්මක කළ විට ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]x = 1\ndef myfunc(p, q):\n  global x\n  p, q = q, p\n  x = x + p\nmyfunc(x,3)\nprint(x)[/CODE]",
+          content: "<p>පහත දැක්වෙන පයිතන් කේතය ක්‍රියාත්මක කළ විට ප්‍රතිදානය කුමක් වේ ද?</p><pre><code>x = 1\ndef myfunc(p, q):\n  global x\n  p, q = q, p\n  x = x + p\nmyfunc(x,3)\nprint(x)</code></pre>",
           options: ["1", "2", "3", "4", "දෝෂ පණිවුඩයක්"],
           correctAnswer: 4,
           relatedNoteId: "note-9-9-0",
@@ -120,7 +148,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-39",
           questionNumber: 39,
-          content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ආදානය 100 විට, ප්‍රතිදානය කුමක්ද?</p>[CODE:python]n = int(input())\nif (n > 0):\n  m = \"Z\"\n  if (n > 10):\n    if (n > 100):\n      m = \"A\"\n    elif (n < 50):\n      m = \"B\"\n    else:\n      m = \"C\"\n  else:\n    m = \"D\"\nprint(m)[/CODE]",
+          content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ආදානය 100 විට, ප්‍රතිදානය කුමක්ද?</p><pre><code>n = int(input())\nif (n > 0):\n  m = \"Z\"\n  if (n > 10):\n    if (n > 100):\n      m = \"A\"\n    elif (n < 50):\n      m = \"B\"\n    else:\n      m = \"C\"\n  else:\n    m = \"D\"\nprint(m)</code></pre>",
           options: ["A", "B", "C", "D", "Z"],
           correctAnswer: 3,
           relatedNoteId: "note-9-8-4",
@@ -128,15 +156,15 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-40",
           questionNumber: 40,
-          content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ප්‍රතිදානය කුමක්ද?</p>[CODE:python]x = 1\ny = 100\nwhile (x < 100):\n  y = y - x\n  x = x + 1\n  if (x + y) < 90:\n    break\nprint(y)[/CODE]",
+          content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ප්‍රතිදානය කුමක්ද?</p><pre><code>x = 1\ny = 100\nwhile (x < 100):\n  y = y - x\n  x = x + 1\n  if (x + y) < 90:\n    break\nprint(y)</code></pre>",
           options: ["100", "85", "79", "72", "7"],
           correctAnswer: 2,
-          relatedNoteId: "note-9-8-5",
+          relatedNoteId: "note-9-9-0",
         },
         {
           id: "pq-2020-p1-41",
           questionNumber: 41,
-          content: "<p>පහත දැක්වෙන පයිතන් ක්‍රමලේඛය සලකන්න.</p>[CODE:python]f1 = open(\"inFile.txt\", \"r\")\nf2 = open(\"outFile.txt\", \"w\")\ncheckString = \"No\"\nfor line in f1:\n  if (checkString not in line):\n    f2.write(line)\nf1.close()\nf2.close()[/CODE]<p>ඉහත ක්‍රමලේඛය සම්බන්ධයෙන් පහත කවර ප්‍රකාශ සත්‍ය වේ ද?<br/>A - ආදාන ගොනුවේ (inFile.txt) අන්තර්ගතය, වරකට එක පේළිය බැගින්, ලූපයක් තුළ පරීක්ෂාවකට බඳුන් වේ (processed).<br/>B - එක ගොනුවක මුළු අන්තර්ගතය, තවත් ගොනුවක ලියැවේ.<br/>C - ගොනු දෙකෙන් එක ගොනුවක් හෝ නොමැති විට, ක්‍රමලේඛය එහි මුල් පේළි දෙක ක්‍රියාත්මක කිරීමේදී නතර වී ඉවත්වීම (stop and exit) සිදු වේ.</p>",
+          content: "<p>පහත දැක්වෙන පයිතන් ක්‍රමලේඛය සලකන්න.</p><pre><code>f1 = open(\"inFile.txt\", \"r\")\nf2 = open(\"outFile.txt\", \"w\")\ncheckString = \"No\"\nfor line in f1:\n  if (checkString not in line):\n    f2.write(line)\nf1.close()\nf2.close()</code></pre><p>ඉහත ක්‍රමලේඛය සම්බන්ධයෙන් පහත කවර ප්‍රකාශ සත්‍ය වේ ද?<br/>A - ආදාන ගොනුවේ (inFile.txt) අන්තර්ගතය, වරකට එක පේළිය බැගින්, ලූපයක් තුළ පරීක්ෂාවකට බඳුන් වේ (processed).<br/>B - එක ගොනුවක මුළු අන්තර්ගතය, තවත් ගොනුවක ලියැවේ.<br/>C - ගොනු දෙකෙන් එක ගොනුවක් හෝ නොමැති විට, ක්‍රමලේඛය එහි මුල් පේළි දෙක ක්‍රියාත්මක කිරීමේදී නතර වී ඉවත්වීම (stop and exit) සිදු වේ.</p>",
           options: ["A පමණි", "B පමණි", "A සහ B පමණි", "A සහ C පමණි", "A, B සහ C සියල්ලම"],
           correctAnswer: 4,
           relatedNoteId: "note-9-11-0",
@@ -160,7 +188,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-44",
           questionNumber: 44,
-          content: "<p>පහත PHP කේත කොටසෙන් බලාපොරොත්තු වන ප්‍රතිදානය කුමක් ද?</p>[CODE:python]<?php\n$one = \"Welcome\";\n$two = \"2020\";\necho $one.$two ;\n?>[/CODE]",
+          content: "<p>පහත PHP කේත කොටසෙන් බලාපොරොත්තු වන ප්‍රතිදානය කුමක් ද?</p><pre><code>&lt;?php\n$one = \"Welcome\";\n$two = \"2020\";\necho $one.$two ;\n?&gt;</code></pre>",
           options: ["Welcome.2020", "Welcome2020", "Welcome 2020", "Welcome;2020;", "Welcome.2020;"],
           correctAnswer: 2,
           relatedNoteId: "note-10-7-0",
@@ -176,7 +204,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-46",
           questionNumber: 46,
-          content: "<p>පහත කේතය සම්බන්ධයෙන්, දී ඇති කවර වගන්තියක් සත්‍ය වේ ද?</p>[CODE:python]<style>\n.title {\ntext-align: center;\ncolor: blue;\n}\n</style>[/CODE]",
+          content: "<p>පහත කේතය සම්බන්ධයෙන්, දී ඇති කවර වගන්තියක් සත්‍ය වේ ද?</p><pre><code>&lt;style&gt;\n.title {\ntext-align: center;\ncolor: blue;\n}\n&lt;/style&gt;</code></pre>",
           options: ["ඉන් අභ්‍යන්තර විලාසයක් (internal style) අර්ථ දැක්වෙන අතර එය CSS ‘class’ සංකල්පය භාවිත කරයි.", "ඉන් අභ්‍යන්තර විලාසයක් අර්ථ දැක්වෙන අතර එය CSS ‘group’ සංකල්පය භාවිත කරයි.", "ඉන් පේළිගත විලාසයක් (inline style) අර්ථ දැක්වෙන අතර එය CSS ‘group’ සංකල්පය භාවිත කරයි.", "කේතය තුළ දැක්වෙන විලාස, එක් අවයව (element) ප්‍රවර්ගයකට පමණක් භාවිත කළ හැකි ය.", "එය CSS ‘Id’ සංකල්පයට උදාහරණයක් වන අතර Id නාමය ‘title’ වේ."],
           correctAnswer: 1,
           relatedNoteId: "note-10-5-0",

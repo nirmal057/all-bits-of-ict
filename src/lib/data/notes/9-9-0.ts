@@ -57,7 +57,9 @@ print("Another sum is:", another_sum)\`} />
       <Activity id="python-sandbox" code={\`global_var = "I am global"
 
 def my_func():
-    # To modify the global variable, you would need: global global_var
+    # To modify the global variable, you must use the 'global' keyword
+    # global global_var
+    # global_var = "Modified global"
     local_var = "I am local"
     print("Inside the function:")
     print(global_var) # Can access (read) global variable

@@ -15,6 +15,7 @@ export const note_10_4_0: Note = {
         <li><b>වෙනත් වෙබ් අඩවියකට සබැඳියක්:</b> <code>&lt;a href="https://www.google.com"&gt;Go to Google&lt;/a&gt;</code></li>
         <li><b>ඔබේ වෙබ් අඩවියේම වෙනත් පිටුවකට:</b> <code>&lt;a href="about.html"&gt;About Us&lt;/a&gt;</code></li>
         <li><b>ඊමේල් ලිපිනයකට:</b> <code>&lt;a href="mailto:info@example.com"&gt;Email Us&lt;/a&gt;</code></li>
+        <li><b>පිටුවේම කොටසකට සබැඳියක් (Bookmark/Anchor Link):</b> <code>&lt;a href="#section1"&gt;Go to Section 1&lt;/a&gt;</code> මගින් ID එක <code>section1</code> වන මූලද්‍රව්‍යය වෙත යොමු වේ.</li>
       </ul>
 
       <h3>ලැයිස්තු (Lists)</h3>
@@ -64,4 +65,3 @@ export const note_10_4_0: Note = {
     relatedQuestions: [{ id: "pq-2022-p1-46", content: "", questionNumber: 0, correctAnswer: 0, options: []}, {id: "pq-2020-p1-42"}, {id: "pq-2020-p1-47"}],
 };
     
-

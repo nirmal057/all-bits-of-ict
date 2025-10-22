@@ -25,6 +25,13 @@ export const note_10_3_0: Note = {
         <li><code>&lt;i&gt;</code> සහ <code>&lt;em&gt;</code>: අකුරු ඇල (Italic/Emphasis) කරයි.</li>
         <li><code>&lt;u&gt;</code>: යටින් ඉරක් අඳියි (Underline).</li>
       </ul>
+      <p><b>පෝරම (Forms) සහ පාලක (Controls)</b></p>
+      <ul>
+        <li><code>&lt;form&gt;</code>: පරිශීලක ආදාන සඳහා පෝරමයක් නිර්මාණය කරයි.</li>
+        <li><code>&lt;input&gt;</code>: විවිධ ආදාන ක්ෂේත්‍ර නිර්මාණය කරයි (e.g., <code>type="text"</code>, <code>type="radio"</code>, <code>type="checkbox"</code>, <code>type="submit"</code>).</li>
+        <li><code>&lt;fieldset&gt;</code>: පෝරමයේ අදාළ මූලද්‍රව්‍ය කාණ්ඩ කරයි.</li>
+        <li><code>&lt;legend&gt;</code>: <code>&lt;fieldset&gt;</code> එකක් සඳහා මාතෘකාවක් සපයයි.</li>
+      </ul>
       <Activity id="html-sandbox" code={\`<!DOCTYPE html>
 <html>
 <head>
@@ -45,6 +52,7 @@ export const note_10_3_0: Note = {
     relatedQuestions: [{ id: "pq-2022-p1-43", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p1-44", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-1a", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2023-p1-47", content: "", questionNumber: 0, correctAnswer: 0, options: []}, {id: "pq-2020-p1-43"}],
 };
     
+
 
 
 
