@@ -1,3 +1,4 @@
+
 import type { Note } from "../../types";
 
 export const note_7_6_0: Note = {
@@ -23,12 +24,22 @@ export const note_7_6_0: Note = {
       </ul>
 
       <h3>විශ්ලේෂණ මෙවලම් (Analysis Tools)</h3>
-      <ul>
-        <li><b>දත්ත ගැලීම් සටහන් (Data Flow Diagrams - DFD):</b> පද්ධතිය තුළ දත්ත ගලා යන ආකාරය (processes, data stores, external entities අතර) දෘශ්‍යමය වශයෙන් නිරූපණය කරයි.</li>
-        <li><b>තාර්කික දත්ත ව්‍යුහ (Logical Data Structure - LDS):</b> පද්ධතියේ දත්ත සහ ඒවා අතර ඇති සම්බන්ධතා නිරූපණය කරයි. මෙය පසුව ER රූප සටහනක් බවට පත් වේ.</li>
-      </ul>
+      <h4>දත්ත ගැලීම් සටහන් (Data Flow Diagrams - DFD)</h4>
+      <p>DFD යනු පද්ධතියක් තුළ දත්ත ගලා යන ආකාරය (එනම්, පද්ධතියේ ක්‍රියාවලි, දත්ත ගබඩා, බාහිර පාර්ශ්වයන් සහ ඒවා අතර දත්ත හුවමාරුව) දෘශ්‍යමය වශයෙන් නිරූපණය කරන ප්‍රබල මෙවලමකි. එය පද්ධතියේ ක්‍රියාකාරීත්වය තේරුම් ගැනීමට උපකාරී වේ.</p>
+      <h5>DFD සංරචක:</h5>
+      <div class="overflow-x-auto"><table class="w-full my-4 border">
+        <thead><tr class="bg-muted"><th class="p-2 border">සංරචකය</th><th class="p-2 border">සංකේතය</th><th class="p-2 border">විස්තරය</th><tr class="bg-muted"></thead>
+        <tbody>
+            <tr><td class="p-2 border font-semibold">බාහිර භූතාර්ථය (External Entity)</td><td class="p-2 border">සෘජුකෝණාස්‍රය</td><td class="p-2 border">පද්ධතියට දත්ත සපයන හෝ පද්ධතියෙන් දත්ත ලබා ගන්නා, නමුත් පද්ධතියෙන් පිටත සිටින පුද්ගලයෙක්, ආයතනයක් හෝ වෙනත් පද්ධතියක් (උදා: පාරිභෝගිකයා, කළමනාකරු).</td></tr>
+            <tr><td class="p-2 border font-semibold">ක්‍රියාවලිය (Process)</td><td class="p-2 border">වටකුරු කොන් සහිත සෘජුකෝණාස්‍රය හෝ වෘත්තය</td><td class="p-2 border">ආදානය කරන ලද දත්ත, වෙනත් දත්ත බවට පරිවර්තනය කරන ක්‍රියාවකි (උදා: ගණනය කිරීම, වලංගු කිරීම).</td></tr>
+            <tr><td class="p-2 border font-semibold">දත්ත ගබඩාව (Data Store)</td><td class="p-2 border">විවෘත-අන්ත සෘජුකෝණාස්‍රය</td><td class="p-2 border">දත්ත ස්ථිරව හෝ තාවකාලිකව ගබඩා කර තබන ස්ථානයකි (උදා: ශිෂ්‍ය ගොනුව, නිෂ්පාදන වගුව).</td></tr>
+            <tr><td class="p-2 border font-semibold">දත්ත ගැලීම (Data Flow)</td><td class="p-2 border">ඊතලයක්</td><td class="p-2 border">දත්ත ගමන් කරන දිශාව පෙන්වයි.</td></tr>
+        </tbody>
+      </table></div>
+      
+      <h4>තාර්කික දත්ත ව්‍යුහ (Logical Data Structure - LDS)</h4>
+      <p>පද්ධතියේ දත්ත සහ ඒවා අතර ඇති සම්බන්ධතා නිරූපණය කරයි. මෙය පසුව ER රූප සටහනක් බවට පත් වේ.</p>
     `,
-    tags: ["system analysis", "requirements", "dfd"],
-    relatedQuestions: [{ id: "pq-2022-p1-26", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p1-27", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-2b", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2023-p1-25", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2023-p1-28", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
+    tags: ["system analysis", "requirements", "dfd", "data flow diagram"],
+    relatedQuestions: ["pq-2022-p1-26", "pq-2022-p1-27", "pq-2022-p2-2b", "pq-2023-p1-25", "pq-2023-p1-28"],
 };
-

@@ -29,4 +29,3 @@ export const pastPapers: Paper[] = [
 ].sort((a, b) => b.year - a.year);
 
     
-

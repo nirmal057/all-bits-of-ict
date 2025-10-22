@@ -1,3 +1,4 @@
+
 import type { Paper } from "../../types";
 
 export const paper2024: Paper = {
@@ -211,8 +212,213 @@ export const paper2024: Paper = {
             options: ["ආර්ථික ශක්‍යතාව", "නීතිමය ශක්‍යතාව", "මෙහෙයුම් ශක්‍යතාව", "කාල (schedule) ශක්‍යතාව", "තාක්ෂණික ශක්‍යතාව"],
             correctAnswer: 5,
             relatedNoteId: "note-7-5-0"
+        },
+        {
+          id: "pq-2024-p1-26",
+          questionNumber: 26,
+          content: "<p>යෙදුමක සංවර්ධකයින් විසින් එය ස්ථාපනය කිරීමට බලාපොරොත්තුවන දෘඪාංග, මෘදුකාංග සහ ජාල වින්‍යාස පරිසරයට වඩාත් සමීප පරිසරයක සිදු කරන පරීක්ෂාව පහත කවරක් ද?</p>",
+          options: ["ප්‍රතිග්‍රහණ (acceptance) පරීක්ෂාව", "ඒකාබද්ධ (integration) පරීක්ෂාව", "සමාන්තර පරීක්ෂාව", "පද්ධති (system) පරීක්ෂාව", "ඒකක (unit) පරීක්ෂාව"],
+          correctAnswer: 4,
+          relatedNoteId: "note-7-8-0"
+        },
+        {
+          id: "pq-2024-p1-27",
+          questionNumber: 27,
+          content: "<p>තම භාවිතය සඳහා මෘදුකාංග යෙදුමක් සංවර්ධනය කිරීමට සමාගමක් සලකා බලයි. අභ්‍යන්තර ක්‍රියාවලි සුසංවිධිත කිරීම, සහයෝගීතාව වැඩිදියුණු කිරීම සහ ඵලදායීතාව වැඩි දියුණු කිරීම එම යෙදුමෙන් බලාපොරොත්තු වේ. එහෙත් ශක්‍යතා විශ්ලේෂණයේදී හඳුනාගැනුණේ දැනට පවතින ක්‍රියාවලිවලට හුරු වී ඇති සේවකයන්ගේ ප්‍රතිරෝධයක් නව මෘදුකාංගයට ඇති විය හැකි බව ය. ශක්‍යතා අධ්‍යයනයේ කුමන සංරචකය එම තොරතුර ලබා ගැනීමට ඉවහල් වී ඇති ද?</p>",
+          options: ["ආර්ථික ශක්‍යතාව", "නීතිමය ශක්‍යතාව", "මෙහෙයුම් ශක්‍යතාව", "කාල (schedule) ශක්‍යතාව", "තාක්ෂණික ශක්‍යතාව"],
+          correctAnswer: 3,
+          relatedNoteId: "note-7-5-0"
+        },
+        {
+          id: "pq-2024-p1-28",
+          questionNumber: 28,
+          content: "<p>පුස්තකාල කළමනාකරණ පද්ධතියකට අදාළ පහත දත්ත ගැලීම් සටහනේ (P) සිට (S) තෙක් ලේබල සඳහා සුදුසු ආදේශක සහිත වරණය තෝරන්න.</p><p>[DIAGRAM:2023-p1-q28]</p>",
+          options: ["(P) – මූලපදය (keyword), (Q) – සාමාජික අංකය, (R) – පොත් විස්තර, (S) – පොත් විස්තර", "(P) – මූලපදය, (Q) – මූලපදය, (R) – පොත් විස්තර, (S) – සාමාජික අංකය", "(P) – මූලපදය, (Q) – මූලපදය, (R) – පොත් විස්තර, (S) – මූලපදය", "(P) – සාමාජික අංකය, (Q) – මූලපදය, (R) – සාමාජික අංකය, (S) – සාමාජික අංකය", "(P) – සාමාජික අංකය, (Q) – සාමාජික අංකය, (R) – පොත් විස්තර, (S) – පොත් විස්තර"],
+          correctAnswer: 2,
+          relatedNoteId: "note-7-6-0"
+        },
+        {
+          id: "pq-2024-p1-29",
+          questionNumber: 29,
+          content: "<p>මෘදුකාංග ගොඩනැගීමට අදාළ දියඇලි (waterfall) ආකෘතිය සම්බන්ධයෙන් අසත්‍ය වන්නේ පහත කවරක් ද?</p>",
+          options: ["සංවර්ධකයන්ට ව්‍යාපෘතිය පුරාවටම අවශ්‍යතා එකතු කිරීමටත්, ක්‍රියාත්මක කිරීමටත් එය ඉඩ දෙයි.", "එය පුනරාවර්තී (iterative) ආකෘතියක් නොවේ.", "මනාව නිර්ණය කරන ලද අවශ්‍යතා සහිත මෘදුකාංග සඳහා එය සුදුසු වේ.", "ව්‍යාපෘතියක් සඳහා අවශ්‍ය සම්පත් ඇස්තමේන්තු කිරීම පහසු ය.", "ව්‍යාපෘතියේ අවසන් අවධි වන තෙක්, වැඩකරන නිෂ්පාදිතයක් (working product) ලබාගත නොහැක."],
+          correctAnswer: 1,
+          relatedNoteId: "note-7-3-0"
+        },
+        {
+          id: "pq-2024-p1-30",
+          questionNumber: 30,
+          content: "<p>රජයේ ආයතනයක්, දිවයින පුරා ක්‍රියාත්මක කිරීම සඳහා වාණිජ පෙර නිමි පැකේජයක් (COTS) තෝරාගැනීමේදී, අවශ්‍ය විශේෂාංගවලට (features) අමතරව පහත කවරක් සැලකිය යුතු ද?</p><p>A – ස්ථාපනය (deploy) කිරීම, නඩත්තු කිරීම, උශ්‍රේණි (upgrade) කිරීම සහ විකරණය (modify) කිරීම සඳහා වන වියදම</p><p>B – දැනට පවතින පද්ධති සමග ඒකාබද්ධ (integrate) කිරීමේ පහසුව</p><p>C – විකුණුම්කරුගේ, මිලදීගැනීමෙන් පසු සේවය</p>",
+          options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C යන සියල්ලම"],
+          correctAnswer: 5,
+          relatedNoteId: "note-7-9-0"
+        },
+        {
+          id: "pq-2024-p1-31",
+          questionNumber: 31,
+          content: "<p>ආයතනයක වැඩසටහනකට ලියාපදිංචි වී ඇති සිසුවකුට අදාළ පහත සම්බන්ධය සලකන්න.<br/><code>STUDENT(Sno, Snic, Sname, Sphone, Prog_number)</code><br/>සටහන:<br/>Sno - සිසුවාගේ අනන්‍ය ලියාපදිංචි අංකය<br/>Snic - සිසුවාගේ ජාතික හැඳුනුම්පත් අංකය<br/>Sname - සිසුවාගේ නම<br/>Sphone - සිසුවාගේ දුරකථන අංකය<br/>Prog_number - සිසුවා ලියාපදිංචි වී ඇති වැඩසටහනේ අනන්‍ය අංකය<br/>පහත කවරක් නිවැරදි ද?<br/>A - Sno ප්‍රාථමික (primary) යතුරක් විය හැකි ය.<br/>B - Snic නිරූප්‍ය (candidate) යතුරක් විය හැකි ය.<br/>C - Prog_number ආගන්තුක (foreign) යතුරක් විය හැකි ය.</p>",
+          options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C යන සියල්ල ම"],
+          correctAnswer: 5,
+          relatedNoteId: "note-8-3-0"
+        },
+        {
+          id: "pq-2024-p1-32",
+          questionNumber: 32,
+          content: "<p>පහත කවරක් නිවැරදි ද?</p><p>A - වගුවකට බොහෝ නිරූප්‍ය යතුරු (candidate keys) තිබිය හැකි ය.</p><p>B - ප්‍රාථමික යතුර (primary key) සැමවිටම නිරූප්‍ය යතුරකි.</p><p>C - එක් වගුවක නිරූප්‍ය යතුර, වෙනත් වගුවක ආගන්තුක යතුරක් (foreign key) ලෙස භාවිත කළ හැකි ය.</p>",
+          options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C යන සියල්ල ම"],
+          correctAnswer: 5,
+          relatedNoteId: "note-8-3-0"
+        },
+        {
+          id: "pq-2024-p1-33",
+          questionNumber: 33,
+          content: "<p>ඒක-බහු සම්බන්ධතාවලට පහත කවරක් උදාහරණ වේද?</p><p>A - පාරිභෝගිකයකුට ඇනවුම් කිහිපයක් කළ හැකි නමුත් එක ඇනවුමකට ඇත්තේ එක පාරිභෝගිකයකු පමණි.</p><p>B - එක් සේවකයකු ව්‍යාපෘති ගණනාවකට පත් කළ හැකි ය. එක් ව්‍යාපෘතියකට බොහෝ සේවකයන් සිටිය හැකි ය.</p><p>C - එක් දෙපාර්තමේන්තුවකට සිටින්නේ එක් කළමනාකරුවෙකි. සෑම කළමනාකරුවෙකුම බොහෝ දෙපාර්තමේන්තු කළමනාකරණය කරයි.</p><p>D - සැපයුම්කරුවකුට එක් අයිතමයක් පමණක් සැපයිය හැකි ය. එක් අයිතමයක් සැපයෙන්නේ එක් සැපයුම්කරුවකුගෙන් පමණි.</p>",
+          options: ["A සහ B පමණි", "A සහ C පමණි", "A සහ D පමණි", "B සහ C පමණි", "C සහ D පමණි"],
+          correctAnswer: 2,
+          relatedNoteId: "note-8-2-0"
+        },
+        {
+          id: "pq-2024-p1-34",
+          questionNumber: 34,
+          content: "<p>පහත 0 සිට 3 තෙක් ලේබල කර ඇති ප්‍රමත අවස්ථා A සිට D තෙක් ලේබල කර ඇති විස්තර සමග ගලපන්න.</p><p><b>ප්‍රමත අවස්ථා:</b> ශුන්‍ය, ප්‍රථම, දෙවන, තෙවන</p><p><b>විස්තරය:</b> A. ඒක අගය උපලක්ෂණ, B. පූර්ණ කාර්යබද්ධ පරායත්තතාව, C. දත්ත නැවත තිබීම (repeating), D. සංක්‍රාන්ති පරායත්තතාව</p>",
+          options: ["0-A, 1-B, 2-C, 3-D", "0-A, 1-C, 2-B, 3-D", "0-B, 1-C, 2-A, 3-D", "0-C, 1-A, 2-D, 3-B", "0-D, 1-B, 2-C, 3-A"],
+          correctAnswer: 2,
+          relatedNoteId: "note-8-7-0"
+        },
+        {
+          id: "pq-2024-p1-35",
+          questionNumber: 35,
+          content: "<p>දත්ත සමුදා ප්‍රමතකරණයේ (normalization) මූලික අරමුණ කුමක් ද?</p>",
+          options: ["දත්ත අනුපිටපත්වීම (redundancy) සහ නොගැලපීම් (anomalies) ඉවත් කිරීම", "දත්ත සමුදායේ වගු ගණන වැඩි කිරීම", "දත්ත තර්කානුකූල ව්‍යුහයන්ට හා සම්බන්ධතාවයන්ට පිළියෙළ කිරීම", "දත්ත සමුදා විමසුම් (queries) සරල කිරීම", "දත්ත සමුදා විමසුම් වේගවත් කිරීම"],
+          correctAnswer: 1,
+          relatedNoteId: "note-8-7-0"
+        },
+        {
+          id: "pq-2024-p1-36",
+          questionNumber: 36,
+          content: "<p>පහත කවරක් මගින් USER සම්බන්ධයේ City උපලක්ෂණයේ ඇති සියලු Mahawa ලෙස ඇති තැන් Maho ලෙස වෙනස් කරයි ද?</p>",
+          options: ["MODIFY USER SET City = 'Maho' WHERE City = 'Mahawa';", "MODIFY USER SET City = 'Mahawa' INTO City = 'Maho';", "UPDATE USER SET City = 'Mahawa' INTO City = 'Maho';", "UPDATE USER SET City = 'Maho' WHERE City = 'Mahawa';", "UPDATE USER SET City = 'Maho' WHERE City != 'Mahawa';"],
+          correctAnswer: 4,
+          relatedNoteId: "note-8-6-0"
+        },
+        {
+          id: "pq-2024-p1-37",
+          questionNumber: 37,
+          content: "<p>දී ඇති SQL ප්‍රකාශ පද නිවැරදිව පෙළගස්වා ඇත්තේ පහත කවරක ද?</p>",
+          options: ["SELECT, FROM, WHERE, GROUP BY, HAVING", "SELECT, GROUP BY, HAVING, FROM, WHERE", "SELECT, HAVING, FROM, WHERE, GROUP BY", "SELECT, WHERE, GROUP BY, HAVING, FROM", "SELECT, WHERE, HAVING, GROUP BY, FROM"],
+          correctAnswer: 1,
+          relatedNoteId: "note-8-6-0"
+        },
+        {
+          id: "pq-2024-p1-38",
+          questionNumber: 38,
+          content: "<p>පහත පයිතන් කේතයේ a = 5, b = 3, c = 2 සහ d = 6 නම් එහි ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p><pre><code>x = (a - b) ** c + d % c\nprint(x)</code></pre>",
+          options: ["-22", "0", "1", "4", "7"],
+          correctAnswer: 4,
+          relatedNoteId: "note-9-7-0"
+        },
+        {
+          id: "pq-2024-p1-39",
+          questionNumber: 39,
+          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p><pre><code>qns = [\"a\", \"b\"]\nfor x in range (1,3):\n  for y in qns:\n    print(x,y, end=' ')</code></pre>",
+          options: ["0a2b", "1a3b", "1a1b2a2b", "1a1b3a3b", "1a3a1b3b"],
+          correctAnswer: 3,
+          relatedNoteId: "note-9-8-7"
+        },
+        {
+          id: "pq-2024-p1-40",
+          questionNumber: 40,
+          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p><pre><code>def list_operation(nlist):\n  for i in range(len(nlist)):\n    if i % 2 == 0:\n      nlist[i] = nlist[i] ** 2\n    else:\n      nlist[i] = nlist[i] + 3\n  return nlist\n\nnumbers = [1, 2, 3, 4, 5]\noutput = list_operation(numbers)\nprint(output)</code></pre>",
+          options: ["[1, 5, 9, 7, 25]", "[1, 5, 9, 7, 5]", "[1, 5, 3, 7, 5]", "[1, 2, 9, 4, 25]", "[1, 2, 3, 4, 5]"],
+          correctAnswer: 1,
+          relatedNoteId: "note-9-9-0"
+        },
+        {
+          id: "pq-2024-p1-41",
+          questionNumber: 41,
+          content: `<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේද?</p><pre><code>marks = [(1, "amara", 96), (2, "rajah", 34), (3, "rani", 49), (4, "fahim", 68)]\ni = -1\nwhile i < (len(marks) - 1):\n  i += 1\n  if marks[i][2] < 50:\n    continue\n  print(marks[i][1], end=" ")</code></pre>`,
+          options: ["14", "amara fahim", "amara fahim ", "rajah", "rajah rani"],
+          correctAnswer: 3,
+          relatedNoteId: "note-9-8-7"
+        },
+        {
+          id: "pq-2024-p1-42",
+          questionNumber: 42,
+          content: `<p>රූපය 42.3 හි ඇති පයිතන් කේතයේ P – U ලේබලවලින් දැක්වෙන හිස්තැන් සඳහා සුදුසු ආදේශක යොදා එය ක්‍රියාත්මක කිරීමෙන්, රූපය 42.1 හි ඇති exports_imports.txt ගොනුව භාවිත කොට රූපය 42.2 න් දැක්වෙන ප්‍රතිදානය ලබාගත හැක.</p>
+          <p><b>Figure 42.1: exports_imports.txt ගොනුව</b></p><pre><code>Garments E 45%\nFuel I 20%\nMachinery I 15%\nTea E 20%\nChemicals I 10%\nRubber E 15%</code></pre>
+          <p><b>Figure 42.2: ප්‍රතිදානය</b></p><pre><code>Garments : 45%\nTea : 20%\nRubber : 15%</code></pre>
+          <p><b>Figure 42.3: පයිතන් කේතය</b></p><pre><code>P = open('exports_imports.txt','r')\nwhile True:\n  Q = P.readline()\n  if not Q:\n    R\n  item = Q.split()\n  if item[S] == "E":\n    print(item[T],":",item[U])\nP.close()</code></pre>
+          <p>හිස්තැන් සඳහා සුදුසු ආදේශක දැක්වෙන වරණය කුමක් ද?</p>`,
+          options: ["P-file, Q-line, R-break, S-1, T-0, U-2", "P-file, Q-line, R-continue, S-2, T-1, U-3", "P-file, Q-line, R-continue, S-2, T-1, U-3", "P-line, Q-file, R-continue, S-1, T-0, U-2", "P-line, Q-file, R-break, S-1, T-0, U-2"],
+          correctAnswer: 1,
+          relatedNoteId: "note-9-11-0"
+        },
+        {
+          id: "pq-2024-p1-43",
+          questionNumber: 43,
+          content: "<p>වෙබ් සම්පාදන මෙවලම් (web authoring tools) භාවිතයෙන් සෑදුන වෙබ් පිටු සම්බන්ධයෙන් පහත කවර වගන්ති නිවැරදි වේද?</p><p>A - එවැනි පිටුවක HTML කේතය ස්වයංක්‍රීයව සෑදේ.</p><p>B - පසුව HTML උසුලන අත්යුරුව එකතු කිරීමෙන් එවැනි පිටුවක් වැඩිදියුණු කළ හැකි ය.</p><p>C - බහුමාධ්‍ය (multimedia) අන්තර්ගත ඒවාට එකතු කළ නොහැක.</p>",
+          options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C යන සියල්ල ම"],
+          correctAnswer: 2,
+          relatedNoteId: "note-10-3-0"
+        },
+        {
+          id: "pq-2024-p1-44",
+          questionNumber: 44,
+          content: "<p>HTML විලාස පතක (style sheet) මූලික අරමුණ කුමක් ද?</p>",
+          options: ["HTML මූලාංගවලට (elements) ආකෘතිකරණ (formatting) හා විලාස (style) යෙදවීමට", "වෙබ් අඩවියක් සඳහා දත්ත සමුදා සෑදීමට", "වෙබ් පිටුවක ව්‍යුහය නියම කිරීමට", "දත්ත සමුදා වෙත පෝරම දත්ත යැවීමට", "වෙබ් පිටුවක අන්තර්ගතය යාවත්කාලීන කිරීමට"],
+          correctAnswer: 1,
+          relatedNoteId: "note-10-5-0"
+        },
+        {
+          id: "pq-2024-p1-45",
+          questionNumber: 45,
+          content: "<p>එක ගොනුවක් පමණක් වෙනස් කර, සම්පූර්ණ වෙබ් අඩවියකම පෙනුම වෙනස් කිරීමට පහත කවරක් භාවිත කළ හැකි ද?</p><p>A - බාහිර (external) CSS</p><p>B - පේළිගත (inline) CSS</p><p>C - අභ්‍යන්තරික (internal) CSS</p>",
+          options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C යන සියල්ල ම"],
+          correctAnswer: 1,
+          relatedNoteId: "note-10-5-0"
+        },
+        {
+          id: "pq-2024-p1-46",
+          questionNumber: 46,
+          content: `<p>HTML පෝරමයක POST භාවිත කිරීමේ අරමුණ කුමක් ද?</p>`,
+          options: ["පෝරමය ඉදිරිපත් (submit) කළ පසු තහවුරු කිරීමේ (confirmation) පණිවිඩයක් සංදර්ශනය කිරීමට", "පෝරමයේ දත්ත තිරයේ සංදර්ශනය කිරීමට", "වෙබ් පිටුව පුබුදු කිරීමට (refresh)", "සේවාදායකයෙන් (server) දත්ත ලබාගැනීමට", "පෝරමයේ දත්ත සේවාදායකයට යැවීමට"],
+          correctAnswer: 5,
+          relatedNoteId: "note-10-7-0"
+        },
+        {
+          id: "pq-2024-p1-47",
+          questionNumber: 47,
+          content: "<p>වෙබ් අඩවියක් ප්‍රසිද්ධ කිරීම (publishing) සම්බන්ධයෙන් නිවැරදි පහත කවරක් ද?</p><p>A - වෙබ් අඩවියක් ප්‍රසිද්ධ කිරීමට යමෙකු වසම් නාමයක් (domain name) ලබාගත යුතු ය.</p><p>B - තමාගේම පරිගණකය වෙබ් අඩවි සත්කාරකය (host) ලෙස භාවිත කිරීමට තීරණය කිරීමට පෙර, යමෙකු ඒ පිළිබඳව හොඳ පිරිවැය-ප්‍රතිලාභ (cost-benefit) විශ්ලේෂණයක් කළ යුතු ය.</p><p>C - අතථ්‍ය පෞද්ගලික සේවාදායකයක (virtual private server) හෝ තමන්ටම වෙන් වූ සේවාදායකයක (dedicated server) හෝ ප්‍රසිද්ධ කිරීමකට වඩා හවුලේ ප්‍රසිද්ධ කිරීම (shared hosting) සෑමවිටම වෙබ් අඩවියේ පරිශීලකයන්ට ඊට වේගවත් ප්‍රවේශවීම් ලබාදෙනු ඇත.</p>",
+          options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A B C යන සියල්ල ම"],
+          correctAnswer: 2,
+          relatedNoteId: "note-10-7-0"
+        },
+        {
+          id: "pq-2024-p1-48",
+          questionNumber: 48,
+          content: "<p>පහත කවරක් නිවැරදි වේද?</p>",
+          options: ["ආඩුයිනෝ ඌනෝ (Arduino Uno) යනු සරල සාර්ව ද්‍රව්‍ය අන්තර්ජාල (IoT) යෙදුම් ඇටවීමට භාවිත කරන නියමාවලියයි (protocol).", "LDR හා LED යනු, ආඩුයිනෝ ඌනෝ මත පදනම් වූ IoT යෙදුම් සඳහා භාවිත වන සංවේදක (sensors) වේ.", "ආඩුයිනෝ ඌනෝ පුවරුවක් හා පරිගණකයක් අතර ශ්‍රේණිගත සන්නිවේදනයකට (serial communication) මුල පිරීමට Serial.begin(9600) වලංගු බෝඩ් ශීඝ්‍රතාවක් (baud rate) සපයයි.", "ආඩුයිනෝ ඌනෝට දෘඪ ඩිස්කයක් නැති නිසා එයට අනවසර දත්ත ප්‍රවේශයන් විඳීමට සිදු නොවේ.", "ATmega328P ක්ෂුද්‍ර පාලකයෙහි A0 – A5 අතර තුඩු හතරට ඊතර්නෙට් පළිහක් (ethernet shield) සම්බන්ධ කළ යුතුම ය."],
+          correctAnswer: 3,
+          relatedNoteId: "note-11-2-0"
+        },
+        {
+          id: "pq-2024-p1-49",
+          questionNumber: 49,
+          content: "<p>පහත කවර වගන්ති සත්‍ය වේ ද?</p><p>A - ජනක කෘතිම බුද්ධි (generative AI) මෙවලම්වලට, ඔවුන් ඉගෙනගත් රටාවන්ට අනුව අලුත් අන්තර්ගත (content) හෝ දත්ත හෝ නිෂ්පාදනය කළ හැකි ය.</p><p>B - පරිශීලක ප්‍රේරක (user prompts) සහිත GPT වැනි ජනක කෘතිම බුද්ධි මෙවලම් භාවිතය යන්ත්‍ර-යන්ත්‍ර සහපැවැත්ම (coexistence) සඳහා උදාහරණයකි.</p><p>C - කෘතිම බුද්ධිය දැනට භාවිත වුවද, ප්‍රබල කෘතිම බුද්ධිය (strong AI) [මිනිස් සංජානනයට (cognition) සමාන සාමාන්‍ය බුද්ධිය හා හැකියාවන් සහිත යන්ත්‍ර] තවමත් න්‍යායාත්මක සංකල්පයක්ව පවතී.</p>",
+          options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C යන සියල්ල ම"],
+          correctAnswer: 3,
+          relatedNoteId: "note-13-1-0"
+        },
+        {
+          id: "pq-2024-p1-50",
+          questionNumber: 50,
+          content: "<p>පහත P හා Q වගන්ති සලකන්න:<br/>P - ක්වොන්ටම් පරිගණකයක ක්වබිටයක් (qubit), සාම්ප්‍රදායික පරිගණකයක බිටුවකට වඩා වැඩි තත්ව (states) ගණනක් තිබිය හැකි ය.<br/>Q - දැනට සාම්ප්‍රදායික පරිගණකවලට ළඟා විය නොහැකි ගණනය කිරීම්, ඇදහිය නොහැකි වේගයකින් කිරීමට ක්වොන්ටම් පරිගණකය පෙරනිමිති පායි.<br/>ඉහත වගන්ති දෙක සම්බන්ධයෙන් පහත කවරක් නිවැරදි වේද?</p>",
+          options: ["P හා Q යන වගන්ති දෙකම නිවැරදි වන අතර, P වගන්තිය, Q වගන්තියට හේතුව දක්වයි.", "P හා Q යන වගන්ති දෙකම නිවැරදි වන නමුත්, එම වගන්ති දෙකෙන් ඉදිරිපත් කෙරෙන කරුණු අතර සම්බන්ධයක් නැත.", "P වගන්තිය නිවැරදි වන අතර Q වගන්තිය වැරදි වේ.", "P වගන්තිය වැරදි වන අතර Q වගන්තිය නිවැරදි වේ.", "P හා Q වගන්ති දෙකම වැරදි වේ."],
+          correctAnswer: 1,
+          relatedNoteId: "note-13-3-0"
         }
       ]
     }
   };
     
+
