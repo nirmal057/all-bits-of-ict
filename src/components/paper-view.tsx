@@ -27,7 +27,7 @@ import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from './ui/t
 
 
 const parseQuestionContent = (content: string) => {
-    const regex = /\[(DIAGRAM|CODE:python|CODE:php):([^\]]+)\]/g;
+    const regex = /\[(DIAGRAM):([^\]]+)\]|\[(CODE:python|CODE:php)\]([\s\S]*?)\[\/\3\]/g;
     const parts = [];
     let lastIndex = 0;
     let match;
@@ -38,20 +38,15 @@ const parseQuestionContent = (content: string) => {
             parts.push(<div key={lastIndex} dangerouslySetInnerHTML={{ __html: content.substring(lastIndex, match.index) }} />);
         }
 
-        const type = match[1];
-        const idOrCode = match[2];
+        const diagramType = match[1];
+        const diagramId = match[2];
+        const codeType = match[3];
+        const codeContent = match[4];
 
-        if (type === 'DIAGRAM') {
-            parts.push(<PastPaperDiagram key={match.index} id={idOrCode} />);
-        } else if (type === 'CODE:python' || type === 'CODE:php') {
-            // Find the corresponding closing tag
-            const closeTag = `[/${type}]`;
-            const closeIndex = content.indexOf(closeTag, match.index);
-            if (closeIndex !== -1) {
-                const codeContent = content.substring(match.index + match[0].length, closeIndex);
-                parts.push(<pre key={match.index} className="p-4 rounded-md bg-muted/50 text-sm overflow-x-auto"><code className="font-mono">{codeContent}</code></pre>);
-                regex.lastIndex = closeIndex + closeTag.length; // Move regex index past the processed block
-            }
+        if (diagramType === 'DIAGRAM') {
+            parts.push(<PastPaperDiagram key={match.index} id={diagramId} />);
+        } else if (codeType) {
+             parts.push(<pre key={match.index} className="p-4 rounded-md bg-muted/50 text-sm overflow-x-auto"><code className="font-mono">{codeContent}</code></pre>);
         }
         
         lastIndex = regex.lastIndex;
@@ -402,5 +397,6 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         </div>
     );
 }
+
 
 

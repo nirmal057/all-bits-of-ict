@@ -1,21 +1,22 @@
 
+
 import type { Paper } from "../../types";
 
 export const paper2024: Paper = {
     id: "past-paper-2024",
     title: "අ.පො.ස (උසස් පෙළ) විභාගය/க.பொ.த (உயர் தர)ப் பரீட்சை/G.C.E. (A/L) Examination",
     year: 2024,
+    issuer: {
+      sinhala: "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
+      tamil: "இலங்கைப் பரீட்சைத் திணைக்களம்",
+      english: "Department of Examinations, Sri Lanka"
+    },
     subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය",
     subjectCode: 20,
     time: {
         sinhala: "පැය දෙකයි",
         tamil: "இரண்டு மணித்தியாலம்",
         english: "Two hours"
-    },
-    issuer: {
-      sinhala: "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
-      tamil: "இலங்கைப் பரீட்சைத் திணைக்களம்",
-      english: "Department of Examinations, Sri Lanka"
     },
     confidentiality: "රහස්‍යයි",
     content: {
@@ -97,7 +98,7 @@ export const paper2024: Paper = {
         {
             id: "pq-2024-p1-10",
             questionNumber: 10,
-            content: `<p>පහත වගුවේ දෙවැනි සහ තුන්වැනි පේළිවල ඉංග්‍රීසි වචන දෙකක් සහ ASCII කේතයට අනුව ඒවායේ ද්විමය නිරූපණයන් ඇත. No! හි ද්විමය නිරූපණය හිස්ව තබා ඇත.</p>[DIAGRAM:2024-p1-q10]<p>හිස්තැනට සුදුසු ආදේශකය කුමක් ද?</p>`,
+            content: "<p>පහත වගුවේ දෙවැනි සහ තුන්වැනි පේළිවල ඉංග්‍රීසි වචන දෙකක් සහ ASCII කේතයට අනුව ඒවායේ ද්විමය නිරූපණයන් ඇත. No! හි ද්විමය නිරූපණය හිස්ව තබා ඇත.</p>[DIAGRAM:2024-p1-q10]<p>හිස්තැනට සුදුසු ආදේශකය කුමක් ද?</p>",
             options: ["0100001 1001110 1101111", "1001110 0100001 1101111", "1001110 1101111 0100001", "1101110 0100001 1101111", "1101110 1101111 0100001"],
             correctAnswer: 3,
             relatedNoteId: "note-3-2-1"
@@ -460,3 +461,4 @@ P.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආ�
     }
   };
     
+
