@@ -18,24 +18,26 @@ import { CodeBlock } from './ui/code-block';
 
 
 const parseQuestionContent = (content: string) => {
-    const regex = /\[DIAGRAM:([^\]]+)\]|\[CODE:python\]([\s\S]*?)\[\/CODE\]/g;
+    const regex = /\[DIAGRAM:([^\]]+)\]|\[CODE:(python|html|php|text)\]([\s\S]*?)\[\/CODE\]/g;
     const parts = content.split(regex);
 
     return parts.map((part, index) => {
         if (!part) return null;
         
-        // Matched Diagram ID is at index 1, 3, 5, ...
-        if (index % 3 === 1 && part) {
+        // Matched Diagram ID is at index 1, 4, 7, ...
+        if (index % 4 === 1 && part) {
              return <PastPaperDiagram key={index} id={part} />;
         }
         
-        // Matched Code content is at index 2, 4, 6, ...
-        if (index % 3 === 2 && part) {
+        // Matched language type is at index 2, 5, 8...
+        const lang = parts[index - 1]; 
+        // Matched Code content is at index 3, 6, 9, ...
+        if (index % 4 === 3 && part) {
             return <CodeBlock key={index} code={part.trim()} />;
         }
 
         // The text between matches
-        if (index % 3 === 0) {
+        if (index % 4 === 0) {
             return <div key={index} dangerouslySetInnerHTML={{ __html: part }} />;
         }
 
@@ -69,7 +71,7 @@ const MCQQuestionView = ({
         <div id={question.id} className={cn("p-4 rounded-lg border transition-colors", isSubmitted && (isCorrect ? 'border-green-500 bg-green-50 dark:bg-green-900/20' : isIncorrect ? 'border-red-500 bg-red-50 dark:bg-red-900/20' : ''))}>
             <div className="flex items-start mb-4">
                 <span className="font-bold mr-4">{question.questionNumber}.</span>
-                <div className="flex-grow prose prose-sm max-w-none prose-p:my-1 prose-p:leading-normal">{parseQuestionContent(question.content)}</div>
+                <div className="flex-grow prose prose-p:my-1 prose-p:leading-normal prose-sm max-w-none">{parseQuestionContent(question.content)}</div>
             </div>
             
             <RadioGroup 
@@ -301,9 +303,9 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
 
                      <div className="paper-title-section text-center justify-center">
                         <div className="text-center leading-tight">
-                             <p className="font-bold">අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය, {paper.year}({paper.year+1})</p>
-                             <p className="font-bold">கல்விப் பொதுத் தராதரப் பத்திர (உயர் தரப்) பரீட்சை, {paper.year}({paper.year+1})</p>
-                             <p className="font-bold">General Certificate of Education (Adv. Level) Examination, {paper.year}({paper.year+1})</p>
+                             <p className="font-bold">අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය, {paper.year}({new Date(paper.year, 0, 1).getFullYear() + 1})</p>
+                             <p className="font-bold">கல்விப் பொதுத் தராதரப் பத்திர (உயர் தரப்) பரீட்சை, {paper.year}({new Date(paper.year, 0, 1).getFullYear() + 1})</p>
+                             <p className="font-bold">General Certificate of Education (Adv. Level) Examination, {paper.year}({new Date(paper.year, 0, 1).getFullYear() + 1})</p>
                         </div>
                     </div>
 
@@ -348,5 +350,3 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         </div>
     );
 }
-
-    

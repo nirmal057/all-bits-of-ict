@@ -40,7 +40,7 @@ export const paper2023: Paper = {
             {
             id: "pq-2023-p1-24",
             questionNumber: 24,
-            content: "<p>යෝජිත තොරතුරු පද්ධතියක් සඳහා සෘජු ක්‍රියාවට නැංවීම (Direct implementation) වෙනුවට සමාන්තර ක්‍රියාවට නැංවීම (Parallel implementation) තෝරා ගැනීමට හේතුවක් විය හැක්කේ පහත කවරක් ද?</p>",
+            content: "<p>යෝජිත තොරතුරු පද්ධතියක් සඳහා, සෘජු ක්‍රියාවට නැංවීම (Direct implementation) වෙනුවට සමාන්තර ක්‍රියාවට නැංවීම (Parallel implementation) තෝරා ගැනීමට හේතුවක් විය හැක්කේ පහත කවරක් ද?</p>",
             options: ["සෘජු ක්‍රියාවට නැංවීමට වඩා සමාන්තර ක්‍රියාවට නැංවීම ලාභදායී වීම.", "සමාන්තර ක්‍රියාවට නැංවීමේදී පද්ධති දෙකක් එකවර ක්‍රියාත්මක කිරීමේ පිරිවැය වැඩි වීම.", "පැරණි සහ නව පද්ධති දෙකෙහි ප්‍රතිදාන සංසන්දනය කිරීමෙන් නව පද්ධතියේ දෝෂ හඳුනාගත හැකි වීම.", "සමාන්තර ක්‍රියාවට නැංවීම සෘජු ක්‍රියාවට නැංවීමට වඩා වේගවත් වීම.", "සමාන්තර ක්‍රියාවට නැංවීමේදී පරිශීලකයින්ට එකවර පද්ධති දෙකක් සමඟ වැඩ කිරීමට සිදු වීම."],
             correctAnswer: 3,
             relatedNoteId: "note-7-9-0"
@@ -48,7 +48,7 @@ export const paper2023: Paper = {
         {
             id: "pq-2023-p1-25",
             questionNumber: 25,
-            content: "<p>පහත දැක්වෙන දත්ත ගැලීම් සටහන (DFD) සලකන්න.<br/><i>(A DFD diagram is shown)</i><br/>ඉහත DFD හි ඇති දෝෂය කුමක් ද?</p>",
+            content: "<p>පහත දැක්වෙන දත්ත ගැලීම් සටහන (DFD) සලකන්න.</p>[DIAGRAM:2023-p1-q25]<p>ඉහත DFD හි ඇති දෝෂය කුමක් ද?</p>",
             options: ["D1 දත්ත ගබඩාව, ක්‍රියාවලියකට දත්ත ලබා දිය නොහැක.", "P2 ක්‍රියාවලියෙන් දත්ත ප්‍රවාහයක් ආරම්භ විය නොහැක.", "P1 ක්‍රියාවලියට ආදානයක් නොමැත.", "E1 භූතාර්ථයට ප්‍රතිදානයක් නොමැත.", "P1 ක්‍රියාවලියෙන් P2 ක්‍රියාවලියට දත්ත ගැලිය නොහැක."],
             correctAnswer: 3,
             relatedNoteId: "note-7-6-0"
@@ -72,7 +72,7 @@ export const paper2023: Paper = {
         {
             id: "pq-2023-p1-28",
             questionNumber: 28,
-            content: "<p>පහත දැක්වෙන්නේ, මගියකු සහ දුම්රිය දෙපාර්තමේන්තුවේ ටිකට්පත් වෙන්කිරීමේ පද්ධතිය අතර ඇති අන්තර්ක්‍රියාවන් පෙන්වන සන්දර්භ සටහනකි (context diagram).<br/><i>(A context diagram is shown)</i><br/>ඉහත P, Q සහ R සඳහා වඩාත් සුදුසු ආදේශක පිළිවෙළින් දැක්වෙන්නේ පහත කවරක ද?</p>",
+            content: "<p>පහත දැක්වෙන්නේ, මගියකු සහ දුම්රිය දෙපාර්තමේන්තුවේ ටිකට්පත් වෙන්කිරීමේ පද්ධතිය අතර ඇති අන්තර්ක්‍රියාවන් පෙන්වන සන්දර්භ සටහනකි (context diagram).</p>[DIAGRAM:2023-p1-q28]<p>ඉහත P, Q සහ R සඳහා වඩාත් සුදුසු ආදේශක පිළිවෙළින් දැක්වෙන්නේ පහත කවරක ද?</p>",
             options: ["P - ගමනාන්තය සහ වේලාව, Q - ටිකට්පත, R - ගෙවීම", "P - ගමනාන්තය සහ වේලාව, Q - ගෙවීම, R - ටිකට්පත", "P - ටිකට්පත, Q - ගමනාන්තය සහ වේලාව, R - ගෙවීම", "P - ගෙවීම, Q - ටිකට්පත, R - ගමනාන්තය සහ වේලාව", "P - ගෙවීම, Q - ගමනාන්තය සහ වේලාව, R - ටිකට්පත"],
             correctAnswer: 1,
             relatedNoteId: "note-7-6-0"
@@ -80,7 +80,7 @@ export const paper2023: Paper = {
         {
             id: "pq-2023-p1-29",
             questionNumber: 29,
-            content: "<p>පහත දැක්වෙන භූතාර්ථ සම්බන්ධතා (ER) රූපසටහන සලකන්න. Student, Module සහ Programme යනු භූතාර්ථ වන අතර අනෙක් ඒවා උපලක්ෂණ වේ.<br/><i>(An ER diagram is shown)</i><br/>ඉහත රූපසටහන සම්බන්ධයෙන් පහත කවර වගන්තියක් අසත්‍ය වේ ද?</p>",
+            content: "<p>පහත දැක්වෙන භූතාර්ථ සම්බන්ධතා (ER) රූපසටහන සලකන්න. Student, Module සහ Programme යනු භූතාර්ථ වන අතර අනෙක් ඒවා උපලක්ෂණ වේ.</p>[DIAGRAM:2023-p1-q29]<p>ඉහත රූපසටහන සම්බන්ධයෙන් පහත කවර වගන්තියක් අසත්‍ය වේ ද?</p>",
             options: ["එක් ශිෂ්‍යයෙකුට (student) ඇත්තේ එක් ලියාපදිංචි අංකයක් (S_regNo) පමණි.", "එක් වැඩසටහනක (programme) බොහෝ මොඩියුල (modules) ඇත.", "එක් මොඩියුලයක් බොහෝ වැඩසටහන්වලට අයත් විය හැක.", "එක් මොඩියුලයක් බොහෝ සිසුන් විසින් හදාරනු ලැබේ.", "එක් ශිෂ්‍යයෙකුට බොහෝ දුරකථන අංක තිබිය හැක."],
             correctAnswer: 3,
             relatedNoteId: "note-8-2-0"
@@ -119,7 +119,7 @@ export const paper2023: Paper = {
         },
         {
             id: "pq-2023-p1-34",
-            content: "<p>භූතාර්ථ සම්බන්ධතා (ER) රූපසටහනක් සහ එහි සංරචක සලකන්න.</p><p><i>(An ER Diagram is shown with labels P, Q, R, S)</i></p><p>P, Q, R සහ S මගින් පිළිවෙළින් දැක්වෙන්නේ පහත කවරක් ද?</p>",
+            content: "<p>භූතාර්ථ සම්බන්ධතා (ER) රූපසටහනක් සහ එහි සංරචක සලකන්න.</p>[DIAGRAM:2023-p1-q34]<p>P, Q, R සහ S මගින් පිළිවෙළින් දැක්වෙන්නේ පහත කවරක් ද?</p>",
             questionNumber: 34,
             options: ["භූතාර්ථය, ප්‍රාථමික යතුර, බහු-අගය උපලක්ෂණය, ව්‍යුත්පන්න උපලක්ෂණය", "භූතාර්ථය, බහු-අගය උපලක්ෂණය, ව්‍යුත්පන්න උපලක්ෂණය, ප්‍රාථමික යතුර", "ව්‍යුත්පන්න උපලක්ෂණය, බහු-අගය උපලක්ෂණය, භූතාර්ථය, ප්‍රාථමික යතුර", "ප්‍රාථමික යතුර, ව්‍යුත්පන්න උපලක්ෂණය, බහු-අගය උපලක්ෂණය, භූතාර්ථය", "ප්‍රාථමික යතුර, භූතාර්ථය, ව්‍යුත්පන්න උපලක්ෂණය, බහු-අගය උපලක්ෂණය"],
             correctAnswer: 1,
@@ -127,7 +127,7 @@ export const paper2023: Paper = {
         },
         {
             id: "pq-2023-p1-35",
-            content: "<p>පහත දැක්වෙන භූතාර්ථ සම්බන්ධතා (ER) රූපසටහන, ශිෂ්‍යයකුට එක වරකට එක් පොතක් පමණක් ණයට ගත හැකි පුස්තකාල පද්ධතියක් නිරූපණය කරයි. ණයට ගත් දිනය සහ ආපසු දිය යුතු දිනය ද පද්ධතිය සටහන් කර ගනී.<br/><i>(An ER diagram is shown)</i><br/>ඉහත ER රූපසටහන සම්බන්ධක දත්ත සමුදායකට අනුරූපණය (map) කිරීමේදී සෑදෙන නිවැරදි වගු සහ ඒවායේ ප්‍රාථමික යතුරු පහත කවරක දැක්වේ ද?</p>",
+            content: "<p>පහත දැක්වෙන භූතාර්ථ සම්බන්ධතා (ER) රූපසටහන, ශිෂ්‍යයකුට එක වරකට එක් පොතක් පමණක් ණයට ගත හැකි පුස්තකාල පද්ධතියක් නිරූපණය කරයි. ණයට ගත් දිනය සහ ආපසු දිය යුතු දිනය ද පද්ධතිය සටහන් කර ගනී.<br/>[DIAGRAM:2023-p1-q35]<br/>ඉහත ER රූපසටහන සම්බන්ධක දත්ත සමුදායකට අනුරූපණය (map) කිරීමේදී සෑදෙන නිවැරදි වගු සහ ඒවායේ ප්‍රාථමික යතුරු පහත කවරක දැක්වේ ද?</p>",
             questionNumber: 35,
             options: ["Student(RegNo, Name), Book(BookId, Title)", "Student(RegNo, Name), Book(BookId, Title), Student_Book(RegNo, BookId, BorrowDate, ReturnDate)", "Student(RegNo, Name, BookId, BorrowDate, ReturnDate), Book(BookId, Title)", "Student(RegNo, Name), Book(BookId, Title, RegNo, BorrowDate, ReturnDate)", "Student(RegNo, Name, BorrowDate, ReturnDate), Book(BookId, Title)"],
             correctAnswer: 4,
@@ -152,7 +152,7 @@ export const paper2023: Paper = {
         {
             id: "pq-2023-p1-41",
             questionNumber: 41,
-            content: "<p>පහත දැක්වෙන පයිතන් කේතය සලකන්න.<br/><code>for i in range(1, 10, 3): print(i, end = ' ')</code><br/>ඉහත කේතයේ ප්‍රතිදානය කුමක් ද?</p>",
+            content: "<p>පහත දැක්වෙන පයිතන් කේත ඛණ්ඩය සලකන්න.<br/><code>for i in range(1, 10, 3): print(i, end = ' ')</code><br/>ඉහත කේතයේ ප්‍රතිදානය කුමක් ද?</p>",
             options: ["1 2 3", "1 4 7", "1 4 7 10", "1 3 5 7 9", "3 6 9"],
             correctAnswer: 2,
             relatedNoteId: "note-9-8-6",
@@ -160,7 +160,7 @@ export const paper2023: Paper = {
         {
             id: "pq-2023-p1-42",
             questionNumber: 42,
-            content: `<p>පහත දැක්වෙන පයිතන් කේතයේ ප්‍රතිදානය කුමක් ද?</p>[CODE:python]def myfunc(text):
+            content: `[CODE:python]def myfunc(text):
   x = text.split()
   return x[0], x[-1]
 
@@ -174,7 +174,7 @@ print(y, "-", z)[/CODE]`,
         {
             id: "pq-2023-p1-43",
             questionNumber: 43,
-            content: `<p>පහත දැක්වෙන පයිතන් කේත ඛණ්ඩයේ ප්‍රතිදානය කුමක් ද?</p>[CODE:python]list1 = [5, 1, 8, 9, 2]
+            content: `[CODE:python]list1 = [5, 1, 8, 9, 2]
 i = 0
 while True:
   if list1[i] % 2 == 0:
@@ -188,7 +188,7 @@ while True:
         {
             id: "pq-2023-p1-44",
             questionNumber: 44,
-            content: `<p>පහත දැක්වෙන පයිතන් කේතය ක්‍රියාත්මක කළ විට එහි ප්‍රතිදානය කුමක් ද?</p>[CODE:python]data = {1:"A", 2:"B", 3:"C"}
+            content: `[CODE:python]data = {1:"A", 2:"B", 3:"C"}
 value = data.pop(2)
 print(value, len(data))[/CODE]`,
             options: ["A 2", "A 3", "B 2", "B 3", "C 2"],
@@ -198,7 +198,7 @@ print(value, len(data))[/CODE]`,
         {
             id: "pq-2023-p1-45",
             questionNumber: 45,
-            content: `<p>පහත දැක්වෙන පයිතන් කේතයේ ප්‍රතිදානය කුමක් ද?</p>[CODE:python]count = 1
+            content: `[CODE:python]count = 1
 for i in range(1, 4):
   for j in range(1, 4):
     if i == j:
@@ -228,7 +228,20 @@ print(count)[/CODE]`,
         {
             id: "pq-2023-p1-48",
             questionNumber: 48,
-            content: `<p>පහත කවරක් PHP කේත ඛණ්ඩයක් වෙබ් සේවාදායකයක (web server) ක්‍රියාත්මක කළ විට එහි ප්‍රතිදානය වේ ද?</p><pre><code>&lt;?php\n  $a = 5;\n  $b = '5';\n  if ($a==$b) {\n    echo "Yes";\n  } else {\n    echo "No";\n  }\n  if ($a===$b) {\n    echo "Yes";\n  } else {\n    echo "No";\n  }\n?&gt;</code></pre>`,
+            content: `<p>පහත කවරක් PHP කේත ඛණ්ඩයක් වෙබ් සේවාදායකයක (web server) ක්‍රියාත්මක කළ විට එහි ප්‍රතිදානය වේ ද?</p>[CODE:php]<?php
+  $a = 5;
+  $b = '5';
+  if ($a==$b) {
+    echo "Yes";
+  } else {
+    echo "No";
+  }
+  if ($a===$b) {
+    echo "Yes";
+  } else {
+    echo "No";
+  }
+?>[/CODE]`,
             options: ["YesYes", "YesNo", "NoYes", "NoNo", "දෝෂ පණිවුඩයක්"],
             correctAnswer: 2,
             relatedNoteId: "note-10-7-0",
