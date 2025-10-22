@@ -14,7 +14,7 @@ export const note_9_1_3: Note = {
             
             <h5 class="font-semibold mt-4">1. ව්‍යාජ කේතය (Pseudocode)</h5>
             <p>මෙය මිනිස් භාෂාව (ඉංග්‍රීසි) සහ ක්‍රමලේඛන ව්‍යුහයන් මිශ්‍ර කර, විසඳුමේ තර්කනය ලිවීමේ ක්‍රමයකි.</p>
-            <pre class="bg-gray-100 dark:bg-gray-900 p-3 rounded-md mt-2"><code>
+            <pre class="p-3 rounded-md mt-2"><code>
 Begin
     // ආදාන ලබාගැනීම
     Read mark1, mark2, mark3

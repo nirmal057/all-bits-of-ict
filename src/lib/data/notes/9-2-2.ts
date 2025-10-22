@@ -1,4 +1,3 @@
-
 import type { Note } from "../../types";
 
 export const note_9_2_2: Note = {
@@ -15,7 +14,7 @@ export const note_9_2_2: Note = {
         <p>අපි අපගේ "ශිෂ්‍ය සාමාර්ථය ගණනය කිරීමේ" ගැටලුවට මෙම ක්‍රමය යොදා ගනිමු.</p>
 
         <h5 class="font-semibold mt-4">පිරිපහදු මට්ටම 1 (ඉතා වියුක්ත)</h5>
-        <pre class="bg-gray-100 dark:bg-gray-900 p-3 rounded-md mt-2 text-black dark:text-white"><code>Begin
+        <pre class="p-3 rounded-md mt-2"><code>Begin
     1. අවශ්‍ය ලකුණු ලබාගන්න.
     2. සාමාන්‍යය ගණනය කරන්න.
     3. තත්ත්වය තීරණය කර පෙන්වන්න.
@@ -24,7 +23,7 @@ End</code></pre>
 
         <h5 class="font-semibold mt-4">පිරිපහදු මට්ටම 2 (තරමක් විස්තරාත්මක)</h5>
         <p>දැන්, අපි 1 වන මට්ටමේ එක් එක් පියවර තවදුරටත් විස්තර කරමු.</p>
-         <pre class="bg-gray-100 dark:bg-gray-900 p-3 rounded-md mt-2 text-black dark:text-white"><code>Begin
+         <pre class="p-3 rounded-md mt-2"><code>Begin
     // පියවර 1 පිරිපහදු කිරීම
     Read mark1, mark2, mark3
 
@@ -43,7 +42,7 @@ End</code></pre>
 
         <h5 class="font-semibold mt-4">පිරිපහදු මට්ටම 3 (ක්‍රමලේඛයට ආසන්න)</h5>
         <p>අවශ්‍ය නම්, අපට මෙය තවදුරටත්, නිශ්චිත ක්‍රමලේඛන භාෂාවක ශ්‍රිත සහ විචල්‍යයන්ට සමාන වන සේ පිරිපහදු කළ හැක.</p>
-         <pre class="bg-gray-100 dark:bg-gray-900 p-3 rounded-md mt-2 text-black dark:text-white"><code>Function CalculateStatus()
+         <pre class="p-3 rounded-md mt-2"><code>Function CalculateStatus()
     Declare Integer mark1, mark2, mark3
     Declare Real average
     Declare String status
@@ -67,4 +66,3 @@ End Function</code></pre>
     `,
     tags: ["stepwise refinement", "top-down design", "problem solving", "algorithm design"],
 };
-
