@@ -3,15 +3,15 @@ import type { Paper } from "../../types";
 
 export const paper2019: Paper = {
     id: "past-paper-2019",
-    title: "2019 A/L ICT Paper",
+    title: "2019 A/L ICT Paper I",
     year: 2019,
-    subject: "Information and Communication Technology",
+    subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය",
     subjectCode: 20,
-    time: "Three hours",
-    confidentiality: "Confidential",
+    time: "පැය තුනයි",
+    confidentiality: "රහස්‍යයි",
     content: {
       title: "Paper I",
-      instructions: "* Answer all the questions.\\n* Write your Index Number in the space provided in the answer sheet.\\n* Instructions are also given on the back of the answer sheet. Follow those carefully.\\n* In each of the questions 1 to 50, pick one of the alternatives from (1), (2), (3), (4), (5) which is correct or most appropriate and mark your response on the answer sheet with a cross (x) in accordance with the instructions given on the back of the answer sheet.\\n* Use of calculators is not allowed.",
+      instructions: "* මෙම ප්‍රශ්න පත්‍රයේ සියලුම ප්‍රශ්නවලට පිළිතුරු සපයන්න.\n* පිළිතුරු පත්‍රයෙහි නියමිත ස්ථානයේ ඔබගේ විභාග අංකය ලියන්න.\n* පිළිතුරු පත්‍රයේ පිටුපස ඇති උපදෙස් ද කියවා බලන්න. එම උපදෙස් ප්‍රවේශමෙන් පිළිපදින්න.\n* 1 සිට 50 දක්වා එක් එක් ප්‍රශ්නය සඳහා, (1), (2), (3), (4), (5) යන විකල්ප අතුරින් නිවැරදි හෝ වඩාත් සුදුසු පිළිතුර තෝරා පිළිතුරු පත්‍රයේ පිටුපස ඇති උපදෙස් අනුව, ඔබේ පිළිතුර (x) ලකුණකින් සලකුණු කරන්න.\n* ගණක යන්ත්‍ර භාවිතය තහනම්.",
       questions: [
         {
           id: "pq-2019-p1-1",
@@ -366,6 +366,3 @@ export const paper2019: Paper = {
       ]
     }
   };
-
-
-    
