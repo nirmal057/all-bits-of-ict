@@ -1,3 +1,4 @@
+
 import type { Paper } from "../../types";
 
 export const paper2012: Paper = {
@@ -24,7 +25,7 @@ export const paper2012: Paper = {
             questionNumber: "4(a)",
             content: "<p>List the Inputs and the Output for the problem: Inputs: i) Input to indicate end of iteration ii) Food Type/Price of the food type iii) Number of items of the food type Output: Payment due for the tray</p>",
             totalMarks: 2,
-            relatedNote: "note-1-1-2"
+            relatedNoteId: "note-1-1-2"
           }
         ]
       }

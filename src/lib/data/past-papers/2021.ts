@@ -3,7 +3,7 @@ import type { Paper } from "../../types";
 
 export const paper2021: Paper = {
     id: "past-paper-2021",
-    title: "2021 A/L ICT Paper I (2022)",
+    title: "2021 A/L ICT Paper I",
     year: 2021,
     subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය",
     subjectCode: 20,
@@ -72,7 +72,18 @@ export const paper2021: Paper = {
         {
             id: "pq-2021-p1-8",
             questionNumber: 8,
-            content: "<p>ගොනුවක ඇති සෑම බයිටයකම අගය දශමය ආකාරයෙන් දැක්වීමට යම් විධානයක් භාවිත කළ හැක. එක්තරා ගොනුවක් පහත පාඨයෙන් සමන්විත යැයි සිතන්න.</p><pre><code>Love trees!</code></pre><p>පහත දක්වා ඇති සටහන් (i) සහ (ii) සලකා බලමින්, එකී විධානය ඉහත ගොනුව මත ක්‍රියාත්මක කළ විට ලබාදෙන නිවැරදි ප්‍රතිදානය තෝරන්න.</p><p><b>සටහන්:</b><br/>(i) ASCII වගුවේ තෝරාගත් පේළි කිහිපයක් පහත දැක්වේ.<br/>| දශමය | අනු ලක්ෂණය | | දශමය | අනු ලක්ෂණය |<br/>|:---:|:---:|:---:|:---:|:---:|<br/>| 10 | (LINE FEED) | | 108 | l |<br/>| 32 | (SPACE) | | 111 | o |<br/>| 33 | ! | | 114 | r |<br/>| 76 | L | | 115 | s |<br/>| 101 | e | | 116 | t |<br/>| | | | 118 | v |<br/>(ii) ගොනුව LINEFEED අනුලක්ෂණයෙන් අවසන් වේ.</p>",
+            content: `<p>ගොනුවක ඇති සෑම බයිටයකම අගය දශමය ආකාරයෙන් දැක්වීමට යම් විධානයක් භාවිත කළ හැක. එක්තරා ගොනුවක් පහත පාඨයෙන් සමන්විත යැයි සිතන්න.</p><pre><code>Love trees!</code></pre><p>පහත දක්වා ඇති සටහන් (i) සහ (ii) සලකා බලමින්, එකී විධානය ඉහත ගොනුව මත ක්‍රියාත්මක කළ විට ලබාදෙන නිවැරදි ප්‍රතිදානය තෝරන්න.</p><p><b>සටහන්:</b><br/>(i) ගොනුව LINEFEED අනුලක්ෂණයෙන් අවසන් වේ.</p><p>(ii) 7-bit ASCII වගුවේ තෝරාගත් පේළි කිහිපයක් පහත දැක්වේ.</p>
+            <table class='w-full border-collapse my-2 text-sm'>
+              <thead class='bg-muted'><tr class='text-left'><th class='p-2 border'>Char</th><th class='p-2 border'>Decimal</th><th class='p-2 border'>Char</th><th class='p-2 border'>Decimal</th></tr></thead>
+              <tbody>
+                <tr><td class='p-1 border'>(LINE FEED)</td><td class='p-1 border'>10</td><td class='p-1 border'>l</td><td class='p-1 border'>108</td></tr>
+                <tr><td class='p-1 border'>(SPACE)</td><td class='p-1 border'>32</td><td class='p-1 border'>o</td><td class='p-1 border'>111</td></tr>
+                <tr><td class='p-1 border'>!</td><td class='p-1 border'>33</td><td class='p-1 border'>r</td><td class='p-1 border'>114</td></tr>
+                <tr><td class='p-1 border'>L</td><td class='p-1 border'>76</td><td class='p-1 border'>s</td><td class='p-1 border'>115</td></tr>
+                <tr><td class='p-1 border'>e</td><td class='p-1 border'>101</td><td class='p-1 border'>t</td><td class='p-1 border'>116</td></tr>
+                <tr><td class='p-1 border'></td><td class='p-1 border'></td><td class='p-1 border'>v</td><td class='p-1 border'>118</td></tr>
+              </tbody>
+            </table>`,
             options: ["76 111 118 101 32 116 114 101 101 115 10", "76 111 118 101 116 114 101 101 115 33 10", "76 111 118 101 32 116 114 101 101 115 33 10", "108 111 118 101 116 114 101 101 115 33 10", "108 111 118 101 32 116 114 101 101 115 33 10"],
             correctAnswer: 3,
             relatedNoteId: "note-3-2-1",
@@ -176,7 +187,7 @@ export const paper2021: Paper = {
         {
             id: "pq-2021-p1-21",
             questionNumber: 21,
-            content: "<p>A ලැයිස්තුවේ දක්වා ඇති තොරතුරු පද්ධති වර්ග කිහිපය හා B ලැයිස්තුවේ දක්වා ඇති නිදසුන් කිහිපය සලකන්න.</p><p>| A ලැයිස්තුව | B ලැයිස්තුව |<br/>|:---|:---|<br/>| A1 – ව්‍යවසාය සම්පත් සැලසුම් (ERP) පද්ධතිය | B1 – බැංකුවක පවතින පාරිභෝගික ගිණුම් පද්ධතියක් |<br/>| A2 – විශේෂඥ (expert) පද්ධතිය | B2 – නිමි ඇඳුම් ව්‍යාපාරයක නිෂ්පාදනය, අලෙවිකරණය හා වෙළෙඳාම පහසු කෙරෙන පද්ධතියක් |<br/>| A3 – ගනුදෙනු (transaction) සැකසුම් පද්ධතිය | B3 – දැනුම් ගබඩාවක් (knowledge base) භාවිත කර ආයුර්වේද ඖෂධ නියම කෙරෙන පද්ධතියක් |</p>",
+            content: "<p>A ලැයිස්තුවේ දක්වා ඇති තොරතුරු පද්ධති වර්ග කිහිපය හා B ලැයිස්තුවේ දක්වා ඇති නිදසුන් කිහිපය සලකා බලන්න.</p><p>| A ලැයිස්තුව | B ලැයිස්තුව |<br/>|:---|:---|<br/>| A1 – ව්‍යවසාය සම්පත් සැලසුම් (ERP) පද්ධතිය | B1 – බැංකුවක පවතින පාරිභෝගික ගිණුම් පද්ධතියක් |<br/>| A2 – විශේෂඥ (expert) පද්ධතිය | B2 – නිමි ඇඳුම් ව්‍යාපාරයක නිෂ්පාදනය, අලෙවිකරණය හා වෙළෙඳාම පහසු කෙරෙන පද්ධතියක් |<br/>| A3 – ගනුදෙනු (transaction) සැකසුම් පද්ධතිය | B3 – දැනුම් ගබඩාවක් (knowledge base) භාවිත කර ආයුර්වේද ඖෂධ නියම කෙරෙන පද්ධතියක් |</p>",
             options: ["A1-B1, A2-B2, A3-B3", "A1-B2, A2-B3, A3-B1", "A1-B3, A2-B1, A3-B2", "A1-B2, A2-B1, A3-B3", "A1-B3, A2-B2, A3-B1"],
             correctAnswer: 2,
             relatedNoteId: "note-7-2-0",

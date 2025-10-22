@@ -1,3 +1,4 @@
+
 import type { Paper } from "../../types";
 
 export const paper2017: Paper = {
@@ -18,7 +19,7 @@ export const paper2017: Paper = {
             content: "<p>Who is considered to have proposed the stored program concept first?</p>",
             options: [ "Von Neumann", "Charles Babbage", "Alan Turing", "Bill Gates", "Dennis Ritchie"],
             correctAnswer: 1,
-            relatedNote: "note-2-2-3"
+            relatedNoteId: "note-2-2-1"
           }
       ]
     }

@@ -61,5 +61,5 @@ export const note_1_1_2: Note = {
       <Activity id="activity-data-processing-animation" />
     `,
     tags: ["data processing", "input", "output", "storage", "GIGO"],
-    relatedQuestions: [{ id: "pq-2024-p2-2a-i", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2012-p2-4a", content: "", questionNumber: "", totalMarks: 0}],
+    relatedQuestions: [{ id: "pq-2012-p2-4a", content: "", questionNumber: "", totalMarks: 0}],
 };
