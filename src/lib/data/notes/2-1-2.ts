@@ -76,7 +76,30 @@ export const note_2_1_2: Note = {
         </li>
         <li><b>උදාහරණ:</b> රොබෝ තාක්ෂණය, ස්නායුක ජාල, ස්වභාවික භාෂා සැකසුම් පද්ධති.</li>
       </ul>
+      
+      <h3 class="mt-6">සාරාංශ වගුව</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full my-4 border">
+          <thead>
+            <tr class="bg-muted">
+              <th class="p-2 border">පරම්පරාව</th>
+              <th class="p-2 border">ප්‍රධාන තාක්ෂණය</th>
+              <th class="p-2 border">ලක්ෂණ</th>
+              <th class="p-2 border">උදාහරණ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="p-2 border font-semibold">1 වන</td><td class="p-2 border">රික්තක නළ</td><td class="p-2 border">විශාලයි, අධික තාපය, අඩු විශ්වසනීයත්වය</td><td class="p-2 border">ENIAC, UNIVAC</td></tr>
+            <tr><td class="p-2 border font-semibold">2 වන</td><td class="p-2 border">ට්‍රාන්සිස්ටර</td><td class="p-2 border">කුඩායි, වේගවත්, අඩු තාපය</td><td class="p-2 border">IBM 1401</td></tr>
+            <tr><td class="p-2 border font-semibold">3 වන</td><td class="p-2 border">අනුකලිත පරිපථ (IC)</td><td class="p-2 border">තවත් කුඩායි, බහු-කාර්ය හැකියාව</td><td class="p-2 border">IBM-360</td></tr>
+            <tr><td class="p-2 border font-semibold">4 වන</td><td class="p-2 border">ක්ෂුද්‍ර සකසන (Microprocessor)</td><td class="p-2 border">පුද්ගලික පරිගණක (PC) බිහිවීම, GUI, ජාලකරණය</td><td class="p-2 border">Apple Macintosh</td></tr>
+            <tr><td class="p-2 border font-semibold">5 වන</td><td class="p-2 border">කෘත්‍රිම බුද්ධිය (AI) & ULSI</td><td class="p-2 border">සමාන්තර සැකසුම, ස්වයං-ඉගෙනුම</td><td class="p-2 border">රොබෝ තාක්ෂණය</td></tr>
+          </tbody>
+        </table>
+      </div>
     `,
     tags: ["computer generations", "vacuum tubes", "transistors", "integrated circuits", "microprocessors", "ai"],
-    relatedQuestions: ["pq-2017-p1-1"]
+    relatedQuestions: ["pq-2017-p1-1", "pq-2020-p1-3"]
 };
+
+    

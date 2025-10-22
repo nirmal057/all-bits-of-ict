@@ -14,16 +14,44 @@ export const note_4_2_0: Note = {
       <ul>
         <li><b>න්‍යායදේශ නීතිය (Commutative Law):</b> A + B = B + A සහ A . B = B . A</li>
         <li><b>සාංඝටන නීතිය (Associative Law):</b> (A + B) + C = A + (B + C) සහ (A . B) . C = A . (B . C)</li>
-        <li><b>විඝටන නීතිය (Distributive Law):</b> A . (B + C) = (A . B) + (A . C)</li>
+        <li><b>විඝටන නීතිය (Distributive Law):</b> A . (B + C) = (A . B) + (A . C) සහ A + (B . C) = (A + B) . (A + C)</li>
         <li><b>සර්වසාම්‍ය නීතිය (Identity Law):</b> A + 0 = A සහ A . 1 = A</li>
+        <li><b>ශුන්‍යතා නීතිය (Annulment Law):</b> A + 1 = 1 සහ A . 0 = 0</li>
+        <li><b>අනුපූරක නීතිය (Complement Law):</b> A + A' = 1 සහ A . A' = 0</li>
         <li><b>සමතිරික්තතා නීතිය (Redundancy/Idempotent Law):</b> A + A = A සහ A . A = A</li>
         <li><b>ඩි මෝගන්ගේ නීතිය (De Morgan's Theorem):</b> (A + B)' = A' . B' සහ (A . B)' = A' + B'</li>
+        <li><b>අවශෝෂණ නීතිය (Absorption Law):</b> A + (A . B) = A සහ A . (A + B) = A</li>
       </ul>
 
       <h3>ප්‍රකාශන සුළු කිරීමේ ක්‍රම</h3>
       <h4>1. වීජ ගණිතමය ක්‍රමය (Algebraic Simplification)</h4>
       <p>ඉහත සඳහන් බූලීය නීති සහ ප්‍රත්‍යක්ෂ භාවිතා කර, තාර්කික ප්‍රකාශනයක් පියවරෙන් පියවර සුළු කිරීම මෙමගින් සිදු වේ.</p>
-      
+      <div class="my-6 p-4 border rounded-lg bg-background">
+        <h4 class="font-bold text-lg mb-2">වීජ ගණිතමය සුළු කිරීමේ උදාහරණයක්</h4>
+        <p>ප්‍රකාශනය: <code>Z = A'B'C + A'BC + AB'C</code></p>
+        <ol class="list-decimal pl-5 mt-2 space-y-2 text-sm">
+            <li><b>පියවර 1:</b> පළමු පද දෙකෙන් පොදු සාධකය (A'C) ඉවතට ගන්න.<br/>
+                <code>Z = A'C(B' + B) + AB'C</code>
+            </li>
+            <li><b>පියවර 2:</b> අනුපූරක නීතිය (Complement Law) යොදන්න (B' + B = 1).<br/>
+                <code>Z = A'C(1) + AB'C</code>
+            </li>
+            <li><b>පියවර 3:</b> සර්වසාම්‍ය නීතිය (Identity Law) යොදන්න (A'C . 1 = A'C).<br/>
+                 <code>Z = A'C + AB'C</code>
+            </li>
+            <li><b>පියවර 4:</b> දැන්, පොදු සාධකය (C) ඉවතට ගන්න.<br/>
+                 <code>Z = C(A' + AB')</code>
+            </li>
+             <li><b>පියවර 5:</b> විඝටන නීතිය (Distributive Law) නැවත යොදන්න (X + YZ = (X+Y)(X+Z)). මෙහි X=A', Y=A, Z=B'.<br/>
+                 <code>Z = C(A' + A)(A' + B')</code>
+            </li>
+             <li><b>පියවර 6:</b> අනුපූරක (A'+A=1) සහ සර්වසාම්‍ය නීති යොදන්න.<br/>
+                 <code>Z = C(1)(A' + B') = C(A' + B')</code>
+            </li>
+        </ol>
+        <p class="mt-2 font-bold text-center">සරල කළ ප්‍රකාශනය: <code>Z = A'C + B'C</code></p>
+      </div>
+
       <h4>2. කානෝ සිතියම් (Karnaugh Maps / K-Maps)</h4>
       <p>කානෝ සිතියම යනු බූලීය ප්‍රකාශන සුළු කිරීම සඳහා භාවිතා කරන ප්‍රස්තාරික ක්‍රමයකි. විචල්‍ය 2, 3, හෝ 4 ක් සහිත ප්‍රකාශන සඳහා මෙය ඉතා ඵලදායී වේ. මෙහිදී, සත්‍යතා වගුවේ ප්‍රතිදාන විශේෂිත කොටු ජාලයක සලකුණු කර, යාබද '1' කොටු කාණ්ඩ කිරීම මගින් සුළු කළ ප්‍රකාශනය ලබා ගනී.</p>
       <p><b>කානෝ සිතියමක් භාවිතා කිරීමේ පියවර:</b></p>
@@ -37,5 +65,7 @@ export const note_4_2_0: Note = {
       </ol>
     `,
     tags: ["boolean algebra", "simplification", "karnaugh map", "k-map", "sop"],
-    relatedQuestions: ["pq-2022-p1-10", "pq-2022-p1-11", "pq-2022-p2-5a"],
+    relatedQuestions: ["pq-2022-p1-10", "pq-2022-p1-11", "pq-2022-p2-5a", "pq-2020-p1-9"],
 };
+
+    

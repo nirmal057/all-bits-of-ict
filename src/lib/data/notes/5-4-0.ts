@@ -10,7 +10,29 @@ export const note_5_4_0: Note = {
       <p>මෙහෙයුම් පද්ධතියේ ප්‍රධානතම කාර්යයක් වන්නේ, සීමිත ප්‍රධාන මතකය (RAM) විවිධ ක්‍රියායන අතර කාර්යක්ෂමව සහ ආරක්ෂිතව බෙදා දීමයි.</p>
 
       <h3>මතක කළමනාකරණ ඒකකය (Memory Management Unit - MMU)</h3>
-      <p>MMU යනු CPU චිපය තුළ ඇති, දෘඪාංග උපාංගයකි. එහි ප්‍රධාන කාර්යය වන්නේ ක්‍රියායනයක් විසින් ජනනය කරන අතථ්‍ය මතක ලිපින (virtual memory addresses), භෞතික මතකයේ (RAM) සැබෑ ලිපින (physical addresses) බවට පරිවර්තනය කිරීමයි. මෙමගින්, එක් එක් ක්‍රියායනයට තමන්ටම වෙන්වූ, විශාල මතක අවකාශයක් ඇති බවට මිත්‍යාවක් ලබා දෙන අතර, එක් ක්‍රියායනයකට තවත් ක්‍රියායනයක මතකයට අනවසරයෙන් ප්‍රවේශ වීම වළක්වයි.</p>
+      <p>MMU යනු CPU චිපය තුළ ඇති, දෘඪාංග උපාංගයකි. එහි ප්‍රධාන කාර්යය වන්නේ ක්‍රියායනයක් විසින් ජනනය කරන <b>අතථ්‍ය මතක ලිපින (virtual memory addresses)</b>, භෞතික මතකයේ (RAM) සැබෑ <b>භෞතික ලිපින (physical addresses)</b> බවට පරිවර්තනය කිරීමයි. මෙමගින්, එක් එක් ක්‍රියායනයට තමන්ටම වෙන්වූ, විශාල මතක අවකාශයක් ඇති බවට මිත්‍යාවක් ලබා දෙන අතර, එක් ක්‍රියායනයකට තවත් ක්‍රියායනයක මතකයට අනවසරයෙන් ප්‍රවේශ වීම වළක්වයි.</p>
+      
+      <div class="my-6 p-4 border rounded-lg bg-background flex justify-center">
+        <div class="text-center">
+            <h4 class="font-semibold mb-2">MMU හි කාර්යභාරය</h4>
+            <div class="flex flex-col md:flex-row items-center gap-4">
+                <div class="p-3 border-2 border-dashed rounded-lg">
+                    <p class="font-bold">CPU</p>
+                    <p class="text-sm mt-2">Virtual Address<br/><code class="text-primary">0x1A2B</code></p>
+                </div>
+                <div class="text-2xl font-bold mx-2">→</div>
+                <div class="p-4 border-2 border-primary rounded-lg bg-primary/10">
+                    <p class="font-bold">MMU</p>
+                    <p class="text-sm mt-1">(Page Table භාවිතයෙන්<br/>පරිවර්තනය කරයි)</p>
+                </div>
+                 <div class="text-2xl font-bold mx-2">→</div>
+                 <div class="p-3 border-2 border-dashed rounded-lg">
+                    <p class="font-bold">RAM</p>
+                    <p class="text-sm mt-2">Physical Address<br/><code class="text-primary">0x8C4B</code></p>
+                </div>
+            </div>
+        </div>
+      </div>
 
       <h3>මතක කළමනාකරණ ශිල්පීය ක්‍රම</h3>
       <ul>
@@ -25,5 +47,7 @@ export const note_5_4_0: Note = {
       </ul>
     `,
     tags: ["memory management", "paging", "segmentation", "virtual memory", "mmu"],
-    relatedQuestions: ["pq-2022-p2-10c", "pq-2019-p1-4", "pq-2019-p1-15"],
+    relatedQuestions: ["pq-2022-p2-10c", "pq-2019-p1-4", "pq-2019-p1-15", "pq-2020-p1-4"],
 };
+
+    

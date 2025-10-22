@@ -123,7 +123,7 @@ export const paper2020: Paper = {
               "වගුව 1: UNICODE කේතයෙනි, වගුව 2 : ASCII කේතයෙනි"
             ],
             correctAnswer: 4,
-            relatedNoteId: "note-3-2-0"
+            relatedNoteId: "note-3-2-2"
         },
         {
             id: "pq-2020-p1-9",
@@ -636,3 +636,5 @@ color: blue;
       ]
     }
   };
+
+    

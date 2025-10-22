@@ -25,14 +25,40 @@ export const note_3_1_3: Note = {
       
       <h3>iii. දෙකෙහි අනුපූරකය (Two's Complement)</h3>
       <p>වර්තමාන පරිගණක වල සෘණ සංඛ්‍යා නිරූපණය සඳහා බහුලවම භාවිතා වන සම්මත ක්‍රමය මෙයයි. මෙහි ඇති ප්‍රධාන වාසිය නම් අඩු කිරීමේ ගණිත කර්මය, එකතු කිරීමක් ලෙසම සරලව සිදු කිරීමට හැකි වීමයි. මෙය පරිගණකයේ සැකසුම් ඒකකයේ (CPU) පරිපථ නිර්මාණය කිරීම පහසු කරයි.</p>
-      <div class="p-4 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300 rounded-md my-2 text-sm"><b>විභාග ඉලක්කය:</b> 2019 Paper I, Q21 සහ 2024 Paper I, Q11 වැනි ප්‍රශ්න සඳහා මෙම සංකල්පය වැදගත් වේ.</div>
-      <p class="mt-4"><b>දෙකෙහි අනුපූරකයේ වාසි:</b></p>
-      <ul>
-          <li>බිංදුව සඳහා ඇත්තේ එක් නිරූපණයක් පමණි (00000000).</li>
-          <li>ගණිත කර්ම (විශේෂයෙන්ම අඩු කිරීම) සිදු කිරීම ඉතා පහසු සහ කාර්යක්ෂම වේ.</li>
-      </ul>
+      
+      <div class="my-6 p-4 border rounded-lg bg-background">
+        <h4 class="font-bold text-lg mb-2">දෙකෙහි අනුපූරකය ගණනය කිරීම: -41₁₀ (බිටු 8)</h4>
+        <ol class="list-decimal pl-5 mt-2 space-y-2">
+            <li><b>පියවර 1: ධන අගය ද්විමයට හරවන්න.</b><br/>
+                41₁₀ = 32 + 8 + 1 = 2⁵ + 2³ + 2⁰<br/>
+                බිටු 8 කින්: <code class="bg-muted p-1 rounded">00101001₂</code>
+            </li>
+            <li><b>පියවර 2: එකෙහි අනුපූරකය සොයන්න (සියලු බිටු පෙරළන්න).</b><br/>
+                <code class="bg-muted p-1 rounded">00101001</code> → <code class="bg-muted p-1 rounded">11010110₂</code>
+            </li>
+            <li><b>පියවර 3: එකක් එකතු කරන්න.</b><br/>
+                <pre class="font-mono bg-muted p-2 rounded">
+  11010110
++        1
+-----------
+  11010111
+                </pre>
+            </li>
+        </ol>
+        <p class="mt-2 font-bold text-center">එබැවින්, -41₁₀ හි දෙකෙහි අනුපූරක නිරූපණය <code class="bg-primary/20 text-primary p-1 rounded">11010111₂</code> වේ.</p>
+      </div>
+
+      <div class="p-4 my-4 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded-md text-sm">
+          <h4 class="font-bold">දෙකෙහි අනුපූරකයේ වාසි</h4>
+          <ul>
+              <li><b>තනි බිංදුව:</b> බිංදුව සඳහා ඇත්තේ එක් නිරූපණයක් පමණි (00000000).</li>
+              <li><b>සරල ගණිත කර්ම:</b> අඩු කිරීම, එකතු කිරීමක් බවට පත් කරයි (A - B = A + (-B)). උදාහරණයක් ලෙස, 10 - 4 යනු 10 + (-4) ලෙස දෙකෙහි අනුපූරක අගයන් එකතු කිරීමෙන් සිදු කළ හැක. මෙය ALU හි දෘඪාංග නිර්මාණය සරල කරයි.</li>
+          </ul>
+      </div>
       
     `,
     tags: ["signed numbers", "two's complement", "one's complement", "sign-magnitude"],
-    relatedQuestions: [{ id: "pq-2022-p1-6", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
+    relatedQuestions: ["pq-2022-p1-6", "pq-2020-p1-6", "pq-2020-p1-7"],
 };
+
+    

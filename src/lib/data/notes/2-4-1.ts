@@ -7,7 +7,41 @@ export const note_2_4_1: Note = {
     type: "html",
     content: `
       <h2>නශ්‍ය මතකය (Volatile Memory)</h2>
-      <p>නශ්‍ය මතකය යනු පරිගණකයට විදුලි බලය සපයන තාක් කල් පමණක් දත්ත රඳවා ගන්නා මතක වර්ගයයි. විදුලිය විසන්ධි වූ වහාම මෙහි ගබඩා කර ඇති සියලුම දත්ත මැකී යයි. මෙය හරියට ඔබ වැඩ කරන විට විදුලිය ගොස්, ඔබ සුරැකුම්පත් (save) නොකළ ලියවිල්ලක සියලුම දේ මැකී යාම වැනිය. මෙම මතක වර්ග, ඒවායේ අධික වේගය නිසා, CPU එකේ ක්‍රියාකාරීත්වයට සෘජුවම සහාය වීම සඳහා යොදා ගැනේ.</p>
+      <p>නශ්‍ය මතකය යනු පරිගණකයට විදුලි බලය සපයන තාක් කල් පමණක් දත්ත රඳවා ගන්නා මතක වර්ගයයි. විදුලිය විසන්ධි වූ වහාම මෙහි ගබඩා කර ඇති සියලුම දත්ත මැකී යයි. මෙම මතක වර්ග, ඒවායේ අධික වේගය නිසා, CPU එකේ ක්‍රියාකාරීත්වයට සෘජුවම සහාය වීම සඳහා යොදා ගැනේ.</p>
+
+      <div class="overflow-x-auto my-4">
+        <table class="w-full border">
+            <thead class="bg-muted">
+                <tr>
+                    <th class="p-2 border">ලක්ෂණය</th>
+                    <th class="p-2 border">නශ්‍ය මතකය (Volatile)</th>
+                    <th class="p-2 border">නශ්‍ය නොවන මතකය (Non-Volatile)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="p-2 border font-semibold">දත්ත රඳවා ගැනීම</td>
+                    <td class="p-2 border">විදුලි බලය ඇති විට පමණි</td>
+                    <td class="p-2 border">විදුලි බලය නොමැතිව වුවද දත්ත රඳවා ගනී</td>
+                </tr>
+                <tr>
+                    <td class="p-2 border font-semibold">ප්‍රධාන භාවිතය</td>
+                    <td class="p-2 border">ප්‍රාථමික මතකය (Primary Memory) ලෙස</td>
+                    <td class="p-2 border">ද්විතීයික ආචයනය (Secondary Storage) ලෙස</td>
+                </tr>
+                <tr>
+                    <td class="p-2 border font-semibold">වේගය</td>
+                    <td class="p-2 border">ඉතා අධිකයි</td>
+                    <td class="p-2 border">සාපේක්ෂව මන්දගාමීයි</td>
+                </tr>
+                <tr>
+                    <td class="p-2 border font-semibold">උදාහරණ</td>
+                    <td class="p-2 border">RAM, Cache, Registers</td>
+                    <td class="p-2 border">HDD, SSD, ROM, Pen Drive</td>
+                </tr>
+            </tbody>
+        </table>
+      </div>
 
       <h3>නශ්‍ය මතක වර්ග</h3>
 
@@ -54,3 +88,5 @@ export const note_2_4_1: Note = {
     tags: ["volatile memory", "ram", "sram", "dram", "cache", "registers"],
     relatedQuestions: ["pq-2020-p1-1", "pq-2020-p1-2", "pq-2018-p1-12", "pq-2018-p1-13"],
 };
+
+    
