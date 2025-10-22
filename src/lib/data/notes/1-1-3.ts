@@ -12,23 +12,32 @@ export const note_1_1_3: Note = {
       <div class="my-6 p-4 border rounded-lg bg-muted/30 text-center not-prose flex flex-col items-center">
         <h3 class="font-bold text-lg mb-4">දත්ත වර්ගීකරණ ධූරාවලිය</h3>
         <div class="p-2 border rounded-md bg-background shadow-sm font-semibold inline-block">දත්ත (Data)</div>
-        <div class="w-full max-w-sm h-6 border-b border-l border-r border-foreground"></div>
-        <div class="w-full max-w-sm flex">
-            <div class="w-1/2 text-center border-r border-foreground pt-6">
-                <div class="p-2 border rounded-md bg-background shadow-sm inline-block">ගුණාත්මක (Qualitative)</div>
+        <div class="w-px h-6 bg-foreground"></div>
+        <div class="w-full max-w-sm h-px bg-foreground"></div>
+        <div class="w-full max-w-sm flex justify-around">
+            <div class="w-1/2 h-6 border-r border-foreground"></div>
+            <div class="w-1/2 h-6"></div>
+        </div>
+        <div class="w-full max-w-sm flex justify-around">
+            <div class="w-1/2 flex justify-start"><div class="w-px h-6 bg-foreground"></div></div>
+            <div class="w-1/2 flex justify-end"><div class="w-px h-6 bg-foreground"></div></div>
+        </div>
+        <div class="w-full max-w-sm flex justify-around">
+            <div class="p-2 border rounded-md bg-background shadow-sm inline-block">ගුණාත්මක (Qualitative)</div>
+            <div class="p-2 border rounded-md bg-background shadow-sm inline-block">ප්‍රමාණාත්මක (Quantitative)</div>
+        </div>
+        <div class="w-full max-w-sm flex justify-end">
+            <div class="w-1/2 relative">
+                <div class="absolute top-0 left-1/2 w-px h-6 bg-foreground"></div>
+                <div class="absolute top-6 left-1/4 w-1/2 h-px bg-foreground"></div>
+                 <div class="absolute top-6 left-1/4 w-px h-6 bg-foreground"></div>
+                 <div class="absolute top-6 right-1/4 w-px h-6 bg-foreground"></div>
             </div>
-            <div class="w-1/2 text-center pt-6 relative">
-                <div class="p-2 border rounded-md bg-background shadow-sm inline-block">ප්‍රමාණාත්මක (Quantitative)</div>
-                <div class="absolute top-full left-1/2 w-1/2 h-6 border-b border-l border-foreground"></div>
-                <div class="absolute top-full left-0 w-1/2 h-6 border-b border-r border-foreground"></div>
-                <div class="w-full flex mt-12">
-                    <div class="w-1/2 text-center">
-                         <div class="p-2 border rounded-md bg-background shadow-sm inline-block">විවික්ත (Discrete)</div>
-                    </div>
-                    <div class="w-1/2 text-center">
-                         <div class="p-2 border rounded-md bg-background shadow-sm inline-block">සන්තතික (Continuous)</div>
-                    </div>
-                </div>
+        </div>
+         <div class="w-full max-w-sm flex justify-end mt-12">
+             <div class="w-1/2 flex justify-around">
+                <div class="p-2 border rounded-md bg-background shadow-sm inline-block text-sm">විවික්ත (Discrete)</div>
+                <div class="p-2 border rounded-md bg-background shadow-sm inline-block text-sm">සන්තතික (Continuous)</div>
             </div>
         </div>
     </div>
