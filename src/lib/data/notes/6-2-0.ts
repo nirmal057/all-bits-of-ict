@@ -47,5 +47,5 @@ export const note_6_2_0: Note = {
       </ul>
     `,
     tags: ["transmission media", "guided media", "unguided media", "twisted pair", "coaxial", "fiber optic"],
-    relatedQuestions: [],
+    relatedQuestions: [{ id: "pq-2019-p1-17" }],
 };

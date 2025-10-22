@@ -10,7 +10,7 @@ export const note_6_9_0: Note = {
       <p>OSI සහ TCP/IP ආකෘති දෙකෙහිම ඉහළින්ම ඇති ස්ථරය මෙයයි. යෙදුම් මෘදුකාංග වලට ජාල සේවාවන් වෙත ප්‍රවේශ වීමට ඉඩ සලසන අතර, පරිශීලකයා සමඟ සෘජුවම අන්තර් ක්‍රියා කරයි. අප දිනපතා භාවිතා කරන බොහෝ අන්තර්ජාල සේවාවන් ක්‍රියාත්මක වන්නේ මෙම ස්ථරයේ ඇති නියමාවලි (protocols) මතය.</p>
 
       <h3>ප්‍රධාන යෙදුම් ස්තරයේ නියමාවලි</h3>
-      <div class="overflow-x-auto"><table class="w-full my-4 border">
+      <div class="overflow-x-auto my-4"><table class="w-full my-4 border">
         <thead>
           <tr class="bg-muted">
             <th class="p-2 border">නියමාවලිය</th>

@@ -9,7 +9,7 @@ export const note_6_7_0: Note = {
       <h2>ජාල අන්තර්සම්බන්ධ කිරීම (Network Interconnection)</h2>
       <p>විවිධ ජාල හෝ ජාල කොටස් එකිනෙකට සම්බන්ධ කර, විශාල ජාලයක් නිර්මාණය කිරීමට සහ දත්ත හුවමාරුවට පහසුකම් සැලසීමට විවිධ ජාලකරණ උපාංග භාවිතා කරයි.</p>
 
-      <div class="overflow-x-auto"><table class="w-full my-4 border">
+      <div class="overflow-x-auto my-4"><table class="w-full my-4 border">
         <thead>
           <tr class="bg-muted">
             <th class="p-2 border">උපාංගය</th>
@@ -57,5 +57,5 @@ export const note_6_7_0: Note = {
       <p>උපජාලය හඳුනාගැනීම සඳහා <b>උපජාල ආවරණයක් (Subnet Mask)</b> භාවිතා කරයි.</p>
     `,
     tags: ["interconnection", "hub", "switch", "router", "gateway", "subnetting"],
-    relatedQuestions: ["pq-2022-p1-18", "pq-2022-p2-6b"],
+    relatedQuestions: ["pq-2022-p1-18", "pq-2022-p2-6b", "pq-2019-p1-21"],
 };

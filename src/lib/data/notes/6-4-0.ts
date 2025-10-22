@@ -3,7 +3,7 @@ import type { Note } from "../../types";
 
 export const note_6_4_0: Note = {
     id: "note-6-4-0",
-    title: "PSTN භාවිතය",
+    title: "PSTN සහ මෝඩම",
     type: "html",
     content: `
       <h2>පොදු ස්විච දුරකථන ජාලය (PSTN - Public Switched Telephone Network)</h2>
@@ -27,5 +27,5 @@ export const note_6_4_0: Note = {
       </ul>
     `,
     tags: ["pstn", "modem", "modulation", "demodulation", "dial-up"],
-    relatedQuestions: [],
+    relatedQuestions: [{ id: "pq-2024-p1-20" }],
 };

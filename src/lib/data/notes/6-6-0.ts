@@ -21,6 +21,6 @@ export const note_6_6_0: Note = {
       <h3>MAC ලිපිනය (MAC Address)</h3>
       <p>සෑම ජාල උපාංගයකටම (Network Interface Card - NIC), එහි නිෂ්පාදකයා විසින්ම ලබා දෙන, ලෝකයේ වෙනත් කිසිදු උපාංගයකට සමාන නොවන, අනන්‍ය භෞතික ලිපිනයක් ඇත. මෙය MAC ලිපිනය ලෙස හැඳින්වේ. එය ෂඩ් දශම (hexadecimal) සංඛ්‍යා 12 කින් (බිටු 48) සමන්විත වේ (උදා: <code>00:1A:2B:3C:4D:5E</code>). LAN ජාලයක් තුළ දත්ත රාමු (frames) නිවැරදි උපාංගය වෙත යොමු කිරීමට MAC ලිපින භාවිතා වේ.</p>
     `,
-    tags: ["mac", "csma/cd", "collision detection"],
-    relatedQuestions: ["pq-2022-p1-16"],
+    tags: ["mac", "csma/cd", "collision detection", "mac address"],
+    relatedQuestions: ["pq-2022-p1-16", "pq-2019-p1-20"],
 };

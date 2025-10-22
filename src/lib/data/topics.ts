@@ -190,7 +190,7 @@ export const topics_structure: Topic[] = [
       },
       {
         id: "topic-5-4",
-        title: "සම්පත් කළමනාකරණය",
+        title: "මතක කළමනාකරණය",
         notes: [{ id: "note-5-4-0" }],
       },
     ],

@@ -9,7 +9,7 @@ export const note_6_8_0: Note = {
       <h2>ප්‍රවාහන නියමාවලි (Transport Protocols)</h2>
       <p>TCP/IP ආකෘතියේ ප්‍රවාහන ස්ථරයේ (Transport Layer) ප්‍රධාන කාර්යය වන්නේ, යෙදුම් දෙකක් අතර දත්ත හුවමාරු වන ආකාරය කළමනාකරණය කිරීමයි. මේ සඳහා භාවිතා වන ප්‍රධාන නියමාවලි දෙක වන්නේ TCP සහ UDP ය.</p>
       
-      <div class="overflow-x-auto"><table class="w-full my-4 border">
+      <div class="overflow-x-auto my-4"><table class="w-full my-4 border">
         <thead>
           <tr class="bg-muted">
             <th class="p-2 border">ලක්ෂණය</th>
@@ -42,5 +42,5 @@ export const note_6_8_0: Note = {
       </table></div>
     `,
     tags: ["transport protocols", "tcp", "udp"],
-    relatedQuestions: ["pq-2022-p1-15"],
+    relatedQuestions: ["pq-2022-p1-15", "pq-2021-p1-17"],
 };

@@ -16,7 +16,7 @@ export const note_6_10_0: Note = {
       <p>මෙය OSI ආකෘතියට වඩා ප්‍රායෝගික ආකෘතියකි. අන්තර්ජාලය ගොඩනැගී ඇත්තේ මෙම ආකෘතිය මතය. එය ස්ථර හතරකින් (සමහර විට පහකින්) සමන්විත වේ. OSI ආකෘතියේ ඉහළ ස්ථර කිහිපයක කාර්යයන් TCP/IP ආකෘතියේ තනි යෙදුම් ස්ථරයකට ඒකාබද්ධ කර ඇත.</p>
       
       <h3>OSI සහ TCP/IP ආකෘති සැසඳීම</h3>
-      <div class="overflow-x-auto"><table class="w-full my-4 border">
+      <div class="overflow-x-auto my-4"><table class="w-full my-4 border">
         <thead>
           <tr class="bg-muted">
             <th class="p-2 border">OSI ආකෘතිය (7 ස්ථර)</th>
@@ -30,11 +30,11 @@ export const note_6_10_0: Note = {
           <tr><td class="p-2 border">5. සැසි (Session)</td></tr>
           <tr><td class="p-2 border">4. ප්‍රවාහන (Transport)</td><td class="p-2 border font-semibold">3. ප්‍රවාහන (Transport)</td><td class="p-2 border">TCP, UDP</td></tr>
           <tr><td class="p-2 border">3. ජාල (Network)</td><td class="p-2 border font-semibold">2. අන්තර්ජාල (Internet)</td><td class="p-2 border">IP, ICMP</td></tr>
-          <tr><td class="p-2 border">2. දත්ත සබැඳි (Data Link)</td><td rowspan="2" class="p-2 border align-middle font-semibold">1. ජාල ප්‍රවේශ (Network Access)</td><td rowspan="2" class="p-2 border align-middle">Ethernet, Wi-Fi</td></tr>
+          <tr><td class="p-2 border">2. දත්ත සබැඳි (Data Link)</td><td rowspan="2" class="p-2 border align-middle font-semibold">1. ජාල ප්‍රවේශ (Network Access)</td><td rowspan="2" class="p-2 border align-middle">Ethernet, Wi-Fi, MAC ලිපිනය</td></tr>
           <tr><td class="p-2 border">1. භෞතික (Physical)</td></tr>
         </tbody>
       </table></div>
     `,
-    tags: ["network architecture", "osi model", "tcp/ip model"],
+    tags: ["network architecture", "osi model", "tcp/ip model", "layers"],
     relatedQuestions: ["pq-2022-p1-20"],
 };
