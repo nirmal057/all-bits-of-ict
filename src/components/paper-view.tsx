@@ -14,7 +14,6 @@ import { Progress } from './ui/progress';
 import { ButtonGroup } from './ui/button-group';
 import { NoteView } from './note-view';
 import { PastPaperDiagram } from './diagrams/past-paper-diagrams';
-import { CodeBlock } from './ui/code-block';
 import {
   Dialog,
   DialogContent,
@@ -28,7 +27,7 @@ import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from './ui/t
 
 
 const parseQuestionContent = (content: string) => {
-    const regex = /\[(DIAGRAM|CODE):([^\]]+)\]/g;
+    const regex = /\[(DIAGRAM|CODE:python):([^\]]+)\]([\s\S]*?)\[\/\1\]|\[(DIAGRAM):([^\]]+)\]/g;
     let lastIndex = 0;
     const parts = [];
 
@@ -37,15 +36,15 @@ const parseQuestionContent = (content: string) => {
         if (match.index > lastIndex) {
             parts.push(<div key={lastIndex} dangerouslySetInnerHTML={{ __html: content.substring(lastIndex, match.index) }} />);
         }
-
-        const [fullMatch, type, id] = match;
-        const codeContentMatch = content.substring(match.index + fullMatch.length).match(/([\s\S]*?)\[\/\1\]/);
+        
+        const type = match[1] || match[4];
+        const id = match[2] || match[5];
+        const codeContent = match[3];
 
         if (type === 'DIAGRAM') {
             parts.push(<PastPaperDiagram key={match.index} id={id} />);
-        } else if (type === 'CODE' && codeContentMatch) {
-            parts.push(<CodeBlock key={match.index} code={codeContentMatch[1].trim()} />);
-            regex.lastIndex = match.index + fullMatch.length + codeContentMatch[0].length;
+        } else if (type === 'CODE:python') {
+            parts.push(<pre key={match.index}><code>{codeContent.trim()}</code></pre>);
         }
         
         lastIndex = regex.lastIndex;
@@ -350,7 +349,7 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                         <div className="text-center leading-tight">
                             <p className="font-bold">{paper.title.split('/')[0]}</p>
                             {paper.title.split('/')[1] && <p className="font-bold">{paper.title.split('/')[1]}</p>}
-                            {paper.title.split('/')[2] && <p className="font-bold">{paper.title.split('/')[2]}</p>}
+                            {paper.title.split('/[2]')}
                         </div>
                     </div>
 
@@ -395,3 +394,4 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         </div>
     );
 }
+
