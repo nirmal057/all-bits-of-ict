@@ -28,31 +28,34 @@ import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from './ui/t
 
 
 const parseQuestionContent = (content: string) => {
-    const regex = /\[DIAGRAM:([^\]]+)\]|\[CODE:(python|html|php|text)\]([\s\S]*?)\[\/CODE\]/g;
-    const parts = content.split(regex);
+    const regex = /\[(DIAGRAM|CODE):([^\]]+)\]([\s\S]*?)\[\/\1\]/g;
+    let lastIndex = 0;
+    const parts = [];
+    let match;
 
-    return parts.map((part, index) => {
-        if (!part) return null;
-        
-        // Matched Diagram ID is at index 1, 4, 7, ...
-        if (index % 4 === 1 && part) {
-             return <PastPaperDiagram key={index} id={part} />;
+    while ((match = regex.exec(content)) !== null) {
+        // Add the text before the match
+        if (match.index > lastIndex) {
+            parts.push(<div key={lastIndex} dangerouslySetInnerHTML={{ __html: content.substring(lastIndex, match.index) }} />);
+        }
+
+        const [fullMatch, type, id, codeContent] = match;
+
+        if (type === 'DIAGRAM') {
+            parts.push(<PastPaperDiagram key={match.index} id={id} />);
+        } else if (type === 'CODE') {
+            parts.push(<CodeBlock key={match.index} code={codeContent.trim()} />);
         }
         
-        // Matched language type is at index 2, 5, 8...
-        const lang = parts[index - 1]; 
-        // Matched Code content is at index 3, 6, 9, ...
-        if (index % 4 === 3 && part) {
-            return <CodeBlock key={index} code={part.trim()} />;
-        }
+        lastIndex = regex.lastIndex;
+    }
 
-        // The text between matches
-        if (index % 4 === 0) {
-            return <div key={index} dangerouslySetInnerHTML={{ __html: part }} />;
-        }
+    // Add any remaining text after the last match
+    if (lastIndex < content.length) {
+        parts.push(<div key={lastIndex} dangerouslySetInnerHTML={{ __html: content.substring(lastIndex) }} />);
+    }
 
-        return null;
-    });
+    return parts;
 };
 
 
@@ -120,7 +123,7 @@ const MCQQuestionView = ({
                 <div className="mt-4 flex justify-end no-print">
                     <Button variant="link" size="sm" onClick={() => onNoteLinkClick(question.relatedNoteId!)}>
                         <Link className="h-4 w-4 mr-1" />
-                        View Related Note
+                        අදාළ සටහන බලන්න
                     </Button>
                 </div>
             )}
@@ -309,21 +312,18 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
     };
     
     const getIssuer = (p: Paper) => {
-        if (!p.issuer || typeof p.issuer !== 'object') return defaultIssuer;
-        return { ...defaultIssuer, ...p.issuer };
+        if (isModelPaper && typeof p.issuer === 'object' && p.issuer !== null) {
+            return { ...defaultIssuer, ...p.issuer };
+        }
+        if (!isModelPaper && p.issuer && typeof p.issuer === 'string') { // handle old string format
+            return { sinhala: p.issuer, tamil: p.issuer, english: p.issuer };
+        }
+        return defaultIssuer;
     };
 
     const issuer = getIssuer(paper);
     
     const subjectCode = paper.subjectCode?.toString() || 'S';
-
-    const { mainTitle, subTitle, englishTitle } = React.useMemo(() => {
-        if (isModelPaper && typeof paper.title === 'string' && paper.title.includes('/')) {
-            const parts = paper.title.split('/');
-            return { mainTitle: parts[0], subTitle: parts[1], englishTitle: parts[2] };
-        }
-        return { mainTitle: paper.title, subTitle: '', englishTitle: '' };
-    }, [paper.title, isModelPaper]);
 
     return (
         <div className="a4-page">
@@ -344,11 +344,11 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
 
                      <div className="paper-title-section text-center justify-center">
                         <div className="text-center leading-tight">
-                            {isModelPaper ? (
+                             {isModelPaper ? (
                                 <>
-                                 <p className="font-bold">{mainTitle}</p>
-                                 <p className="font-bold">{subTitle}</p>
-                                 <p className="font-bold">{englishTitle}</p>
+                                 <p className="font-bold">{paper.title.split('/')[0]}</p>
+                                 <p className="font-bold">{paper.title.split('/')[1]}</p>
+                                 <p className="font-bold">{paper.title.split('/')[2]}</p>
                                 </>
                              ) : (
                                 <>
@@ -390,7 +390,7 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                 </div>
 
                 <div className="paper-content-section">
-                    {isPaperI(paper.content) 
+                     {isPaperI(paper.content) 
                         ? <PaperIView content={paper.content} onNoteLinkClick={onNoteLinkClick} /> 
                         : <PaperIIView content={paper.content as PaperII} onNoteLinkClick={onNoteLinkClick} />}
                 </div>
@@ -401,3 +401,4 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         </div>
     );
 }
+

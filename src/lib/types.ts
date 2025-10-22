@@ -100,7 +100,11 @@ export interface Paper {
   subject: string;
   subjectCode?: number;
   time: string;
-  issuer?: string;
+  issuer?: {
+    sinhala: string;
+    tamil: string;
+    english: string;
+  } | string;
   confidentiality?: string;
   content: PaperI | PaperII;
 }
