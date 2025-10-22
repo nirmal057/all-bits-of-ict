@@ -27,29 +27,37 @@ import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from './ui/t
 
 
 const parseQuestionContent = (content: string) => {
-    const regex = /\[(DIAGRAM|CODE:python):([^\]]+)\]([\s\S]*?)\[\/\1\]|\[(DIAGRAM):([^\]]+)\]/g;
-    let lastIndex = 0;
+    const regex = /\[(DIAGRAM|CODE:python|CODE:php):([^\]]+)\]/g;
     const parts = [];
-
+    let lastIndex = 0;
     let match;
+
     while ((match = regex.exec(content)) !== null) {
+        // Add the text before the match
         if (match.index > lastIndex) {
             parts.push(<div key={lastIndex} dangerouslySetInnerHTML={{ __html: content.substring(lastIndex, match.index) }} />);
         }
-        
-        const type = match[1] || match[4];
-        const id = match[2] || match[5];
-        const codeContent = match[3];
+
+        const type = match[1];
+        const idOrCode = match[2];
 
         if (type === 'DIAGRAM') {
-            parts.push(<PastPaperDiagram key={match.index} id={id} />);
-        } else if (type === 'CODE:python') {
-            parts.push(<pre key={match.index}><code>{codeContent.trim()}</code></pre>);
+            parts.push(<PastPaperDiagram key={match.index} id={idOrCode} />);
+        } else if (type === 'CODE:python' || type === 'CODE:php') {
+            // Find the corresponding closing tag
+            const closeTag = `[/${type}]`;
+            const closeIndex = content.indexOf(closeTag, match.index);
+            if (closeIndex !== -1) {
+                const codeContent = content.substring(match.index + match[0].length, closeIndex);
+                parts.push(<pre key={match.index} className="p-4 rounded-md bg-muted/50 text-sm overflow-x-auto"><code className="font-mono">{codeContent}</code></pre>);
+                regex.lastIndex = closeIndex + closeTag.length; // Move regex index past the processed block
+            }
         }
         
         lastIndex = regex.lastIndex;
     }
 
+    // Add any remaining text after the last match
     if (lastIndex < content.length) {
         parts.push(<div key={lastIndex} dangerouslySetInnerHTML={{ __html: content.substring(lastIndex) }} />);
     }
@@ -394,4 +402,5 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         </div>
     );
 }
+
 
