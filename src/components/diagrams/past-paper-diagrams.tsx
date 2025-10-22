@@ -8,11 +8,14 @@ const KMapCell = ({ val, x, y, className }: { val: string, x: number, y: number,
 );
 
 export const KMap2024Q14 = () => (
-    <svg viewBox="0 0 200 150" className="w-full max-w-xs h-auto">
+    <svg viewBox="0 0 250 150" className="w-full max-w-xs h-auto">
         {/* Grid lines */}
-        <line x1="50" y1="50" x2="150" y2="50" className="stroke-foreground" />
-        <line x1="50" y1="90" x2="150" y2="90" className="stroke-foreground" />
+        <line x1="50" y1="50" x2="250" y2="50" className="stroke-foreground" />
+        <line x1="50" y1="90" x2="250" y2="90" className="stroke-foreground" />
         <line x1="100" y1="10" x2="100" y2="130" className="stroke-foreground" />
+        <line x1="150" y1="10" x2="150" y2="130" className="stroke-foreground" />
+        <line x1="200" y1="10" x2="200" y2="130" className="stroke-foreground" />
+
 
         {/* Labels */}
         <text x="25" y="35" className="text-sm fill-muted-foreground">y</text>
@@ -42,7 +45,7 @@ export const KMap2024Q14 = () => (
 
 
 export const LogicGate2024Q12 = () => (
-    <svg viewBox="0 0 300 150" className="w-full max-w-xs h-auto">
+    <svg viewBox="0 0 300 100" className="w-full max-w-[200px] h-auto">
         <line x1="20" y1="30" x2="80" y2="30" className="stroke-foreground" />
         <text x="10" y="35">A</text>
         <line x1="20" y1="70" x2="80" y2="70" className="stroke-foreground" />
@@ -53,12 +56,15 @@ export const LogicGate2024Q12 = () => (
 
         <line x1="140" y1="50" x2="200" y2="50" className="stroke-foreground" />
 
-        <text x="250" y="55">C</text>
+        <text x="210" y="55">C</text>
     </svg>
 )
 
 export const MotherboardDiagram2024Q5 = () => (
     <svg viewBox="0 0 400 300" className="w-full max-w-md h-auto bg-muted/10 p-2 border rounded-lg">
+         <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" className="fill-foreground" /></marker>
+        </defs>
         {/* Main board */}
         <rect x="10" y="10" width="380" height="280" rx="10" className="fill-background stroke-border" strokeWidth="2"/>
 
@@ -71,7 +77,7 @@ export const MotherboardDiagram2024Q5 = () => (
         {/* RAM Slots (Y) */}
         <rect x="270" y="80" width="20" height="140" className="fill-muted stroke-foreground" />
         <rect x="300" y="80" width="20" height="140" className="fill-muted stroke-foreground" />
-        <line x1="330" y1="150" x2="300" y2="150" className="stroke-foreground" marker-end="url(#arrow)" />
+        <line x1="330" y1="150" x2="320" y2="150" className="stroke-foreground" marker-end="url(#arrow)" />
         <text x="335" y="155" className="font-bold">Y</text>
 
         {/* PCIe Slot (Z) */}
@@ -112,7 +118,10 @@ export const MotherboardDiagram2024Q5 = () => (
 )
 
 export const DFD2023P1Q28 = () => (
-    <svg viewBox="0 0 450 300" className="w-full max-w-lg h-auto">
+     <svg viewBox="0 0 450 300" className="w-full max-w-lg h-auto">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" className="fill-foreground" /></marker>
+      </defs>
       {/* External Entity */}
       <rect x="20" y="125" width="80" height="50" rx="5" className="fill-card stroke-foreground" strokeWidth="1.5" />
       <text x="60" y="152.5" textAnchor="middle">සාමාජිකයා</text>
@@ -224,6 +233,9 @@ export const ERDiagram2023P1Q35 = () => (
 
 export const DFD2023P2Q4 = () => (
      <svg viewBox="0 0 450 300" className="w-full max-w-lg h-auto">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" className="fill-foreground" /></marker>
+      </defs>
       {/* Entities */}
       <rect x="10" y="50" width="100" height="50" rx="5" className="fill-card stroke-foreground" strokeWidth="1.5" />
       <text x="60" y="78" textAnchor="middle" className="font-bold">(P)</text>
@@ -284,10 +296,34 @@ export const DFD2023P2Q4 = () => (
     </svg>
 )
 
+export const AnalogDigitalSignal2024Q18 = () => (
+    <svg viewBox="0 0 400 150" className="w-full max-w-lg h-auto">
+        <g transform="translate(10, 10)">
+            <text x="75" y="10" textAnchor="middle" className="font-semibold">A</text>
+            <rect x="0" y="20" width="150" height="100" className="fill-none stroke-foreground" strokeWidth="1"/>
+            <path d="M 0 70 Q 37.5 20, 75 70 T 150 70" stroke="hsl(var(--primary))" strokeWidth="2" fill="none"/>
+            <line x1="0" y1="70" x2="150" y2="70" className="stroke-foreground stroke-dashed" strokeWidth="0.5"/>
+            <text x="-5" y="70" textAnchor="end" className="text-xs">V</text>
+            <text x="75" y="130" textAnchor="middle" className="text-xs">t</text>
+        </g>
+         <g transform="translate(200, 10)">
+            <text x="75" y="10" textAnchor="middle" className="font-semibold">B</text>
+            <rect x="0" y="20" width="150" height="100" className="fill-none stroke-foreground" strokeWidth="1"/>
+            <path d="M 0 95 L 25 95 L 25 45 L 50 45 L 50 95 L 75 95 L 75 45 L 100 45 L 100 95 L 125 95 L 125 45 L 150 45" stroke="hsl(var(--primary))" strokeWidth="2" fill="none"/>
+             <line x1="0" y1="70" x2="150" y2="70" className="stroke-foreground stroke-dashed" strokeWidth="0.5"/>
+             <text x="-5" y="45" textAnchor="end" className="text-xs">1</text>
+             <text x="-5" y="95" textAnchor="end" className="text-xs">0</text>
+            <text x="75" y="130" textAnchor="middle" className="text-xs">t</text>
+        </g>
+    </svg>
+)
+
+
 const diagrams: Record<string, React.FC> = {
+    "2024-p1-q5": MotherboardDiagram2024Q5,
     "2024-p1-q12": LogicGate2024Q12,
     "2024-p1-q14": KMap2024Q14,
-    "2024-p1-q5": MotherboardDiagram2024Q5,
+    "2024-p1-q18": AnalogDigitalSignal2024Q18,
     "2023-p1-q28": DFD2023P1Q28,
     "2023-p1-q34": ERDiagram2023P1Q34,
     "2023-p1-q35": ERDiagram2023P1Q35,
@@ -301,4 +337,3 @@ export const PastPaperDiagram = ({ id }: { id: string }) => {
     }
     return <div className="flex justify-center my-4"><DiagramComponent /></div>;
 };
-
