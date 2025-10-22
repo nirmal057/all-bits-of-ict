@@ -3,36 +3,31 @@ import type { Note } from "../../types";
 
 export const note_1_1_1: Note = {
     id: "note-1-1-1",
-    title: "දත්ත, තොරතුරු, සහ දැනුම",
+    title: "දත්ත සහ තොරතුරු (Data and Information)",
     type: "html",
     content: `
-      <h2>දත්ත, තොරතුරු, සහ දැනුම (DIK ආකෘතිය)</h2>
-      <p>තොරතුරු තාක්ෂණයේදී, දත්ත සහ තොරතුරු යනු නිතර හමුවන වචන දෙකක් වුවත්, ඒ දෙකෙහි පැහැදිලි වෙනසක් ඇත. සරලවම කිවහොත්, දත්ත යනු අමුද්‍රව්‍ය නම්, තොරතුරු යනු එම අමුද්‍රව්‍ය සැකසීමෙන් ලබාගන්නා ප්‍රයෝජනවත් ප්‍රතිඵලයයි. මෙම සංකල්ප තවදුරටත් දැනුම දක්වා විහිදෙන පිරමීඩයක් (DIK Pyramid) ලෙස දැක්විය හැක.</p>
+      <h2>දත්ත සහ තොරතුරු (Data and Information)</h2>
+      <p>තොරතුරු තාක්ෂණයේදී, දත්ත සහ තොරතුරු යනු නිතර හමුවන වචන දෙකක් වුවත්, ඒ දෙකෙහි පැහැදිලි වෙනසක් ඇත. සරලවම කිවහොත්, දත්ත යනු අමුද්‍රව්‍ය නම්, තොරතුරු යනු එම අමුද්‍රව්‍ය සැකසීමෙන් ලබාගන්නා ප්‍රයෝජනවත් ප්‍රතිඵලයයි. මෙම පරිවර්තනය තොරතුරු පද්ධතියක මූලිකම කාර්යයයි.</p>
 
         <div class="my-6 p-4 border rounded-lg bg-muted/30 flex justify-center">
-            <svg viewBox="0 0 300 200" class="w-full max-w-sm h-auto">
+            <svg viewBox="0 0 400 100" class="w-full max-w-md h-auto">
                 <defs>
-                    <linearGradient id="pyramid-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" style="stop-color:hsl(var(--primary));stop-opacity:0.6" />
-                        <stop offset="100%" style="stop-color:hsl(var(--primary));stop-opacity:0.1" />
-                    </linearGradient>
+                    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                        <path d="M 0 0 L 10 5 L 0 10 z" class="fill-foreground" />
+                    </marker>
                 </defs>
-                
-                <polygon points="150,20 290,200 10,200" style="fill:url(#pyramid-gradient);" />
-                
-                <line x1="10" y1="200" x2="290" y2="200" class="stroke-border" stroke-width="1"/>
-                
-                <text x="150" y="180" text-anchor="middle" class="font-bold text-lg fill-foreground">දත්ත (Data)</text>
-                <text x="150" y="195" text-anchor="middle" class="text-xs fill-muted-foreground">අමු කරුණු</text>
-                
-                <line x1="65" y1="135" x2="235" y2="135" class="stroke-border" stroke-dasharray="2 2" />
-                <text x="150" y="115" text-anchor="middle" class="font-bold text-lg fill-foreground">තොරතුරු (Information)</text>
-                <text x="150" y="130" text-anchor="middle" class="text-xs fill-muted-foreground">සන්දර්භගත කළ දත්ත</text>
-                
-                <line x1="105" y1="70" x2="195" y2="70" class="stroke-border" stroke-dasharray="2 2" />
-                <text x="150" y="50" text-anchor="middle" class="font-bold text-lg fill-foreground">දැනුම (Knowledge)</text>
-                <text x="150" y="65" text-anchor="middle" class="text-xs fill-muted-foreground">ක්‍රියාවට නැංවිය හැකි තොරතුරු</text>
 
+                <!-- Data Box -->
+                <rect x="10" y="30" width="120" height="40" rx="5" class="fill-card stroke-foreground" stroke-width="1.5" />
+                <text x="70" y="55" text-anchor="middle" class="font-semibold fill-foreground">දත්ත (Data)</text>
+                
+                <!-- Arrow -->
+                <line x1="135" y1="50" x2="245" y2="50" stroke="currentColor" stroke-width="2" marker-end="url(#arrow)" />
+                <text x="190" y="45" text-anchor="middle" font-size="12" class="fill-muted-foreground">සැකසීම (Process)</text>
+
+                <!-- Information Box -->
+                <rect x="270" y="30" width="120" height="40" rx="5" class="fill-primary/20 stroke-primary" stroke-width="1.5" />
+                <text x="330" y="55" text-anchor="middle" class="font-semibold fill-primary-foreground">තොරතුරු (Info)</text>
             </svg>
         </div>
 
@@ -53,14 +48,6 @@ export const note_1_1_1: Note = {
         <ul class="list-disc pl-5">
             <li>"නිමල්ගේ තොරතුරු තාක්ෂණ විෂය සඳහා ලකුණු 78කි." (මෙහි '78' යන දත්තයට අර්ථයක් ලැබී ඇත)</li>
             <li>"2025 ඔක්තෝබර් 17 වන දින, නිමල් කොළඹ සිට පැමිණියේය."</li>
-        </ul>
-
-        <h3>දැනුම (Knowledge)</h3>
-        <p>දැනුම යනු තොරතුරු, අත්දැකීම්, සහ නීති රීති සමග සම්බන්ධ කර, ගැටලුවක් විසඳීමට හෝ යමක් තේරුම් ගැනීමට භාවිතා කිරීමයි.</p>
-        <p><b>උදාහරණය:</b></p>
-        <ul class="list-disc pl-5">
-            <li><b>තොරතුර:</b> "නිමල්ගේ ලකුණු 78යි. විභාගයේ සමත් වීමට ලකුණු 50ක් අවශ්‍යයි."</li>
-            <li><b>දැනුම:</b> "නිමල්ගේ ලකුණු (78) සමත් වීමේ ලකුණට (50) වඩා වැඩි නිසා, නිමල් විභාගය සමත් වී ඇත."</li>
         </ul>
         
         <Activity id="activity-data-vs-info-quiz" />
