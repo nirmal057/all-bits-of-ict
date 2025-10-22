@@ -2,7 +2,6 @@
 "use client";
 
 import React, { useState, useMemo, useEffect, useRef, Suspense } from "react";
-import { data, allNotes, allPapers, allContent } from "@/lib/data";
 import type { Note, Paper, Topic } from "@/lib/types";
 import { BookOpen, Menu, Home, BookCopy, ChevronRight, BookText, Construction, Bookmark, Code, FileText, Book, ArrowLeft, ArrowRight, Info } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -60,64 +59,6 @@ function isTopic(item: Note | Paper | Topic): item is Topic {
   return 'subTopics' in item || ('notes' in item && !('type' in item));
 }
 
-const findParentTopic = (topics: Topic[], itemId: string): Topic | null => {
-    for (const topic of topics) {
-        if (topic.notes?.some(noteRef => (noteRef as any).id === itemId)) {
-            return topic;
-        }
-        if (topic.subTopics) {
-            const found = findParentTopic(topic.subTopics, itemId);
-            if (found) return topic;
-        }
-    }
-    return null;
-}
-
-const getNotesForTopic = (topic: Topic): (Note|Topic)[] => {
-    let notes: (Note|Topic)[] = [];
-    if (topic.notes) {
-        notes = notes.concat(topic.notes.map(noteRef => allNotes.find(n => n.id === noteRef.id)).filter(n => n) as Note[]);
-    }
-    if (topic.subTopics) {
-        topic.subTopics.forEach(subTopic => {
-            // Add the sub-topic itself as a chapter page
-            notes.push(subTopic);
-            notes = notes.concat(getNotesForTopic(subTopic));
-        });
-    } else if (!topic.notes) {
-      // If a topic has no subtopics and no notes, it might be a chapter page itself.
-      notes.push(topic);
-    }
-    return notes;
-}
-
-const findTopicById = (topics: Topic[], id: string): Topic | null => {
-    for (const topic of topics) {
-        if (topic.id === id) return topic;
-        if (topic.subTopics) {
-            const found = findTopicById(topic.subTopics, id);
-            if (found) return found;
-        }
-    }
-    return null;
-}
-
-const getChapterNumberForTopic = (topics: Topic[], topicId: string, prefix = ''): string => {
-    for (let i = 0; i < topics.length; i++) {
-        const topic = topics[i];
-        const currentPrefix = prefix ? `${prefix}.${i + 1}` : `${i + 1}`;
-        if (topic.id === topicId) {
-            return currentPrefix;
-        }
-        if (topic.subTopics) {
-            const found = getChapterNumberForTopic(topic.subTopics, topicId, currentPrefix);
-            if (found) return found;
-        }
-    }
-    return '';
-}
-
-
 const ChapterPage = ({ topic, chapterNumber }: { topic: Topic, chapterNumber: string }) => (
     <div className="a4-page flex flex-col items-center justify-center text-center">
         <BookCopy className="h-16 w-16 text-muted-foreground mb-4" />
@@ -141,6 +82,68 @@ export default function AppHomePage() {
   const [history, setHistory] = useState<string[]>(["cover-page"]);
   const [historyIndex, setHistoryIndex] = useState(0);
   const [showUpdateNotice, setShowUpdateNotice] = useState(false);
+
+  const data = useMemo(() => require('@/lib/data').data, []);
+  const allContent = useMemo(() => require('@/lib/data').allContent, []);
+  const allNotes = useMemo(() => require('@/lib/data').allNotes, []);
+  const allPapers = useMemo(() => require('@/lib/data').allPapers, []);
+
+  const findParentTopic = useMemo(() => (topics: Topic[], itemId: string): Topic | null => {
+      for (const topic of topics) {
+          if (topic.notes?.some(noteRef => (noteRef as any).id === itemId)) {
+              return topic;
+          }
+          if (topic.subTopics) {
+              const found = findParentTopic(topic.subTopics, itemId);
+              if (found) return topic;
+          }
+      }
+      return null;
+  }, []);
+
+  const getNotesForTopic = useMemo(() => (topic: Topic): (Note|Topic)[] => {
+      let notes: (Note|Topic)[] = [];
+      if (topic.notes) {
+          notes = notes.concat(topic.notes.map(noteRef => allNotes.find(n => n.id === noteRef.id)).filter(n => n) as Note[]);
+      }
+      if (topic.subTopics) {
+          topic.subTopics.forEach(subTopic => {
+              // Add the sub-topic itself as a chapter page
+              notes.push(subTopic);
+              notes = notes.concat(getNotesForTopic(subTopic));
+          });
+      } else if (!topic.notes) {
+        // If a topic has no subtopics and no notes, it might be a chapter page itself.
+        notes.push(topic);
+      }
+      return notes;
+  }, [allNotes]);
+
+  const findTopicById = useMemo(() => (topics: Topic[], id: string): Topic | null => {
+      for (const topic of topics) {
+          if (topic.id === id) return topic;
+          if (topic.subTopics) {
+              const found = findTopicById(topic.subTopics, id);
+              if (found) return found;
+          }
+      }
+      return null;
+  }, []);
+
+  const getChapterNumberForTopic = useMemo(() => (topics: Topic[], topicId: string, prefix = ''): string => {
+      for (let i = 0; i < topics.length; i++) {
+          const topic = topics[i];
+          const currentPrefix = prefix ? `${prefix}.${i + 1}` : `${i + 1}`;
+          if (topic.id === topicId) {
+              return currentPrefix;
+          }
+          if (topic.subTopics) {
+              const found = getChapterNumberForTopic(topic.subTopics, topicId, currentPrefix);
+              if (found) return found;
+          }
+      }
+      return '';
+  }, []);
 
   const bookmarks = activeTrack?.bookmarks || [];
 
@@ -240,7 +243,7 @@ export default function AppHomePage() {
     }
     
     return { currentSelectedItem: item, parentTopic: parent, itemType: type };
-  }, [selectedItemId]);
+  }, [selectedItemId, allContent, data.modelPapers, data.topics, data.glossary, findParentTopic]);
 
  const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question' | 'tool' | 'cover-page' | 'toc-page' | 'topic' | 'glossary', shouldScroll = true, isNewHistoryEntry = true) => {
     let contentToShow: (Note | Paper | Topic)[] = [];
@@ -567,5 +570,3 @@ export default function AppHomePage() {
     </div>
   );
 }
-
-    
