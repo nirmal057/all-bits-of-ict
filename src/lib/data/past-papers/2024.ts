@@ -372,7 +372,22 @@ while i < (len(marks) - 1):
         {
             id: "pq-2024-p1-42",
             questionNumber: 42,
-            content: "<p>රූපය 42.3 හි ඇති පයිතන් කේතයේ P – U ලේබලවලින් දැක්වෙන හිස්තැන් සඳහා සුදුසු ආදේශක යොදා එය ක්‍රියාත්මක කිරීමෙන්, රූපය 42.1 හි ඇති exports_imports.txt ගොනුව භාවිත කොට රූපය 42.2 න් දැක්වෙන ප්‍රතිදානය ලබාගත හැක.</p>[DIAGRAM:2024-p1-q42]<p>හිස්තැන් සඳහා සුදුසු ආදේශක දැක්වෙන වරණය කුමක් ද?</p>",
+            content: `<p>රූපය 42.3 හි ඇති පයිතන් කේතයේ P – U ලේබලවලින් දැක්වෙන හිස්තැන් සඳහා සුදුසු ආදේශක යොදා එය ක්‍රියාත්මක කිරීමෙන්, රූපය 42.1 හි ඇති exports_imports.txt ගොනුව භාවිත කොට රූපය 42.2 න් දැක්වෙන ප්‍රතිදානය ලබාගත හැක.</p><p><b>Figure 42.1: exports_imports.txt</b></p><pre><code>Garments E 45%
+Fuel I 20%
+Machinery I 15%
+Tea E 20%
+Chemicals I 10%
+Rubber E 15%</code></pre><p><b>Figure 42.2: Output</b></p><pre><code>Garments : 45%
+Tea : 20%
+Rubber : 15%</code></pre><p><b>Figure 42.3: Python Code</b></p>[CODE:python]P = open('exports_imports.txt','r')
+while True:
+  Q = P.readline()
+  if not Q:
+    R
+  item = Q.split()
+  if item[S] == "E":
+    print(item[T],":",item[U])
+P.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආදේශක දැක්වෙන වරණය කුමක් ද?</p>`,
             options: ["P-file Q-line R-break S-1 T-0 U-2", "P-file Q-line R-continue S-2 T-1 U-3", "P-file Q-line R-continue S-1 T-0 U-2", "P-line Q-file R-continue S-1 T-0 U-2", "P-line Q-file R-break S-1 T-0 U-2"],
             correctAnswer: 1,
             relatedNoteId: "note-9-11-0"

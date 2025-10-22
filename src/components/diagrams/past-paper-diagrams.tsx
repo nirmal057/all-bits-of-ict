@@ -502,41 +502,6 @@ export const NormalizationTable2024Q34 = () => (
     </div>
 );
 
-export const FileReadDiagram2024Q42 = () => (
-     <div className="w-full max-w-lg space-y-4 text-sm">
-        {/* Figure 42.1 */}
-        <div>
-            <p className="font-bold">Figure 42.1: exports_imports.txt</p>
-            <pre className="p-2 bg-muted rounded-md font-mono"><code>{`Garments E 45%
-Fuel I 20%
-Machinery I 15%
-Tea E 20%
-Chemicals I 10%
-Rubber E 15%`}</code></pre>
-        </div>
-         {/* Figure 42.2 */}
-        <div>
-            <p className="font-bold">Figure 42.2: Output</p>
-            <pre className="p-2 bg-muted rounded-md font-mono"><code>{`Garments : 45%
-Tea : 20%
-Rubber : 15%`}</code></pre>
-        </div>
-         {/* Figure 42.3 */}
-        <div>
-            <p className="font-bold">Figure 42.3: Python Code</p>
-            <pre className="p-2 bg-muted rounded-md font-mono"><code>{`P = open('exports_imports.txt','r')
-while True:
-  Q = P.readline()
-  if not Q:
-    R
-  item = Q.split()
-  if item[S] == "E":
-    print(item[T],":",item[U])
-P.close()`}</code></pre>
-        </div>
-    </div>
-);
-
 export const ComputerArchitectureBlockDiagram = () => (
     <svg viewBox="0 0 400 200" className="w-full max-w-lg h-auto">
         <defs>
@@ -578,7 +543,6 @@ const diagrams: Record<string, React.FC> = {
     "2024-p1-q18": AnalogDigitalSignal2024Q18,
     "2024-p1-q29": Flowchart2024Q29,
     "2024-p1-q34": NormalizationTable2024Q34,
-    "2024-p1-q42": FileReadDiagram2024Q42,
     "2023-p1-q28": DFD2023P1Q28,
     "2023-p1-q34": ERDiagram2023P1Q34,
     "2023-p1-q35": ERDiagram2023P1Q35,
