@@ -20,7 +20,6 @@ import { cn } from "@/lib/utils";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "@/components/logo";
 import { ViewSettingsPanel } from "@/components/view-settings-panel";
-import { useViewSettingsStore } from "@/hooks/use-view-settings-store";
 import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 
 // Helper to check if an item is a Paper
@@ -376,6 +375,7 @@ export default function AppHomePage() {
     }
 
     return activeContent.map((item) => {
+        if (!item) return null;
         const keyId = item.id;
         if (isTopic(item) && !('type' in item)) {
             const chapterNum = getChapterNumberForTopic(data.topics, keyId);
@@ -386,7 +386,7 @@ export default function AppHomePage() {
             );
         }
 
-        const isTool = item.tags.includes('tool');
+        const isTool = item.tags?.includes('tool');
 
         const component = isPaper(item)
           ? <PaperView paper={item as Paper} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
@@ -535,3 +535,5 @@ export default function AppHomePage() {
     </div>
   );
 }
+
+    
