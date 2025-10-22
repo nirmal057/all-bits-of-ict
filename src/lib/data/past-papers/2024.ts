@@ -88,7 +88,7 @@ export const paper2024: Paper = {
         {
             id: "pq-2024-p1-10",
             questionNumber: 10,
-            content: "<p>පහත වගුවේ දෙවැනි සහ තුන්වැනි පේළිවල ඉංග්‍රීසි වචන දෙකක් සහ ASCII කේතයට අනුව ඒවායේ ද්විමය නිරූපණයන් ඇත. No! හි ද්විමය නිරූපණය හිස්ව තබා ඇත.</p><table class='w-full text-center border my-2'><thead><tr class='bg-muted'><th>වචනය</th><th>ද්විමය නිරූපණය</th></tr></thead><tbody><tr><td>no</td><td>01101110 01101111</td></tr><tr><td>N!</td><td>01001110 00100001</td></tr><tr><td>No!</td><td></td></tr></tbody></table><p>හිස්තැනට සුදුසු ආදේශකය කුමක් ද?</p>",
+            content: "<p>පහත වගුවේ දෙවැනි සහ තුන්වැනි පේළිවල ඉංග්‍රීසි වචන දෙකක් සහ ASCII කේතයට අනුව ඒවායේ ද්විමය නිරූපණයන් ඇත. No! හි ද්විමය නිරූපණය හිස්ව තබා ඇත.</p>[DIAGRAM:2024-p1-q10]<p>හිස්තැනට සුදුසු ආදේශකය කුමක් ද?</p>",
             options: ["0100001 1001110 1101111", "1001110 0100001 1101111", "1001110 1101111 0100001", "1101110 0100001 1101111", "1101110 1101111 0100001"],
             correctAnswer: 3,
             relatedNoteId: "note-3-2-1"
@@ -240,7 +240,7 @@ export const paper2024: Paper = {
         {
             id: "pq-2024-p1-29",
             questionNumber: 29,
-            content: "<p>සිසුන්ට හා අන් අයට කණ්ඩායම් ක්‍රීඩා සඳහා පාසල් ක්‍රීඩාපිටිය (පාසලට යාබදව් ඇති) වෙන්කර ගැනීම සඳහා ක්‍රීඩාපිටිය වෙන් කරගැනීමේ පද්ධතියක් අවශ්‍ය ය. සෑම වෙන් කිරීමක්ම පැය දෙකක් සඳහා ය. සිසුන් නොවන සැම තම වෙන් කරගැනීම් සඳහා ගෙවීමක් කළ යුතු ය. වෙන් කරගැනීම් සිදු කරනුයේ ජාතික හැඳුනුම්පත් (NIC) අංක භාවිතයෙන් ය. ක්‍රීඩාපිටියේ ගේට්ටුවෙන් යම් කණ්ඩායමක් ඇතුල් කිරීමට පෙර NIC පත් පිරික්සීම සිදු වේ. වෙන් කරගැනීමේ ක‍්‍රියාවලිය සඳහා භාවිත කළ හැකි ඇල්ගොරිතමයක් A සිට D තෙක් හිස්තැන් ලේබල ද සහිතව පහත දැක්වේ.</p><p>ඉහත හිස්තැන් සඳහා නිවැරදි ආදේශක දක්වන්නේ පහත කවරක් ද?</p>",
+            content: "<p>සිසුන්ට හා අන් අයට කණ්ඩායම් ක්‍රීඩා සඳහා පාසල් ක්‍රීඩාපිටිය (පාසලට යාබදව් ඇති) වෙන්කර ගැනීම සඳහා ක්‍රීඩාපිටිය වෙන් කරගැනීමේ පද්ධතියක් අවශ්‍ය ය. සෑම වෙන් කිරීමක්ම පැය දෙකක් සඳහා ය. සිසුන් නොවන සැම තම වෙන් කරගැනීම් සඳහා ගෙවීමක් කළ යුතු ය. වෙන් කරගැනීම් සිදු කරනුයේ ජාතික හැඳුනුම්පත් (NIC) අංක භාවිතයෙන් ය. ක්‍රීඩාපිටියේ ගේට්ටුවෙන් යම් කණ්ඩායමක් ඇතුල් කිරීමට පෙර NIC පත් පිරික්සීම සිදු වේ. වෙන් කරගැනීමේ ක‍්‍රියාවලිය සඳහා භාවිත කළ හැකි ඇල්ගොරිතමයක් A සිට D තෙක් හිස්තැන් ලේබල ද සහිතව පහත දැක්වේ.</p>[DIAGRAM:2024-p1-q29]<p>ඉහත හිස්තැන් සඳහා නිවැරදි ආදේශක දක්වන්නේ පහත කවරක් ද?</p>",
             options: ["A – දැනට ඇති වෙන් කිරීම් පෙන්වන්න B – දිනය වේලාව ලබාගන්න C - NIC අංකය ලබාගන්න D – පරිශීලකයාගේ හර ණය පත් ගෙවීම සම්පූර්ණ කරන්න", "A – දැනට ඇති වෙන් කිරිම් පෙන්වන්න B – දිනය වේලාව ලබා ගන්න C - පරිශීලකයාගේ හර ණය පත් ගෙවීම සම්පූර්ණ කරන්න D – NIC අංකය ලබාගන්න", "A – දැනට ඇති වෙන් කිරීම් පෙන්වන්න B – NIC අංකය ලබාගන්න C - පරිශීලකයාගේ හර ණය පත් ගෙවීම සම්පූර්ණ කරන්න D – දිනය/වේලාව ලබාගන්න", "A – දිනය/වේලාව ලබාගන්න B – දැනට ඇති වෙන් කිරීම් පෙන්වන්න C – NIC අංකය ලබාගන්න D - පරිශීලකයාගේ හර/ණය පත් ගෙවීම සම්පුර්ණ කරන", "A – NIC අංකය ලබාගන්න B – දැනට ඇති වෙන් කිරීම් පෙන්වන්න C – දිනය වේලාව ලබාගන්න D – පරිශීලකයාගේ හර/ණය පත් ගෙවීම සම්පූර්ණ කරන්න"],
             correctAnswer: 1,
             relatedNoteId: "note-9-3-0"
@@ -280,7 +280,7 @@ export const paper2024: Paper = {
         {
             id: "pq-2024-p1-34",
             questionNumber: 34,
-            content: "<p>පහත 0 සිට 3 තෙක් ලේබල කර ඇති ප්‍රමත අවස්ථා A සිට D තෙක් ලේබල කර ඇති විස්තර සමග ගලපන්න.</p>",
+            content: "<p>පහත 0 සිට 3 තෙක් ලේබල කර ඇති ප්‍රමත අවස්ථා A සිට D තෙක් ලේබල කර ඇති විස්තර සමග ගලපන්න.</p>[DIAGRAM:2024-p1-q34]",
             options: ["0–A, 1–B, 2–C, 3–D", "0–A, 1–C, 2–B, 3–D", "0–B, 1–C, 2–A, 3–D", "0–C, 1–A, 2–D, 3–B", "0–D, 1–B, 2–C, 3–A"],
             correctAnswer: 4,
             relatedNoteId: "note-8-7-0"
@@ -312,7 +312,7 @@ export const paper2024: Paper = {
         {
             id: "pq-2024-p1-38",
             questionNumber: 38,
-            content: "<p>පහත පයිතන් කේතයේ a = 5, b = 3, c = 2 සහ d = 6 නම් එහි ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p><pre><code>x = (a - b) ** c + d % c\nprint(x)</code></pre>",
+            content: "<p>පහත පයිතන් කේතයේ a = 5, b = 3, c = 2 සහ d = 6 නම් එහි ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]x = (a - b) ** c + d % c\nprint(x)[/CODE]",
             options: ["-22", "0", "1", "4", "7"],
             correctAnswer: 4,
             relatedNoteId: "note-9-7-0"
@@ -320,7 +320,7 @@ export const paper2024: Paper = {
         {
             id: "pq-2024-p1-39",
             questionNumber: 39,
-            content: `<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p><pre><code>qns = ["a", "b"]\nfor x in range (1,3):\n  for y in qns:\n    print(x,y, end=' ')</code></pre>`,
+            content: `<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]qns = ["a", "b"]\nfor x in range (1,3):\n  for y in qns:\n    print(x,y, end=' ')[/CODE]`,
             options: ["0a 2b", "1a 3b", "1a 1b 2a 2b", "1a 1b 3a 3b", "1a 3a 1b 3b"],
             correctAnswer: 3,
             relatedNoteId: "note-9-8-7"
@@ -328,7 +328,7 @@ export const paper2024: Paper = {
         {
             id: "pq-2024-p1-40",
             questionNumber: 40,
-            content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p><pre><code>def list_operation(nlist):\n  for i in range(len(nlist)):\n    if i % 2 == 0:\n      nlist[i] = nlist[i] ** 2\n    else:\n      nlist[i] = nlist[i] + 3\n  return nlist\nnumbers = [1,2,3,4,5]\noutput = list_operation(numbers)\nprint(output)</code></pre>",
+            content: `<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]def list_operation(nlist):\n  for i in range(len(nlist)):\n    if i % 2 == 0:\n      nlist[i] = nlist[i] ** 2\n    else:\n      nlist[i] = nlist[i] + 3\n  return nlist\nnumbers = [1,2,3,4,5]\noutput = list_operation(numbers)\nprint(output)[/CODE]`,
             options: ["[1, 5, 9, 7, 25]", "[1, 5, 9, 4, 25]", "[1, 2, 9, 4, 25]", "[4, 5, 12, 7, 30]", "[25, 5, 9, 7, 1]"],
             correctAnswer: 1,
             relatedNoteId: "note-9-9-0"
@@ -336,7 +336,7 @@ export const paper2024: Paper = {
         {
             id: "pq-2024-p1-41",
             questionNumber: 41,
-            content: `<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p><pre><code>marks = [(1, "amara", 96), (2, "rajah", 34), (3, "rani", 49), (4, "fahim", 68)]\ni = -1\nwhile i < (len(marks) - 1):\n  i += 1\n  if marks[i][2] < 50:\n    continue\n  print(marks[i][1], end=" ")\n</code></pre>`,
+            content: `<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]marks = [(1, "amara", 96), (2, "rajah", 34), (3, "rani", 49), (4, "fahim", 68)]\ni = -1\nwhile i < (len(marks) - 1):\n  i += 1\n  if marks[i][2] < 50:\n    continue\n  print(marks[i][1], end=" ")\n[/CODE]`,
             options: ["14", "1 amara 4 fahim", "amara fahim", "rajah", "rajah rani"],
             correctAnswer: 3,
             relatedNoteId: "note-9-8-7"
@@ -344,7 +344,7 @@ export const paper2024: Paper = {
         {
             id: "pq-2024-p1-42",
             questionNumber: 42,
-            content: "<p>P – U ලේබලවලින් දැක්වෙන හිස්තැන් සඳහා සුදුසු ආදේශක යොදා එය ක්‍රියාත්මක කිරීමෙන්...ප්‍රතිදානය ලබාගත හැක... හිස්තැන් සඳහා සුදුසු ආදේශක දැක්වෙන වරණය කුමක් ද?</p>",
+            content: `<p>රූපය 42.3 හි ඇති පයිතන් කේතයේ P – U ලේබලවලින් දැක්වෙන හිස්තැන් සඳහා සුදුසු ආදේශක යොදා එය ක්‍රියාත්මක කිරීමෙන්, රූපය 42.1 හි ඇති exports_imports.txt ගොනුව භාවිත කොට රූපය 42.2 න් දැක්වෙන ප්‍රතිදානය ලබාගත හැක.</p>[DIAGRAM:2024-p1-q42]<p>හිස්තැන් සඳහා සුදුසු ආදේශක දැක්වෙන වරණය කුමක් ද?</p>`,
             options: ["P-file Q-line R-break S-1 T-0 U-2", "P-file Q-line R-continue S-2 T-1 U-3", "P-file Q-line R-continue S-1 T-0 U-2", "P-line Q-file R-continue S-1 T-0 U-2", "P-line Q-file R-break S-1 T-0 U-2"],
             correctAnswer: 1,
             relatedNoteId: "note-9-11-0"
@@ -377,7 +377,7 @@ export const paper2024: Paper = {
             id: "pq-2024-p1-46",
             questionNumber: 46,
             content: "<p>HTML පෝරමයක POST භාවිත කිරීමේ අරමුණ කුමක් ද?</p>",
-            options: ["පෝරමය ඉදිරිපත් (submit) කළ පසු තහවුරු කිරීමේ (confirmation) පණිවිඩයක් සංදර්ශනය කිරීමට", "පෝරමයේ දත්ත තිරයේ සංදර්ශනය කිරීමට", "වෙබ් පිටුව පුබුදු කිරීමට (refresh)", "සේවාදායකයෙන් (server) දත්ත ලබාගැනීමට", "පෝරමයේ දත්ත සේවාදායකයට යැවීමට"],
+            options: ["පෝරමය ඉදිරිපත් (submit) කළ පසු තහවුරු කිරීමේ (confirmation) පණිවුඩයක් සංදර්ශනය කිරීමට", "පෝරමයේ දත්ත තිරයේ සංදර්ශනය කිරීමට", "වෙබ් පිටුව පුබුදු කිරීමට (refresh)", "සේවාදායකයෙන් (server) දත්ත ලබාගැනීමට", "පෝරමයේ දත්ත සේවාදායකයට යැවීමට"],
             correctAnswer: 5,
             relatedNoteId: "note-10-7-0"
         },
@@ -416,5 +416,7 @@ export const paper2024: Paper = {
       ]
     }
   };
+
+    
 
     
