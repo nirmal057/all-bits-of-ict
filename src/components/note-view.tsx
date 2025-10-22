@@ -37,8 +37,7 @@ const PythonSandbox = dynamic(() => import('./activities/python-sandbox').then(m
 const SQLSandbox = dynamic(() => import('./activities/sql-sandbox').then(mod => mod.SQLSandbox), { ssr: false, loading: () => <ActivitySkeleton /> });
 
 // --- Dynamic Imports for Diagrams ---
-const VonNeumannArchitectureDiagram = dynamic(() => import('./diagrams/von-neumann-architecture').then(mod => mod.VonNeumannArchitectureDiagram), { ssr: false, loading: () => <ActivitySkeleton /> });
-const ControlFlowStructuresDiagram = dynamic(() => import('./diagrams/control-flow-structures').then(mod => mod.ControlFlowStructuresDiagram), { ssr: false, loading: () => <ActivitySkeleton /> });
+import { componentMap } from './diagrams';
 
 const ActivitySkeleton = () => (
     <div className="w-full h-64 bg-muted animate-pulse rounded-lg" />
@@ -162,11 +161,6 @@ export const ActivityRenderer = ({ activity, code, isPrintView, defaultEncoding 
     }
 };
 
-const componentMap: Record<string, React.ComponentType<any>> = {
-    'diagram-von-neumann-architecture': VonNeumannArchitectureDiagram,
-    'diagram-control-flow-structures': ControlFlowStructuresDiagram,
-};
-
 // This parser finds and replaces placeholders for interactive components.
 export const parseAndRenderContent = (htmlContent: string, isPrintView: boolean) => {
     if (!htmlContent || typeof htmlContent !== 'string') {
@@ -277,5 +271,7 @@ export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewP
         </div>
     );
 }
+
+    
 
     
