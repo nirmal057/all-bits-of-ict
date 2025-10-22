@@ -213,7 +213,7 @@ export const paper2024: Paper = {
             correctAnswer: 5,
             relatedNoteId: "note-7-5-0"
         },
-        {
+         {
             id: "pq-2024-p1-26",
             questionNumber: 26,
             content: "<p>පද්ධති සංවර්ධන ජීවන චක්‍රයේ (system development life cycle) අදියර නිවැරදිව පෙළඟස්වා ඇත්තේ පහත කවරක ද?</p>",
@@ -416,7 +416,4 @@ export const paper2024: Paper = {
       ]
     }
   };
-
-    
-
     
