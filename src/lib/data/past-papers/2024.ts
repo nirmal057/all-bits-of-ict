@@ -321,7 +321,8 @@ export const paper2024: Paper = {
         {
             id: "pq-2024-p1-38",
             questionNumber: 38,
-            content: "<p>පහත පයිතන් කේතයේ a = 5, b = 3, c = 2 සහ d = 6 නම් එහි ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]x = (a - b) ** c + d % c\nprint(x)[/CODE]",
+            content: `<p>පහත පයිතන් කේතයේ a = 5, b = 3, c = 2 සහ d = 6 නම් එහි ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]x = (a - b) ** c + d % c
+print(x)[/CODE]`,
             options: ["-22", "0", "1", "4", "7"],
             correctAnswer: 4,
             relatedNoteId: "note-9-7-0"
@@ -443,6 +444,8 @@ while i < (len(marks) - 1):
       ]
     }
   };
+    
+
     
 
     
