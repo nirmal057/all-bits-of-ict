@@ -10,7 +10,7 @@ export const note_9_8_2: Note = {
       <p>මෙය තේරීම් ව්‍යුහවලින් සරලම එකයි. <code>if</code> ප්‍රකාශය මගින්, ලබා දී ඇති කොන්දේසියක් (condition) සත්‍ය (True) වන්නේ දැයි පරීක්ෂා කරයි. කොන්දේසිය සත්‍ය නම් පමණක්, ඊට අදාළ කේත කුට්ටිය (code block) ක්‍රියාත්මක වේ. කොන්දේසිය අසත්‍ය (False) නම්, එම කේත කුට්ටිය සම්පූර්ණයෙන්ම මඟ හරිනු ලැබේ.</p>
       
       <h4 class="mt-4">Syntax</h4>
-      <pre class="p-3 rounded-md mt-2"><code>if condition:
+      <pre><code>if condition:
     # block of code to be executed if the condition is true
     statement_1
     statement_2

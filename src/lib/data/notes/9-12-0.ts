@@ -56,12 +56,13 @@ for row in c.execute('SELECT * FROM stocks ORDER BY price'):
 
 # Close the connection to the database
 conn.close()
-\`}/>
+\`} />
     `,
     tags: ["database management", "crud", "sql", "python", "sqlite"],
 };
 
   
+
 
 
 

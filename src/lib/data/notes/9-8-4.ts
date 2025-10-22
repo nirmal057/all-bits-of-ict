@@ -15,7 +15,7 @@ export const note_9_8_4: Note = {
       <p>මෙය විවිධ අවස්ථා සඳහා විවිධ ක්‍රියා සිදු කිරීමට අවශ්‍ය විට ඉතා ප්‍රයෝජනවත් වේ.</p>
       
       <h4 class="mt-4">Syntax</h4>
-      <pre class="p-3 rounded-md mt-2"><code>if condition_A:
+      <pre><code>if condition_A:
     # block of code if condition_A is true
 elif condition_B:
     # block of code if condition_A is false but condition_B is true

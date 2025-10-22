@@ -32,8 +32,7 @@ export const note_9_3_0: Note = {
 
       <h3 class="mt-4">ව්‍යාජ කේතය (Pseudocode)</h3>
       <p>ව්‍යාජ කේතය යනු ඉංග්‍රීසි භාෂාවට සමාන, නමුත් ක්‍රමලේඛන භාෂාවක ව්‍යුහයට අනුකූලව ලියන ලද, ඇල්ගොරිතමයක් විස්තර කරන ක්‍රමයකි. එයට නිශ්චිත වාක්‍ය වින්‍යාසයක් (syntax) නොමැති අතර, අදහස පැහැදිලිව සන්නිවේදනය කිරීම එහි මූලික අරමුණයි.</p>
-      <pre class="p-4 rounded-md"><code>
-Begin
+      <pre><code>Begin
   Read age
   If age < 18 then
     Display "Not eligible to vote"
@@ -51,5 +50,6 @@ End
 };
 
   
+
 
 
