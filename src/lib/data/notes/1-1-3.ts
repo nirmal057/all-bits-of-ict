@@ -19,25 +19,33 @@ export const note_1_1_3: Note = {
             <div class="w-1/2 h-6"></div>
         </div>
         <div class="w-full max-w-sm flex justify-around">
-            <div class="w-1/2 flex justify-start"><div class="w-px h-6 bg-foreground"></div></div>
-            <div class="w-1/2 flex justify-end"><div class="w-px h-6 bg-foreground"></div></div>
-        </div>
-        <div class="w-full max-w-sm flex justify-around">
-            <div class="p-2 border rounded-md bg-background shadow-sm inline-block">ගුණාත්මක (Qualitative)</div>
-            <div class="p-2 border rounded-md bg-background shadow-sm inline-block">ප්‍රමාණාත්මක (Quantitative)</div>
+            <div class="relative w-1/2">
+                <div class="absolute top-0 left-1/2 w-px h-6 bg-foreground -translate-x-1/2"></div>
+                <div class="p-2 border rounded-md bg-background shadow-sm inline-block">ගුණාත්මක (Qualitative)</div>
+            </div>
+            <div class="relative w-1/2">
+                <div class="absolute top-0 left-1/2 w-px h-6 bg-foreground -translate-x-1/2"></div>
+                 <div class="p-2 border rounded-md bg-background shadow-sm inline-block">ප්‍රමාණාත්මක (Quantitative)</div>
+            </div>
         </div>
         <div class="w-full max-w-sm flex justify-end">
-            <div class="w-1/2 relative">
-                <div class="absolute top-0 left-1/2 w-px h-6 bg-foreground"></div>
+            <div class="relative w-1/2">
+                <div class="absolute top-0 left-1/2 w-px h-6 bg-foreground -translate-x-1/2"></div>
                 <div class="absolute top-6 left-1/4 w-1/2 h-px bg-foreground"></div>
                  <div class="absolute top-6 left-1/4 w-px h-6 bg-foreground"></div>
                  <div class="absolute top-6 right-1/4 w-px h-6 bg-foreground"></div>
             </div>
         </div>
          <div class="w-full max-w-sm flex justify-end mt-12">
-             <div class="w-1/2 flex justify-around">
-                <div class="p-2 border rounded-md bg-background shadow-sm inline-block text-sm">විවික්ත (Discrete)</div>
-                <div class="p-2 border rounded-md bg-background shadow-sm inline-block text-sm">සන්තතික (Continuous)</div>
+             <div class="relative w-1/2 flex justify-around">
+                 <div class="relative">
+                     <div class="absolute -top-6 left-1/2 w-px h-6 bg-foreground -translate-x-1/2"></div>
+                     <div class="p-2 border rounded-md bg-background shadow-sm inline-block text-sm">විවික්ත (Discrete)</div>
+                 </div>
+                <div class="relative">
+                    <div class="absolute -top-6 left-1/2 w-px h-6 bg-foreground -translate-x-1/2"></div>
+                    <div class="p-2 border rounded-md bg-background shadow-sm inline-block text-sm">සන්තතික (Continuous)</div>
+                </div>
             </div>
         </div>
     </div>
