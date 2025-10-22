@@ -174,22 +174,22 @@ const PaperIView = ({ content, onNoteLinkClick }: { content: PaperI; onNoteLinkC
 
     return (
         <div className="space-y-6 mt-4">
-             {isSubmitted && (
-                <Card className="sticky top-[60px] z-10 bg-background/90 backdrop-blur-sm no-print">
-                    <CardHeader>
-                        <CardTitle>Results</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-center">
-                            <p className="text-lg text-muted-foreground">You scored</p>
-                            <p className="text-4xl font-bold">{score} / {total}</p>
-                            <Progress value={(score/total) * 100} className="w-full mt-2" />
+             <div className="flex flex-wrap gap-4 items-center justify-between sticky top-[60px] md:top-[60px] z-10 py-2 no-print bg-background/90 backdrop-blur-sm border-b -mx-4 px-4">
+                {isSubmitted ? (
+                    <div className="flex-grow">
+                        <p className="text-sm font-semibold text-muted-foreground">Results</p>
+                        <div className='flex items-center gap-4'>
+                            <p className="text-2xl font-bold">{score} / {total}</p>
+                            <Progress value={(score/total) * 100} className="w-48" />
                         </div>
-                    </CardContent>
-                </Card>
-             )}
-            <div className="flex gap-2 sticky top-[60px] md:top-[60px] z-10 py-2 no-print bg-background flex-wrap">
-                 {!isSubmitted ? (
+                    </div>
+                ) : (
+                    <div className='flex-grow'>
+                        {/* Placeholder to keep button on the right */}
+                    </div>
+                )}
+                
+                {!isSubmitted ? (
                     <Button onClick={checkAnswers} disabled={Object.keys(answers).length !== total}>
                        Check Answers ({Object.keys(answers).length} / {total})
                     </Button>
@@ -321,3 +321,5 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         </div>
     );
 }
+
+    
