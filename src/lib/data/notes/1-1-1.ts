@@ -3,45 +3,36 @@ import type { Note } from "../../types";
 
 export const note_1_1_1: Note = {
     id: "note-1-1-1",
-    title: "දත්ත, තොරතුරු, දැනුම, සහ ප්‍රඥාව",
+    title: "දත්ත, තොරතුරු, සහ දැනුම",
     type: "html",
     content: `
-      <h2>දත්ත, තොරතුරු, දැනුම, සහ ප්‍රඥාව (DIKW ආකෘතිය)</h2>
-      <p>තොරතුරු තාක්ෂණයේදී, දත්ත සහ තොරතුරු යනු නිතර හමුවන වචන දෙකක් වුවත්, ඒ දෙකෙහි පැහැදිලි වෙනසක් ඇත. සරලවම කිවහොත්, දත්ත යනු අමුද්‍රව්‍ය නම්, තොරතුරු යනු එම අමුද්‍රව්‍ය සැකසීමෙන් ලබාගන්නා ප්‍රයෝජනවත් ප්‍රතිඵලයයි. මෙම සංකල්ප තවදුරටත් දැනුම සහ ප්‍රඥාව දක්වා විහිදෙන පිරමීඩයක් (DIKW Pyramid) ලෙස දැක්විය හැක.</p>
+      <h2>දත්ත, තොරතුරු, සහ දැනුම (DIK ආකෘතිය)</h2>
+      <p>තොරතුරු තාක්ෂණයේදී, දත්ත සහ තොරතුරු යනු නිතර හමුවන වචන දෙකක් වුවත්, ඒ දෙකෙහි පැහැදිලි වෙනසක් ඇත. සරලවම කිවහොත්, දත්ත යනු අමුද්‍රව්‍ය නම්, තොරතුරු යනු එම අමුද්‍රව්‍ය සැකසීමෙන් ලබාගන්නා ප්‍රයෝජනවත් ප්‍රතිඵලයයි. මෙම සංකල්ප තවදුරටත් දැනුම දක්වා විහිදෙන පිරමීඩයක් (DIK Pyramid) ලෙස දැක්විය හැක.</p>
 
         <div class="my-6 p-4 border rounded-lg bg-muted/30 flex justify-center">
-            <svg viewBox="0 0 300 250" class="w-full max-w-sm h-auto">
+            <svg viewBox="0 0 300 200" class="w-full max-w-sm h-auto">
                 <defs>
                     <linearGradient id="pyramid-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
                         <stop offset="0%" style="stop-color:hsl(var(--primary));stop-opacity:0.6" />
                         <stop offset="100%" style="stop-color:hsl(var(--primary));stop-opacity:0.1" />
                     </linearGradient>
-                    <marker id="arrow-sm" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="fill-current"></path></marker>
                 </defs>
                 
-                <polygon points="150,10 290,220 10,220" style="fill:url(#pyramid-gradient);" />
+                <polygon points="150,20 290,200 10,200" style="fill:url(#pyramid-gradient);" />
                 
-                <line x1="10" y1="220" x2="290" y2="220" class="stroke-border" stroke-width="1"/>
+                <line x1="10" y1="200" x2="290" y2="200" class="stroke-border" stroke-width="1"/>
                 
-                <text x="150" y="200" text-anchor="middle" class="font-bold text-lg fill-foreground">දත්ත (Data)</text>
-                <text x="150" y="215" text-anchor="middle" class="text-xs fill-muted-foreground">අමු කරුණු</text>
+                <text x="150" y="180" text-anchor="middle" class="font-bold text-lg fill-foreground">දත්ත (Data)</text>
+                <text x="150" y="195" text-anchor="middle" class="text-xs fill-muted-foreground">අමු කරුණු</text>
                 
-                <line x1="45" y1="165" x2="255" y2="165" class="stroke-border" stroke-dasharray="2 2" />
-                <text x="150" y="145" text-anchor="middle" class="font-bold text-lg fill-foreground">තොරතුරු (Information)</text>
-                <text x="150" y="160" text-anchor="middle" class="text-xs fill-muted-foreground">සන්දර්භගත කළ දත්ත</text>
+                <line x1="65" y1="135" x2="235" y2="135" class="stroke-border" stroke-dasharray="2 2" />
+                <text x="150" y="115" text-anchor="middle" class="font-bold text-lg fill-foreground">තොරතුරු (Information)</text>
+                <text x="150" y="130" text-anchor="middle" class="text-xs fill-muted-foreground">සන්දර්භගත කළ දත්ත</text>
                 
-                <line x1="80" y1="110" x2="220" y2="110" class="stroke-border" stroke-dasharray="2 2" />
-                <text x="150" y="90" text-anchor="middle" class="font-bold text-lg fill-foreground">දැනුම (Knowledge)</text>
-                <text x="150" y="105" text-anchor="middle" class="text-xs fill-muted-foreground">ක්‍රියාවට නැංවිය හැකි තොරතුරු</text>
-                
-                <line x1="115" y1="55" x2="185" y2="55" class="stroke-border" stroke-dasharray="2 2" />
-                <text x="150" y="35" text-anchor="middle" class="font-bold text-lg fill-foreground">ප්‍රඥාව (Wisdom)</text>
-                <text x="150" y="50" text-anchor="middle" class="text-xs fill-muted-foreground">දුරදක්නා නුවණ</text>
+                <line x1="105" y1="70" x2="195" y2="70" class="stroke-border" stroke-dasharray="2 2" />
+                <text x="150" y="50" text-anchor="middle" class="font-bold text-lg fill-foreground">දැනුම (Knowledge)</text>
+                <text x="150" y="65" text-anchor="middle" class="text-xs fill-muted-foreground">ක්‍රියාවට නැංවිය හැකි තොරතුරු</text>
 
-                <g class="text-muted-foreground">
-                    <line x1="300" y1="220" x2="300" y2="15" marker-start="url(#arrow-sm)" stroke="currentColor" />
-                    <text x="310" y="120" style="writing-mode: vertical-rl;" class="text-xs">අවබෝධය වැඩි වේ</text>
-                </g>
             </svg>
         </div>
 
@@ -72,16 +63,8 @@ export const note_1_1_1: Note = {
             <li><b>දැනුම:</b> "නිමල්ගේ ලකුණු (78) සමත් වීමේ ලකුණට (50) වඩා වැඩි නිසා, නිමල් විභාගය සමත් වී ඇත."</li>
         </ul>
         
-        <h3>ප්‍රඥාව (Wisdom)</h3>
-        <p>ප්‍රඥාව යනු දැනුම, සදාචාරය, සහ ගැඹුරු අවබෝධය සමඟ යොදාගෙන, නිවැරදි සහ දුරදක්නා තීරණ ගැනීමේ හැකියාවයි.</p>
-        <p><b>උදාහරණය:</b></p>
-        <ul class="list-disc pl-5">
-            <li><b>දැනුම:</b> "නිමල් විභාගය සමත් වී ඇත."</li>
-            <li><b>ප්‍රඥාව:</b> "නිමල් විභාගය සමත් වුවද, ඔහුගේ ගණිතය ලකුණු අඩුය. අනාගතයේ ඉංජිනේරු ක්ෂේත්‍රයට යොමු වීමට නම්, ඔහු ගණිතය විෂය සඳහා වැඩි අවධානයක් යොමු කළ යුතුය."</li>
-        </ul>
-
         <Activity id="activity-data-vs-info-quiz" />
     `,
-    tags: ["data", "information", "knowledge", "wisdom", "DIKW pyramid"],
+    tags: ["data", "information", "knowledge", "DIKW pyramid"],
     relatedQuestions: []
 };
