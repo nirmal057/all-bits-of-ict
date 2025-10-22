@@ -3,7 +3,7 @@ import type { Paper } from "../../types";
 
 export const paper2020: Paper = {
     id: "past-paper-2020",
-    title: "2020 A/L ICT Paper I (2021)",
+    title: "2020 A/L ICT Paper I",
     year: 2020,
     subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය",
     subjectCode: 20,
@@ -13,206 +13,6 @@ export const paper2020: Paper = {
       title: "Paper I",
       instructions: "* මෙම ප්‍රශ්න පත්‍රයේ සියලුම ප්‍රශ්නවලට පිළිතුරු සපයන්න.\n* පිළිතුරු පත්‍රයෙහි නියමිත ස්ථානයේ ඔබගේ විභාග අංකය ලියන්න.\n* පිළිතුරු පත්‍රයේ පිටුපස ඇති උපදෙස් ද කියවා බලන්න. එම උපදෙස් ප්‍රවේශමෙන් පිළිපදින්න.\n* 1 සිට 50 දක්වා එක් එක් ප්‍රශ්නය සඳහා, (1), (2), (3), (4), (5) යන විකල්ප අතුරින් නිවැරදි හෝ වඩාත් සුදුසු පිළිතුර තෝරා පිළිතුරු පත්‍රයේ පිටුපස ඇති උපදෙස් අනුව, ඔබේ පිළිතුර (x) ලකුණකින් සලකුණු කරන්න.\n* ගණක යන්ත්‍ර භාවිතය තහනම්.",
       questions: [
-        {
-          id: "pq-2020-p1-1",
-          questionNumber: 1,
-          content: "<p>පරිගණකයක සකසනය වඩාත්ම වේගයෙන් මෙහෙයවනු ලබන්නේ එයට අවශ්‍ය දත්ත පහත කවරක ඇති විට ද?</p>",
-          options: [ "නිහිත මතකයෙහි", "දෘඪ තැටියෙහි", "චුම්බක පටියෙහි", "ප්‍රධාන මතකයෙහි", "ප්‍රකාශ තැටියෙහි"],
-          correctAnswer: 1,
-          relatedNoteId: "note-2-4-0"
-        },
-        {
-          id: "pq-2020-p1-2",
-          questionNumber: 2,
-          content: "<p>පරිගණකයකට ලබා දී ඇති විදුලි බලය විසන්ධි කළ විට පහත කුමන දෘඪාංග සංරචකවල ඇති දත්ත අහිමි වේ ද?</p><p>A - රෙජිස්තර</p><p>B - නිහිත මතක</p><p>C - ප්‍රධාන මතකය</p>",
-          options: [ "A හි පමණි", "A සහ B හි පමණි", "A සහ C හි පමණි", "B සහ C හි පමණි", "A, B සහ C සියල්ලෙහි ම" ],
-          correctAnswer: 5,
-          relatedNoteId: "note-2-4-1"
-        },
-        {
-          id: "pq-2020-p1-3",
-          questionNumber: 3,
-          content: "<p>අතීතයේ භාවිත වූ විශාල ප්‍රමාණයේ (main frame) පරිගණකවල සිට වර්තමානයේ භාවිත වන ඉහළ පරිගණන හැකියාව ඇති ප්‍රමාණයෙන් කුඩා සුහුරු (smart) උපක්‍රම දක්වා පරිගණකය පරිණාමනය වී ඇත. පහත කුමන නිපැයුමක් (invention) පරිගණකවල භෞතික ප්‍රමාණය අඩු කිරීමට දායක වූයේ ද?</p>",
-          options: ["බසය", "අනුකලිත පරිපථ", "රෙජිස්තර", "ඝන තත්ත්ව මතක (solid state memory)", "රික්ත නළ"],
-          correctAnswer: 2,
-          relatedNoteId: "note-2-1-2"
-        },
-        {
-          id: "pq-2020-p1-4",
-          questionNumber: 4,
-          content: "<p>පරිගණක පද්ධතියක ඇතැම් දෘඪාංග සංරචකවල සම්බන්ධතා පෙන්වන පහත රූපසටහන සලකන්න. මධ්‍යම සැකසුම් ඒකකය (CPU) තුළ A මගින් දක්වා ඇති දෘඪාංග කොටසෙහි දැනට ධාවනය වෙමින් පවතින ක්‍රියායනයෙහි මතක සංක‍්‍රාන්ති අනුරූපණ සහිත රෙජිස්තර එකතුවක් ඇත. දැනට පවතින ක්‍රියායනයේ අතථ්‍ය යොමුවක් (virtual address) ආදානය කළ විට එමගින් අදාළ භෞතික යොමුව (physical address) (එවැන්නක් පවතී නම්) ප්‍රතිදානය කරයි. A මගින් කුමක් නිරූපණය වේ ද?</p>",
-          options: ["අංකගණිත හා තාර්කික ඒකකය (ALU)", "පාලන ඒකකය", "L1 නිහිත මතකය", "මතක කළමනාකරණ ඒකකය (MMU)", "පිටු වගුව"],
-          correctAnswer: 4,
-          relatedNoteId: "note-5-4-0"
-        },
-        {
-          id: "pq-2020-p1-5",
-          questionNumber: 5,
-          content: "<p>P = 10110001 සහ Q = 01001110 වන ද්විමය සංඛ්‍යා දෙක සලකන්න. X = P OR Q සහ Y = P AND Q නම් X සහ Y හි අගයයන් වන්නේ පිළිවෙළින් පහත කවරක් ද?</p>",
-          options: ["11111111, 00000000", "01001110, 10110001", "10110001, 00000000", "11111111, 10110001", "10110001, 11111111"],
-          correctAnswer: 1,
-          relatedNoteId: "note-3-3-0"
-        },
-        {
-          id: "pq-2020-p1-6",
-          questionNumber: 6,
-          content: "<p>දශමය -12 හි 2 හි අනුපූරක ද්විමය නිරූපණය කුමක් ද?</p>",
-          options: ["00001100", "11110100", "00110011", "11110011", "11111011"],
-          correctAnswer: 2,
-          relatedNoteId: "note-3-1-3"
-        },
-        {
-          id: "pq-2020-p1-7",
-          questionNumber: 7,
-          content: "<p>2 හි අනුපූරකය සම්බන්ධයෙන් පහත කවරක් සත්‍ය වේ ද?</p>",
-          options: ["ලකුණ (sign) නිරූපණය කිරීමට අමතර බිටුවක් භාවිත කෙරේ.", "අංක ගණිත මෙහෙයුම් ඉටු කිරීම සඳහා වඩා වේගවත් මිල අඩු දෘඪාංග නිපදවීමට ඉවහල් වේ.", "එකතු කිරීම සහ අඩු කිරීම එකිනෙකට වෙනස් මෙහෙයුම් දෙකක් ලෙස සිදු කෙරේ.", "සාමාන්‍යයෙන් ෂඩ් දශම සංඛ්‍යා පද්ධතිය මගින් නිරූපණය කෙරේ.", "තාර්කික මෙහෙයුම් සිදු කිරීම සඳහා පළමු පරම්පරාවෙහි පරිගණකවල භාවිත විය."],
-          correctAnswer: 2,
-          relatedNoteId: "note-3-1-3"
-        },
-        {
-          id: "pq-2020-p1-8",
-          questionNumber: 8,
-          content: "<p>පහත වගුව 1 හා වගුව 2 හි ඇති අක්ෂර දැක්වීම් සලකන්න. ඉහත වගුව 1 හා වගුව 2 හි අක්ෂර ඉදිරිපත් කරනු ලැබ ඇත්තේ පහත කුමන අක්ෂර කේතන පද්ධතිවලින් ද?</p>",
-          options: ["ASCII in both Table 1 and Table 2", "UNICODE in both Table 1 and Table 2", "ASCII in Table 1, UNICODE in Table 2", "EBCDIC in Table 1, ASCII in Table 2", "UNICODE in Table 1, ASCII in Table 2"],
-          correctAnswer: 4,
-          relatedNoteId: "note-3-2-0"
-        },
-        {
-          id: "pq-2020-p1-9",
-          questionNumber: 9,
-          content: "<p>A̅B̅C + B̅C + AB̅C + BC යන ප්‍රකාශනයට තුල්‍ය වන වඩාත්ම සුළු කරන ලද ප්‍රකාශනය පහත කුමක් ද?</p>",
-          options: ["A̅C + B", "AB̅C + A̅B̅C + B", "B(AC̅+A̅C) + B", "C̅(AB̅+B) + C(A̅B̅ + B)", "AC̅ + A̅C + B"],
-          correctAnswer: 1,
-          relatedNoteId: "note-4-2-0"
-        },
-        {
-          id: "pq-2020-p1-10",
-          questionNumber: 10,
-          content: "<p>එක් කොටසක් A ලෙස ද අනෙක් කොටස B ලෙස ද නම් කර ඇති අනුක‍්‍රමික තාර්කික පරිපථයක කොටු සටහනක් (block diagram) පහත දැක්වේ. ඉහත කොටු සටහන පිළිබඳව පහත කවර ප්‍රකාශ/ය සත්‍ය වේ ද?<br/>I - A කොටස සංයෝජන (combinational) තාර්කික පරිපථයකි.<br/>II - B කොටස මතක මූලාංගයකි (memory element).<br/>III - A කොටස පමණක් තාර්කික ද්වාර භාවිතයෙන් ක්‍රියාවට නැංවිය හැක.</p>",
-          options: ["I පමණි", "II පමණි", "I සහ II පමණි", "I සහ III පමණි", "I, II සහ III සියල්ලම"],
-          correctAnswer: 3,
-          relatedNoteId: "note-4-4-0"
-        },
-        {
-          id: "pq-2020-p1-11",
-          questionNumber: 11,
-          content: "<p>NAND ද්වාරවලින් සමන්විත පහත දැක්වෙන තාර්කික පරිපථය සලකන්න. ඉහත පරිපථයෙහි අපේක්ෂිත ප්‍රතිදානය AB + A̅B̅ + C වන්නේ නම්, X සහ Y ආදාන කවරක් විය යුතු ද?</p>",
-          options: ["X = B̅ සහ Y = C", "X = B සහ Y = C̅", "X = B̅ සහ Y = C̅", "X = B සහ Y = C", "X = C සහ Y = B"],
-          correctAnswer: 1,
-          relatedNoteId: "note-4-1-0"
-        },
-        {
-          id: "pq-2020-p1-12",
-          questionNumber: 12,
-          content: "<p>මෙහෙයුම් පද්ධතිය (operating system) යනු විශේෂ වූ වගකීම් සහිතව, පරිගණකයක ධාවනය වන තවත් ක්‍රමලේඛයකි. මතක කළමනාකරණය, ගොනු කළමනාකරණය සහ ආදාන/ප්‍රතිදාන කළමනාකරණය එම වගකීම්වලින් සමහරකි. මෙහෙයුම් පද්ධතියේ තවත් වැදගත් වගකීමක් වන්නේ කුමක්ද?</p>",
-          options: ["උපස්ථ (backup) කළමනාකරණය", "නිහිත මතක (cache memory) කළමනාකරණය", "සම්පාදක (compiler) කළමනාකරණය", "ක්‍රියායන (process) කළමනාකරණය", "පද්ධති ස්පන්දකය (system clock) කළමනාකරණය"],
-          correctAnswer: 4,
-          relatedNoteId: "note-5-1-0"
-        },
-        {
-          id: "pq-2020-p1-13",
-          questionNumber: 13,
-          content: "<p>පරිශීලකයකු විසින් තනි සකසනයක් සහිත පරිගණකයක ආරම්භ කර ඇති ක්‍රියායන (processes) සංඛ්‍යාව වැඩි වන විට, ඒ එක් එක් ක්‍රියායනය එම පරිශීලක වෙත ප්‍රතිචාර දැක්වීමේ කාලයට (response time) සහ මෙහෙයුම් පද්ධතියේ මතක කළමනාකරණ ආශ්‍රිත කාර්යවලට පිළිවෙළින් කුමක් සිදු වේ ද?</p>",
-          options: ["ප්‍රතිචාර දැක්වීමේ කාලය සහ මතක කළමනාකරණය ආශ්‍රිත කාර්යයන් යන දෙකම වැඩිවේ.", "ප්‍රතිචාර දැක්වීමේ කාලය අඩු වන අතර මතක කළමනාකරණය ආශ්‍රිත කාර්යයන් වැඩිවේ.", "ප්‍රතිචාර දැක්වීමේ කාලය වැඩි වන අතර මතක කළමනාකරණය ආශ්‍රිත කාර්යයන් අඩුවේ.", "ප්‍රතිචාර දැක්වීමේ කාලය හා මතක කළමනාකරණය ආශ්‍රිත කාර්යයන් යන දෙකම අඩුවේ.", "ඒ දෙකෙහිම වෙනසක් සිදු නොවේ."],
-          correctAnswer: 1,
-          relatedNoteId: "note-5-3-0"
-        },
-        {
-          id: "pq-2020-p1-14",
-          questionNumber: 14,
-          content: "<p>පහත කවරක් මෙහෙයුම් පද්ධතියේ වගකීමක් නොවන්නේ ද?</p>",
-          options: ["ක්‍රියායන සඳහා භෞතික මතකයේ ඉඩ ලබාදීම", "කුමන ක්‍රියායනය ධාවනය කළ යුතු දැයි තීරණය කිරීම", "දෘඪ තැටියක ඇති සම්පාදනය වූ (compiled) ක්‍රමලේඛ ගොනුවල භාවිතය ගැන සටහන් තබා ගැනීම", "භෞතික මතකයේ කුමන කොටස් භාවිත වෙමින් පවතී ද, කුමන කොටස් නිදහස්ව පවතීද යන්න සම්බන්ධව සටහන් තබා ගැනීම", "භෞතික මතකය හා දෘඪ තැටිය අතර ක්‍රියායන හුවමාරු කිරීම"],
-          correctAnswer: 3,
-          relatedNoteId: "note-5-1-0"
-        },
-        {
-          id: "pq-2020-p1-15",
-          questionNumber: 15,
-          content: "<p>පරිගණකයක, පරිශීලක ක්‍රමලේඛයක ප්‍රමාණය (size) භෞතික මතකයෙහි ප්‍රමාණය ඉක්මවා යා හැක. තවද, ක්‍රමලේඛවල අවශ්‍ය කොටස් පමණක් භෞතික මතකයෙහි රඳවා ගැනීම සිදු වේ. ඉහත දෑ පහත කවරක ප්‍රතිඵල ද?</p>",
-          options: ["නිහිත මතකය (cache memory) භාවිතය", "යාබද ගොනු විභජනය (contiguous file allocation) භාවිතය", "ගොනු විභජන වගුව (FAT) භාවිතය", "මතක කළමනාකරණ ඒකකය (MMU) භාවිතය", "පිටු (pages), රාමු (frames) හා පිටු වගු (page tables) භාවිතය"],
-          correctAnswer: 5,
-          relatedNoteId: "note-5-4-0"
-        },
-        {
-          id: "pq-2020-p1-16",
-          questionNumber: 16,
-          content: "<p>සම්පාදක (compiler) සහ පරිවර්තක (interpreter) පිළිබඳව පහත කවර ප්‍රකාශ සත්‍ය වේ ද?<br/>A - සම්පාදකයක්, ඉහළ මට්ටමේ (high level) භාෂාවකින් ලියැවුනු මුළු ක්‍රමලේඛයම යන්ත්‍ර කේතයට හරවයි.<br/>B - පරිවර්තකයක්, ක්‍රමලේඛයක් ක්‍රියාත්මක කිරීමේ දී (execute/run) ඉහළ මට්ටමේ ක්‍රමලේඛයෙහි එක් එක් වගන්තිය (statement) බැගින් ගෙන, එය අදාළ යන්ත්‍ර කේතයට හරවයි.<br/>C - සාමාන්‍යයෙන් සම්පාදනය වූ කේත, පරිවර්තනය වූ කේතවලට වඩා වැඩි වේගයකින් ධාවනය වේ.</p>",
-          options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C සියල්ලම"],
-          correctAnswer: 5,
-          relatedNoteId: "note-9-5-0"
-        },
-        {
-          id: "pq-2020-p1-17",
-          questionNumber: 17,
-          content: "<p>නියමු (guided) මාධ්‍ය සහ නියමු නොවන (unguided) මාධ්‍ය සම්බන්ධයෙන් පහත කවර වගන්ති සත්‍ය වේ ද?<br/>A - නියමු මාධ්‍යවල සම්ප්‍රේෂණය, නියමු නොවන මාධ්‍යවල සම්ප්‍රේෂණයට වඩා ඉහළ දත්ත වේග (data speeds) ලබාගැනීමට ඉවහල් වේ.<br/>B - නියමු මාධ්‍ය, නියමු නොවන මාධ්‍යවලට වඩා අඩු නිරෝධනයට (interference) බඳුන් වේ.<br/>C - නියමු නොවන මාධ්‍යවල සම්ප්‍රේෂණය, නියමු මාධ්‍යවල සම්ප්‍රේෂණයට වඩා ආරක්ෂාකාරී වේ.<br/>D - නියමු නොවන මාධ්‍යවල සම්ප්‍රේෂණය, නියමු මාධ්‍යවල සම්ප්‍රේෂණයට වඩා අඩු කලාප පළලක් (bandwidth) භාවිත කරයි.</p>",
-          options: ["A, B සහ C පමණි", "A, B සහ D පමණි", "A, C සහ D පමණි", "B, C සහ D පමණි", "A, B, C සහ D සියල්ලම"],
-          correctAnswer: 2,
-          relatedNoteId: "note-6-2-0"
-        },
-        {
-          id: "pq-2020-p1-18",
-          questionNumber: 18,
-          content: "<p>දත්ත සම්ප්‍රේෂණයෙහි ඇති මූර්ජන තාක්ෂණයේ දී (modulation technique) සිදු කෙරෙන ක‍්‍රියාවලිය කුමක් ද?</p>",
-          options: ["සම්ප්‍රේෂණය කරන ලද සංඥාවෙහි තොරතුරු කේතනය කිරීම", "සම්ප්‍රේෂණය කරන ලද තොරතුරුවල සංඥා කේතනය කිරීම", "සම්ප්‍රේෂණය කරන ලද සංඥාවෙන් තොරතුරු ලබා ගැනීම (extraction)", "සම්ප්‍රේෂණය කරන ලද තොරතුරුවලින් සංඥාව ලබා ගැනීම", "අවම විකෘතියක් (distortion) සහිතව තොරතුරු හුවමාරු කිරීම"],
-          correctAnswer: 2,
-          relatedNoteId: "note-6-3-0"
-        },
-        {
-          id: "pq-2020-p1-19",
-          questionNumber: 19,
-          content: "<p>බස් ස්ඵලකය (bus topology) පිළිබඳ පහත කවර වගන්ති සාවද්‍ය වේ ද?<br/>A - පරිගණක සහ ජාල උපක්‍රම තනි රැහැනකට (cable) සම්බන්ධ කර ඇත.<br/>B - සියලුම ගමනාගමන (traffic) දක්ෂිණාවර්තව හෝ වාමාවර්තව හෝ සිදු වේ.<br/>C - කලාප පළල නෝඩු (nodes) අතර හවුලේ බෙදා ගැනේ.<br/>D - සෑම නෝඩුවක්ම තමන්ගේ අසල්වැසියන් දෙදෙනාට සම්බන්ධ කර ඇත.</p>",
-          options: ["A සහ B පමණි", "A සහ D පමණි", "B සහ C පමණි", "B සහ D පමණි", "C සහ D පමණි"],
-          correctAnswer: 4,
-          relatedNoteId: "note-6-5-0"
-        },
-        {
-          id: "pq-2020-p1-20",
-          questionNumber: 20,
-          content: "<p>හිස් තැනක් සහිත පහත ප්‍රකාශය සලකන්න.<br/>මාධ්‍ය ප්‍රවේශ පාලන (Media Access Control-MAC) යොමු සාමාන්‍යයෙන් ............................ අංකවලින් ඉදිරිපත් කෙරේ.<br/>හිස්තැන පිරවීමට සුදුසු වන්නේ පහත කවරක් ද?</p>",
-          options: ["ද්විමය", "දශම", "ෂඩ් දශම", "ස්වභාවික", "අෂ්ටක"],
-          correctAnswer: 3,
-          relatedNoteId: "note-6-6-0"
-        },
-        {
-          id: "pq-2020-p1-21",
-          questionNumber: 21,
-          content: "<p>ඔබ විසින් C පන්තියෙහි අන්තර්ජාල නියමාවලියක් (IP) සහිත උපජාල 16 ක් නිර්මාණය කළ යුතුව ඇත. මෙම උපජාල නිර්මාණය කිරීම සඳහා පහත දැක්වෙන කුමන උපජාල ආවරණය (subnet mask) සුදුසු වන්නේද?</p>",
-          options: ["255.255.255.240", "255.255.255.248", "255.255.255.250", "255.255.255.252", "255.255.255.224"],
-          correctAnswer: 1,
-          relatedNoteId: "note-6-7-0"
-        },
-        {
-          id: "pq-2020-p1-22",
-          questionNumber: 22,
-          content: "<p>පද්ධතියක හරි වැරදි බැලීම (පරීක්ෂා කිරීම) (testing) සම්බන්ධයෙන් පහත කවර වගන්ති/ය නිවැරදි වේ ද?<br/>A - කාල මංජුසා පරීක්ෂාවට (black box testing) කේතයෙහි සෑම පේළියක්ම විස්තරාත්මකව පරීක්ෂා කිරීම අඩංගු වේ.<br/>B - ඒකක පරීක්ෂාව (unit testing) කේතවල දෝෂ අනාවරණය කිරීමට උපකාරී වේ.<br/>C - ඒකක පරීක්ෂාවට පෙර පද්ධති පරීක්ෂාව සිදු නොකළ යුතු ය.</p>",
-          options: ["A පමණි", "B පමණි", "C පමණි", "A සහ C පමණි", "B සහ C පමණි"],
-          correctAnswer: 5,
-          relatedNoteId: "note-7-8-0"
-        },
-        {
-          id: "pq-2020-p1-23",
-          questionNumber: 23,
-          content: "<p>පහත කවරක් කාර්යබද්ධ අවශ්‍යතා (functional requirements) දක්වයි ද?<br/>A - පරිශීලකයන්ට තමන්ගේ ලිපින හා දුරකතන අංක යාවත්කාලීන කිරීමට අවස්ථාව ලබා දිය යුතු ය.<br/>B - ඕනෑම පරිශීලක ඉල්ලීමකටම 2 ms ක කාලයක් තුළ ප්‍රතිචාර දැක්විය යුතු ය.<br/>C - පද්ධතිය පහසුවෙන් වෙනස් කිරීමට හැකි විය යුතු ය.</p>",
-          options: ["A පමණි", "B පමණි", "C පමණි", "A සහ C පමණි", "A, B සහ C සියල්ලම"],
-          correctAnswer: 1,
-          relatedNoteId: "note-7-6-0"
-        },
-        {
-          id: "pq-2020-p1-24",
-          questionNumber: 24,
-          content: "<p>මෘදුකාංග ව්‍යාපෘතියකට අදාළව පහත විස්තර ලබා දී ඇත.<br/>A - අවශ්‍යතාවයන් ස්ථීර වේ (මුළු ව්‍යාපෘතිය පුරාවට වෙනස්කම් සඳහා ඉඩ නොලැබේ).<br/>B - සම්පූර්ණ මෘදුකාංග නිපැයුම එක්වරම ලබා දිය යුතු ය.<br/>C - එක් එක් ක්‍රියාකාරකම (activity) සඳහා සියලු විස්තර සහ පිරිවිතර ව්‍යාපෘතිය අතරතුර සූදානම් කළ යුතු ය.<br/>මෙම ව්‍යාපෘතිය සඳහා වඩාත්ම සුදුසු මෘදුකාංග ක්‍රියායන ආකෘතිය (software process model) කුමක් ද?</p>",
-          options: ["සුචල්‍ය (agile)", "මූලාකෘතිකරණය (prototype)", "ශීඝ්‍ර යෙදුම් සංවර්ධනය (Rapid Application Development)", "සර්පිලාකාර (spiral)", "දියඇලි (waterfall)"],
-          correctAnswer: 5,
-          relatedNoteId: "note-7-3-0"
-        },
-        {
-          id: "pq-2020-p1-25",
-          questionNumber: 25,
-          content: "<p>දත්ත ගැලීම් සටහන් (Data Flow Diagram–DFD) පිළිබඳ පහත කවර වගන්තිය සාවද්‍ය වේ ද?</p>",
-          options: ["සන්දර්භ (context) සටහන යනු ඉහළම මට්ටමේ වියුක්තකරණය (abstraction) ඇති දත්ත ගැලීම් සටහනකි.", "පද්ධතියෙහි ඇති සියලුම දත්ත ගබඩා (data stores) සන්දර්භ සටහනෙහි නිරූපණය කළ යුතු ය.", "DFD හි අනෙකුත් සංරචක සම්බන්ධ කිරීම සඳහා දත්ත ගැලීම් භාවිත කෙරේ.", "මූලික ක්‍රියායන (elementary processes) තවදුරටත් විඛණ්ඩනය (decompose) නොකෙරේ.", "DFD හි බාහිර භූතාර්ථ (external entities), දත්ත ප්‍රභව (sources) හෝ දත්ත ලබාගන්නා (recepients) අංග ලෙස හෝ ක්‍රියා කෙරේ."],
-          correctAnswer: 2,
-          relatedNoteId: "note-7-6-0"
-        },
         {
           id: "pq-2020-p1-26",
           questionNumber: 26,
@@ -240,7 +40,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-29",
           questionNumber: 29,
-          content: "<p>පහත දැක්වෙන SQL ප්‍රකාශය සලකන්න.</p><pre><code>Alter table subject add primary key (Subject_Id);</code></pre><p>මෙම SQL ප්‍රකාශය සම්බන්ධව පහත සඳහන් කුමක් සාවද්‍ය වේ ද?</p>",
+          content: "<p>පහත දැක්වෙන SQL ප්‍රකාශය සලකන්න.</p>[CODE:python]Alter table subject add primary key (Subject_Id);[/CODE]<p>මෙම SQL ප්‍රකාශය සම්බන්ධව පහත සඳහන් කුමක් සාවද්‍ය වේ ද?</p>",
           options: ["එය subject නම් වන වගුවට ප්‍රාථමික යතුරු සංරෝධකයක් එකතු කරයි.", "subject නමින් වන වගුව මේ වන විට පැවතිය යුතු ය.", "Subject_Id නම් ක්ෂේත්‍රය අභිශුන්‍ය (null) නොවිය යුතු ය.", "එය Subject_Id නම් වූ ප්‍රාථමික යතුරක් සහිත subject නම් වූ වගුවක් නිර්මාණය කරයි.", "subject වගුවෙහි Subject_Id නම් ක්ෂේත්‍රයෙහි ඇති අගයන් පුණර්කරණය (repeat) විය නොහැක."],
           correctAnswer: 4,
           relatedNoteId: "note-8-6-0",
@@ -288,7 +88,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-35",
           questionNumber: 35,
-          content: "<p>පහත දැක්වෙන පයිතන් කේතයෙහි ආදානය 17 වූ විට ප්‍රතිදානය කුමක් ද?</p><pre><code>n = float(input())\nm = (n // (n % 5)) ** 3\nprint(m)</code></pre>",
+          content: "<p>පහත දැක්වෙන පයිතන් කේතයෙහි ආදානය 17 වූ විට ප්‍රතිදානය කුමක් ද?</p>[CODE:python]n = float(input())\nm = (n // (n % 5)) ** 3\nprint(m)[/CODE]",
           options: ["24.0", "25.5", "512.0", "614.125", "දෝෂ පණිවුඩයක්"],
           correctAnswer: 3,
           relatedNoteId: "note-9-7-0",
@@ -304,7 +104,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-37",
           questionNumber: 37,
-          content: "<p>පහත දැක්වෙන පයිතන් කේත ඛණ්ඩයෙහි ප්‍රතිදානය කුමක් ද?</p><pre><code>S = \"corona virus pandemic\"\nV = \"aeiou\"\ncount = 0\nfor i in range(len(S)):\n  if (S[i] in V):\n    count = count + 1\nprint(count)</code></pre>",
+          content: "<p>පහත දැක්වෙන පයිතන් කේත ඛණ්ඩයෙහි ප්‍රතිදානය කුමක් ද?</p>[CODE:python]S = \"corona virus pandemic\"\nV = \"aeiou\"\ncount = 0\nfor i in range(len(S)):\n  if (S[i] in V):\n    count = count + 1\nprint(count)[/CODE]",
           options: ["0", "5", "8", "19", "21"],
           correctAnswer: 3,
           relatedNoteId: "note-9-10-0",
@@ -312,7 +112,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-38",
           questionNumber: 38,
-          content: "<p>පහත දැක්වෙන පයිතන් කේතය ක්‍රියාත්මක කළ විට ප්‍රතිදානය කුමක් වේ ද?</p><pre><code>x = 1\ndef myfunc(p, q):\n  global x\n  p, q = q, p\n  x = x + p\nmyfunc(x,3)\nprint(x)</code></pre>",
+          content: "<p>පහත දැක්වෙන පයිතන් කේතය ක්‍රියාත්මක කළ විට ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]x = 1\ndef myfunc(p, q):\n  global x\n  p, q = q, p\n  x = x + p\nmyfunc(x,3)\nprint(x)[/CODE]",
           options: ["1", "2", "3", "4", "දෝෂ පණිවුඩයක්"],
           correctAnswer: 4,
           relatedNoteId: "note-9-9-0",
@@ -320,7 +120,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-39",
           questionNumber: 39,
-          content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ආදානය 100 විට, ප්‍රතිදානය කුමක්ද?</p><pre><code>n = int(input())\nif (n > 0):\n  m = \"Z\"\n  if (n > 10):\n    if (n > 100):\n      m = \"A\"\n    elif (n < 50):\n      m = \"B\"\n    else:\n      m = \"C\"\n  else:\n    m = \"D\"\nprint(m)</code></pre>",
+          content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ආදානය 100 විට, ප්‍රතිදානය කුමක්ද?</p>[CODE:python]n = int(input())\nif (n > 0):\n  m = \"Z\"\n  if (n > 10):\n    if (n > 100):\n      m = \"A\"\n    elif (n < 50):\n      m = \"B\"\n    else:\n      m = \"C\"\n  else:\n    m = \"D\"\nprint(m)[/CODE]",
           options: ["A", "B", "C", "D", "Z"],
           correctAnswer: 3,
           relatedNoteId: "note-9-8-4",
@@ -328,7 +128,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-40",
           questionNumber: 40,
-          content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ප්‍රතිදානය කුමක්ද?</p><pre><code>x = 1\ny = 100\nwhile (x < 100):\n  y = y - x\n  x = x + 1\n  if (x + y) < 90:\n    break\nprint(y)</code></pre>",
+          content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ප්‍රතිදානය කුමක්ද?</p>[CODE:python]x = 1\ny = 100\nwhile (x < 100):\n  y = y - x\n  x = x + 1\n  if (x + y) < 90:\n    break\nprint(y)[/CODE]",
           options: ["100", "85", "79", "72", "7"],
           correctAnswer: 2,
           relatedNoteId: "note-9-8-5",
@@ -336,7 +136,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-41",
           questionNumber: 41,
-          content: "<p>පහත දැක්වෙන පයිතන් ක්‍රමලේඛය සලකන්න.</p><pre><code>f1 = open(\"inFile.txt\", \"r\")\nf2 = open(\"outFile.txt\", \"w\")\ncheckString = \"No\"\nfor line in f1:\n  if (checkString not in line):\n    f2.write(line)\nf1.close()\nf2.close()</code></pre><p>ඉහත ක්‍රමලේඛය සම්බන්ධයෙන් පහත කවර ප්‍රකාශ සත්‍ය වේ ද?<br/>A - ආදාන ගොනුවේ (inFile.txt) අන්තර්ගතය, වරකට එක පේළිය බැගින්, ලූපයක් තුළ පරීක්ෂාවකට බඳුන් වේ (processed).<br/>B - එක ගොනුවක මුළු අන්තර්ගතය, තවත් ගොනුවක ලියැවේ.<br/>C - ගොනු දෙකෙන් එක ගොනුවක් හෝ නොමැති විට, ක්‍රමලේඛය එහි මුල් පේළි දෙක ක්‍රියාත්මක කිරීමේදී නතර වී ඉවත්වීම (stop and exit) සිදු වේ.</p>",
+          content: "<p>පහත දැක්වෙන පයිතන් ක්‍රමලේඛය සලකන්න.</p>[CODE:python]f1 = open(\"inFile.txt\", \"r\")\nf2 = open(\"outFile.txt\", \"w\")\ncheckString = \"No\"\nfor line in f1:\n  if (checkString not in line):\n    f2.write(line)\nf1.close()\nf2.close()[/CODE]<p>ඉහත ක්‍රමලේඛය සම්බන්ධයෙන් පහත කවර ප්‍රකාශ සත්‍ය වේ ද?<br/>A - ආදාන ගොනුවේ (inFile.txt) අන්තර්ගතය, වරකට එක පේළිය බැගින්, ලූපයක් තුළ පරීක්ෂාවකට බඳුන් වේ (processed).<br/>B - එක ගොනුවක මුළු අන්තර්ගතය, තවත් ගොනුවක ලියැවේ.<br/>C - ගොනු දෙකෙන් එක ගොනුවක් හෝ නොමැති විට, ක්‍රමලේඛය එහි මුල් පේළි දෙක ක්‍රියාත්මක කිරීමේදී නතර වී ඉවත්වීම (stop and exit) සිදු වේ.</p>",
           options: ["A පමණි", "B පමණි", "A සහ B පමණි", "A සහ C පමණි", "A, B සහ C සියල්ලම"],
           correctAnswer: 4,
           relatedNoteId: "note-9-11-0",
@@ -360,7 +160,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-44",
           questionNumber: 44,
-          content: "<p>පහත PHP කේත කොටසෙන් බලාපොරොත්තු වන ප්‍රතිදානය කුමක් ද?</p><pre><code>&lt;?php\n$one = \"Welcome\";\n$two = \"2020\";\necho $one.$two ;\n?&gt;</code></pre>",
+          content: "<p>පහත PHP කේත කොටසෙන් බලාපොරොත්තු වන ප්‍රතිදානය කුමක් ද?</p>[CODE:python]<?php\n$one = \"Welcome\";\n$two = \"2020\";\necho $one.$two ;\n?>[/CODE]",
           options: ["Welcome.2020", "Welcome2020", "Welcome 2020", "Welcome;2020;", "Welcome.2020;"],
           correctAnswer: 2,
           relatedNoteId: "note-10-7-0",
@@ -376,7 +176,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-46",
           questionNumber: 46,
-          content: "<p>පහත කේතය සම්බන්ධයෙන්, දී ඇති කවර වගන්තියක් සත්‍ය වේ ද?</p><pre><code>&lt;style&gt;\n.title {\ntext-align: center;\ncolor: blue;\n}\n&lt;/style&gt;</code></pre>",
+          content: "<p>පහත කේතය සම්බන්ධයෙන්, දී ඇති කවර වගන්තියක් සත්‍ය වේ ද?</p>[CODE:python]<style>\n.title {\ntext-align: center;\ncolor: blue;\n}\n</style>[/CODE]",
           options: ["ඉන් අභ්‍යන්තර විලාසයක් (internal style) අර්ථ දැක්වෙන අතර එය CSS ‘class’ සංකල්පය භාවිත කරයි.", "ඉන් අභ්‍යන්තර විලාසයක් අර්ථ දැක්වෙන අතර එය CSS ‘group’ සංකල්පය භාවිත කරයි.", "ඉන් පේළිගත විලාසයක් (inline style) අර්ථ දැක්වෙන අතර එය CSS ‘group’ සංකල්පය භාවිත කරයි.", "කේතය තුළ දැක්වෙන විලාස, එක් අවයව (element) ප්‍රවර්ගයකට පමණක් භාවිත කළ හැකි ය.", "එය CSS ‘Id’ සංකල්පයට උදාහරණයක් වන අතර Id නාමය ‘title’ වේ."],
           correctAnswer: 1,
           relatedNoteId: "note-10-5-0",
@@ -409,12 +209,10 @@ export const paper2020: Paper = {
           id: "pq-2020-p1-50",
           questionNumber: 50,
           content: "<p>ක්වොන්ටම් පරිගණනය (quantum computing) සම්බන්ධයෙන් පහත කවරක් නිවැරදි වේ ද?<br/>A - ක්වොන්ටම් පරිගණනයේ දී, ක්වොන්ටම් භෞතික විද්‍යාවේ මූලධර්ම යෙදවේ.<br/>B - ක්වොන්ටම් පරිගණනයේ තොරතුරු ඒකකය ලෙස ක්වොන්ටම් බිටු (qubits) භාවිත වේ.<br/>C - ක්වොන්ටම් පරිගණක මනුෂ්‍ය පරිශීලකයන්ට අහිතකර විකිරණ පිට කරයි.</p>",
-          options: ["A පමණි", "B පමණි", "C පමණි", "A සහ B පමණි", "A, B සහ C සියල්ලම"],
+          options: ["A පමණි", "B පමණි", "C පමණි", "A සහ B පමණි", "A, B සහ C යන සියල්ලම"],
           correctAnswer: 4,
           relatedNoteId: "note-13-3-0",
         }
       ]
     }
   };
-
-    

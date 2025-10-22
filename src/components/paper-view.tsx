@@ -14,17 +14,32 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './
 import { ButtonGroup } from './ui/button-group';
 import { NoteView } from './note-view';
 import { PastPaperDiagram } from './diagrams/past-paper-diagrams';
+import { CodeBlock } from './ui/code-block';
 
 
 const parseQuestionContent = (content: string) => {
-    const regex = /\[DIAGRAM:([^\]]+)\]/g;
+    const regex = /\[DIAGRAM:([^\]]+)\]|\[CODE:python\]([\s\S]*?)\[\/CODE\]/g;
     const parts = content.split(regex);
 
     return parts.map((part, index) => {
-        if (index % 2 === 1) { // This is a diagram ID
-            return <PastPaperDiagram key={index} id={part} />;
+        if (!part) return null;
+        
+        // Matched Diagram ID is at index 1, 3, 5, ...
+        if (index % 3 === 1 && part) {
+             return <PastPaperDiagram key={index} id={part} />;
         }
-        return <div key={index} dangerouslySetInnerHTML={{ __html: part }} />;
+        
+        // Matched Code content is at index 2, 4, 6, ...
+        if (index % 3 === 2 && part) {
+            return <CodeBlock key={index} code={part.trim()} />;
+        }
+
+        // The text between matches
+        if (index % 3 === 0) {
+            return <div key={index} dangerouslySetInnerHTML={{ __html: part }} />;
+        }
+
+        return null;
     });
 };
 
@@ -54,7 +69,7 @@ const MCQQuestionView = ({
         <div id={question.id} className={cn("p-4 rounded-lg border transition-colors", isSubmitted && (isCorrect ? 'border-green-500 bg-green-50 dark:bg-green-900/20' : isIncorrect ? 'border-red-500 bg-red-50 dark:bg-red-900/20' : ''))}>
             <div className="flex items-start mb-4">
                 <span className="font-bold mr-4">{question.questionNumber}.</span>
-                <div className="flex-grow prose prose-sm max-w-none">{parseQuestionContent(question.content)}</div>
+                <div className="flex-grow prose prose-sm max-w-none prose-p:my-1 prose-p:leading-normal">{parseQuestionContent(question.content)}</div>
             </div>
             
             <RadioGroup 
@@ -122,7 +137,7 @@ const StructuredQuestionView = ({ question, onNoteLinkClick }: { question: Struc
         <div id={question.id} className="mb-8 break-inside-avoid">
              <div className="flex items-start mb-4">
                 <span className="font-bold mr-4">{question.questionNumber}.</span>
-                <div className="flex-grow prose prose-sm max-w-none">{parseQuestionContent(question.content)}</div>
+                <div className="flex-grow prose prose-sm max-w-none prose-p:my-1 prose-p:leading-normal">{parseQuestionContent(question.content)}</div>
             </div>
 
             <div className="flex justify-end items-center gap-4 mt-4 no-print">
@@ -328,9 +343,6 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                 </div>
                  <div className="paper-footer">
                     <hr className="paper-hr" />
-                    <div className="flex justify-between items-center text-xs font-mono">
-                        <span>- {paper.subjectCode} -</span>
-                    </div>
                 </div>
             </div>
         </div>
