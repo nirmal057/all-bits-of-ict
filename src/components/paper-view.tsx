@@ -28,29 +28,29 @@ import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from './ui/t
 
 
 const parseQuestionContent = (content: string) => {
-    const regex = /\[(DIAGRAM|CODE):([^\]]+)\]([\s\S]*?)\[\/\1\]/g;
+    const regex = /\[(DIAGRAM|CODE):([^\]]+)\]/g;
     let lastIndex = 0;
     const parts = [];
-    let match;
 
+    let match;
     while ((match = regex.exec(content)) !== null) {
-        // Add the text before the match
         if (match.index > lastIndex) {
             parts.push(<div key={lastIndex} dangerouslySetInnerHTML={{ __html: content.substring(lastIndex, match.index) }} />);
         }
 
-        const [fullMatch, type, id, codeContent] = match;
+        const [fullMatch, type, id] = match;
+        const codeContentMatch = content.substring(match.index + fullMatch.length).match(/([\s\S]*?)\[\/\1\]/);
 
         if (type === 'DIAGRAM') {
             parts.push(<PastPaperDiagram key={match.index} id={id} />);
-        } else if (type === 'CODE') {
-            parts.push(<CodeBlock key={match.index} code={codeContent.trim()} />);
+        } else if (type === 'CODE' && codeContentMatch) {
+            parts.push(<CodeBlock key={match.index} code={codeContentMatch[1].trim()} />);
+            regex.lastIndex = match.index + fullMatch.length + codeContentMatch[0].length;
         }
         
         lastIndex = regex.lastIndex;
     }
 
-    // Add any remaining text after the last match
     if (lastIndex < content.length) {
         parts.push(<div key={lastIndex} dangerouslySetInnerHTML={{ __html: content.substring(lastIndex) }} />);
     }
@@ -227,7 +227,7 @@ const PaperPartView = ({ part, onNoteLinkClick }: { part: PaperPart, onNoteLinkC
     return (
         <div className="mb-8">
             <h3 className="font-headline text-lg font-bold mb-2 text-center">{part.title}</h3>
-            <p className="text-center italic mb-6 text-sm">{part.instructions}</p>
+            
             <div className="space-y-4">
                 {part.questions.map(q => 
                     isMCQPart(q) ? (
@@ -312,8 +312,8 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
     };
     
     const getIssuer = (p: Paper) => {
-        if (isModelPaper && typeof p.issuer === 'object' && p.issuer !== null) {
-            return { ...defaultIssuer, ...p.issuer };
+        if (p.issuer && typeof p.issuer === 'object') {
+            return p.issuer;
         }
         if (!isModelPaper && p.issuer && typeof p.issuer === 'string') { // handle old string format
             return { sinhala: p.issuer, tamil: p.issuer, english: p.issuer };
@@ -324,6 +324,10 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
     const issuer = getIssuer(paper);
     
     const subjectCode = paper.subjectCode?.toString() || 'S';
+    
+    const time = typeof paper.time === 'string' 
+        ? { sinhala: paper.time, tamil: paper.time, english: paper.time }
+        : paper.time;
 
     return (
         <div className="a4-page">
@@ -344,19 +348,9 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
 
                      <div className="paper-title-section text-center justify-center">
                         <div className="text-center leading-tight">
-                             {isModelPaper ? (
-                                <>
-                                 <p className="font-bold">{paper.title.split('/')[0]}</p>
-                                 <p className="font-bold">{paper.title.split('/')[1]}</p>
-                                 <p className="font-bold">{paper.title.split('/')[2]}</p>
-                                </>
-                             ) : (
-                                <>
-                                 <p className="font-bold">අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය, {paper.year}({new Date(paper.year, 0, 1).getFullYear() + 1})</p>
-                                 <p className="font-bold">கல்விப் பொதுத் தராதரப் பத்திர (உயர் தரப்) பரீட்சை, {paper.year}({new Date(paper.year, 0, 1).getFullYear() + 1})</p>
-                                 <p className="font-bold">General Certificate of Education (Adv. Level) Examination, {paper.year}({new Date(paper.year, 0, 1).getFullYear() + 1})</p>
-                                </>
-                             )}
+                            <p className="font-bold">{paper.title.split('/')[0]}</p>
+                            {paper.title.split('/')[1] && <p className="font-bold">{paper.title.split('/')[1]}</p>}
+                            {paper.title.split('/')[2] && <p className="font-bold">{paper.title.split('/')[2]}</p>}
                         </div>
                     </div>
 
@@ -373,9 +367,9 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                             <div className="paper-info-box-small">{paperType === 'I' ? 'I' : 'II'}</div>
                         </div>
                         <div className="paper-info-box text-left">
-                             <p className="italic leading-tight">{paper.time.split('/')[0]}</p>
-                             <p className="italic leading-tight">{paper.time.split('/')[1]}</p>
-                             <p className="font-bold italic leading-tight">{paper.time.split('/')[2]}</p>
+                             <p className="italic leading-tight">{time.sinhala}</p>
+                             <p className="italic leading-tight">{time.tamil}</p>
+                             <p className="font-bold italic leading-tight">{time.english}</p>
                         </div>
                     </div>
                 </div>
@@ -401,4 +395,3 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         </div>
     );
 }
-

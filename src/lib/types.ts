@@ -1,11 +1,4 @@
 
-
-
-
-
-
-
-
 export type Activity =
   | 'activity-data-vs-info-quiz'
   | 'activity-data-processing-animation'
@@ -99,7 +92,11 @@ export interface Paper {
   year: number;
   subject: string;
   subjectCode?: number;
-  time: string;
+  time: {
+    sinhala: string;
+    tamil: string;
+    english: string;
+  } | string;
   issuer?: {
     sinhala: string;
     tamil: string;
