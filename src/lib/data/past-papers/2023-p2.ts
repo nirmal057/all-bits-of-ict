@@ -17,17 +17,15 @@ export const paper2023_p2: Paper = {
             {
                 id: "pq-2023-p2-1a",
                 questionNumber: "1(a)",
-                content: `<p>පහත සඳහන් HTML කේත ඛණ්ඩය වෙබ් අතරික්සුවක් (web browser) මගින් විදැහු (render) විට අපේක්ෂිත ප්‍රතිදානය අඳින්න.</p>
-                <pre><code>&lt;html&gt;
-&lt;body&gt;
-&lt;ul style="list-style-type:none;"&gt;
-    &lt;li&gt;Cricket&lt;/li&gt;
-    &lt;li&gt;Football&lt;/li&gt;
-    &lt;li&gt;Hockey&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-                <p>සටහන: පහත කඩ ඉරිවලින් දක්වා ඇති කොටුව වෙබ් අතරික්සුවේ ප්‍රදර්ශන අවකාශය (display area) ලෙස සලකන්න.</p>`,
+                content: `<p>පහත සඳහන් HTML කේත ඛණ්ඩය වෙබ් අතරික්සුවක් (web browser) මගින් විදැහු (render) විට අපේක්ෂිත ප්‍රතිදානය අඳින්න.</p>[CODE:html]<html>
+<body>
+<ul style="list-style-type:none;">
+    <li>Cricket</li>
+    <li>Football</li>
+    <li>Hockey</li>
+</ul>
+</body>
+</html>[/CODE]<p>සටහන: පහත කඩ ඉරිවලින් දක්වා ඇති කොටුව වෙබ් අතරික්සුවේ ප්‍රදර්ශන අවකාශය (display area) ලෙස සලකන්න.</p>`,
                 totalMarks: 2,
             },
             {
@@ -36,44 +34,41 @@ export const paper2023_p2: Paper = {
                 content: `<p>කථික තරගයක් සඳහා ලියාපදිංචිවීමේ පෝරමයක් (registration form) සහ එහි ලේබල කරන ලද HTML ප්‍රභවය (source) රූපය 1.1 සහ රූපය 1.2 මගින් පිළිවෙළින් දක්වා ඇත.</p>
                 <p><b>රූපය 1.1</b></p>
                 <div class="border rounded-lg p-4 my-4"><h4 class="font-bold text-center">A web page form is shown. At the top, a heading says "Back to the nature!". Below it, a smaller heading says "Speech Competition", and an h3 heading says "Registration form". The form contains fields for Name (text input), Gender (Male and Female radio buttons), District (a dropdown with Colombo selected), and Email (text input). There is a checkbox for "Subscribe for newsletter?". A "Submit" button is at the bottom. Below the button, there is an image logo with the text "Western Province Environment" next to it.</h4></div>
-                <p><b>රූපය 1.2</b></p>
-                <pre><code>&lt;html&gt;
-    &lt;A&gt;Back to the nature!&lt;/A&gt;
-    &lt;B&gt;Speech Competition&lt;/B&gt;
-    &lt;h3&gt;Registration form&lt;/h3&gt;
-    &lt;form method="C" D="./action_page.php"&gt;
-        &lt;label for="name"&gt;Name:&lt;/label&gt;
-        &lt;input type="E" name="name"&gt;&lt;br&gt;&lt;br&gt;
-        &lt;label for="gender"&gt;Gender:&lt;/label&gt;
-        &lt;input type="F" name="gender" id="male" value="male"&gt;
-        &lt;label for="male"&gt;Male&lt;/label&gt;
-        &lt;input type="F" name="gender" id="female" value="female"&gt;
-        &lt;label for="female"&gt;Female&lt;/label&gt; &lt;br&gt;&lt;br&gt;
-        &lt;label for="G"&gt;District: &lt;/label&gt;
-        &lt;H name="district" id="district"&gt;
-            &lt;option value="colombo"&gt;Colombo&lt;/option&gt;
-            &lt;option value="gampaha"&gt;Gampaha&lt;/option&gt;
-            &lt;option value="kalutara"&gt;Kalutara&lt;/option&gt;
-        &lt;/H&gt;&lt;br&gt;&lt;br&gt;
-        &lt;label for="email"&gt;Email:&lt;/label&gt;
-        &lt;input type="email" name="email"&gt;&lt;br&gt;&lt;br&gt;
-        &lt;input type="I" name="newsletter" id="newsletter"&gt;
-        &lt;label for="newsletter"&gt;Subscribe for newsletter?&lt;/label&gt;&lt;br&gt;&lt;br&gt;
-        &lt;input type="J" value="Submit"&gt;
-    &lt;/form&gt;
-    &lt;br&gt;
-    &lt;K="wpeLogo.jpg" alt="L" width="50" height="60"&gt;
-    &lt;M="https://www.wpe.lk" title="N"&gt;Western Province Environment&lt;/a&gt;
-&lt;/html&gt;</code></pre>
-                <p>1.2 රූපයෙන් දැක්වෙන HTML කේතයේ A සිට N තෙක් වූ එක් එක් ලේබලය සඳහා සුදුසු ආදේශකය, දී ඇති ලැයිස්තුවෙන් තෝරාගන්න. එක් එක් ලේබලයට අදාළ ආදේශකයේ අංකය පිළිතුරු වගුවේ ලියා දක්වන්න.</p>
+                <p><b>රූපය 1.2</b></p>[CODE:html]<html>
+    <A>Back to the nature!</A>
+    <B>Speech Competition</B>
+    <h3>Registration form</h3>
+    <form method="C" D="./action_page.php">
+        <label for="name">Name:</label>
+        <input type="E" name="name"><br><br>
+        <label for="gender">Gender:</label>
+        <input type="F" name="gender" id="male" value="male">
+        <label for="male">Male</label>
+        <input type="F" name="gender" id="female" value="female">
+        <label for="female">Female</label> <br><br>
+        <label for="G">District: </label>
+        <H name="district" id="district">
+            <option value="colombo">Colombo</option>
+            <option value="gampaha">Gampaha</option>
+            <option value="kalutara">Kalutara</option>
+        </H><br><br>
+        <label for="email">Email:</label>
+        <input type="email" name="email"><br><br>
+        <input type="I" name="newsletter" id="newsletter">
+        <label for="newsletter">Subscribe for newsletter?</label><br><br>
+        <input type="J" value="Submit">
+    </form>
+    <br>
+    <K="wpeLogo.jpg" alt="L" width="50" height="60">
+    <M="https://www.wpe.lk" title="N">Western Province Environment</a>
+</html>[/CODE]<p>1.2 රූපයෙන් දැක්වෙන HTML කේතයේ A සිට N තෙක් වූ එක් එක් ලේබලය සඳහා සුදුසු ආදේශකය, දී ඇති ලැයිස්තුවෙන් තෝරාගන්න. එක් එක් ලේබලයට අදාළ ආදේශකයේ අංකය පිළිතුරු වගුවේ ලියා දක්වන්න.</p>
                 <p><b>ලැයිස්තුව:</b> {1: action, 2: a href, 3: caption, 4: checkbox, 5: district, 6: font, 7: h1, 8: h2, 9: h3, 10: head, 11: img src, 12: More details, 13: name, 14: post, 15: radio, 16: select, 17: submit, 18: text, 19: th, 20: WPE logo}</p>`,
                 totalMarks: 3
             },
             {
                 id: "pq-2023-p2-1c",
                 questionNumber: "1(c)",
-                content: `<p>කේතයේ (1.2 රූපය) සඳහන් action_page.php ගොනුව පහත දක්වා ඇත...P කොටසේ අරමුණ සහ Q කොටසේ අරමුණ ලියා දක්වන්න.</p>
-                <pre><code>&lt;?php
+                content: `<p>කේතයේ (1.2 රූපය) සඳහන් action_page.php ගොනුව පහත දක්වා ඇත...P කොටසේ අරමුණ සහ Q කොටසේ අරමුණ ලියා දක්වන්න.</p>[CODE:php]<?php
 $servername = "localhost"; $username = "root"; $password = "";
 $dbname = "environment";
 // Create a connection
@@ -94,7 +89,7 @@ if ($conn->query($sql) === TRUE) {
 }
 // Close the connection
 mysqli_close($conn);
-?&gt;</code></pre>`,
+?>[/CODE]`,
                 totalMarks: 2
             },
             {
@@ -109,7 +104,7 @@ mysqli_close($conn);
                 questionNumber: "2(b)",
                 content: `<ol class="list-[lower-roman] list-inside">
                 <li>නවීන කෘත්‍රිම බුද්ධිය, වලාකුළු (cloud) පාදක ආචයන (storage) විසඳුම් හරහා බොහෝ විට කළමනාකරණය කෙරෙන විශාල දත්ත ප්‍රමාණයන් මත යැපේ. මෙහිදී භාවිත වන වලාකුළු පරිගණක සේවා ආකෘතිය (cloud computing service model) කුමක් ද?</li>
-                <li>ක්වන්ටම් (quantum) පරිගණක...දැරිය හැකි මිලකට සහ තම අවශ්‍යතාවන්ට ගැළපෙන ලෙසින් ක්වොන්ටම් පරිගණකවල පරිගණන බලය ජනතාවට ලබාදීම සඳහා තාක්ෂණික යෝජනාවක් කරන්න.</li>
+                <li>ක්වොන්ටම් (quantum) පරිගණක...දැරිය හැකි මිලකට සහ තම අවශ්‍යතාවන්ට ගැළපෙන ලෙසින් ක්වොන්ටම් පරිගණකවල පරිගණන බලය ජනතාවට ලබාදීම සඳහා තාක්ෂණික යෝජනාවක් කරන්න.</li>
                 </ol>`,
                 totalMarks: 2,
             },
@@ -153,23 +148,20 @@ func(30)</code></pre></li>
             {
                 id: "pq-2023-p2-3c",
                 questionNumber: "3(c)",
-                content: `<p>නිඛිල සමූහයක විශාලතම නිඛිලය සෙවීමට ලියා ඇති පහත පයිතන් කේතයේ ලේබල සඳහා ආදේශක ලියා දක්වන්න.</p>
-                <pre><code>def findlargest(myList):
+                content: `<p>නිඛිල සමූහයක විශාලතම නිඛිලය සෙවීමට ලියා ඇති පහත පයිතන් කේතයේ ලේබල සඳහා ආදේශක ලියා දක්වන්න.</p>[CODE:python]def findlargest(myList):
     largest = A
     for i in B:
         if i > C:
             largest = D
     print("largest value is", E)
 list1=[4,6,24,12,8,94,22]
-findlargest(F)</code></pre>`,
+findlargest(F)[/CODE]`,
                 totalMarks: 3
             },
             {
                 id: "pq-2023-p2-4a",
                 questionNumber: "4(a)",
-                content: `<p>පාසල් විද්‍යාගාරයේ පරිගණක වෙන් කර ගැනීමට සිසුන්ට උදව්වන මෘදුකාංගයක් සංවර්ධනය කරන ලෙස පාසල් IT සංගමයේ කණ්ඩායමකින් ඉල්ලීමක් කර ඇත. එහිදී තම තොරතුරු යාවත්කාලීන කිරීමේ පහසුකම සිසුන්ට ලබාදිය යුතු ය. පද්ධතියට සිසුන් ඇතුළත් කිරීමට සහ ඉන් සිසුන් ඉවත් කිරීමට පහසුකම පරිපාලකට දිය යුතු ය.<br/>ඉහත පද්ධතිය සඳහා සංවර්ධන කණ්ඩායම විසින් සකස් කරන ලද දත්ත ගැලීම් සටහන පහත දැක්වේ.</p>
-                <div class="my-4 p-4 border rounded-lg flex justify-center"><p class="text-sm text-muted-foreground">A level 0 Data Flow Diagram for a lab reservation system is shown with labels P through W that need to be identified.</p></div>
-                <p>ලේබල P - W සඳහා සුදුසු ආදේශක පහත අංක දමන ලද ලැයිස්තුවේ දැක්වේ. ඉහත එක් එක් ලේබලය සඳහා වඩාත් සුදුසු ආදේශකයේ අංකය අදාළ කොටුවේ ලියන්න.</p>
+                content: `<p>පාසල් විද්‍යාගාරයේ පරිගණක වෙන් කර ගැනීමට සිසුන්ට උදව්වන මෘදුකාංගයක් සංවර්ධනය කරන ලෙස පාසල් IT සංගමයේ කණ්ඩායමකින් ඉල්ලීමක් කර ඇත. එහිදී තම තොරතුරු යාවත්කාලීන කිරීමේ පහසුකම සිසුන්ට ලබාදිය යුතු ය. පද්ධතියට සිසුන් ඇතුළත් කිරීමට සහ ඉන් සිසුන් ඉවත් කිරීමට පහසුකම පරිපාලකට දිය යුතු ය.<br/>ඉහත පද්ධතිය සඳහා සංවර්ධන කණ්ඩායම විසින් සකස් කරන ලද දත්ත ගැලීම් සටහන පහත දැක්වේ.</p>[DIAGRAM:2023-p2-q4a]<p>ලේබල P - W සඳහා සුදුසු ආදේශක පහත අංක දමන ලද ලැයිස්තුවේ දැක්වේ. ඉහත එක් එක් ලේබලය සඳහා වඩාත් සුදුසු ආදේශකයේ අංකය අදාළ කොටුවේ ලියන්න.</p>
                 <p><b>ලැයිස්තුව:</b> {1 – පරිපාලක, 2 – ඉල්ලීම හැසිරවීම, 3 – වෙන් කිරීම්, 4 – ඉල්ලීම් විස්තර, 5 – සිසුවා, 6 – සිසුන්, 7 – සිසුවාගේ විස්තර, 8 – සිසු විස්තර යාවත්කාලීන කිරීම}</p>`,
                 totalMarks: 3,
                 relatedNoteId: "note-7-6-0"

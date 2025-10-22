@@ -24,7 +24,7 @@ export const paper2022_p1: Paper = {
         {
           id: "pq-2022-p1-2",
           questionNumber: 2,
-          content: "<p>පහත කවරක් සඳහා තථ්‍ය කාලික සැකසුම (real-time processing) අවශ්‍ය වේ ද?</p><p>A - ගනුදෙනුකරුවන්ගේ මාසික විදුලි බිල් ජනනය කිරීම</p><p>B - ගනුදෙනුකරුවකු ස්වයංක්‍රීය ටෙලර් යන්ත්‍රයකින් (ATM) මුදල් ලබාගන්නා විට ඇයගේ/ඔහුගේ බැංකු ගිණුමේ ශේෂය යාවත්කාලීන කිරීම</p><p>C - සාර්ථකව අවසන් වූ සෑම ගනුදෙනුවකටම පසුව ගබඩාවක ඉතිරි තොගය යාවත්කාලීන කිරීම</p>",
+          content: "<p>පහත කවරක් කාණ්ඩ සැකසුම (batch processing) සඳහා හොඳ උදාහරණයක් වේ ද?</p><p>A - ගනුදෙනුකරුවන්ගේ මාසික විදුලි බිල් ජනනය කිරීම</p><p>B - ගනුදෙනුකරුවකු ස්වයංක්‍රීය ටෙලර් යන්ත්‍රයකින් (ATM) මුදල් ලබාගන්නා විට ඇයගේ/ඔහුගේ බැංකු ගිණුමේ ශේෂය යාවත්කාලීන කිරීම</p><p>C - සාර්ථකව අවසන් වූ සෑම ගනුදෙනුවකටම පසුව ගබඩාවක ඉතිරි තොගය යාවත්කාලීන කිරීම</p>",
           options: ["A පමණි", "B පමණි", "C පමණි", "A සහ B පමණි", "B සහ C පමණි"],
           correctAnswer: 5,
           relatedNoteId: "note-1-5-0",
@@ -72,15 +72,14 @@ export const paper2022_p1: Paper = {
         {
           id: "pq-2022-p1-8",
           questionNumber: 8,
-          content: `<p>පාඨ ගොනුවක් (text file) එහි ද්විමය ආකාරයෙන් පෙන්වීමට යම් විධානයක් භාවිත කළ හැකි ය. එක්තරා ගොනුවක් පහත පාඨයෙන් සමන්විත යැයි උපකල්පනය කරන්න.</p><pre><code>0 Waste!</code></pre><p>පහත දක්වා ඇති වැදගත් සටහන් (i) සහ (ii) සලකා බලමින් එකී විධානය ඉහත ගොනුව මත ක්‍රියාත්මක කළ විට ලබාදෙන නිවැරදි ප්‍රතිදානය තෝරන්න.</p><p><b>වැදගත් සටහන්:</b><br/>(i) ගොනුව LINE FEED අනු ලක්ෂණයෙන් අවසන් වේ.<br/>(ii) 7-bit ASCII වගුවේ තෝරාගත් පේළි කිහිපයක් පහත දැක්වේ.</p>
-          <table>
-            <thead><tr><th>Char</th><th>Binary</th><th>Char</th><th>Binary</th></tr></thead>
+          content: `<p>පාඨ ගොනුවක් (text file) එහි ද්විමය ආකාරයෙන් පෙන්වීමට යම් විධානයක් භාවිත කළ හැකි ය. එක්තරා ගොනුවක් පහත පාඨයෙන් සමන්විත යැයි උපකල්පනය කරන්න.</p><pre><code>0 Waste!</code></pre><p>පහත දක්වා ඇති වැදගත් සටහන් (i) සහ (ii) සලකා බලමින් එකී විධානය ඉහත ගොනුව මත ක්‍රියාත්මක කළ විට ලබාදෙන නිවැරදි ප්‍රතිදානය තෝරන්න.</p><p><b>වැදගත් සටහන්:</b><br/>(i) ගොනුව LINE FEED අනු ලක්ෂණයෙන් අවසන් වේ.<br/>(ii) 7-bit ASCII වගුවේ තෝරාගත් පේළි කිහිපයක් පහත දැක්වේ.</p><table class='w-full border-collapse my-2 text-sm'>
+            <thead class='bg-muted'><tr class='text-left'><th class='p-2 border'>Char</th><th class='p-2 border'>Binary</th><th class='p-2 border'>Char</th><th class='p-2 border'>Binary</th></tr></thead>
             <tbody>
-              <tr><td>(LINE FEED)</td><td>0001010</td><td>a</td><td>1100001</td></tr>
-              <tr><td>(SPACE)</td><td>0100000</td><td>e</td><td>1100101</td></tr>
-              <tr><td>!</td><td>0100001</td><td>s</td><td>1110011</td></tr>
-              <tr><td>0</td><td>0110000</td><td>t</td><td>1110100</td></tr>
-              <tr><td>W</td><td>1010111</td><td>w</td><td>1110111</td></tr>
+              <tr><td class='p-1 border'>(LINE FEED)</td><td class='p-1 border'>0001010</td><td class='p-1 border'>a</td><td class='p-1 border'>1100001</td></tr>
+              <tr><td class='p-1 border'>(SPACE)</td><td class='p-1 border'>0100000</td><td class='p-1 border'>e</td><td class='p-1 border'>1100101</td></tr>
+              <tr><td class='p-1 border'>!</td><td class='p-1 border'>0100001</td><td class='p-1 border'>s</td><td class='p-1 border'>1110011</td></tr>
+              <tr><td class='p-1 border'>0</td><td class='p-1 border'>0110000</td><td class='p-1 border'>t</td><td class='p-1 border'>1110100</td></tr>
+              <tr><td class='p-1 border'>W</td><td class='p-1 border'>1010111</td><td class='p-1 border'>w</td><td class='p-1 border'>1110111</td></tr>
             </tbody>
           </table>`,
           options: ["00110000 00100000 01010111 01100001 01110011 01110100 01100101 00001010", "00110000 01010111 01100001 01110011 01110100 01100101 00100001 00001010", "00110000 00100000 01010111 01100001 01110011 01110100 01100101 00100001 00001010", "00110000 00100000 01110111 01100001 01110011 01110100 01100101 00100001 00001010", "00110000 00100000 01010111 01100001 01110011 01110100 01100101 00100000 00001010"],
@@ -138,7 +137,7 @@ export const paper2022_p1: Paper = {
         {
           id: "pq-2022-p1-15",
           questionNumber: 15,
-          content: "<p>TCP/IP ආකෘතියේ ප්‍රවාහන ස්තරයේ (Transport Layer) නියමාවලි වන්නේ මොනවා ද?</p><p>A – සම්ප්‍රේෂණ පාලන නියමාවලිය (TCP)</p><p>B – පරිශීලක දත්ත පණිවිඩ නියමාවලිය (UDP)</p><p>C – ගොනු හුවමාරු නියමාවලිය (FTP)</p><p>D – අන්තර්ජාල නියමාවලිය (IP)</p>",
+          content: "<p>TCP/IP ආකෘතියේ ප්‍රවාහන ස්ථරයේ (Transport Layer) නියමාවලි වන්නේ මොනවා ද?</p><p>A – සම්ප්‍රේෂණ පාලන නියමාවලිය (TCP)</p><p>B – පරිශීලක දත්ත පණිවිඩ නියමාවලිය (UDP)</p><p>C – ගොනු හුවමාරු නියමාවලිය (FTP)</p><p>D – අන්තර්ජාල නියමාවලිය (IP)</p>",
           options: ["A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "B සහ D පමණි", "A, B, C සහ D සියල්ලම"],
           correctAnswer: 1,
           relatedNoteId: "note-6-8-0",
