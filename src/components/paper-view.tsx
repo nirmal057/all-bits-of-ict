@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import React, { useState } from 'react';
@@ -286,20 +287,7 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         english: "Department of Examinations, Sri Lanka"
     };
     
-    const modelPaperIssuer = {
-        sinhala: "ආදර්ශ ප්‍රශ්න පත්‍ර දෙපාර්තමේන්තුව",
-        tamil: "மாதிரி வினாத்தாள் திணைக்களம்",
-        english: "Model Paper Department"
-    };
-    
-    const modelPaperTitles = {
-        sinhala: "ඒකකය 1: තොරතුරු හා සන්නිවේදන තාක්ෂණයේ මූලික සංකල්ප",
-        tamil: "அலகு 1: தகவல் மற்றும் தொடர்பாடல் தொழில்நுட்பத்தின் அடிப்படைக் கருத்துக்கள்",
-        english: "Unit 1: Fundamental Concepts of Information and Communication Technology"
-    };
-
     const getIssuer = (p: Paper) => {
-        if (isModelPaper) return modelPaperIssuer;
         if (!p.issuer) return defaultIssuer;
         if (typeof p.issuer === 'string') {
             return { sinhala: p.issuer, tamil: p.issuer, english: p.issuer };
@@ -332,9 +320,9 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                         <div className="text-center leading-tight">
                             {isModelPaper ? (
                                 <>
-                                 <p className="font-bold">{modelPaperTitles.sinhala}</p>
-                                 <p className="font-bold">{modelPaperTitles.tamil}</p>
-                                 <p className="font-bold">{modelPaperTitles.english}</p>
+                                 <p className="font-bold">ආදර්ශ ප්‍රශ්න පත්‍රය</p>
+                                 <p className="font-bold">மாதிரி வினாத்தாள்</p>
+                                 <p className="font-bold">Model Paper</p>
                                 </>
                              ) : (
                                 <>
@@ -365,6 +353,14 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                         </div>
                     </div>
                 </div>
+
+                { isModelPaper && paper.content.title &&
+                    <div className="text-center my-4">
+                        <h2 className="font-headline font-bold text-xl">{paper.content.title.split('/')[0]}</h2>
+                        <p className="font-headline text-lg">{paper.content.title.split('/')[1]}</p>
+                        <p className="font-headline text-lg">{paper.content.title.split('/')[2]}</p>
+                    </div>
+                }
 
                 <div className="paper-instructions-section mt-2">
                     <p className="font-bold mb-2">උපදෙස්:</p>

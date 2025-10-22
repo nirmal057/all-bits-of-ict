@@ -1,4 +1,5 @@
 
+
 import type { Paper } from "../../types";
 
 export const modelPaper1: Paper = {
@@ -15,7 +16,7 @@ export const modelPaper1: Paper = {
         title: "Part 1",
         instructions: "A - පහත ප්‍රශ්න සඳහා වඩාත් ගැලපෙන පිළිතුර තෝරන්න",
         questions: [
-            {
+           {
                 id: "mp1-1a-16",
                 questionNumber: 1,
                 content: `<p>“75, 80, 65” යනු ශිෂ්‍යයෙකුගේ විෂයයන් තුනක ලකුණු වේ. “ශිෂ්‍යයාගේ සාමාන්‍ය ලකුණු 73.3 කි” යන්න සලකන්න. මෙම ප්‍රකාශ දෙක නිවැරදිව ගැලපෙන්නේ කුමන පිළිතුරේද?</p>`,
@@ -82,22 +83,8 @@ export const modelPaper1: Paper = {
                 relatedNoteId: "note-7-1-0"
             },
             {
-                id: "mp1-1a-4",
-                questionNumber: 6,
-                content: `<p>“වලාකුළු පරිගණනය පදනම් වූ මූලික යොමු ආකෘති තුනට .......................... සහ ..................... අයත් නොවේ.”</p>
-                <p>A. යටිතල පහසුකම් සේවාවක් ලෙස (IaaS)</p>
-                <p>B. වේදිකාවක් සේවාවක් ලෙස (PaaS)</p>
-                <p>C. මෘදුකාංග සේවාවක් ලෙස (SaaS)</p>
-                <p>D. තොරතුරු සේවාවක් ලෙස (IaaS)</p>
-                <p>E. ආචයනය සේවාවක් ලෙස (SaaS)</p>
-                <p>ඉහත ප්‍රකාශයේ හිස්තැන් පිරවීම සඳහා පහත දැක්වෙන පිළිතුරු වලින් නිවැරදි පිළිතුර තෝරන්න.</p>`,
-                options: ["A සහ B", "D සහ E", "B සහ D", "C සහ E", "A සහ C"],
-                correctAnswer: 2,
-                relatedNoteId: "note-1-2-6"
-            },
-            {
                 id: "mp1-1a-2",
-                questionNumber: 7,
+                questionNumber: 6,
                 content: "<p>පහත දැක්වෙන ආදාන උපාංග කාණ්ඩයෙන් නිවැරදි කාණ්ඩය තෝරන්න.</p>",
                 options: [
                     "මූසිකය, යතුරුපුවරුව, ජෝයිස්ටික්, මුද්‍රණ යන්ත්‍රය",
@@ -111,7 +98,7 @@ export const modelPaper1: Paper = {
             },
             {
                 id: "mp1-1a-3",
-                questionNumber: 8,
+                questionNumber: 7,
                 content: "<p>පහත දැක්වෙන ප්‍රතිදාන උපාංග කාණ්ඩයෙන් නිවැරදි කාණ්ඩය තෝරන්න.</p>",
                 options: [
                     "මූසිකය, යතුරුපුවරුව, ජෝයිස්ටික්, මුද්‍රණ යන්ත්‍රය",
@@ -125,29 +112,15 @@ export const modelPaper1: Paper = {
             },
             {
                 id: "mp1-1a-9",
-                questionNumber: 9,
+                questionNumber: 8,
                 content: "<p>දත්ත රැස් කිරීමේ ක්‍රම සඳහා භාවිතා වන මෙවලම් අතරින් වැරදි උදාහරණය තෝරන්න.</p>",
                 options: ["සංවේදක.", "තීරු කේත කියවනය.", "ප්‍රකාශ අනුලක්ෂණ කියවනය (OCR).", "චුම්බක තීරු කියවනය.", "ද්‍රව ස්ඵටික සංදර්ශක."],
                 correctAnswer: 5,
                 relatedNoteId: "note-1-3-1"
             },
-            {
-                id: "mp1-1a-6",
-                questionNumber: 10,
-                content: "<p>ස්කෑනරයක් සම්බන්ධයෙන් පහත සඳහන් කුමන ප්‍රකාශය නිවැරදි ද?</p>",
-                options: [
-                    "ස්කෑනරයක් යනු මුද්‍රිත ලේඛනයක් පරිලෝකනය කර ඒවා අංකිත රූප බවට පරිවර්තනය කරන මෘදුකාංගයකි.",
-                    "එය ප්‍රතිදාන උපාංගයකි.",
-                    "එය ආදාන උපාංගයකි.",
-                    "ප්‍රකාශ අනුලක්ෂණ කියවනය (OCR) යනු ස්කෑනරයක අත්‍යවශ්‍ය මෘදුකාංග සංරචකයකි.",
-                    "එය චලනය වන රූප අංකිත ආකාරයෙන් ගබඩා කිරීමට භාවිතා කරයි."
-                ],
-                correctAnswer: 3,
-                relatedNoteId: "note-1-3-1"
-            },
              {
                 id: "mp1-1a-12",
-                questionNumber: 11,
+                questionNumber: 9,
                 content: `<p>පරිගණක සකසන පිළිබඳව පහත සඳහන් දෑ සලකා බලන්න.</p>
                 <p>A - වේගය</p><p>B - ධාරිතාව</p><p>C- සකසනයේ ඇති පින් ගණන</p>
                 <p>පරිගණකයක් මිලදී ගැනීමේදී මේවායින් නොසැලකිය යුත්තේ කුමක්ද?</p>`,
@@ -157,7 +130,7 @@ export const modelPaper1: Paper = {
             },
             {
                 id: "mp1-1a-14",
-                questionNumber: 12,
+                questionNumber: 10,
                 content: `<p>පහත වාක්‍ය සලකා බලන්න,</p>
                 <p>A - දෘඪාංග සහ මෘදුකාංග කළමනාකරණය සඳහා මෙහෙයුම් පද්ධතියක් අවශ්‍ය වේ.</p>
                 <p>B - මෙහෙයුම් පද්ධතියක් යනු යෙදුම් මෘදුකාංගයකි.</p>
@@ -169,7 +142,7 @@ export const modelPaper1: Paper = {
             },
             {
                 id: "mp1-1a-7",
-                questionNumber: 13,
+                questionNumber: 11,
                 content: "<p>ස්ථීරාංග (firmware) සඳහා නිවැරදි උදාහරණය තෝරන්න.</p>",
                 options: [
                     "මුද්‍රණ යන්ත්‍රයක උපාංග ධාවකය.",
@@ -183,7 +156,7 @@ export const modelPaper1: Paper = {
             },
             {
                 id: "mp1-1a-15",
-                questionNumber: 14,
+                questionNumber: 12,
                 content: `<p>පහත වාක්‍ය සලකා බලන්න,</p>
                 <p>A - ස්ථීරාංග යනු දෘඪාංග උපාංගයක "කාවැද්බූ" පරිගණක වැඩසටහනකි.</p>
                 <p>B - එය දෘඪාංගයේ අත්‍යවශ්‍ය කොටසකි.</p>
@@ -195,15 +168,29 @@ export const modelPaper1: Paper = {
             },
             {
                 id: "mp1-1a-11",
-                questionNumber: 15,
+                questionNumber: 13,
                 content: "<p>විවෘත මූලාශ්‍ර මෘදුකාංගයක් සඳහා නිවැරදි උදාහරණය තෝරන්න.</p>",
                 options: ["Microsoft Word", "Ubuntu", "Microsoft Powerpoint", "Mac OS", "Auto CAD"],
                 correctAnswer: 2,
                 relatedNoteId: "note-1-3-3"
             },
              {
+                id: "mp1-1a-5",
+                questionNumber: 14,
+                content: `<p>සෑම් හිමිකාර බලපත්‍රයක් සහිත මෘදුකාංගයක් මිලදී ගත්තේය. ඔහුගේ මිතුරා වන නිමල් එම මෘදුකාංගය ලබාගෙන CD තැටියකට පිටපත් කළේය.</p>
+                <p>පහත ප්‍රකාශ සලකා බලන්න:</p>
+                <p>A. . Even though Sam paid for the software he had no right to let others have a copy.</p>
+                <p>B. Nimal received the software through his best friend: so it’s not considered software
+piracy.</p>
+                <p>C. Copying down of the software by Nimal is considered illegal.</p>
+                <p>ඉහත ප්‍රකාශ වලින් සත්‍ය වන්නේ කුමක්ද?</p>`,
+                options: ["A පමණි", "B පමණි", "C පමණි", "A සහ C පමණි", "A සහ B පමණි"],
+                correctAnswer: 4,
+                relatedNoteId: "note-1-3-3"
+            },
+             {
                 id: "mp1-1a-17",
-                questionNumber: 16,
+                questionNumber: 15,
                 content: "<p>බැංකුවක දෛනික ගනුදෙනු දවස අවසානයේදී සාරාංශගත කර වාර්තා සැකසීම, කුමන දත්ත සැකසුම් ක්‍රමයට අයත් වේ ද?</p>",
                 options: [
                     "තථ්‍ය කාලීන සැකසුම (Real-time Processing)",
@@ -214,6 +201,20 @@ export const modelPaper1: Paper = {
                 ],
                 correctAnswer: 3,
                 relatedNoteId: "note-1-5-1"
+            },
+            {
+                id: "mp1-1a-4",
+                questionNumber: 16,
+                content: `<p>“වලාකුළු පරිගණනය පදනම් වූ මූලික යොමු ආකෘති තුනට .......................... සහ ..................... අයත් නොවේ.”</p>
+                <p>A. යටිතල පහසුකම් සේවාවක් ලෙස (IaaS)</p>
+                <p>B. වේදිකාවක් සේවාවක් ලෙස (PaaS)</p>
+                <p>C. මෘදුකාංග සේවාවක් ලෙස (SaaS)</p>
+                <p>D. තොරතුරු සේවාවක් ලෙස (IaaS)</p>
+                <p>E. ආචයනය සේවාවක් ලෙස (SaaS)</p>
+                <p>ඉහත ප්‍රකාශයේ හිස්තැන් පිරවීම සඳහා පහත දැක්වෙන පිළිතුරු වලින් නිවැරදි පිළිතුර තෝරන්න.</p>`,
+                options: ["A සහ B", "D සහ E", "B සහ D", "C සහ E", "A සහ C"],
+                correctAnswer: 2,
+                relatedNoteId: "note-1-2-6"
             },
             {
                 id: "mp1-1a-18",
@@ -230,22 +231,8 @@ export const modelPaper1: Paper = {
                 relatedNoteId: "note-1-2-5"
             },
             {
-                id: "mp1-1a-5",
-                questionNumber: 18,
-                content: `<p>සෑම් හිමිකාර බලපත්‍රයක් සහිත මෘදුකාංගයක් මිලදී ගත්තේය. ඔහුගේ මිතුරා වන නිමල් එම මෘදුකාංගය ලබාගෙන CD තැටියකට පිටපත් කළේය.</p>
-                <p>පහත ප්‍රකාශ සලකා බලන්න:</p>
-                <p>A. . Even though Sam paid for the software he had no right to let others have a copy.</p>
-                <p>B. Nimal received the software through his best friend: so it’s not considered software
-piracy.</p>
-                <p>C. Copying down of the software by Nimal is considered illegal.</p>
-                <p>ඉහත ප්‍රකාශ වලින් සත්‍ය වන්නේ කුමක්ද?</p>`,
-                options: ["A පමණි", "B පමණි", "C පමණි", "A සහ C පමණි", "A සහ B පමණි"],
-                correctAnswer: 4,
-                relatedNoteId: "note-1-3-3"
-            },
-            {
                 id: "mp1-1a-19",
-                questionNumber: 19,
+                questionNumber: 18,
                 content: "<p>පුද්ගලයෙකු තමා සතු පැරණි, භාවිත කළ භාණ්ඩයක් ikman.lk වෙබ් අඩවිය හරහා වෙනත් පුද්ගලයෙකුට විකිණීම, කුමන E-commerce ව්‍යාපාර ආකෘතියට අයත් වේ ද?</p>",
                 options: ["B2C", "B2B", "C2C", "G2C", "B2G"],
                 correctAnswer: 3,
@@ -253,7 +240,7 @@ piracy.</p>
             },
             {
                 id: "mp1-1a-20",
-                questionNumber: 20,
+                questionNumber: 19,
                 content: `<p>ICT (තොරතුරු හා සන්නිවේදන තාක්ෂණය) වෙත ප්‍රවේශ වීමේ හැකියාව ඇති සහ නැති පුද්ගලයන් අතර පවතින පරතරය හැඳින්වීමට භාවිතා කරන යෙදුම කුමක්ද?</p>`,
                 options: [
                     "සමාජ බෙදීම (Social Divide)",
@@ -261,6 +248,20 @@ piracy.</p>
                     "ඩිජිටල් බෙදීම (Digital Divide)",
                     "දැනුම් පරතරය (Knowledge Gap)",
                     "තාක්ෂණික පරතරය (Technology Gap)"
+                ],
+                correctAnswer: 3,
+                relatedNoteId: "note-1-7-2"
+            },
+            {
+                id: "mp1-1a-21",
+                questionNumber: 20,
+                content: `<p>හිමිකරුගේ අවසරයකින් තොරව, ප්‍රකාශන හිමිකම සහිත මෘදුකාංග, චිත්‍රපට, හෝ සංගීතය පිටපත් කිරීම සහ බෙදාහැරීම හැඳින්වෙන්නේ කුමන නමකින් ද?</p>`,
+                options: [
+                    "ග්‍රන්ථ චෞර්යය (Plagiarism)",
+                    "තතුබෑම (Phishing)",
+                    "චෞරත්වය/මුහුදු කොල්ලකෑම (Piracy)",
+                    "සයිබර් හිරිහැර (Cyberbullying)",
+                    "වංචනික මෘදුකාංග (Malware)"
                 ],
                 correctAnswer: 3,
                 relatedNoteId: "note-1-7-2"
@@ -276,39 +277,62 @@ piracy.</p>
             questionNumber: "1",
             content: `<p>පරිගණක භාවිතයෙන් දත්ත සැකසීමේ ප්‍රධාන වාසි තුනක්, අතින් කරන ක්‍රමයට සාපේක්ෂව දක්වන්න.</p>`,
             totalMarks: 3,
-            relatedNoteId: "note-1-2-1"
+            relatedNoteId: "note-1-2-1",
+            markingScheme: [
+                {id: "ms-mp1-2-1-a", description: "වේගය / කාර්යක්ෂමතාව (Speed/Efficiency)", marks: 1},
+                {id: "ms-mp1-2-1-b", description: "නිරවද්‍යතාව / දෝෂ අවම වීම (Accuracy/Reduced Errors)", marks: 1},
+                {id: "ms-mp1-2-1-c", description: "විශාල දත්ත ප්‍රමාණයක් හැසිරවීමේ හැකියාව / ගබඩා කිරීමේ පහසුව (Ability to handle large volumes of data/Easy storage)", marks: 1}
+            ]
           },
           {
             id: "mp1-2-2",
             questionNumber: "2",
             content: "<p>තොරතුරුවල ස්වර්ණමය රීතිය (Golden Rule of Information) යනු කුමක්දැයි එදිනෙදා ජීවිතයෙන් උදාහරණ දෙකක් සමඟ කෙටියෙන් විස්තර කරන්න.</p>",
             totalMarks: 3,
-            relatedNoteId: "note-1-1-5"
+            relatedNoteId: "note-1-1-5",
+             markingScheme: [
+                {id: "ms-mp1-2-2-a", description: "Definition: Value of information decreases over time.", marks: 1},
+                {id: "ms-mp1-2-2-b", description: "Example 1 (e.g., Weather forecast, Stock market prices)", marks: 1},
+                {id: "ms-mp1-2-2-c", description: "Example 2 (e.g., Exam timetable, News report)", marks: 1}
+            ]
           },
           {
             id: "mp1-2-3",
             questionNumber: "3",
             content: "<p>තොරතුරු පිළිබඳ වියුක්ත ආකෘතිය නිදර්ශනය කරන්න.</p>",
             totalMarks: 2,
-            relatedNoteId: "note-1-1-1"
+            relatedNoteId: "note-1-1-1",
+            markingScheme: [
+                {id: "ms-mp1-2-3-a", description: "Correctly identifying Data, Process, Information components.", marks: 1.5},
+                {id: "ms-mp1-2-3-b", description: "Correctly showing the flow (arrows).", marks: 0.5}
+            ]
           },
           {
             id: "mp1-2-4",
             questionNumber: "4",
             content: "<p>පරිගණකයක ප්‍රධාන සංරචක හතර නම් කරන්න.</p>",
             totalMarks: 2,
-            relatedNoteId: "note-1-3-0"
+            relatedNoteId: "note-1-3-0",
+             markingScheme: [
+                {id: "ms-mp1-2-4-a", description: "දෘඪාංග (Hardware)", marks: 0.5},
+                {id: "ms-mp1-2-4-b", description: "මෘදුකාංග (Software)", marks: 0.5},
+                {id: "ms-mp1-2-4-c", description: "දත්ත (Data)", marks: 0.5},
+                {id: "ms-mp1-2-4-d", description: "ජීවාංග (Liveware)", marks: 0.5}
+            ]
           },
            {
             id: "mp1-2-5",
             questionNumber: "5",
             content: "<p>මතක වර්ගීකරණ තුන නම් කර ඒවා කෙටියෙන් පැහැදිලි කරන්න.</p>",
             totalMarks: 3,
-            relatedNoteId: "note-2-4-0"
+            relatedNoteId: "note-2-4-0",
+             markingScheme: [
+                {id: "ms-mp1-2-5-a", description: "Registers: Fastest, smallest, inside CPU.", marks: 1},
+                {id: "ms-mp1-2-5-b", description: "Cache Memory: Faster than RAM, bridge between CPU and RAM.", marks: 1},
+                {id: "ms-mp1-2-5-c", description: "Main Memory (RAM): Volatile, working memory for active programs.", marks: 1}
+            ]
           }
         ]
       }
     }
 };
-
-  
