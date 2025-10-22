@@ -1,11 +1,9 @@
 
 "use client";
 
-import React, { useState, useMemo, useEffect, useRef } from "react";
+import React, { useState, useMemo, useEffect, useRef, Suspense } from "react";
 import { data, allNotes, allPapers, allContent } from "@/lib/data";
 import type { Note, Paper, Topic } from "@/lib/types";
-import { NoteView } from "@/components/note-view";
-import { PaperView } from "@/components/paper-view";
 import { BookOpen, Menu, Home, BookCopy, ChevronRight, BookText, Construction, Bookmark, Code, FileText, Book, ArrowLeft, ArrowRight, Info } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { TableOfContents } from "@/components/table-of-contents";
@@ -22,6 +20,37 @@ import { Logo } from "@/components/logo";
 import { ViewSettingsPanel } from "@/components/view-settings-panel";
 import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { useViewSettingsStore } from "@/hooks/use-view-settings-store";
+import dynamic from "next/dynamic";
+import { Skeleton } from "@/components/ui/skeleton";
+
+// --- Dynamic Imports ---
+const NoteView = dynamic(() => import('@/components/note-view').then(mod => mod.NoteView), { 
+    ssr: false,
+    loading: () => <NoteSkeleton /> 
+});
+const PaperView = dynamic(() => import('@/components/paper-view').then(mod => mod.PaperView), { 
+    ssr: false,
+    loading: () => <NoteSkeleton /> 
+});
+
+
+const NoteSkeleton = () => (
+    <div className="a4-page">
+        <Skeleton className="h-10 w-3/4 mb-2" />
+        <div className="flex gap-2 mb-8">
+            <Skeleton className="h-6 w-20" />
+            <Skeleton className="h-6 w-24" />
+        </div>
+        <Skeleton className="h-4 w-full mb-2" />
+        <Skeleton className="h-4 w-full mb-2" />
+        <Skeleton className="h-4 w-5/6 mb-2" />
+        <br />
+        <Skeleton className="h-4 w-full mb-2" />
+        <Skeleton className="h-4 w-full mb-2" />
+        <Skeleton className="h-4 w-4/5 mb-2" />
+    </div>
+);
+
 
 // Helper to check if an item is a Paper
 function isPaper(item: Note | Paper | Topic): item is Paper {
@@ -486,7 +515,9 @@ export default function AppHomePage() {
             <main
               className="transition-all duration-300"
             >
-              {renderContent()}
+              <Suspense fallback={<NoteSkeleton />}>
+                {renderContent()}
+              </Suspense>
             </main>
           </div>
           {!isDashboard && <ViewSettingsPanel />}
@@ -536,3 +567,5 @@ export default function AppHomePage() {
     </div>
   );
 }
+
+    

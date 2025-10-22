@@ -10,32 +10,39 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./
 import { allPapers } from "@/lib/data";
 import { Button } from "./ui/button";
 import dynamic from 'next/dynamic';
-import { DataVsInfoQuiz } from "./activities/data-vs-info-quiz";
-import { DataProcessingAnimation } from "./activities/data-processing-animation";
-import { ValuableInfoQuiz } from "./activities/valuable-info-quiz";
-import { QualitativeVsQuantitativeQuiz } from "./activities/qualitative-vs-quantitative-quiz";
-import { ErgonomicsQuiz } from "./activities/ergonomics-quiz";
-import { CloudServiceSorter } from "./activities/cloud-service-sorter";
-import { WwwDeconstructed } from "./activities/www-deconstructed";
-import { HardwareSoftwareSorter } from "./activities/hardware-software-sorter";
-import { ProprietaryFossSorter } from "./activities/proprietary-foss-sorter";
-import { NumberSystemConverter } from "./activities/number-system-converter";
-import { SignedNumberConverter } from "./activities/signed-number-converter";
-import { ColorPickerTool } from "./activities/color-picker-tool";
-import { PositionalAbacus } from "./activities/positional-abacus";
-import { VonNeumannArchitectureDiagram } from "./diagrams/von-neumann-architecture";
-import { ControlFlowStructuresDiagram } from "./diagrams/control-flow-structures";
-import { FetchDecodeExecuteCycleSimulator } from "./activities/fetch-decode-execute-simulator";
-import { HTMLSandbox } from "./activities/html-sandbox";
-import { MemoryAccessSimulator } from "./activities/memory-access-simulator";
-import { CharacterEncoder } from "./activities/character-encoder";
-import { BinaryCalculator } from "./activities/binary-calculator";
 import { useProgressStore } from "@/hooks/use-progress-store";
-import { PythonSandbox } from "./activities/python-sandbox";
 import { useViewSettingsStore } from "@/hooks/use-view-settings-store";
+import { Skeleton } from "./ui/skeleton";
 
-const SQLSandbox = dynamic(() => import('./activities/sql-sandbox').then(mod => mod.SQLSandbox), { ssr: false });
+// --- Dynamic Imports for Activities ---
+const DataVsInfoQuiz = dynamic(() => import('./activities/data-vs-info-quiz').then(mod => mod.DataVsInfoQuiz), { ssr: false, loading: () => <ActivitySkeleton /> });
+const DataProcessingAnimation = dynamic(() => import('./activities/data-processing-animation').then(mod => mod.DataProcessingAnimation), { ssr: false, loading: () => <ActivitySkeleton /> });
+const ValuableInfoQuiz = dynamic(() => import('./activities/valuable-info-quiz').then(mod => mod.ValuableInfoQuiz), { ssr: false, loading: () => <ActivitySkeleton /> });
+const QualitativeVsQuantitativeQuiz = dynamic(() => import('./activities/qualitative-vs-quantitative-quiz').then(mod => mod.QualitativeVsQuantitativeQuiz), { ssr: false, loading: () => <ActivitySkeleton /> });
+const ErgonomicsQuiz = dynamic(() => import('./activities/ergonomics-quiz').then(mod => mod.ErgonomicsQuiz), { ssr: false, loading: () => <ActivitySkeleton /> });
+const CloudServiceSorter = dynamic(() => import('./activities/cloud-service-sorter').then(mod => mod.CloudServiceSorter), { ssr: false, loading: () => <ActivitySkeleton /> });
+const WwwDeconstructed = dynamic(() => import('./activities/www-deconstructed').then(mod => mod.WwwDeconstructed), { ssr: false, loading: () => <ActivitySkeleton /> });
+const HardwareSoftwareSorter = dynamic(() => import('./activities/hardware-software-sorter').then(mod => mod.HardwareSoftwareSorter), { ssr: false, loading: () => <ActivitySkeleton /> });
+const ProprietaryFossSorter = dynamic(() => import('./activities/proprietary-foss-sorter').then(mod => mod.ProprietaryFossSorter), { ssr: false, loading: () => <ActivitySkeleton /> });
+const NumberSystemConverter = dynamic(() => import('./activities/number-system-converter').then(mod => mod.NumberSystemConverter), { ssr: false, loading: () => <ActivitySkeleton /> });
+const SignedNumberConverter = dynamic(() => import('./activities/signed-number-converter').then(mod => mod.SignedNumberConverter), { ssr: false, loading: () => <ActivitySkeleton /> });
+const ColorPickerTool = dynamic(() => import('./activities/color-picker-tool').then(mod => mod.ColorPickerTool), { ssr: false, loading: () => <ActivitySkeleton /> });
+const PositionalAbacus = dynamic(() => import('./activities/positional-abacus').then(mod => mod.PositionalAbacus), { ssr: false, loading: () => <ActivitySkeleton /> });
+const FetchDecodeExecuteCycleSimulator = dynamic(() => import('./activities/fetch-decode-execute-simulator').then(mod => mod.FetchDecodeExecuteCycleSimulator), { ssr: false, loading: () => <ActivitySkeleton /> });
+const HTMLSandbox = dynamic(() => import('./activities/html-sandbox').then(mod => mod.HTMLSandbox), { ssr: false, loading: () => <ActivitySkeleton /> });
+const MemoryAccessSimulator = dynamic(() => import('./activities/memory-access-simulator').then(mod => mod.MemoryAccessSimulator), { ssr: false, loading: () => <ActivitySkeleton /> });
+const CharacterEncoder = dynamic(() => import('./activities/character-encoder').then(mod => mod.CharacterEncoder), { ssr: false, loading: () => <ActivitySkeleton /> });
+const BinaryCalculator = dynamic(() => import('./activities/binary-calculator').then(mod => mod.BinaryCalculator), { ssr: false, loading: () => <ActivitySkeleton /> });
+const PythonSandbox = dynamic(() => import('./activities/python-sandbox').then(mod => mod.PythonSandbox), { ssr: false, loading: () => <ActivitySkeleton /> });
+const SQLSandbox = dynamic(() => import('./activities/sql-sandbox').then(mod => mod.SQLSandbox), { ssr: false, loading: () => <ActivitySkeleton /> });
 
+// --- Dynamic Imports for Diagrams ---
+const VonNeumannArchitectureDiagram = dynamic(() => import('./diagrams/von-neumann-architecture').then(mod => mod.VonNeumannArchitectureDiagram), { ssr: false, loading: () => <ActivitySkeleton /> });
+const ControlFlowStructuresDiagram = dynamic(() => import('./diagrams/control-flow-structures').then(mod => mod.ControlFlowStructuresDiagram), { ssr: false, loading: () => <ActivitySkeleton /> });
+
+const ActivitySkeleton = () => (
+    <div className="w-full h-64 bg-muted animate-pulse rounded-lg" />
+);
 
 interface NoteViewProps {
   note: Note;
