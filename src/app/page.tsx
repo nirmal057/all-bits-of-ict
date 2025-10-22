@@ -21,6 +21,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "@/components/logo";
 import { ViewSettingsPanel } from "@/components/view-settings-panel";
 import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
+import { useViewSettingsStore } from "@/hooks/use-view-settings-store";
 
 // Helper to check if an item is a Paper
 function isPaper(item: Note | Paper | Topic): item is Paper {
@@ -199,7 +200,7 @@ export default function AppHomePage() {
         } else if (isTopic(item)) {
             type = 'topic';
             parent = findParentTopic(data.topics, item.id);
-        } else if (data.tools.some(t => t.id === item?.id)) {
+        } else if (item.tags?.includes('tool')) {
             type = 'tool';
         } else if (data.glossary.some(g => g.id.toString() === item?.id)) {
             type = 'glossary';
@@ -535,5 +536,3 @@ export default function AppHomePage() {
     </div>
   );
 }
-
-    
