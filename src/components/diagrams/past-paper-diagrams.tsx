@@ -428,6 +428,115 @@ export const Flowchart2019Q32 = () => (
     </svg>
 )
 
+export const Flowchart2024Q29 = () => (
+    <svg viewBox="0 0 300 450" className="w-full max-w-xs h-auto">
+        <defs>
+            <marker id="arrow-flow-q29" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" className="fill-foreground" /></marker>
+        </defs>
+        <g className="text-sm text-center">
+            <ellipse cx="150" cy="30" rx="50" ry="20" className="fill-card stroke-foreground" />
+            <text x="150" y="34" textAnchor="middle">ආරම්භය</text>
+            <line x1="150" y1="50" x2="150" y2="70" markerEnd="url(#arrow-flow-q29)" className="stroke-foreground" />
+            
+            <rect x="100" y="70" width="100" height="40" className="fill-card stroke-foreground" />
+            <text x="150" y="95" textAnchor="middle">A</text>
+            <line x1="150" y1="110" x2="150" y2="130" markerEnd="url(#arrow-flow-q29)" className="stroke-foreground" />
+
+            <path d="M 150 130 L 200 150 L 150 170 L 100 150 Z" className="fill-card stroke-foreground"/>
+            <text x="150" y="154" textAnchor="middle">පරිශීලකයාට වෙන්<br/>කිරීමක් අවශ්‍ය ද?</text>
+            <line x1="150" y1="170" x2="150" y2="190" markerEnd="url(#arrow-flow-q29)" className="stroke-foreground" />
+            <text x="160" y="185" textAnchor="start" className="text-xs">Yes</text>
+
+            <rect x="100" y="190" width="100" height="40" className="fill-card stroke-foreground" />
+            <text x="150" y="215" textAnchor="middle">B</text>
+            <line x1="150" y1="230" x2="150" y2="250" markerEnd="url(#arrow-flow-q29)" className="stroke-foreground" />
+
+            <rect x="100" y="250" width="100" height="40" className="fill-card stroke-foreground" />
+            <text x="150" y="275" textAnchor="middle">C</text>
+            <line x1="150" y1="290" x2="150" y2="310" markerEnd="url(#arrow-flow-q29)" className="stroke-foreground" />
+
+            <path d="M 150 310 L 200 330 L 150 350 L 100 330 Z" className="fill-card stroke-foreground"/>
+            <text x="150" y="334" textAnchor="middle">පරිශීලකයා<br/>සිසුවකු නොවේ ද?</text>
+            <line x1="200" y1="330" x2="250" y2="330" className="stroke-foreground" />
+             <text x="225" y="325" textAnchor="middle" className="text-xs">No</text>
+            <line x1="150" y1="350" x2="150" y2="370" markerEnd="url(#arrow-flow-q29)" className="stroke-foreground" />
+            <text x="160" y="365" textAnchor="start" className="text-xs">Yes</text>
+
+            <rect x="250" y="310" width="50" height="40" className="fill-card stroke-foreground" />
+            <text x="275" y="335" textAnchor="middle">D</text>
+
+            <rect x="100" y="370" width="100" height="40" className="fill-card stroke-foreground" />
+            <text x="150" y="395" textAnchor="middle">වෙන් කිරීම තහවුරු කරන්න</text>
+
+             <line x1="275" y1="350" x2="275" y2="390" className="stroke-foreground" />
+             <line x1="275" y1="390" x2="200" y2="390" markerEnd="url(#arrow-flow-q29)" className="stroke-foreground" />
+        </g>
+    </svg>
+);
+
+export const NormalizationTable2024Q34 = () => (
+    <div className="w-full overflow-x-auto text-sm">
+        <table className="border-collapse border border-foreground">
+            <thead className="bg-muted">
+                <tr><th className="border p-2" colSpan={4}>ප්‍රමත අවස්ථා (Normal Forms)</th><th className="border p-2" colSpan={4}>විස්තරය (Description)</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td className="border p-2">0</td><td className="border p-2" colSpan={3}>Zero Normal Form</td>
+                    <td className="border p-2">A</td><td className="border p-2" colSpan={3}>Atomic value attributes</td>
+                </tr>
+                 <tr>
+                    <td className="border p-2">1</td><td className="border p-2" colSpan={3}>First Normal Form</td>
+                    <td className="border p-2">B</td><td className="border p-2" colSpan={3}>Full functional dependency</td>
+                </tr>
+                 <tr>
+                    <td className="border p-2">2</td><td className="border p-2" colSpan={3}>Second Normal Form</td>
+                    <td className="border p-2">C</td><td className="border p-2" colSpan={3}>Repeating data</td>
+                </tr>
+                 <tr>
+                    <td className="border p-2">3</td><td className="border p-2" colSpan={3}>Third Normal Form</td>
+                    <td className="border p-2">D</td><td className="border p-2" colSpan={3}>Transitive dependency</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+);
+
+export const FileReadDiagram2024Q42 = () => (
+     <div className="w-full max-w-lg space-y-4 text-sm">
+        {/* Figure 42.1 */}
+        <div>
+            <p className="font-bold">Figure 42.1: exports_imports.txt</p>
+            <pre className="p-2 bg-muted rounded-md font-mono"><code>{`Garments E 45%
+Fuel I 20%
+Machinery I 15%
+Tea E 20%
+Chemicals I 10%
+Rubber E 15%`}</code></pre>
+        </div>
+         {/* Figure 42.2 */}
+        <div>
+            <p className="font-bold">Figure 42.2: Output</p>
+            <pre className="p-2 bg-muted rounded-md font-mono"><code>{`Garments : 45%
+Tea : 20%
+Rubber : 15%`}</code></pre>
+        </div>
+         {/* Figure 42.3 */}
+        <div>
+            <p className="font-bold">Figure 42.3: Python Code</p>
+            <pre className="p-2 bg-muted rounded-md font-mono"><code>{`P = open('exports_imports.txt','r')
+while True:
+  Q = P.readline()
+  if not Q:
+    R
+  item = Q.split()
+  if item[S] == "E":
+    print(item[T],":",item[U])
+P.close()`}</code></pre>
+        </div>
+    </div>
+);
+
 export const ComputerArchitectureBlockDiagram = () => (
     <svg viewBox="0 0 400 200" className="w-full max-w-lg h-auto">
         <defs>
@@ -467,6 +576,9 @@ const diagrams: Record<string, React.FC> = {
     "2024-p1-q12": LogicGate2024Q12,
     "2024-p1-q14": KMap2024Q14,
     "2024-p1-q18": AnalogDigitalSignal2024Q18,
+    "2024-p1-q29": Flowchart2024Q29,
+    "2024-p1-q34": NormalizationTable2024Q34,
+    "2024-p1-q42": FileReadDiagram2024Q42,
     "2023-p1-q28": DFD2023P1Q28,
     "2023-p1-q34": ERDiagram2023P1Q34,
     "2023-p1-q35": ERDiagram2023P1Q35,
@@ -483,5 +595,8 @@ export const PastPaperDiagram = ({ id }: { id: string }) => {
     }
     return <div className="flex justify-center my-4"><DiagramComponent /></div>;
 };
+
+    
+
 
     
