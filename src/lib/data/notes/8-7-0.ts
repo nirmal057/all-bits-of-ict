@@ -47,4 +47,3 @@ export const note_8_7_0: Note = {
     tags: ["normalization", "1nf", "2nf", "3nf", "database"],
     relatedQuestions: ["pq-2022-p1-32", "pq-2022-p1-33", {id: "pq-2020-p1-27"}],
 };
-

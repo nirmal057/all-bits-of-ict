@@ -10,10 +10,31 @@ export const note_7_6_0: Note = {
       <p>මෙම අදියරේදී, පවතින පද්ධතිය (එය අත්හතුරු හෝ පරිගණකගත එකක් විය හැක) ගැඹුරින් අධ්‍යයනය කර, එහි ඇති ගැටලු, සීමාවන්, සහ නව පද්ධතිය මගින් සපුරාලිය යුතු අවශ්‍යතා මොනවාදැයි හඳුනා ගනී.</p>
       
       <h3>අවශ්‍යතා වර්ග (Types of Requirements)</h3>
-      <ul>
-        <li><b>කාර්යබද්ධ අවශ්‍යතා (Functional Requirements):</b> පද්ධතිය මගින් "කළ යුතු" දේවල් මොනවාද යන්න නිර්වචනය කරයි. (උදා: "පද්ධතියට ශිෂ්‍ය ලකුණු ඇතුළත් කිරීමට හැකි විය යුතුය.")</li>
-        <li><b>කාර්යබද්ධ නොවන අවශ්‍යතා (Non-functional Requirements):</b> පද්ධතියේ ගුණාත්මකභාවය, කාර්ය සාධනය, සහ ආරක්ෂාව වැනි දේ නිර්වචනය කරයි. (උදා: "වෙබ් අඩවියේ සෑම පිටුවක්ම තත්පර 4 ක් ඇතුළත පූරණය විය යුතුය.")</li>
-      </ul>
+      <div class="grid md:grid-cols-2 gap-4 my-4">
+        <div class="p-4 border rounded-lg bg-background">
+          <h4 class="font-bold">කාර්යබද්ධ අවශ්‍යතා (Functional Requirements)</h4>
+          <p class="text-sm">පද්ධතිය මගින් "කළ යුතු" දේවල් මොනවාද යන්න නිර්වචනය කරයි. මේවා ක්‍රියාකාරකම් සහ ක්‍රියාවලි මත පදනම් වේ.</p>
+          <p class="text-xs mt-2"><b>උදාහරණ:</b>
+          <ul class="list-disc pl-5">
+            <li>පද්ධතියට ශිෂ්‍ය ලකුණු ඇතුළත් කිරීමට හැකි විය යුතුය.</li>
+            <li>පරිශීලකයාට වාර්තාවක් මුද්‍රණය කිරීමට හැකි විය යුතුය.</li>
+            <li>පද්ධතිය විකුණුම් සාරාංශයක් ගණනය කළ යුතුය.</li>
+          </ul>
+        </p>
+        </div>
+        <div class="p-4 border rounded-lg bg-background">
+          <h4 class="font-bold">කාර්යබද්ධ නොවන අවශ්‍යතා (Non-functional Requirements)</h4>
+          <p class="text-sm">පද්ධතියේ ගුණාත්මකභාවය, කාර්ය සාධනය, සහ ආරක්ෂාව වැනි දේ නිර්වචනය කරයි. මේවා පද්ධතිය "විය යුතු" ආකාරය විස්තර කරයි.</p>
+          <p class="text-xs mt-2"><b>උදාහරණ:</b>
+          <ul class="list-disc pl-5">
+            <li>වෙබ් අඩවියේ සෑම පිටුවක්ම තත්පර 2 ක් ඇතුළත පූරණය විය යුතුය (Performance).</li>
+            <li>පද්ධතියට එකවර පරිශීලකයින් 100 දෙනෙකුට සහාය විය යුතුය (Capacity).</li>
+            <li>මුරපද ගුප්ත කේතනය කර ගබඩා කළ යුතුය (Security).</li>
+          </ul>
+        </p>
+        </div>
+      </div>
+
 
       <h3>දත්ත රැස් කිරීමේ ක්‍රම (Fact-Finding Techniques)</h3>
       <ul>
@@ -27,7 +48,7 @@ export const note_7_6_0: Note = {
       <h4>දත්ත ගැලීම් සටහන් (Data Flow Diagrams - DFD)</h4>
       <p>DFD යනු පද්ධතියක් තුළ දත්ත ගලා යන ආකාරය (එනම්, පද්ධතියේ ක්‍රියාවලි, දත්ත ගබඩා, බාහිර පාර්ශ්වයන් සහ ඒවා අතර දත්ත හුවමාරුව) දෘශ්‍යමය වශයෙන් නිරූපණය කරන ප්‍රබල මෙවලමකි. එය පද්ධතියේ ක්‍රියාකාරීත්වය තේරුම් ගැනීමට උපකාරී වේ.</p>
       <h5>DFD සංරචක:</h5>
-      <div class="overflow-x-auto"><table class="w-full my-4 border">
+      <div class="overflow-x-auto my-4"><table class="w-full my-4 border">
         <thead><tr class="bg-muted"><th class="p-2 border">සංරචකය</th><th class="p-2 border">සංකේතය</th><th class="p-2 border">විස්තරය</th><tr class="bg-muted"></thead>
         <tbody>
             <tr><td class="p-2 border font-semibold">බාහිර භූතාර්ථය (External Entity)</td><td class="p-2 border">සෘජුකෝණාස්‍රය</td><td class="p-2 border">පද්ධතියට දත්ත සපයන හෝ පද්ධතියෙන් දත්ත ලබා ගන්නා, නමුත් පද්ධතියෙන් පිටත සිටින පුද්ගලයෙක්, ආයතනයක් හෝ වෙනත් පද්ධතියක් (උදා: පාරිභෝගිකයා, කළමනාකරු).</td></tr>
@@ -41,5 +62,5 @@ export const note_7_6_0: Note = {
       <p>පද්ධතියේ දත්ත සහ ඒවා අතර ඇති සම්බන්ධතා නිරූපණය කරයි. මෙය පසුව ER රූප සටහනක් බවට පත් වේ.</p>
     `,
     tags: ["system analysis", "requirements", "dfd", "data flow diagram"],
-    relatedQuestions: ["pq-2022-p1-26", "pq-2022-p1-27", "pq-2022-p2-2b", "pq-2023-p1-25", "pq-2023-p1-28"],
+    relatedQuestions: ["pq-2022-p1-26", "pq-2022-p1-27", "pq-2022-p2-2b", "pq-2023-p1-25", "pq-2023-p1-28", {id: "pq-2020-p1-23"}],
 };

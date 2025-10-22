@@ -49,4 +49,3 @@ export const note_8_4_0: Note = {
     tags: ["er conversion", "logical schema", "relational model"],
     relatedQuestions: ["pq-2022-p1-35", {id: "pq-2020-p1-31"}],
 };
-

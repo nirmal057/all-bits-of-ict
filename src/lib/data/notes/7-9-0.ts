@@ -1,3 +1,4 @@
+
 import type { Note } from "../../types";
 
 export const note_7_9_0: Note = {
@@ -9,7 +10,7 @@ export const note_7_9_0: Note = {
       <p>සංවර්ධනය කර පරීක්ෂා කරන ලද නව පද්ධතිය, පැරණි පද්ධතිය වෙනුවට සැබෑ ලෝකයේ භාවිතය සඳහා ස්ථාපනය කිරීමේ ක්‍රියාවලියයි.</p>
 
       <h3>ක්‍රියාවට නැංවීමේ ක්‍රම (Implementation Methods)</h3>
-      <div class="overflow-x-auto"><table class="w-full my-4 border">
+      <div class="overflow-x-auto my-4"><table class="w-full my-4 border">
         <thead>
           <tr class="bg-muted">
             <th class="p-2 border">ක්‍රමය</th>
@@ -56,4 +57,3 @@ export const note_7_9_0: Note = {
     tags: ["system implementation", "deployment", "direct", "parallel", "phased", "pilot"],
     relatedQuestions: [{ id: "pq-2022-p1-23", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2023-p1-24", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2023-p1-30", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
 };
-

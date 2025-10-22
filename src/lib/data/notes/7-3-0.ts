@@ -54,5 +54,5 @@ export const note_7_3_0: Note = {
       </ul>
     `,
     tags: ["sdlc", "waterfall", "agile", "spiral", "prototyping"],
-    relatedQuestions: [{ id: "pq-2022-p1-25", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
+    relatedQuestions: [{ id: "pq-2022-p1-25", content: "", questionNumber: 0, correctAnswer: 0, options: []}, {id: "pq-2020-p1-24"}],
 };
