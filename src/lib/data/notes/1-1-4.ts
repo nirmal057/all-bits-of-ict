@@ -7,12 +7,13 @@ export const note_1_1_4: Note = {
     type: "html",
     content: `
       <h2>දත්ත ජීවන චක්‍රය (Data Life Cycle)</h2>
-      <p>දත්ත, එහි නිර්මාණයේ සිට යල් පැන ගොස් ඉවත් කරන තෙක් ගමන් කරන අනුක්‍රමික අදියර සමූහය "දත්ත ජීවන චක්‍රය" ලෙස හැඳින්වේ. මෙම චක්‍රය අවබෝධ කර ගැනීමෙන්, දත්ත නිවැරදිව හා කාර්යක්ෂමව කළමනාකරණය කිරීමට ආයතනවලට හැකි වේ. සිතන්න, මෙය හරියට බීජයක් සිටුවා, ගසක් වැඩී, පල දී, අවසානයේ වියළී යන ස්වභාවික චක්‍රයක් වැනිය.</p>
+      <p>දත්ත, එහි නිර්මාණයේ සිට යල් පැන ගොස් ඉවත් කරන තෙක් ගමන් කරන අනුක්‍රමික අදියර සමූහය "දත්ත ජීවන චක්‍රය" ලෙස හැඳින්වේ. මෙම චක්‍රය අවබෝධ කර ගැනීමෙන්, දත්ත නිවැරදිව, ආරක්ෂිතව, සහ කාර්යක්ෂමව කළමනාකරණය කිරීමට ආයතනවලට හැකි වේ. මෙය හරියට බීජයක් සිටුවා, ගසක් වැඩී, පල දී, අවසානයේ වියළී යන ස්වභාවික චක්‍රයක් වැනිය.</p>
       
-      <h3 class="mt-6">දත්ත ජීවන චක්‍රයේ අදියර</h3>
+      <div class="my-6 p-4 border rounded-lg bg-background">
+      <h3 class="font-bold text-lg mb-2">දත්ත ජීවන චක්‍රයේ අදියර</h3>
       <ol class="space-y-6">
           <li>
-              <h4 class="font-semibold">1. දත්ත නිර්මාණය/එකතු කිරීම (Data Creation/Collection)</h4>
+              <h4 class="font-semibold text-primary">1. දත්ත නිර්මාණය/එකතු කිරීම (Data Creation/Collection)</h4>
               <p class="mt-1">මෙය ජීවන චක්‍රයේ ආරම්භයයි. මෙහිදී දත්ත අලුතින් ජනනය වීම හෝ විවිධ මූලාශ්‍රවලින් රැස්කරගනු ලැබීම සිදුවේ.</p>
               <ul class="list-disc pl-6 mt-2 text-sm text-muted-foreground">
                   <li><b>උදාහරණ:</b>
@@ -26,7 +27,7 @@ export const note_1_1_4: Note = {
               </ul>
           </li>
           <li>
-              <h4 class="font-semibold">2. දත්ත කළමනාකරණය සහ භාවිතය (Data Management & Usage)</h4>
+              <h4 class="font-semibold text-primary">2. දත්ත කළමනාකරණය සහ භාවිතය (Data Management & Usage)</h4>
               <p class="mt-1">එකතු කරගත් දත්ත ප්‍රයෝජනවත් දෙයක් බවට පත් කරගන්නේ මෙම අදියරේදීය. මෙයට අනු-අදියර කිහිපයක් ඇතුළත් වේ.</p>
                <ul class="list-disc pl-6 mt-2 text-sm text-muted-foreground">
                  <li><b>ගබඩා කිරීම (Storage):</b> දත්ත ආරක්ෂිතව සහ පසුව පහසුවෙන් ප්‍රවේශ විය හැකි ලෙස දත්ත සමුදායන් (databases), වලාකුළු ගබඩා (cloud storage) වැනි පද්ධතිවල තැන්පත් කිරීම.</li>
@@ -35,19 +36,20 @@ export const note_1_1_4: Note = {
               </ul>
           </li>
           <li>
-              <h4 class="font-semibold">3. ලේඛනාගාරගත කිරීම (Archiving)</h4>
+              <h4 class="font-semibold text-primary">3. ලේඛනාගාරගත කිරීම (Archiving)</h4>
                <p class="mt-1">නිතර භාවිතයට නොගන්නා නමුත්, අනාගතයේදී අවශ්‍ය විය හැකි දත්ත (උදා: නීතිමය හෝ විගණන කටයුතු සඳහා) ප්‍රධාන පද්ධතියෙන් ඉවත් කර වෙනත් ආරක්ෂිත ස්ථානයක දිගුකාලීනව ගබඩා කිරීම මෙමගින් සිදුවේ. මෙය හරියට පරණ ලිපිගොනු කබඩ් එකක අසුරා තැබීම වැනිය.</p>
           </li>
 
           <li>
-              <h4 class="font-semibold">4. යල් පැනගිය දත්ත ඉවත් කිරීම (Removal/Destruction of Obsolete Data)</h4>
+              <h4 class="font-semibold text-primary">4. යල් පැනගිය දත්ත ඉවත් කිරීම (Removal/Destruction of Obsolete Data)</h4>
               <p class="mt-1">දත්ත තවදුරටත් ආයතනයට අවශ්‍ය නොවන විට හෝ එහි නීතිමය වලංගු කාලය අවසන් වූ විට, ඒවා නැවත ලබාගත නොහැකි වන පරිදි ආරක්ෂිතව පද්ධතියෙන් ස්ථිරවම ඉවත් කිරීම මෙම අදියරයි.</p>
                <ul class="list-disc pl-6 mt-2 text-sm text-muted-foreground">
                   <li>මෙය දත්ත ආරක්ෂණ රෙගුලාසිවලට (උදා: GDPR) අනුකූලව සිදු කිරීම අත්‍යවශ්‍ය වන අතර, අනවශ්‍ය දත්ත ගබඩා කර තබා ගැනීමෙන් ඇතිවන ආරක්ෂක අවදානම සහ ගබඩා පිරිවැය අඩු කර ගැනීමට උපකාරී වේ.</li>
               </ul>
           </li>
       </ol>
+      </div>
     `,
-    tags: ["data", "lifecycle", "දත්ත", "ජීවන චක්‍රය"],
+    tags: ["data", "lifecycle", "creation", "storage", "archiving", "destruction"],
     relatedQuestions: ["pq-2023-p2-2a"],
 };
