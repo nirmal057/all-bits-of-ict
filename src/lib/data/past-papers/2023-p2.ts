@@ -1,12 +1,22 @@
+
 import type { Paper } from "../../types";
 
 export const paper2023_p2: Paper = {
     id: "past-paper-2023-p2",
-    title: "2023 A/L ICT Paper II (2024)",
+    title: "2023 A/L ICT Paper II",
     year: 2023,
+    issuer: {
+      sinhala: "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
+      tamil: "இலங்கைப் பரீட்சைத் திணைக்களம்",
+      english: "Department of Examinations, Sri Lanka"
+    },
     subject: "Information and Communication Technology",
     subjectCode: 20,
-    time: "Three hours",
+    time: {
+      sinhala: "පැය තුනයි",
+      tamil: "மூன்று மணித்தியாலம்",
+      english: "Three hours"
+    },
     confidentiality: "Confidential",
     content: {
       title: "Paper II",
@@ -100,13 +110,11 @@ mysqli_close($conn);
                 relatedNoteId: "note-1-1-4"
             },
              {
-                id: "pq-2023-p2-2b",
-                questionNumber: "2(b)",
-                content: `<ol class="list-[lower-roman] list-inside">
-                <li>නවීන කෘත්‍රිම බුද්ධිය, වලාකුළු (cloud) පාදක ආචයන (storage) විසඳුම් හරහා බොහෝ විට කළමනාකරණය කෙරෙන විශාල දත්ත ප්‍රමාණයන් මත යැපේ. මෙහිදී භාවිත වන වලාකුළු පරිගණක සේවා ආකෘතිය (cloud computing service model) කුමක් ද?</li>
-                <li>ක්වොන්ටම් (quantum) පරිගණක...දැරිය හැකි මිලකට සහ තම අවශ්‍යතාවන්ට ගැළපෙන ලෙසින් ක්වොන්ටම් පරිගණකවල පරිගණන බලය ජනතාවට ලබාදීම සඳහා තාක්ෂණික යෝජනාවක් කරන්න.</li>
-                </ol>`,
+                id: "pq-2023-p2-2b-i",
+                questionNumber: "2(b)(i)",
+                content: `<p>නවීන කෘත්‍රිම බුද්ධිය, වලාකුළු (cloud) පාදක ආචයන (storage) විසඳුම් හරහා බොහෝ විට කළමනාකරණය කෙරෙන විශාල දත්ත ප්‍රමාණයන් මත යැපේ. මෙහිදී භාවිත වන වලාකුළු පරිගණක සේවා ආකෘතිය (cloud computing service model) කුමක් ද?</p>`,
                 totalMarks: 2,
+                relatedNoteId: "note-1-2-6"
             },
             {
                 id: "pq-2023-p2-2c",
@@ -120,7 +128,15 @@ mysqli_close($conn);
                 <li>[ &nbsp; ] යකදී ගැනුම්කරුවෝ යම් භාණ්ඩයක් හෝ සේවාවක් හෝ මිලදී ගැනීමට තමන් කැමති මිල සඳහා ලංසු ලබාදෙති.</li>
                 <li>මාර්ගගත සාප්පු වෙබ් අඩවියක්, [ &nbsp; ] ක් සමග සම්බන්ධ වීම යෝග්‍ය වේ.</li>
                 </ol>`,
-                totalMarks: 5
+                totalMarks: 5,
+                 relatedNoteId: "note-12-1-0"
+            },
+            {
+                id: "pq-2023-p2-2d-i",
+                questionNumber: "2(d)(i)",
+                content: `<p>E- අපද්‍රව්‍ය (e-waste) යනු කුමක් දැයි පැහැදිලි කරන්න.</p>`,
+                totalMarks: 1,
+                relatedNoteId: "note-1-7-2"
             },
             {
                 id: "pq-2023-p2-3a",

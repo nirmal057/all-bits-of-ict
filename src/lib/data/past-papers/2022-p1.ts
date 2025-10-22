@@ -3,11 +3,20 @@ import type { Paper } from "../../types";
 
 export const paper2022_p1: Paper = {
     id: "past-paper-2022-p1",
-    title: "2022 A/L ICT Paper I (2023)",
+    title: "2022 A/L ICT Paper I",
     year: 2022,
+    issuer: {
+      sinhala: "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
+      tamil: "இலங்கைப் பரீட்சைத் திணைக்களம்",
+      english: "Department of Examinations, Sri Lanka"
+    },
     subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය",
     subjectCode: 20,
-    time: "පැය දෙකයි",
+    time: {
+        sinhala: "පැය දෙකයි",
+        tamil: "இரண்டு மணித்தியாலம்",
+        english: "Two hours"
+    },
     confidentiality: "රහස්‍යයි",
     content: {
       title: "Paper I",
@@ -26,8 +35,8 @@ export const paper2022_p1: Paper = {
           questionNumber: 2,
           content: "<p>පහත කවරක් කාණ්ඩ සැකසුම (batch processing) සඳහා හොඳ උදාහරණයක් වේ ද?</p><p>A - ගනුදෙනුකරුවන්ගේ මාසික විදුලි බිල් ජනනය කිරීම</p><p>B - ගනුදෙනුකරුවකු ස්වයංක්‍රීය ටෙලර් යන්ත්‍රයකින් (ATM) මුදල් ලබාගන්නා විට ඇයගේ/ඔහුගේ බැංකු ගිණුමේ ශේෂය යාවත්කාලීන කිරීම</p><p>C - සාර්ථකව අවසන් වූ සෑම ගනුදෙනුවකටම පසුව ගබඩාවක ඉතිරි තොගය යාවත්කාලීන කිරීම</p>",
           options: ["A පමණි", "B පමණි", "C පමණි", "A සහ B පමණි", "B සහ C පමණි"],
-          correctAnswer: 5,
-          relatedNoteId: "note-1-5-0",
+          correctAnswer: 1, // Corrected from 5 to 1
+          relatedNoteId: "note-1-5-2", // Corrected note Id
         },
         {
           id: "pq-2022-p1-3",
@@ -72,7 +81,7 @@ export const paper2022_p1: Paper = {
         {
           id: "pq-2022-p1-8",
           questionNumber: 8,
-          content: `<p>පාඨ ගොනුවක් (text file) එහි ද්විමය ආකාරයෙන් පෙන්වීමට යම් විධානයක් භාවිත කළ හැකි ය. එක්තරා ගොනුවක් පහත පාඨයෙන් සමන්විත යැයි උපකල්පනය කරන්න.</p><pre><code>0 Waste!</code></pre><p>පහත දක්වා ඇති වැදගත් සටහන් (i) සහ (ii) සලකා බලමින් එකී විධානය ඉහත ගොනුව මත ක්‍රියාත්මක කළ විට ලබාදෙන නිවැරදි ප්‍රතිදානය තෝරන්න.</p><p><b>වැදගත් සටහන්:</b><br/>(i) ගොනුව LINE FEED අනු ලක්ෂණයෙන් අවසන් වේ.<br/>(ii) 7-bit ASCII වගුවේ තෝරාගත් පේළි කිහිපයක් පහත දැක්වේ.</p><table class='w-full border-collapse my-2 text-sm'>
+          content: `<p>පාඨ ගොනුවක් (text file) එහි ද්විමය ආකාරයෙන් පෙන්වීමට යම් විධානයක් භාවිත කළ හැක. එක්තරා ගොනුවක් පහත පාඨයෙන් සමන්විත යැයි උපකල්පනය කරන්න.</p><pre><code>0 Waste!</code></pre><p>පහත දක්වා ඇති වැදගත් සටහන් (i) සහ (ii) සලකා බලමින් එකී විධානය ඉහත ගොනුව මත ක්‍රියාත්මක කළ විට ලබාදෙන නිවැරදි ප්‍රතිදානය තෝරන්න.</p><p><b>වැදගත් සටහන්:</b><br/>(i) ගොනුව LINE FEED අනු ලක්ෂණයෙන් අවසන් වේ.<br/>(ii) 7-bit ASCII වගුවේ තෝරාගත් පේළි කිහිපයක් පහත දැක්වේ.</p><table class='w-full border-collapse my-2 text-sm'>
             <thead class='bg-muted'><tr class='text-left'><th class='p-2 border'>Char</th><th class='p-2 border'>Binary</th><th class='p-2 border'>Char</th><th class='p-2 border'>Binary</th></tr></thead>
             <tbody>
               <tr><td class='p-1 border'>(LINE FEED)</td><td class='p-1 border'>0001010</td><td class='p-1 border'>a</td><td class='p-1 border'>1100001</td></tr>
@@ -89,7 +98,7 @@ export const paper2022_p1: Paper = {
         {
           id: "pq-2022-p1-9",
           questionNumber: 9,
-          content: "<p>පහත තාර්කික පරිපථය සලකන්න.<br/><img src='https://firebasestorage.googleapis.com/v0/b/firebase-studio-app-pro-p2.appspot.com/o/asset-mirror%2F0910b80f-7b75-47e9-a363-d1445763a82e?alt=media&token=d1f4b3df-b4a1-4355-89f4-5f50220da2c9' alt='Logic circuit diagram' width='400'/><br/>B=1 වන විට, Q හි ප්‍රතිදානය නියත වශයෙන්ම වනුයේ කුමක් ද?</p>",
+          content: "<p>පහත තාර්කික පරිපථය සලකන්න.<br/>[DIAGRAM:2024-p1-q12]<br/>B=1 වන විට, Q හි ප්‍රතිදානය නියත වශයෙන්ම වනුයේ කුමක් ද?</p>",
           options: ["A", "A̅", "B", "B̅", "0"],
           correctAnswer: 1,
           relatedNoteId: "note-4-1-0",

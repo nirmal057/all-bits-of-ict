@@ -5,9 +5,18 @@ export const paper2019: Paper = {
     id: "past-paper-2019",
     title: "2019 A/L ICT Paper I",
     year: 2019,
+    issuer: {
+      sinhala: "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
+      tamil: "இலங்கைப் பரீட்சைத் திணைக்களம்",
+      english: "Department of Examinations, Sri Lanka"
+    },
     subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය",
     subjectCode: 20,
-    time: "පැය දෙකයි",
+    time: {
+        sinhala: "පැය දෙකයි",
+        tamil: "இரண்டு மணித்தியாலம்",
+        english: "Two hours"
+    },
     confidentiality: "රහස්‍යයි",
     content: {
       title: "Paper I",
@@ -44,7 +53,7 @@ export const paper2019: Paper = {
         {
           id: "pq-2019-p1-3",
           questionNumber: 3,
-          content: "<p>අතීතයේ භාවිත වූ විශාල ප්‍රමාණයේ (main frame) පරිගණකවල සිට වර්තමානයේ භාවිත වන ඉහළ පරිගණන හැකියාව ඇති ප්‍රමාණයෙන් කුඩා සුහුරු (smart) උපක්‍රම දක්වා පරිගණකය පරිණාමනය වී ඇත. පහත කුමන නිපැයුමක් (invention) පරිගණකවල භෞතික ප්‍රමාණය අඩු කිරීමට දායක වූයේ ද?</p>",
+          content: "<p>අතීතයේ භාවිත වූ විශාල ප්‍රමාණයේ (main frame) පරිගणකවල සිට වර්තමානයේ භාවිත වන ඉහළ පරිගණන හැකියාව ඇති ප්‍රමාණයෙන් කුඩා සුහුරු (smart) උපක්‍රම දක්වා පරිගණකය පරිණාමනය වී ඇත. පහත කුමන නිපැයුමක් (invention) පරිගණකවල භෞතික ප්‍රමාණය අඩු කිරීමට දායක වූයේ ද?</p>",
           options: [
             "බසය",
             "අනුකලිත පරිපථ",

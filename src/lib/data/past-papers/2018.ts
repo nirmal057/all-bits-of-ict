@@ -3,11 +3,20 @@ import type { Paper } from "../../types";
 
 export const paper2018: Paper = {
     id: "past-paper-2018",
-    title: "2018 A/L ICT Paper",
+    title: "2018 A/L ICT Paper I",
     year: 2018,
+    issuer: {
+      sinhala: "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
+      tamil: "இலங்கைப் பரீட்சைத் திணைக்களம்",
+      english: "Department of Examinations, Sri Lanka"
+    },
     subject: "Information and Communication Technology",
     subjectCode: 20,
-    time: "Three hours",
+    time: {
+      sinhala: "පැය තුනයි",
+      tamil: "மூன்று மணித்தியாலம்",
+      english: "Three hours"
+    },
     confidentiality: "Confidential",
     content: {
       title: "Paper I",

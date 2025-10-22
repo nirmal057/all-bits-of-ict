@@ -5,9 +5,18 @@ export const paper2023: Paper = {
     id: "past-paper-2023",
     title: "2023 A/L ICT Paper I",
     year: 2023,
+    issuer: {
+      sinhala: "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
+      tamil: "இலங்கைப் பரீட்சைத் திணைக்களம்",
+      english: "Department of Examinations, Sri Lanka"
+    },
     subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය",
     subjectCode: 20,
-    time: "පැය දෙකයි",
+    time: {
+        sinhala: "පැය දෙකයි",
+        tamil: "இரண்டு மணித்தியாலம்",
+        english: "Two hours"
+    },
     confidentiality: "රහස්‍යයි",
     content: {
       title: "Paper I",
