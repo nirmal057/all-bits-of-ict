@@ -427,8 +427,41 @@ export const Flowchart2019Q32 = () => (
     </svg>
 )
 
+export const ComputerArchitectureBlockDiagram = () => (
+    <svg viewBox="0 0 400 200" className="w-full max-w-lg h-auto">
+        <defs>
+            <marker id="arrow-arch" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" /></marker>
+        </defs>
+        {/* CPU */}
+        <rect x="150" y="50" width="100" height="100" rx="5" className="fill-card stroke-foreground" strokeWidth="1.5" />
+        <text x="200" y="105" textAnchor="middle" className="font-bold">CPU</text>
+        <rect x="160" y="80" width="80" height="40" rx="3" className="fill-muted/50 stroke-foreground" strokeWidth="1" />
+        <text x="200" y="95" textAnchor="middle" className="font-bold">A</text>
+
+        {/* Memory */}
+        <rect x="300" y="75" width="90" height="50" rx="5" className="fill-card stroke-foreground" strokeWidth="1.5" />
+        <text x="345" y="103" textAnchor="middle" className="font-semibold">Memory</text>
+
+        {/* Display */}
+        <rect x="150" y="170" width="100" height="30" rx="5" className="fill-card stroke-foreground" strokeWidth="1.5" />
+        <text x="200" y="190" textAnchor="middle" className="font-semibold">Display</text>
+
+         {/* Keyboard */}
+        <rect x="10" y="75" width="90" height="50" rx="5" className="fill-card stroke-foreground" strokeWidth="1.5" />
+        <text x="55" y="103" textAnchor="middle" className="font-semibold">Keyboard</text>
+
+        {/* Arrows */}
+        <line x1="100" y1="100" x2="150" y2="100" markerEnd="url(#arrow-arch)" className="stroke-foreground"/>
+        <line x1="250" y1="100" x2="300" y2="100" markerEnd="url(#arrow-arch)" className="stroke-foreground"/>
+        <line x1="300" y1="110" x2="250" y2="110" markerEnd="url(#arrow-arch)" className="stroke-foreground"/>
+        <line x1="200" y1="150" x2="200" y2="170" markerEnd="url(#arrow-arch)" className="stroke-foreground"/>
+
+    </svg>
+);
+
 
 const diagrams: Record<string, React.FC> = {
+    "computer-architecture-block": ComputerArchitectureBlockDiagram,
     "2024-p1-q5": MotherboardDiagram2024Q5,
     "2024-p1-q12": LogicGate2024Q12,
     "2024-p1-q14": KMap2024Q14,
