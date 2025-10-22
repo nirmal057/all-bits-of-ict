@@ -414,7 +414,7 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-32",
           questionNumber: 32,
-          content: `<p>ප්‍රශ්න 32 සිට 34 තෙක් වන ප්‍රශ්නවලට පහත දැක්වෙන ගැලීම් සටහන මගින් ප්‍රකාශ කෙරෙන ඇල්ගොරිතමය පාදක වේ.</p><p>ඇල්ගොරිතමය මගින් L නම් අයිතම (item) ලැයිස්තුවක් (list) සහ K නම් අයිතමයක් ආදානය ලෙස ලබාගෙන, L ලැයිස්තුවෙහි ඇති K ට සමාන අයිතම ගණන ප්‍රතිදානය කිරීම අපේක්ෂා කෙරේ. ලැයිස්තුවෙහි සූචිය (index) 0න් ආරම්භ වේ. ගැලීම් සටහනෙහි P සහ Q ලෙස ඇති ලේබල හිස්ව ඇති බව එනම් කිසිවක් නිශ්චිතව දක්වා නොමැති බව සැලකිය යුතු ය.</p>[DIAGRAM:2019-p1-q32]<p>ඇල්ගොරිතමය නිවැරදිව ක්‍රියාත්මක වීම සඳහා P නම් හිස්තැනට කුමක් ඇතුළත් කළ යුතු ද?</p>`,
+          content: `<p>ප්‍රශ්න 32 සිට 34 තෙක් වන ප්‍රශ්නවලට පහත දැක්වෙන ගැලීම් සටහන මගින් ප්‍රකාශ කෙරෙන ඇල්ගොරිතමය පාදක වේ. ඇල්ගොරිතමය මගින් L නම් අයිතම (item) ලැයිස්තුවක් (list) සහ K නම් අයිතමයක් ආදානය ලෙස ලබාගෙන, L ලැයිස්තුවෙහි ඇති K ට සමාන අයිතම ගණන ප්‍රතිදානය කිරීම අපේක්ෂා කෙරේ. ලැයිස්තුවෙහි සූචිය (index) 0න් ආරම්භ වේ. ගැලීම් සටහනෙහි P සහ Q ලෙස ඇති ලේබල හිස්ව ඇති බව එනම් කිසිවක් නිශ්චිතව දක්වා නොමැති බව සැලකිය යුතු ය.</p>[DIAGRAM:2019-p1-q32]<p>ඇල්ගොරිතමය නිවැරදිව ක්‍රියාත්මක වීම සඳහා P නම් හිස්තැනට කුමක් ඇතුළත් කළ යුතු ද?</p>`,
           options: ["n = n-1", "n = n+1", "count = count + 1", "count = count + i", "count = count + n"],
           correctAnswer: 3,
           relatedNoteId: "note-9-3-0",
@@ -422,9 +422,9 @@ export const paper2020: Paper = {
         {
           id: "pq-2020-p1-33",
           questionNumber: 33,
-          content: "<p>ඇල්ගොරිතමය නිවැරදිව ක්‍රියාත්මක වීම සඳහා Q නම් හිස්තැනට කුමක් ඇතුළත් කළ යුතු ද?</p>",
+          content: "<p>ඇල්ගොරිතමය නිවැරදිව ක්‍රියාත්මක වීම සඳහා Q නම් හිස්තැනට කුමක් ඇතුළත් කළ යුතු ද?</p>[DIAGRAM:2019-p1-q32]",
           options: ["i < n ද?", "i = n ද?", "count < n ද?", "count < K ද?", "n > 0 ද?"],
-          correctAnswer: 1, // Corrected from 4 in previous attempt. Q is the loop condition.
+          correctAnswer: 1, 
           relatedNoteId: "note-9-3-0",
         },
         {
@@ -450,10 +450,10 @@ i = 0
 while (i < len(L)):
   if (L[i]== K):
     count = count + 1
-  i = i + 1 # This was missing in the original and is a common error to test. Let's assume it should be there for the algorithm to work.
+  i = i + 1
 print(count)[/CODE]<p>ඉහත කුමන ක්‍රමලේඛය/ක්‍රමලේඛ මගින් දී ඇති ඇල්ගොරිතමය ක්‍රියාත්මක වන්නේ ද?</p>`,
           options: ["I මගින් පමණි", "II මගින් පමණි", "I සහ II මගින් පමණි", "I සහ III මගින් පමණි", "I, II සහ III සියල්ලම මගින්"],
-          correctAnswer: 4, // I is correct. II has a logic error (count + i). III is a correct while loop implementation.
+          correctAnswer: 4, 
           relatedNoteId: "note-9-3-0",
         },
         {
@@ -535,7 +535,7 @@ while (x < 100):
 print(y)[/CODE]`,
           options: ["100", "85", "79", "72", "7"],
           correctAnswer: 2,
-          relatedNoteId: "note-9-8-5", // Note: This also involves 'break' from 9-8-7
+          relatedNoteId: "note-9-8-5", 
         },
         {
           id: "pq-2020-p1-41",
@@ -636,4 +636,3 @@ color: blue;
       ]
     }
   };
-

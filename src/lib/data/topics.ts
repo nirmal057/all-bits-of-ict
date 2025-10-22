@@ -234,8 +234,8 @@ export const topics_structure: Topic[] = [
       { id: "topic-8-2", title: "සංකල්පීය Schema සැලසුම (ER)", notes: [{ id: "note-8-2-0" }] },
       { id: "topic-8-3", title: "තාර්කික Schema සැලසුම", notes: [{ id: "note-8-3-0" }] },
       { id: "topic-8-4", title: "Schema පරිවර්තනය", notes: [{ id: "note-8-4-0" }] },
-      { id: "topic-8-6", title: "SQL සහ දත්ත සමුදා සංරචක", notes: [{ id: "note-8-6-0" }] },
-      { id: "topic-8-7", title: "දත්ත සමුදා ප්‍රමතකරණය", notes: [{ id: "note-8-7-0" }] },
+      { id: "topic-8-6", title: "SQL සහ දත්ත සමுදා සංරචක", notes: [{ id: "note-8-6-0" }] },
+      { id: "topic-8-7", title: "දත්ත සමுදා ප්‍රමතකරණය", notes: [{ id: "note-8-7-0" }] },
     ],
   },
   {
@@ -340,4 +340,3 @@ export const topics_structure: Topic[] = [
     ]
   }
 ];
-
