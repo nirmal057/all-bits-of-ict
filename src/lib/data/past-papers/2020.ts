@@ -1,12 +1,13 @@
+
 import type { Paper } from "../../types";
 
 export const paper2020: Paper = {
     id: "past-paper-2020",
-    title: "2020 A/L ICT Paper",
+    title: "2020 A/L ICT Paper I (2021)",
     year: 2020,
     subject: "Information and Communication Technology",
     subjectCode: 20,
-    time: "Three hours",
+    time: "Two hours",
     confidentiality: "Confidential",
     content: {
       title: "Paper I",
@@ -24,210 +25,197 @@ export const paper2020: Paper = {
             id: "pq-2020-p1-2",
             questionNumber: 2,
             content: "<p>Which of the following hardware components will lose data when the power to a computer is switched off?</p><p>A - registers</p><p>B - cache memory</p><p>C - main memory</p><p>D - ROM</p><p>E - RAM</p><p>F - hard disk</p>",
-            options: [ "A, B and C only", "A and C only", "A and B only", "A only", "All A, B, C, D, E, F" ],
-            correctAnswer: 1,
-            relatedNoteId: "note-2-4-0"
-          },
-          {
-            id: "pq-2020-p1-26",
-            questionNumber: 26,
-            content: "<p>‘ALdb’ ලෙස හැඳින්වෙන දත්ත සමුදාය (database) මකාදැමීම (delete) සඳහා නිවැරදි SQL ප්‍රකාශය කුමක් ද?</p>",
-            options: ["delete ALdb;", "delete database ALdb;", "drop ALdb;", "drop database ALdb;", "remove database ALdb;"],
-            correctAnswer: 4,
-            relatedNoteId: "note-8-6-0"
-          },
-          {
-            id: "pq-2020-p1-27",
-            questionNumber: 27,
-            content: "<p>දෙවන ප්‍රමතකරණයෙහි (2NF) ඇති සම්බන්ධතාවයක් පිළිබඳව පහත කවර වගන්ති/ය සත්‍ය වේ ද?</p><p>A - එයට සංයුක්ත යතුරක් තිබිය හැක.</p><p>B - එය පළමු ප්‍රමතකරණයෙහි (1NF) ද පැවතිය යුතු ය.</p><p>C - යතුරු නොවන (non-key) සියලු උපලැකි (attributes) ප්‍රාථමික යතුර මත මුළුමනින්ම කාර්යබද්ධව පරායත්ත වේ.</p>",
-            options: ["B පමණි", "C පමණි", "A සහ B පමණි", "B සහ C පමණි", "A, B සහ C සියල්ලම"],
-            correctAnswer: 5,
-            relatedNoteId: "note-8-7-0"
-          },
-          {
-            id: "pq-2020-p1-28",
-            questionNumber: 28,
-            content: "<p>තාර්කික දත්ත සමුදාය ක්‍රමානුරූප (logical database schema) පිළිබඳව පහත කවර වගන්ති සත්‍ය වේ ද?</p><p>A - එය දත්ත සමුදායක් සඳහා වන සැලසුමක පිටපතකි (blueprint).</p><p>B - එහි දත්ත සහ තොරතුරු අන්තර්ගත වේ.</p><p>C - එය දත්ත කෙරෙහි යෙදෙන්නා වූ සියලු සංරෝධක (constraints) විධිමත්ව දක්වයි.</p>",
-            options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C සියල්ලම"],
-            correctAnswer: 3,
-            relatedNoteId: "note-8-3-0"
-          },
-          {
-            id: "pq-2020-p1-29",
-            questionNumber: 29,
-            content: "<p>පහත දැක්වෙන SQL ප්‍රකාශය සලකන්න.</p><pre><code>Alter table subject add primary key (Subject_Id);</code></pre><p>මෙම SQL ප්‍රකාශය සම්බන්ධව පහත සඳහන් කුමක් සාවද්‍ය වේ ද?</p>",
-            options: ["එය subject නම් වන වගුවට ප්‍රාථමික යතුරු සංරෝධකයක් එකතු කරයි.", "subject නමින් වන වගුව මේ වන විට පැවතිය යුතු ය.", "Subject_Id නම් ක්ෂේත්‍රය අභිශුන්‍ය (null) නොවිය යුතු ය.", "එය Subject_Id නම් වූ ප්‍රාථමික යතුරක් සහිත subject නම් වූ වගුවක් නිර්මාණය කරයි.", "subject වගුවෙහි Subject_Id නම් ක්ෂේත්‍රයෙහි ඇති අගයන් පුණර්කරණය (repeat) විය නොහැක."],
-            correctAnswer: 4,
-            relatedNoteId: "note-8-6-0"
-          },
-          {
-            id: "pq-2020-p1-30",
-            questionNumber: 30,
-            content: "<p>ඉහත සංසිද්ධිය සඳහා වන වඩාත් ම සුදුසු භූතාර්ථ සම්බන්ධතා (ER) නිරූපණය පහත ඒවායින් කවරක් ද?</p>",
-            options: ["(1)", "(2)", "(3)", "(4)", "(5)"],
-            correctAnswer: 1,
-            relatedNoteId: "note-8-2-0"
-          },
-          {
-            id: "pq-2020-p1-31",
-            questionNumber: 31,
-            content: "<p>ඉහත භූතාර්ථ සම්බන්ධතා (entity relationships), සම්බන්ධතා ක්‍රමානුරූපයකට (relational schema) අනුරූපණය කිරීමේ දී (mapping), ආරම්භක (initial) වශයෙන් වගු කොපමණ සංඛ්‍යාවක් ව්‍යුත්පන්න කළ හැකි ද?</p>",
-            options: ["1", "2", "3", "4", "5"],
-            correctAnswer: 3,
-            relatedNoteId: "note-8-4-0"
-          },
-          {
-            id: "pq-2020-p1-32",
-            questionNumber: 32,
-            content: "<p>ඇල්ගොරිතමය නිවැරදිව ක්‍රියාත්මක වීම සඳහා P නම් හිස්තැනට කුමක් ඇතුළත් කළ යුතු ද?</p>",
-            options: ["n = n-1", "n = n+1", "count = count + 1", "count = count + i", "count = count + n"],
-            correctAnswer: 3,
-            relatedNoteId: "note-9-3-0"
-          },
-          {
-            id: "pq-2020-p1-33",
-            questionNumber: 33,
-            content: "<p>ඇල්ගොරිතමය නිවැරදිව ක්‍රියාත්මක වීම සඳහා Q නම් හිස්තැනට කුමක් ඇතුළත් කළ යුතු ද?</p>",
-            options: ["i < n ද?", "i = n ද?", "count < n ද?", "count < K ද?", "n > 0 ද?"],
-            correctAnswer: 4,
-            relatedNoteId: "note-9-3-0"
-          },
-          {
-            id: "pq-2020-p1-34",
-            questionNumber: 34,
-            content: "<p>පහත I, II සහ III මගින් දැක්වෙන පයිතන් ක්‍රමලේඛ සලකන්න...</p><p>ඉහත කුමන ක්‍රමලේඛය/ක්‍රමලේඛ මගින් දී ඇති ඇල්ගොරිතමය ක්‍රියාත්මක වන්නේද?</p>",
-            options: ["I මගින් පමණි", "II මගින් පමණි", "I සහ II මගින් පමණි", "I සහ III මගින් පමණි", "I, II සහ III සියල්ලම මගින්"],
-            correctAnswer: 3,
-            relatedNoteId: "note-9-3-0"
-          },
-          {
-            id: "pq-2020-p1-35",
-            questionNumber: 35,
-            content: "<p>පහත දැක්වෙන පයිතන් කේතයෙහි ආදානය 17 වූ විට ප්‍රතිදානය කුමක් ද?</p><pre><code>n = float(input())\\nm = (n // (n % 5)) ** 3\\nprint(m)</code></pre>",
-            options: ["24.0", "25.5", "512.0", "614.125", "දෝෂ පණිවුඩයක්"],
-            correctAnswer: 3,
-            relatedNoteId: "note-9-7-0"
-          },
-          {
-            id: "pq-2020-p1-36",
-            questionNumber: 36,
-            content: "<p>යම් පයිතන් ක්‍රමලේඛයක S යනු තන්තුවක් (string) ද, L යනු ලැයිස්තුවක් (list) ද, T යනු උපලැකියනයක් (tuple) ද වේ. ඒ එක එකෙහි දිග (length) 10 කි.<br/>පහත පයිතන් ප්‍රකාශ සලකන්න.<br/>I S = '2'<br/>II L = '2'<br/>III T = '2'<br/>ඉහත ප්‍රකාශ තුනෙන් කවරක් දෝෂයක් ජනනය (generate) කරනු ලබයි ද?</p>",
-            options: ["I පමණි", "II පමණි", "I සහ II පමණි", "I සහ III පමණි", "I, II සහ III සියල්ලම"],
-            correctAnswer: 4,
-            relatedNoteId: "note-9-10-0"
-          },
-          {
-            id: "pq-2020-p1-37",
-            questionNumber: 37,
-            content: "<p>පහත දැක්වෙන පයිතන් කේත ඛණ්ඩයෙහි ප්‍රතිදානය කුමක් ද?</p><pre><code>S = \"corona virus pandemic\"\\nV = \"aeiou\"\\ncount = 0\\nfor i in range(len(S)):\\n  if (S[i] in V):\\n    count = count + 1\\nprint(count)</code></pre>",
-            options: ["0", "5", "8", "19", "21"],
-            correctAnswer: 3,
-            relatedNoteId: "note-9-8-6"
-          },
-          {
-            id: "pq-2020-p1-38",
-            questionNumber: 38,
-            content: "<p>පහත දැක්වෙන පයිතන් කේතය ක්‍රියාත්මක කළ විට ප්‍රතිදානය කුමක් වේ ද?</p><pre><code>x = 1\\ndef myfunc(p, q):\\n  global x\\n  p, q = q, p\\n  x = x + p\\nmyfunc(x,3)\\nprint(x)</code></pre>",
-            options: ["1", "2", "3", "4", "දෝෂ පණිවුඩයක්"],
-            correctAnswer: 4,
-            relatedNoteId: "note-9-9-0"
-          },
-          {
-            id: "pq-2020-p1-39",
-            questionNumber: 39,
-            content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ආදානය 100 විට, ප්‍රතිදානය කුමක්ද?</p><pre><code>n = int(input())\\nif (n > 0):\\n  m = \"Z\"\\n  if (n > 10):\\n    if (n > 100):\\n      m = \"A\"\\n    elif (n < 50):\\n      m = \"B\"\\n    else:\\n      m = \"C\"\\n  else:\\n    m = \"D\"\\nprint(m)</code></pre>",
-            options: ["A", "B", "C", "D", "Z"],
-            correctAnswer: 3,
-            relatedNoteId: "note-9-8-4"
-          },
-          {
-            id: "pq-2020-p1-40",
-            questionNumber: 40,
-            content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ප්‍රතිදානය කුමක්ද?</p><pre><code>x = 1\\ny = 100\\nwhile (x < 100):\\n  y = y - x\\n  x = x + 1\\n  if (x + y) < 90:\\n    break\\nprint(y)</code></pre>",
-            options: ["100", "85", "79", "72", "7"],
-            correctAnswer: 4,
-            relatedNoteId: "note-9-8-5"
-          },
-          {
-            id: "pq-2020-p1-41",
-            questionNumber: 41,
-            content: "<p>පහත දැක්වෙන පයිතන් ක්‍රමලේඛය සලකන්න.</p><pre><code>f1 = open(\"inFile.txt\", \"r\")\\nf2 = open(\"outFile.txt\", \"w\")\\ncheckString = \"No\"\\nfor line in f1:\\n  if (checkString not in line):\\n    f2.write(line)\\nf1.close()\\nf2.close()</code></pre><p>ඉහත ක්‍රමලේඛය සම්බන්ධයෙන් පහත කවර ප්‍රකාශ සත්‍ය වේ ද?</p><p>A - ආදාන ගොනුවේ (inFile.txt) අන්තර්ගතය, වරකට එක පේළිය බැගින්, ලූපයක් තුළ පරීක්ෂාවකට බඳුන් වේ (processed).</p><p>B - එක ගොනුවක මුළු අන්තර්ගතය, තවත් ගොනුවක ලියැවේ.</p><p>C - ගොනු දෙකෙන් එක ගොනුවක් හෝ නොමැති විට, ක්‍රමලේඛය එහි මුල් පේළි දෙක ක්‍රියාත්මක කිරීමේදී නතර වී ඉවත්වීම (stop and exit) සිදු වේ.</p>",
-            options: ["A පමණි", "B පමණි", "A සහ B පමණි", "A සහ C පමණි", "A, B සහ C සියල්ලම"],
-            correctAnswer: 4,
-            relatedNoteId: "note-9-11-0"
-          },
-          {
-            id: "pq-2020-p1-42",
-            questionNumber: 42,
-            content: "<p>පහත කවර HTML උසුලන, නිර්වචන ලැයිස්තුවක් (definition list) අර්ථ දැක්වීමට භාවිත වේ ද?</p>",
-            options: ["<dl>, <dd>, <li>", "<dl>, <dt>, <dd>", "<dl>, <td>, <dd>", "<dl>, <th>, <dd>", "<dl>, <th>, <td>"],
+            options: [ "A, B and C only", "A, B, C and E only", "A and C only", "A and B only", "All A, B, C, D, E, F" ],
             correctAnswer: 2,
-            relatedNoteId: "note-10-4-0"
+            relatedNoteId: "note-2-4-1"
           },
           {
-            id: "pq-2020-p1-43",
-            questionNumber: 43,
-            content: "<p>පෝරමයක fieldset කාණ්ඩයක මාතෘකාව (caption) දැක්වීම සඳහා පහත කවර HTML උසුලනය භාවිත වේ ද?</p>",
-            options: ["<caption>", "<head>", "<label>", "<legend>", "<title>"],
+            id: "pq-2020-p1-3",
+            questionNumber: 3,
+            content: "<p>Consider the evolution of computers from early mainframes to modern smart devices. Which invention contributed most to the reduction in the physical size of computers?</p>",
+            options: ["Bus", "Integrated Circuits", "Registers", "Solid state memory", "Vacuum tubes"],
+            correctAnswer: 2,
+            relatedNoteId: "note-2-1-2"
+          },
+          {
+            id: "pq-2020-p1-4",
+            questionNumber: 4,
+            content: "<p>Consider the block diagram showing some hardware components of a computer system. The hardware component labeled A within the CPU contains a set of registers with memory translation mappings of the currently running process. When a virtual address of the current process is input, it outputs the corresponding physical address, if one exists. What does A represent?</p>",
+            options: ["Arithmetic and Logic Unit (ALU)", "Control unit", "L1 cache memory", "Memory Management Unit (MMU)", "Page table"],
             correctAnswer: 4,
-            relatedNoteId: "note-10-3-0"
+            relatedNoteId: "note-5-4-0"
           },
           {
-            id: "pq-2020-p1-44",
-            questionNumber: 44,
-            content: "<p>පහත PHP කේත කොටසෙන් බලාපොරොත්තු වන ප්‍රතිදානය කුමක් ද?</p><pre><code><?php\\n$one = \"Welcome\";\\n$two = \"2020\";\\necho $one.$two ;\\n?></code></pre>",
-            options: ["Welcome.2020", "Welcome2020", "Welcome 2020", "Welcome;2020;", "Welcome.2020;"],
-            correctAnswer: 2,
-            relatedNoteId: "note-10-7-0"
-          },
-          {
-            id: "pq-2020-p1-45",
-            questionNumber: 45,
-            content: "<p>වෙබ් පිටුවක බාගත කිරීමේ වේගයට (downloading speed) පහත කවරක් අවම ලෙස බලපායි ද?</p>",
-            options: ["වෙබ් අතරික්සුවේ (browser) හැකියාව (capability)", "වෙබ් පිටුවේ ඇති අධිසම්බන්ධක (hyperlinks) ගණන", "වෙබ් පිටුවේ ඇති අනුරූප (image) ගණන සහ ඒවායේ විශාලත්ව", "වෙබ් පිටුව ගබඩා කර ඇති සේවාදායක පරිගණකයේ සැකසීම් බලය", "වෙබ් පිටුව වෙත පිවිසීමට භාවිත කරන අන්තර්ජාල සම්බන්ධතාවයේ කලාප පළල"],
-            correctAnswer: 2,
-            relatedNoteId: "note-10-7-0"
-          },
-          {
-            id: "pq-2020-p1-46",
-            questionNumber: 46,
-            content: "<p>පහත කේතය සම්බන්ධයෙන්, දී ඇති කවර වගන්තියක් සත්‍ය වේ ද?</p><pre><code><style>\\n.title {\\n  text-align: center;\\n  color: blue;\\n}\\n</style></code></pre>",
-            options: ["ඉන් අභ්‍යන්තර විලාසයක් (internal style) අර්ථ දැක්වෙන අතර එය CSS ‘class’ සංකල්පය භාවිත කරයි.", "ඉන් අභ්‍යන්තර විලාසයක් අර්ථ දැක්වෙන අතර එය CSS ‘group’ සංකල්පය භාවිත කරයි.", "ඉන් පේළිගත විලාසයක් (inline style) අර්ථ දැක්වෙන අතර එය CSS ‘group’ සංකල්පය භාවිත කරයි.", "කේතය තුළ දැක්වෙන විලාස, එක් අවයව (element) ප්‍රවර්ගයකට පමණක් භාවිත කළ හැකි ය.", "එය CSS ‘Id’ සංකල්පයට උදාහරණයක් වන අතර Id නාමය ‘title’ වේ."],
+            id: "pq-2020-p1-5",
+            questionNumber: 5,
+            content: "<p>Consider the binary numbers P = 10110001 and Q = 01001110. What are the values of X = P OR Q and Y = P AND Q, respectively?</p>",
+            options: ["11111111, 00000000", "01001110, 10110001", "10110001, 00000000", "11111111, 10110001", "10110001, 11111111"],
             correctAnswer: 1,
-            relatedNoteId: "note-10-5-0"
+            relatedNoteId: "note-3-3-0"
           },
           {
-            id: "pq-2020-p1-47",
-            questionNumber: 47,
-            content: "<p>පහත HTML කේත පේළිය සලකන්න:<br><code>&lt;a href=\"#PartA\"&gt; Go to Part A &lt;/a&gt;</code><br>ඉහත කේත පේළියේ ප්‍රතිඵලය පහත වගුවේ කුමන පේළියෙන් විස්තර කෙරේ ද?</p>",
-            options: ["#PartA - Go to Part A ලෙස නම් කළ නව වෙබ් පිටුවකට", "#PartA - Go to Part A Id ලෙස නම් කළ එම වෙබ් පිටුවේම වෙනත් කොටසකට", "Go to Part A - #PartA ලෙස නම් කළ නව වෙබ් පිටුවකට", "Go to Part A - #PartA Id ලෙස නම් කළ එම වෙබ් පිටුවේම තවත් කොටසකට", "Go to Part A - Part A Id ලෙස නම් කළ එම වෙබ් පිටුවේම තවත් කොටසකට"],
-            correctAnswer: 5,
-            relatedNoteId: "note-10-4-0"
+            id: "pq-2020-p1-6",
+            questionNumber: 6,
+            content: "<p>What is the 2's complement representation of decimal -12?</p>",
+            options: ["00001100", "11110100", "00110011", "11110011", "11111011"],
+            correctAnswer: 2,
+            relatedNoteId: "note-3-1-3"
           },
           {
-            id: "pq-2020-p1-48",
-            questionNumber: 48,
-            content: "<p>e-වාණිජ්‍යය සම්බන්ධයෙන් පහත කවර වගන්තියක් සත්‍ය වේ ද?</p><p>A - කිසියම් භාණ්ඩයක් විවිධ e-වාණිජ්‍යය අඩවිවල විවිධ මිල ගණන්වලට තිබිය හැකි ය.</p><p>B - භාණ්ඩ භාරගන්නා අවස්ථාවෙහි මුදල් ගෙවීමට ඉඩ දීමෙන්, පාරිභෝගිකයන්ට e-වාණිජ්‍යය අඩවිය හරහා තමන් මිලදීගත් භාණ්ඩවල තත්ත්වය පරීක්ෂා කළ හැකි ය.</p><p>C - සඳහන් වන මිලට අමතරව ප්‍රවාහන හා සේවා ගාස්තු ලෙස අමතර මිලක් ඇතුළත් කළ හැකි ය.</p>",
-            options: ["A පමණි", "B පමණි", "C පමණි", "A සහ C පමණි", "A, B සහ C සියල්ලම"],
+            id: "pq-2020-p1-7",
+            questionNumber: 7,
+            content: "<p>Which of the following is true about 2's complement?</p>",
+            options: ["An extra bit is used to represent the sign.", "It allows for faster and cheaper hardware to perform arithmetic operations.", "Addition and subtraction are performed as two different operations.", "It is usually represented by the hexadecimal number system.", "It was used in first-generation computers to perform logical operations."],
+            correctAnswer: 2,
+            relatedNoteId: "note-3-1-3"
+          },
+          {
+            id: "pq-2020-p1-8",
+            questionNumber: 8,
+            content: "<p>Consider the character representations in Table 1 and Table 2. Which character encoding systems are used in Table 1 and Table 2, respectively?</p>",
+            options: ["ASCII in both Table 1 and Table 2", "UNICODE in both Table 1 and Table 2", "ASCII in Table 1, UNICODE in Table 2", "EBCDIC in Table 1, ASCII in Table 2", "UNICODE in Table 1, ASCII in Table 2"],
             correctAnswer: 4,
-            relatedNoteId: "note-12-1-0"
+            relatedNoteId: "note-3-2-0"
           },
           {
-            id: "pq-2020-p1-49",
-            questionNumber: 49,
-            content: "<p>පහත දෑ සලකන්න.</p><p>A - අහසෙහි වළාකුළු ඇතිවීම</p><p>B - ජීවීන්ගේ පරිණාමය</p><p>C - මිනිස් මොළයේ නියුරෝන ක්‍රියාකාරිත්වය</p><p>ජෛව ප්‍රේරිත පරිගණනය (bio-inspired computing) සඳහා ඉහත කවරක් භාවිත කළ හැකි ද?</p>",
-            options: ["A පමණි", "B පමණි", "C පමණි", "A සහ C පමණි", "B සහ C පමණි"],
-            correctAnswer: 5,
-            relatedNoteId: "note-13-3-0"
+            id: "pq-2020-p1-9",
+            questionNumber: 9,
+            content: "<p>Which of the following is the most simplified expression equivalent to A̅B̅C + B̅C + AB̅C + BC?</p>",
+            options: ["A̅C + B", "AB̅C + A̅B̅C + B", "B(AC̅+A̅C) + B", "C̅(AB̅+B) + C(A̅B̅ + B)", "AC̅ + A̅C + B"],
+            correctAnswer: 1,
+            relatedNoteId: "note-4-2-0"
           },
           {
-            id: "pq-2020-p1-50",
-            questionNumber: 50,
-            content: "<p>ක්වොන්ටම් පරිගණනය (quantum computing) සම්බන්ධයෙන් පහත කවරක් නිවැරදි වේ ද?</p><p>A - ක්වොන්ටම් පරිගණනයේ දී, ක්වොන්ටම් භෞතික විද්‍යාවේ මූලධර්ම යෙදවේ.</p><p>B - ක්වොන්ටම් පරිගණනයේ තොරතුරු ඒකකය ලෙස ක්වොන්ටම් බිටු (qubits) භාවිත වේ.</p><p>C - ක්වොන්ටම් පරිගණක මනුෂ්‍ය පරිශීලකයන්ට අහිතකර විකිරණ පිට කරයි.</p>",
-            options: ["A පමණි", "B පමණි", "C පමණි", "A සහ B පමණි", "A, B සහ C සියල්ලම"],
+            id: "pq-2020-p1-10",
+            questionNumber: 10,
+            content: "<p>Consider the block diagram of a sequential logic circuit with two blocks labeled A and B. Which statement(s) is/are true about the block diagram?</p><p>I - Block A is a combinational logic circuit.</p><p>II - Block B is a memory element.</p><p>III - Only block A can be implemented using logic gates.</p>",
+            options: ["I only", "II only", "I and II only", "I and III only", "All I, II and III"],
+            correctAnswer: 3,
+            relatedNoteId: "note-4-4-0"
+          },
+          {
+            id: "pq-2020-p1-11",
+            questionNumber: 11,
+            content: "<p>Consider the logic circuit composed of NAND gates with inputs A, B, X, Y and output F. If the desired output of the circuit is AB + A̅B̅ + C, what should be the inputs X and Y?</p>",
+            options: ["X = B̅ and Y = C", "X = B and Y = C̅", "X = B̅ and Y = C̅", "X = B and Y = C", "X = C and Y = B"],
+            correctAnswer: 1,
+            relatedNoteId: "note-4-1-0"
+          },
+          {
+            id: "pq-2020-p1-12",
+            questionNumber: 12,
+            content: "<p>The operating system is another program running on a computer with special responsibilities. Memory management, file management, and input/output management are some of those responsibilities. What is another important responsibility of the operating system?</p>",
+            options: ["Backup management", "Cache memory management", "Compiler management", "Process management", "System clock management"],
             correctAnswer: 4,
-            relatedNoteId: "note-13-3-0"
+            relatedNoteId: "note-5-1-0"
+          },
+          {
+            id: "pq-2020-p1-13",
+            questionNumber: 13,
+            content: "<p>When a user starts more processes on a single-processor computer, what happens to the response time for each process and the memory management-related tasks of the operating system, respectively?</p>",
+            options: ["Response time and memory management tasks both increase.", "Response time decreases while memory management tasks increase.", "Response time increases while memory management tasks decrease.", "Response time and memory management tasks both decrease.", "There is no change in either."],
+            correctAnswer: 1,
+            relatedNoteId: "note-5-3-0"
+          },
+          {
+            id: "pq-2020-p1-14",
+            questionNumber: 14,
+            content: "<p>Which of the following is not a responsibility of the operating system?</p>",
+            options: ["Allocating space in physical memory for processes", "Deciding which process should run", "Keeping track of the usage of compiled program files on a hard disk", "Keeping track of which parts of physical memory are in use and which are free", "Swapping processes between physical memory and the hard disk"],
+            correctAnswer: 3,
+            relatedNoteId: "note-5-1-0"
+          },
+          {
+            id: "pq-2020-p1-15",
+            questionNumber: 15,
+            content: "<p>The size of a user program on a computer can exceed the size of the physical memory. Also, only the necessary parts of programs are kept in physical memory. These are results of what?</p>",
+            options: ["Use of cache memory", "Use of contiguous file allocation", "Use of File Allocation Table (FAT)", "Use of Memory Management Unit (MMU)", "Use of pages, frames, and page tables"],
+            correctAnswer: 5,
+            relatedNoteId: "note-5-4-0"
+          },
+          {
+            id: "pq-2020-p1-16",
+            questionNumber: 16,
+            content: "<p>Which statements are true about compilers and interpreters?</p><p>A - A compiler translates the entire program written in a high-level language into machine code.</p><p>B - An interpreter takes each statement of a high-level program and translates it into the corresponding machine code when the program is executed.</p><p>C - Generally, compiled code runs faster than interpreted code.</p>",
+            options: ["A only", "A and B only", "A and C only", "B and C only", "All A, B, and C"],
+            correctAnswer: 5,
+            relatedNoteId: "note-9-5-0"
+          },
+          {
+            id: "pq-2020-p1-17",
+            questionNumber: 17,
+            content: "<p>Which statements are true about guided and unguided media?</p><p>A - Transmission in guided media helps to achieve higher data speeds than in unguided media.</p><p>B - Guided media are less subject to interference than unguided media.</p><p>C - Transmission in unguided media is more secure than in guided media.</p><p>D - Transmission in unguided media uses less bandwidth than in guided media.</p>",
+            options: ["A, B, and C only", "A, B, and D only", "A, C, and D only", "B, C, and D only", "All A, B, C, and D"],
+            correctAnswer: 2,
+            relatedNoteId: "note-6-2-0"
+          },
+          {
+            id: "pq-2020-p1-18",
+            questionNumber: 18,
+            content: "<p>What is the process in the modulation technique of data transmission?</p>",
+            options: ["Encoding information in the transmitted signal", "Encoding the signal of the transmitted information", "Extracting information from the transmitted signal", "Extracting the signal from the transmitted information", "Exchanging information with minimum distortion"],
+            correctAnswer: 2,
+            relatedNoteId: "note-6-3-0"
+          },
+          {
+            id: "pq-2020-p1-19",
+            questionNumber: 19,
+            content: "<p>Which statements are incorrect about bus topology?</p><p>A - Computers and network devices are connected to a single cable.</p><p>B - All traffic occurs either clockwise or counter-clockwise.</p><p>C - Bandwidth is shared among nodes.</p><p>D - Each node is connected to its two neighbors.</p>",
+            options: ["A and B only", "A and D only", "B and C only", "B and D only", "C and D only"],
+            correctAnswer: 4,
+            relatedNoteId: "note-6-5-0"
+          },
+          {
+            id: "pq-2020-p1-20",
+            questionNumber: 20,
+            content: "<p>Consider the following statement with a blank. Media Access Control (MAC) addresses are usually presented in ...... numbers. What is the most suitable to fill in the blank?</p>",
+            options: ["binary", "decimal", "hexadecimal", "natural", "octal"],
+            correctAnswer: 3,
+            relatedNoteId: "note-6-6-0"
+          },
+          {
+            id: "pq-2020-p1-21",
+            questionNumber: 21,
+            content: "<p>You need to create 16 subnets with a Class C Internet Protocol (IP). Which of the following subnet masks is suitable for creating these subnets?</p>",
+            options: ["255.255.255.240", "255.255.255.248", "255.255.255.250", "255.255.255.252", "255.255.255.224"],
+            correctAnswer: 1,
+            relatedNoteId: "note-6-7-0"
+          },
+          {
+            id: "pq-2020-p1-22",
+            questionNumber: 22,
+            content: "<p>Which statement(s) is/are correct regarding system testing?</p><p>A - Black box testing involves a detailed examination of every line of code.</p><p>B - Unit testing helps to detect errors in the code.</p><p>C - System testing should not be performed before unit testing.</p>",
+            options: ["A only", "B only", "C only", "A and C only", "B and C only"],
+            correctAnswer: 5,
+            relatedNoteId: "note-7-8-0"
+          },
+          {
+            id: "pq-2020-p1-23",
+            questionNumber: 23,
+            content: "<p>Which of the following indicate functional requirements?</p><p>A - Users should be able to update their addresses and phone numbers.</p><p>B - Any user request should be responded to within 2 ms.</p><p>C - The system should be easily modifiable.</p>",
+            options: ["A only", "B only", "C only", "A and C only", "All A, B, and C"],
+            correctAnswer: 1,
+            relatedNoteId: "note-7-6-0"
+          },
+          {
+            id: "pq-2020-p1-24",
+            questionNumber: 24,
+            content: "<p>The following details are given for a software project. A - Requirements are stable (no changes are allowed throughout the project). B - The complete software product must be delivered at once. C - All details and specifications for each activity must be prepared during the project. What is the most suitable software process model for this project?</p>",
+            options: ["agile", "prototype", "Rapid Application Development", "spiral", "waterfall"],
+            correctAnswer: 5,
+            relatedNoteId: "note-7-3-0"
+          },
+          {
+            id: "pq-2020-p1-25",
+            questionNumber: 25,
+            content: "<p>Which statement about Data Flow Diagrams (DFD) is incorrect?</p>",
+            options: ["The context diagram is the DFD with the highest level of abstraction.", "All data stores in the system should be represented in the context diagram.", "Data flows are used to connect the other components of the DFD.", "Elementary processes are not decomposed further.", "External entities in a DFD act as sources or recipients of data."],
+            correctAnswer: 2,
+            relatedNoteId: "note-7-6-0"
           }
       ]
     }
   };
+
+
+    
