@@ -20,12 +20,16 @@ export const note_1_3_2: Note = {
         <div class="p-4 border rounded-lg">
           <h4 class="font-bold">උපයෝගිතා මෘදුකාංග (Utility Software)</h4>
           <p class="text-sm">පරිගණකය නඩත්තු කිරීමට, විශ්ලේෂණය කිරීමට, වින්‍යාස කිරීමට සහ ප්‍රශස්ත කිරීමට උදව් වන මෘදුකාංග වේ.</p>
-           <p class="text-xs mt-2"><b>උදාහරණ:</b> ප්‍රති-වයිරස වැඩසටහන් (Antivirus), තැටි ආකෘතිකරණ (Disk Formatting) සහ ප්‍රතිඛණ්ඩනය (Defragmentation) මෙවලම්, ගොනු සංරක්ෂණ (File Compression) මෘදුකාංග, උපාංග ධාවක (Device Drivers).</p>
+           <p class="text-xs mt-2"><b>උදාහරණ:</b> ප්‍රති-වයිරස වැඩසටහන් (Antivirus), තැටි ආකෘතිකරණ (Disk Formatting) සහ ප්‍රතිඛණ්ඩනය (Defragmentation) මෙවලම්, ගොනු සංරක්ෂණ (File Compression) මෘදුකාංග.</p>
         </div>
-        <div class="p-4 border rounded-lg md:col-span-2">
+        <div class="p-4 border rounded-lg">
             <h4 class="font-bold">භාෂා පරිවර්තක (Language Translators)</h4>
             <p class="text-sm">ක්‍රමලේඛකයින් විසින් ඉහළ මට්ටමේ භාෂාවලින් (high-level languages) ලියන ලද ප්‍රභව කේතය (source code), පරිගණකයට තේරුම් ගත හැකි යන්ත්‍ර කේතය (machine code) බවට පරිවර්තනය කරයි.</p>
             <p class="text-xs mt-2"><b>උදාහරණ:</b> සම්පාදක (Compilers), අර්ථ වින්‍යාසක (Interpreters).</p>
+        </div>
+         <div class="p-4 border rounded-lg">
+          <h4 class="font-bold">ස්ථීරාංග (Firmware)</h4>
+          <p class="text-sm">දෘඪාංග උපාංගයක් තුළ ස්ථිරවම කාවැද්දූ, එම උපාංගය පාලනය කරන විශේෂිත මෘදුකාංගයකි. මෙය දෘඪාංග සහ අනෙකුත් මෘදුකාංග අතර අඩු මට්ටමේ සන්නිවේදනයක් සිදු කරයි. පරිගණකයේ BIOS හෝ රෙදි සෝදන යන්ත්‍රයක පාලන වැඩසටහන මීට උදාහරණ වේ.</p>
         </div>
       </div>
 
@@ -44,6 +48,6 @@ export const note_1_3_2: Note = {
         </table></div>
         <Activity id="activity-hardware-software-sorter" />
     `,
-    tags: ["software", "system software", "application software", "operating system", "utility software"],
+    tags: ["software", "system software", "application software", "operating system", "utility software", "firmware"],
     relatedQuestions: ["pq-2022-p1-1", "pq-2023-p1-1"],
 };
