@@ -2,7 +2,7 @@ import type { Paper } from "../../types";
 
 export const paper2023: Paper = {
     id: "past-paper-2023",
-    title: "2023 A/L ICT Paper",
+    title: "2023 A/L ICT Paper I (2024)",
     year: 2023,
     subject: "Information and Communication Technology",
     subjectCode: 20,
@@ -12,20 +12,212 @@ export const paper2023: Paper = {
       title: "Paper I",
       instructions: "* Answer all the questions.\n* Write your Index Number in the space provided in the answer sheet.\n* Instructions are also given on the back of the answer sheet. Follow those carefully.\n* In each of the questions 1 to 50, pick one of the alternatives from (1), (2), (3), (4), (5) which is correct or most appropriate and mark your response on the answer sheet with a cross (x) in accordance with the instructions given on the back of the answer sheet.\n* Use of calculators is not allowed.",
       questions: [
-         {
-            id: "pq-2023-p1-2",
-            questionNumber: 2,
-            content: "<p>Personal information of students and their exam marks are input to a Student Information System. Marks for a subject range from 0 to 100. A student has to study a collection of compulsory and optional subjects and sit for the relevant examinations.</p><p>Which of the following are suitable data validations for the above system?</p><p>A - A presence check for the marks of all subjects taken/not taken by the student</p><p>B - A range check to check whether an input exam mark is within the range 0 and 100</p><p>C - A data type check to ensure that the input made for the telephone number of the student contains only digits</p>",
-            options: [
-              "A only",
-              "B only",
-              "A and B only",
-              "A and C only",
-              "B and C only"
-            ],
+        {
+          id: "pq-2023-p1-1",
+          questionNumber: 1,
+          content: "<p>පහත කවර ප්‍රකාශ නිවැරදි වේ ද?</p><p>A – වදන් සැකසුම් සහ පැතුරුම්පත් මෘදුකාංග, උපයෝගිතා (utility) මෘදුකාංග ප්‍රවර්ගයට අයත් වේ.</p><p>B – සම්පාදකයක් (compiler), ක්‍රමලේඛ පරිවර්තකයකට උදාහරණයකි.</p><p>C – හිමිකම් සහිත (proprietary) මෘදුකාංගයක් එහි බලපත්‍රය රහිතව භාවිත කිරීම නීති විරෝධී වේ.</p>",
+          options: ["A පමණි", "B පමණි", "C පමණි", "A සහ B පමණි", "B සහ C පමණි"],
+          correctAnswer: 5,
+          relatedNoteId: "note-1-3-2",
+        },
+        {
+          id: "pq-2023-p1-2",
+          questionNumber: 2,
+          content: "<p>ශිෂ්‍ය තොරතුරු පද්ධතියකට සිසුන්ගේ පෞද්ගලික තොරතුරු සහ ඔවුන්ගේ විභාග ලකුණු ආදානය කෙරේ. විෂයක ලකුණු පරාසය 0 සිට 100 තෙක් වේ. සිසුවකු අනිවාර්ය සහ වෛකල්පිත (තෝරාගත හැකි) විෂයන් එකතුවක් හදාරා අදාළ විභාගයන්ට පෙනී සිටිය යුතු ය. පහත කවරක් ඉහත පද්ධතියට සුදුසු දත්ත වලංගු කිරීම් (validations) වේද?</p><p>A – සිසුවකු පෙනී සිටි/නොසිටි සෑම විෂයකම ලකුණු සඳහා තථ්‍යතා පරීක්ෂාවක් (Presence Check)</p><p>B – ආදානය කළ විභාග ලකුණක් 0 සිට 100 තෙක් දැයි සෙවීමට පරාස පරීක්ෂාවක් (Range Check)</p><p>C – සිසුවාගේ දුරකථන අංකය සඳහා කළ ආදානයේ ඉලක්කම් පමණක් ඇති බව සහතික කිරීමට දත්ත වර්ගය පරීක්ෂාවක් (Data Type Check)</p>",
+          options: ["A පමණි", "B පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි"],
+          correctAnswer: 5,
+          relatedNoteId: "note-1-2-4",
+        },
+        {
+          id: "pq-2023-p1-3",
+          questionNumber: 3,
+          content: "<p>පාසල් පුස්තකාලයක දැනට පවතින ග්‍රන්ථ කළමනාකරණ පද්ධතිය පරිගණකයක්, මොනිටරයක්, යතුරු පුවරුවක් සහ මූසිකයක් යොදා ගෙන භාවිත වේ. පොත් බැහැරදීමට/ආපසු භාර ගැනීමට දැනට ගතවන කාලය අවම කිරීමට පාසල් කළමනාකාරීත්වයට අවශ්‍ය වේ. මෙම අවශ්‍යතාව සඳහා පහත කවරක් වඩාත් උචිත වේද?</p>",
+          options: ["සංඛ්‍යාංකකයක් (digitizer) භාවිත කිරීම", "බාහිර (external) දෘඪ තැටියක් භාවිත කිරීම", "ස්පර්ශක (touch) තිරයක් භාවිත කිරීම", "චුම්භක තීරු (magnetic stripe) කියවනයක් භාවිත කිරීම", "තීරු කේත (bar code) තාක්ෂණය භාවිත කිරීම"],
+          correctAnswer: 5,
+          relatedNoteId: "note-1-3-1"
+        },
+        {
+            id: "pq-2023-p1-4",
+            questionNumber: 4,
+            content: "<p>මුද්‍රක තුනක අභ්‍යන්තර ක්‍රියාවලි පහත වාක්‍ය ඛණ්ඩ මගින් ලැයිස්තුගත කර දැක්වේ.</p><p>A – චලනය වන මුද්‍රණ හිසක් මගින් තීන්ත ආලේපිත පටියක් මුද්‍රණ කඩදාසියේ වැද්දවීම</p><p>B – සිලින්ඩරයක මුද්‍රණය වන දෙයට ටෝනර ආකර්ෂණය වී ඒවා පසුව කඩදාසියට මාරු වීම</p><p>C – තුඩු (nozzles) මගින් කඩදාසියට තීන්ත ඉසීම</p><p>ඉහත වාක්‍ය ඛණ්ඩ සමග තිත් න්‍යාස (dot matrix), තීන්ත විදුම් (inkjet) සහ ලේසර් මුද්‍රක නිවැරදිව ගළපා ඇත්තේ පහත කවරක ද?</p>",
+            options: ["A – තිත් න්‍යාස, B – ලේසර්, C – තීන්ත විදුම්", "A – තිත් න්‍යාස, B – තීන්ත විදුම්, C – ලේසර්", "A – තීන්ත විදුම්, B – තිත් න්‍යාස, C – ලේසර්", "A – ලේසර්, B – තිත් න්‍යාස, C – තීන්ත විදුම්", "A – ලේසර්, B – තීන්ත විදුම්, C – තිත් න්‍යාස"],
+            correctAnswer: 1,
+            relatedNoteId: "note-1-3-1"
+        },
+        {
+            id: "pq-2023-p1-5",
+            questionNumber: 5,
+            content: "<p>මධ්‍ය සැකසුම් ඒකකයට (CPU) වෙනත් උපදෙස් (instructions) සමූහයක් ක්‍රියාත්මක කිරීම සඳහා පහත කවරක් හේතු වේද?</p><p>A - සන්ධර්භ ස්විචයක් (context switch)</p><p>B - අතුරුබිඳුමක් (an interrupt)</p><p>C - පරිශීලකයා පරිගණකයේ ක්‍රියාවිරහිත කිරීමේ විකල්පය (shutdown) ක්‍රියාත්මක කිරීමක්</p>",
+            options: ["A පමණි", "B පමණි", "C පමණි", "A සහ B පමණි", "A, B සහ C යන සියල්ලම"],
+            correctAnswer: 4,
+            relatedNoteId: "note-5-3-0"
+        },
+        {
+            id: "pq-2023-p1-6",
+            questionNumber: 6,
+            content: "<p>ක්‍රමලේඛයක් වේගයෙන්ම ක්‍රියාත්මක වන්නේ එයට අවශ්‍ය දත්ත,</p>",
+            options: ["දෘඪ තැටියේ තිබෙන විට ය.", "L1 නිහිත (cache) මතකයේ තිබෙන විට ය.", "L2 නිහිත මතකයේ තිබෙන විට ය.", "චුම්භක පටියේ (magnetic tape) තිබෙන විට ය.", "ප්‍රධාන මතකයේ (main memory) තිබෙන විට ය."],
+            correctAnswer: 2,
+            relatedNoteId: "note-2-4-0"
+        },
+        {
+            id: "pq-2023-p1-7",
+            questionNumber: 7,
+            content: "<p>දශමය 13.125₁₀ ට තුල්‍ය වන නිවැරදි ද්විමය සංඛ්‍යාව කුමක් ද?</p>",
+            options: ["1100.001₂", "1100.100₂", "1101.001₂", "1101.100₂", "1101.101₂"],
+            correctAnswer: 3,
+            relatedNoteId: "note-3-1-2"
+        },
+        {
+            id: "pq-2023-p1-8",
+            questionNumber: 8,
+            content: "<p>පහත කවරක් අෂ්ඨමය 674₈ ට තුල්‍ය වේද?</p><p>A - 110 111 100₂</p><p>B - 444₁₀</p><p>C - 1BC₁₆</p>",
+            options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C යන සියල්ලම"],
             correctAnswer: 5,
-            relatedNote: "note-1-2-4"
-          }
+            relatedNoteId: "note-3-1-2"
+        },
+        {
+            id: "pq-2023-p1-9",
+            questionNumber: 9,
+            content: "<p>උපදෙසක යොමුව (address) ෂඩ්රශමය 5A1₁₆ ලෙස දැක්විණි. එම යොමුව දශමය ආකාරයට කුමක් වේද?</p>",
+            options: ["41", "1441", "1457", "2641", "23056"],
+            correctAnswer: 2,
+            relatedNoteId: "note-3-1-2"
+        },
+        {
+            id: "pq-2023-p1-10",
+            questionNumber: 10,
+            content: "<p>ඉඩ (space) සහ පේළි යැවුම් (line break) ද සමග ලේඛනයක් අනුලක්ෂණ 2048 කින් සමන්විත වේ. සමතා (parity) බිටු ද භාවිත කරමින් මෙම ලේඛනය ASCII වලින් ආකේතනය කිරීමට බිටු කොපමණ අවශ්‍ය වේද?</p>",
+            options: ["2048", "2048 × 2", "2048 × 7", "2048 × 8", "2048/8"],
+            correctAnswer: 4,
+            relatedNoteId: "note-3-2-1"
+        },
+        {
+            id: "pq-2023-p1-11",
+            questionNumber: 11,
+            content: "<p>බිටු 8 භාවිතයෙන් දශමය −49₁₀ හි නිවැරදි 2 හි අනුපූරක ද්විමය (2’s complement) නියෝජනය කුමක් ද?</p>",
+            options: ["00110001", "01100010", "10011110", "11001111", "11100010"],
+            correctAnswer: 4,
+            relatedNoteId: "note-3-1-3"
+        },
+        {
+            id: "pq-2023-p1-12",
+            questionNumber: 12,
+            content: "<p>ආදාන දෙකක් සහිත තාර්කික ද්වාරයක් X මගින් දැක්වෙන පහත තර්කන පරිපථය සලකන්න.</p><img src='https://firebasestorage.googleapis.com/v0/b/firebase-studio-app-pro-p2.appspot.com/o/asset-mirror%2Fc63401fa-8086-4f47-8179-11c7755e3960?alt=media&token=4892c55b-eb9b-4395-8850-844c80b5550a' alt='Logic circuit diagram for Q12'/><p>A = 0 සහ B = 1 වන විට C ප්‍රතිදානය 0 වීමට X පහත කවරක් විය යුතු ද?</p><p>I – NAND ද්වාරයක්</p><p>II – NOR ද්වාරයක්</p><p>III – XOR ද්වාරයක්</p>",
+            options: ["I පමණි", "I සහ II පමණි", "I සහ III පමණි", "II සහ III පමණි", "I, II සහ III යන සියල්ලම"],
+            correctAnswer: 2,
+            relatedNoteId: "note-4-1-0"
+        },
+        {
+            id: "pq-2023-p1-13",
+            questionNumber: 13,
+            content: "<p>X(X+Y) බූලීය ප්‍රකාශයේ සරල ආකාරය පහත කුමක්ද?</p>",
+            options: ["X", "Y", "XY", "X̅Y", "X+Y"],
+            correctAnswer: 1,
+            relatedNoteId: "note-4-2-0"
+        },
+        {
+            id: "pq-2023-p1-14",
+            questionNumber: 14,
+            content: "<p>පරිගණකයක ක්‍රියාත්මක වන ක්‍රමලේඛයක්, ක්‍රියායනයක් (process) ලෙස හැඳින්වේ. ක්‍රියායනයකට අදාළ තත්ත්ව සංක්‍රාන්ති පිළිවෙළක් (state transition sequence) විය හැක්කේ පහත කවරක් ද?</p>",
+            options: ["නව → සූදානම් → ක්‍රියාත්මක → අවසන්", "නව → අවහිර කළ → අවසන්", "නව → සූදානම් → අවහිර කළ → ක්‍රියාත්මක → අවසන්", "නව → ක්‍රියාත්මක → සූදානම් → ක්‍රියාත්මක → අවසන්", "නව → අවහිර කළ → සූදානම් → ක්‍රියාත්මක → අවසන්"],
+            correctAnswer: 1,
+            relatedNoteId: "note-5-3-0"
+        },
+        {
+            id: "pq-2023-p1-15",
+            questionNumber: 15,
+            content: "<p>අමර පරිගණකය පණගන්වා පැතුරුම්පත් යෙදුමක් ආරම්භ කරයි. ඉන්පසු ඔහු වෙබ් අතරික්සුවක්ද විවෘත කරයි. ඔහුගේ පරිගණකයේ සකසනය මත ධාවනය වන්නන්ගේ නිවැරදි අනුපිළිවෙළක් විය හැක්කේ පහත කවරක් ද?</p>",
+            options: ["BIOS→ OS → පැතුරුම්පත් ක්‍රියායනය OS වෙබ් අතරික්සු ක්‍රියායනය → OS →", "BIOS → පැතුරුම්පත් ක්‍රියායනය OS වෙබ් අතරික්සු ක්‍රියායනය → OS → පැතුරුම්පත් ක්‍රියායනය", "BIOS → පැතුරුම්පත් ක්‍රියායනය වෙබ් අතරික්සු ක්‍රියායනය → OS", "BIOS→ OS → පැතුරුම්පත් ක්‍රියායනය → වෙබ් අතරික්සු ක්‍රියායනය → OS", "BIOS→ OS → පැතුරුම්පත් ක්‍රියායනය → වෙබ් අතරික්සු ක්‍රියායනය → පැතුරුම්පත් ක‍්‍රියායනය → වෙබ් අතරික්සු ක්‍රියායනය"],
+            correctAnswer: 1,
+            relatedNoteId: "note-5-3-0"
+        },
+        {
+            id: "pq-2023-p1-16",
+            questionNumber: 16,
+            content: "<p>පහත කවර ප්‍රකාශ නිවැරදි වේ ද?</p><p>A – ජාලයකට ඇතුළුවන සියලු පැකට්ටු පරීක්ෂා කරන පැකට්ටු පෙරහනක් ලෙස ගිනිපවුරක් (firewall) ක්‍රියාකරයි.</p><p>B – සම්මත ක්‍රමලේඛයක් ලෙස පෙනී සිටිමින් පරිශීලකයන් රවටන අනිෂ්ට මෘදුකාංගයක් ට්‍රෝජන් අශ්වයකු ලෙස හැඳින්වේ.</p><p>C - ශක්තිමත් මුරපදයක (password) කැපිටල් අකුරු (upper case), කුඩා අකුරු (lower case), ඉලක්කම් සහ සංකේත (symbols) සංයෝජනයක් ප්‍රමාණවත් දිගකින් තිබිය යුතු ය.</p>",
+            options: ["A පමණි", "B පමණි.", "C පමණි.", "A සහ B පමණි", "A, B සහ C යන සියල්ලම"],
+            correctAnswer: 5,
+            relatedNoteId: "note-6-11-0"
+        },
+        {
+            id: "pq-2023-p1-17",
+            questionNumber: 17,
+            content: "<p>පහත කවර ප්‍රකාශ නිවැරදි වේ ද?</p><p>A – ගුප්ත කේතනයේ (encryption) එක් භාවිතයක් වන්නේ දත්තවල රහස්‍යභාවය සහතික කර ගැනීමයි.</p><p>B – අසමමිතික (asymmetric) ගුප්ත කේතනය භාවිත කරන විට, සෑම පරිශීලකයෙක් සතුවම අසමාන යතුරු යුගලයක් තිබිය යුතු ය.</p><p>C - සමමිතික ගුප්ත කේතනය භාවිත කොට තොරතුරු හුවමාරු කරගැනීමේදී පරිශීලකයන් පොදු යතුරක් හවුලේ පරිහරණය කළ යුතු ය.</p>",
+            options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C යන සියල්ලම"],
+            correctAnswer: 3,
+            relatedNoteId: "note-6-11-0"
+        },
+        {
+            id: "pq-2023-p1-18",
+            questionNumber: 18,
+            content: "<p>ඉරට්ටේ සමතා (even parity) පද්ධතියක දෝෂ සහිතව ලද බයිටය ලෙස සැලකිය හැක්කේ පහත ඒවායින් කවරක් ද?</p>",
+            options: ["01010101", "10010011", "10110010", "11011001", "11100010"],
+            correctAnswer: 4,
+            relatedNoteId: "note-6-3-0"
+        },
+        {
+            id: "pq-2023-p1-19",
+            questionNumber: 19,
+            content: `<p>පහත A සිට E තෙක් නම් කර ඇති උපාංග, 1 සිට 5 තෙක් නම් කර ඇති විස්තර සමග ගළපන්න.</p>
+            <table class="w-full">
+            <tr><td class="w-1/2"><b>උපාංගය</b><br>A. සේවාලාභියා (client)<br>B. නාභිය (hub)<br>C. මං හසුරුව (router)<br>D. සේවාදායකය (server)<br>E. ස්විචය</td>
+            <td class="w-1/2"><b>විස්තරය</b><br>1 – පරිශීලක භාවිතය සඳහා ජාල ක්‍රමලේඛ (network programs) සහ දත්ත ගොනු ගබඩා කරයි<br>2 - ස්ථානීය පෙදෙස් ජාලයක් (LAN) සහ පුළුල් පෙදෙස් ජාලයක් (WAN) සම්බන්ධ කළ හැකි උපාංගයකි<br>3 – පණිවිඩයක් ලද විට මෙය එම පණිවිඩය ලැබිය යුතු පරිගණකය සම්බන්ධ කර ඇති කෙවෙනියේ (port) පමණක් එය සම්ප්‍රේෂණය කරයි<br>4 - අනෙකුත් පරිගණකවලින් සේවා සහ අන්තර්ගත (content) ඉල්ලා සිටියි<br>5 – පණිවිඩයක් ලද විට මෙය එම පණිවිඩය සියලු කෙවෙනි හරහා සම්බන්ධිත සියලු සත්කාරක (hosts) වෙත විකාශ (broadcast) කරයි</td></tr>
+            </table>`,
+            options: ["A-1, B-5, C-4, D-2, E-3", "A-2, B-4, C-3, D-5, E-1", "A-3, B-2, C-1, D-4, E-5", "A-4, B-5, C-2, D-1, E-3", "A-5, B-1, C-2, D-3, E-4"],
+            correctAnswer: 4,
+            relatedNoteId: "note-6-7-0"
+        },
+        {
+            id: "pq-2023-p1-20",
+            questionNumber: 20,
+            content: "<p>පහත ඡේදයේ A සහ B හිස් තැන්වලට සුදුසු ආදේශක සහිත පිළිතුර තෝරාගන්න.</p><p>අන්තර්ජාලයේදී, සත්කාරකයක් (host) එහි IP යොමුවෙන් (address) හඳුනාගැනේ. IPv4 හිදී සත්කාරක හඳුනාගැනීමට සෑම IP යොමුවක්ම බිටු A කින් සමන්විත වේ. IPv6 ලෙස හඳුන්වන නව සංස්කරණයේදී IP යොමුවක් බිටු B කින් සමන්විත වේ.</p>",
+            options: ["A = 32, B = 48", "A = 32, B = 128", "A = 48, B = 32", "A = 48, B = 128", "A = 128, B = 32"],
+            correctAnswer: 2,
+            relatedNoteId: "note-6-6-0"
+        },
+        {
+            id: "pq-2023-p1-21",
+            questionNumber: 21,
+            content: "<p>වසම් නාම පද්ධතිය (DNS) සම්බන්ධයෙන් පහත කවර ප්‍රකාශ නිවැරදි ද?</p><p>A – එය වෙබ් ලිපින IP යොමුවලට සහ IP යොමු වෙබ් ලිපිනවලට අනුරූපණය (map) කරයි.</p><p>B – HTTP, DNS මගින් සපයන සේවා භාවිත කරයි.</p><p>C - DNS වසම් නාම ධූරාවලියක් පවත්වා ගනියි.</p>",
+            options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C යන සියල්ලම"],
+            correctAnswer: 5,
+            relatedNoteId: "note-6-9-0"
+        },
+        {
+            id: "pq-2023-p1-22",
+            questionNumber: 22,
+            content: "<p>IP යොමු (addresses) සම්බන්ධයෙන් පහත කවර ප්‍රකාශ නිවැරදි වේ ද?</p><p>A – C පන්තියේ ජාලවල පළමු අෂ්ටක අගය 192 සිට 223 තෙක් වේ.</p><p>B – IPv4 මගින් උපාංග මිලියන 4 ක් දක්වා IP යොමු පැවරීම කළ හැක.</p><p>C - 192.168.0.0 – 192.168.255.255 යනු පෞද්ගලික IP යොමු පරාසයකි.</p>",
+            options: ["A පමණි", "B පමණි", "C පමණි", "A සහ B පමණි", "A සහ C පමණි"],
+            correctAnswer: 5,
+            relatedNoteId: "note-6-7-0"
+        },
+        {
+            id: "pq-2023-p1-23",
+            questionNumber: 23,
+            content: "<p>අසමමිතික යතුරු කේතනය යොදා ගුප්ත කේතනය (encrypt) කළ පණිවිඩයක් අමරට පමණක් කියවීම සඳහා සුරේෂ්ට අවශ්‍ය නම්,</p>",
+            options: ["සුරේෂ් තම පොදු යතුර යොදා පණිවුඩය ගුප්ත කේතනය කළ යුතුය.", "සුරේෂ් තම පෞද්ගලික යතුර යොදා පණිවුඩය ගුප්ත කේතනය කළ යුතුය.", "සුරේෂ්, අමරගේ පොදු යතුර යොදා පණිවුඩය ගුප්ත කේතනය කළ යුතුය.", "සුරේෂ්, අමරගේ පෞද්ගලික යතුර යොදා පණිවුඩය ගුප්ත කේතනය කළ යුතුය.", "සුරේෂ්, අමරගේ පොදු සහ පෞද්ගලික යන යතුරු දෙකම යොදා පණිවුඩය ගුප්ත කේතනය කළ යුතුය."],
+            correctAnswer: 3,
+            relatedNoteId: "note-6-11-0"
+        },
+        {
+            id: "pq-2023-p1-24",
+            questionNumber: 24,
+            content: "<p>පහත පද්ධති සඳහා වඩාත් සුදුසු ස්ථාපන ආකාර සහිත වරණය තෝරන්න.</p><p>A – ගුවන්තොටුපළක දැනට පවතින ගුවන් ගමනාගමන පාලන පද්ධතිය වෙනුවට නව පද්ධතියක්</p><p>B – දීප ව්‍යාප්ත සුපිරි වෙළඳසැල් දාමයක ගැණුම්කරුවන්ට මාර්ගගතව භාණ්ඩ ඇණවුම් කිරීමට පද්ධතියක්</p><p>C – කාර්යාලයකදී තමන් ලද සේවා අත්දැකීම් පිළිබඳ මහජන අදහස් ඇතුළත් කිරීමට පද්ධතියක්</p>",
+            options: ["A - ඍජු, B - ඍජු, C - සමාන්තර", "A - ඍජු, B - නියාමක, C - සමාන්තර", "A - සමාන්තර, B - නියාමක, C - ඍජු", "A - සමාන්තර, B - සමාන්තර, C - සමාන්තර", "A - සමාන්තර, B - සමාන්තර, C - නියාමක"],
+            correctAnswer: 3,
+            relatedNoteId: "note-7-9-0"
+        },
+        {
+            id: "pq-2023-p1-25",
+            questionNumber: 25,
+            content: "<p>පහත කවරක් ඉ-වාණිජ්‍යය වෙබ් අඩවියකට කාර්යබද්ධ නොවන (non-functional) අවශ්‍යතාවක් වේද?</p>",
+            options: ["සාප්පු ට්‍රොලියට (shopping cart) අයිතම එකතු කිරීමේ හැකියාව", "මාර්ගගතව ගෙවීම් කිරීමට හැකිවීම", "ප්‍රවර්ගය අනුව අයිතම දැක බලා ගැනීමේ හැකියාව", "සෑම අයිතමයක්ම කුඩා ඡායාරූපයක් සහ විස්තරයක් සහිතව පෙන්විය යුතු වීම", "ජනප්‍රිය වෙබ් අතරික්සු හරහා ඉ-වාණිජ්‍යය වෙබ් අඩවියට ප්‍රවේශවීමේ හැකියාව"],
+            correctAnswer: 5,
+            relatedNoteId: "note-7-6-0"
+        }
       ]
     }
   };
+
+    
