@@ -39,5 +39,6 @@ export const note_1_7_2: Note = {
       </ul>
     `,
     tags: ["ict challenges", "digital divide", "privacy", "e-waste", "piracy", "phishing"],
-    relatedQuestions: ["pq-2024-p2-2d", "pq-2024-p2-2e", "pq-2023-p2-2d-i"]
+    relatedQuestions: ["pq-2024-p2-2d", "pq-2024-p2-2e", "pq-2023-p2-2d-i", "pq-2019-p1-19"]
 };
+

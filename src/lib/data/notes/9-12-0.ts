@@ -60,3 +60,4 @@ conn.close()
     `,
     tags: ["database management", "crud", "sql", "python", "sqlite"],
 };
+

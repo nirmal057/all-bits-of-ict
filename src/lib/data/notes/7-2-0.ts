@@ -66,5 +66,6 @@ export const note_7_2_0: Note = {
       </table></div>
     `,
     tags: ["system types", "tps", "mis", "dss", "ess"],
-    relatedQuestions: [{ id: "pq-2022-p1-24", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
+    relatedQuestions: ["pq-2022-p1-24", "pq-2021-p1-21"],
 };
+

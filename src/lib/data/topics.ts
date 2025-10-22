@@ -36,6 +36,7 @@ export const topics_structure: Topic[] = [
         id: "topic-1-3",
         title: "පරිගණක පද්ධතියක සංරචක",
         notes: [
+          { id: "note-1-3-0" },
           { id: "note-1-3-1" },
           { id: "note-1-3-2" },
           { id: "note-1-3-3" },
@@ -85,7 +86,6 @@ export const topics_structure: Topic[] = [
         id: "topic-2-2",
         title: "වොන් නියුමාන් නිර්මිතය",
         notes: [
-            { id: "note-2-2-0" },
             { id: "note-2-2-1" },
             { id: "note-2-2-2" },
             { id: "note-2-2-3" },
@@ -246,6 +246,7 @@ export const topics_structure: Topic[] = [
         id: "topic-9-1",
         title: "ගැටළු විසඳීමේ ක්‍රියාවලිය",
         notes: [
+          { id: "note-9-1-0" },
           { id: "note-9-1-1" },
           { id: "note-9-1-2" },
           { id: "note-9-1-3" },
@@ -339,3 +340,4 @@ export const topics_structure: Topic[] = [
     ]
   }
 ];
+

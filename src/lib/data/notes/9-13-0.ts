@@ -65,3 +65,4 @@ print("Sorted list is:", my_list)\`} />
     `,
     tags: ["searching", "sorting", "sequential search", "bubble sort", "algorithms"],
 };
+
