@@ -1,4 +1,5 @@
 
+
 // CORRECT HIERARCHY - DO NOT FLATTEN OR CHANGE THIS STRUCTURE UNLESS EXPLICITLY TOLD TO.
 // This structure is intentional. Sub-topics should be nested under their main competency.
 import type { Topic } from "../types";
@@ -45,7 +46,12 @@ export const topics_structure: Topic[] = [
        {
         id: "topic-1-5",
         title: "දත්ත සැකසීමේ ක්‍රියාකාරකම්",
-        notes: [{id: "note-1-5-0"}]
+        notes: [
+            {id: "note-1-5-0"},
+            {id: "note-1-5-1"},
+            {id: "note-1-5-2"},
+            {id: "note-1-5-3"}
+        ]
       },
       {
         id: "topic-1-6",

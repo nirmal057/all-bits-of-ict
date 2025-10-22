@@ -1,4 +1,5 @@
 
+
 import type { Paper } from "../../types";
 
 export const paper2021: Paper = {
@@ -27,7 +28,7 @@ export const paper2021: Paper = {
           content: "<p>පහත කවරක් කාණ්ඩ සැකසුම (batch processing) සඳහා හොඳ උදාහරණයක් වේ ද?</p>",
           options: ["ගුවන් යානා පාලක (air traffic control) පද්ධතියක්", "රියැදුරු රහිත මෝටර් කාරයක (autonomous car) පවතින ධාවන පද්ධතිය", "දැඩි සත්කාර ඒකක (ICU) රෝගීන් නිරීක්ෂණ හා සත්කාර පද්ධතිය", "වේතන (payroll) සැකසීමේ පද්ධතිය", "න්‍යෂ්ටික බලාගාර පාලන පද්ධතිය"],
           correctAnswer: 4,
-          relatedNoteId: "note-1-5-0",
+          relatedNoteId: "note-1-5-1",
         },
         {
             id: "pq-2021-p1-3",
