@@ -275,6 +275,7 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         return <NoteView note={paper as Note} onQuestionLinkClick={onNoteLinkClick} />;
     }
 
+    const isModelPaper = paper.id.startsWith("model-paper");
     const isPaperI = (content: PaperI | PaperII): content is PaperI => 'questions' in content && Array.isArray((content as any).questions);
     const paperType = isPaperI(paper.content) ? "I" : "II";
 
@@ -287,8 +288,15 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         tamil: "இலங்கைப் பரீட்சைத் திணைக்களம்",
         english: "Department of Examinations, Sri Lanka"
     };
+    
+    const modelPaperIssuer = {
+        sinhala: "ආදර්ශ ප්‍රශ්න පත්‍ර දෙපාර්තමේන්තුව",
+        tamil: "மாதிரி வினாத்தாள் திணைக்களம்",
+        english: "Model Paper Department"
+    };
 
     const getIssuer = (p: Paper) => {
+        if (isModelPaper) return modelPaperIssuer;
         if (!p.issuer) return defaultIssuer;
         if (typeof p.issuer === 'string') {
             return { sinhala: p.issuer, tamil: p.issuer, english: p.issuer };
@@ -297,11 +305,13 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
     };
 
     const issuer = getIssuer(paper);
+    
+    const subjectCode = paper.subjectCode?.toString() || 'S';
 
     return (
         <div className="a4-page">
              <div className="text-xs font-mono flex justify-between">
-                <span>AL/{paper.year}/{paper.subjectCode}/S-{paperType}</span>
+                <span>{isModelPaper ? `ModelPaper/${paper.year}/${subjectCode}/${paperType}` : `AL/${paper.year}/${subjectCode}/S-${paperType}`}</span>
             </div>
             <div className="paper-container">
                  <div className="paper-main-header">
@@ -317,9 +327,15 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
 
                      <div className="paper-title-section text-center justify-center">
                         <div className="text-center leading-tight">
-                             <p className="font-bold">අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය, {paper.year}({new Date(paper.year, 0, 1).getFullYear() + 1})</p>
-                             <p className="font-bold">கல்விப் பொதுத் தராதரப் பத்திர (உயர் தரப்) பரீட்சை, {paper.year}({new Date(paper.year, 0, 1).getFullYear() + 1})</p>
-                             <p className="font-bold">General Certificate of Education (Adv. Level) Examination, {paper.year}({new Date(paper.year, 0, 1).getFullYear() + 1})</p>
+                            {isModelPaper ? (
+                                <p className="font-bold">{paper.content.title}</p>
+                             ) : (
+                                <>
+                                 <p className="font-bold">අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය, {paper.year}({new Date(paper.year, 0, 1).getFullYear() + 1})</p>
+                                 <p className="font-bold">கல்விப் பொதுத் தராதரப் பத்திர (உயர் தரப்) பரீட்சை, {paper.year}({new Date(paper.year, 0, 1).getFullYear() + 1})</p>
+                                 <p className="font-bold">General Certificate of Education (Adv. Level) Examination, {paper.year}({new Date(paper.year, 0, 1).getFullYear() + 1})</p>
+                                </>
+                             )}
                         </div>
                     </div>
 
@@ -331,9 +347,9 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                             <p className="font-bold leading-tight">Information & Communication Technology</p>
                         </div>
                          <div className="paper-info-code-boxes">
-                            <div className="paper-info-box-small">{paper.year.toString().slice(-2)}</div>
-                            <div className="paper-info-box-small">S</div>
-                            <div className="paper-info-box-small">{paperType}</div>
+                            <div className="paper-info-box-small">{isModelPaper ? '24' : paper.year.toString().slice(-2)}</div>
+                            <div className="paper-info-box-small">{subjectCode}</div>
+                            <div className="paper-info-box-small">{paperType === 'I' ? 'I' : 'II'}</div>
                         </div>
                         <div className="paper-info-box text-left">
                              <p className="italic leading-tight">පැය තුනයි</p>
