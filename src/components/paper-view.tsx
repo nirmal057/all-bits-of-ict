@@ -174,7 +174,20 @@ const PaperIView = ({ content, onNoteLinkClick }: { content: PaperI; onNoteLinkC
 
     return (
         <div className="space-y-6 mt-4">
-             <div className="flex flex-wrap gap-4 items-center justify-between sticky top-[60px] md:top-[60px] z-10 py-2 no-print bg-background/90 backdrop-blur-sm border-b -mx-4 px-4">
+            <div className="space-y-4">
+                {content.questions.map((q) => 
+                    <MCQQuestionView 
+                        key={q.id} 
+                        question={q} 
+                        onNoteLinkClick={onNoteLinkClick}
+                        selectedAnswer={answers[q.id]}
+                        onAnswerChange={handleAnswerChange}
+                        isSubmitted={isSubmitted}
+                    />
+                )}
+            </div>
+
+            <div className="flex flex-wrap gap-4 items-center justify-between no-print border-t pt-6 mt-10">
                 {isSubmitted ? (
                     <div className="flex-grow">
                         <p className="text-sm font-semibold text-muted-foreground">Results</p>
@@ -199,19 +212,6 @@ const PaperIView = ({ content, onNoteLinkClick }: { content: PaperI; onNoteLinkC
                             <RefreshCcw className="mr-2 h-4 w-4" /> Try Again
                         </Button>
                     </ButtonGroup>
-                )}
-            </div>
-
-            <div className="space-y-4">
-                {content.questions.map((q) => 
-                    <MCQQuestionView 
-                        key={q.id} 
-                        question={q} 
-                        onNoteLinkClick={onNoteLinkClick}
-                        selectedAnswer={answers[q.id]}
-                        onAnswerChange={handleAnswerChange}
-                        isSubmitted={isSubmitted}
-                    />
                 )}
             </div>
         </div>
