@@ -482,3 +482,5 @@ export const PastPaperDiagram = ({ id }: { id: string }) => {
     }
     return <div className="flex justify-center my-4"><DiagramComponent /></div>;
 };
+
+    
