@@ -11,11 +11,19 @@ import { Label } from './ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { cn } from '@/lib/utils';
 import { Progress } from './ui/progress';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './ui/accordion';
 import { ButtonGroup } from './ui/button-group';
 import { NoteView } from './note-view';
 import { PastPaperDiagram } from './diagrams/past-paper-diagrams';
 import { CodeBlock } from './ui/code-block';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { ScrollArea } from './ui/scroll-area';
 
 
 const parseQuestionContent = (content: string) => {
@@ -107,7 +115,7 @@ const MCQQuestionView = ({
                 })}
             </RadioGroup>
             
-            {question.relatedNoteId && (
+            {isSubmitted && question.relatedNoteId && (
                 <div className="mt-4 flex justify-end no-print">
                     <Button variant="link" size="sm" onClick={() => onNoteLinkClick(question.relatedNoteId!)}>
                         <Link className="h-4 w-4 mr-1" />
@@ -120,18 +128,28 @@ const MCQQuestionView = ({
 };
 
 const MarkingSchemeView = ({ scheme, totalMarks }: { scheme: MarkingComponent[], totalMarks: number }) => (
-    <div className="mt-4 p-4 border rounded-lg bg-muted/50 no-print">
-        <h4 className="font-semibold text-md mb-2">Marking Scheme</h4>
-        <ul className="space-y-2 text-sm">
-            {scheme.map(item => (
-                <li key={item.id} className="flex justify-between items-start p-2 rounded bg-background">
-                    <span>{item.description}</span>
-                    <span className="font-bold text-primary whitespace-nowrap ml-4">{item.marks} Mark{item.marks > 1 && 's'}</span>
-                </li>
-            ))}
-        </ul>
-        <div className="text-right font-bold mt-2">Total: {totalMarks} Marks</div>
-    </div>
+    <DialogContent className="sm:max-w-[600px]">
+        <DialogHeader>
+            <DialogTitle>Marking Scheme</DialogTitle>
+             <DialogDescription>
+                The marking criteria for the question are detailed below.
+            </DialogDescription>
+        </DialogHeader>
+        <ScrollArea className="max-h-[60vh] pr-4">
+             <div className="space-y-2 text-sm">
+                {scheme.map(item => (
+                    <div key={item.id} className="flex justify-between items-start p-2 rounded bg-muted">
+                        <div className="flex-grow pr-4">
+                            <p>{item.description}</p>
+                            {item.notes && <p className="text-xs text-muted-foreground mt-1">({item.notes})</p>}
+                        </div>
+                        <span className="font-bold text-primary whitespace-nowrap">{item.marks} Mark{item.marks > 1 && 's'}</span>
+                    </div>
+                ))}
+            </div>
+             <div className="text-right font-bold mt-4 border-t pt-2">Total: {totalMarks} Marks</div>
+        </ScrollArea>
+    </DialogContent>
 );
 
 
@@ -151,19 +169,15 @@ const StructuredQuestionView = ({ question, onNoteLinkClick }: { question: Struc
                     </Button>
                 )}
                 {question.markingScheme && (
-                    <Accordion type="single" collapsible className="w-auto">
-                        <AccordionItem value="item-1" className="border-b-0">
-                            <AccordionTrigger>
-                                <Button variant="outline" size="sm">
-                                    <Award className="mr-2 h-4 w-4" />
-                                    Show Marking Scheme
-                                </Button>
-                            </AccordionTrigger>
-                            <AccordionContent>
-                               <MarkingSchemeView scheme={question.markingScheme} totalMarks={question.totalMarks} />
-                            </AccordionContent>
-                        </AccordionItem>
-                    </Accordion>
+                    <Dialog>
+                        <DialogTrigger asChild>
+                            <Button variant="outline" size="sm">
+                                <Award className="mr-2 h-4 w-4" />
+                                Show Marking Scheme
+                            </Button>
+                        </DialogTrigger>
+                        <MarkingSchemeView scheme={question.markingScheme} totalMarks={question.totalMarks} />
+                    </Dialog>
                 )}
             </div>
         </div>
@@ -202,20 +216,22 @@ const PaperPartView = ({ part, onNoteLinkClick }: { part: PaperPart, onNoteLinkC
         <div className="mb-8">
             <h3 className="font-headline text-lg font-bold mb-2 text-center">{part.title}</h3>
             <p className="text-center italic mb-6 text-sm">{part.instructions}</p>
-            {part.questions.map(q => 
-                isMCQPart(q) ? (
-                    <MCQQuestionView 
-                        key={q.id} 
-                        question={q} 
-                        onNoteLinkClick={onNoteLinkClick}
-                        selectedAnswer={answers[q.id]}
-                        onAnswerChange={handleAnswerChange}
-                        isSubmitted={isSubmitted}
-                    />
-                ) : (
-                    <StructuredQuestionView key={q.id} question={q as StructuredQuestion} onNoteLinkClick={onNoteLinkClick} />
-                )
-            )}
+            <div className="space-y-4">
+                {part.questions.map(q => 
+                    isMCQPart(q) ? (
+                        <MCQQuestionView 
+                            key={q.id} 
+                            question={q} 
+                            onNoteLinkClick={onNoteLinkClick}
+                            selectedAnswer={answers[q.id]}
+                            onAnswerChange={handleAnswerChange}
+                            isSubmitted={isSubmitted}
+                        />
+                    ) : (
+                        <StructuredQuestionView key={q.id} question={q as StructuredQuestion} onNoteLinkClick={onNoteLinkClick} />
+                    )
+                )}
+            </div>
              {mcqQuestions.length > 0 && (
                 <div className="flex flex-wrap gap-4 items-center justify-between no-print border-t pt-6 mt-10">
                     {isSubmitted && (
@@ -231,17 +247,16 @@ const PaperPartView = ({ part, onNoteLinkClick }: { part: PaperPart, onNoteLinkC
                         </Card>
                     )}
                     <div className="flex-grow flex justify-end">
-                        {!isSubmitted ? (
-                            <Button onClick={checkAnswers} disabled={Object.keys(answers).length !== total}>
-                                Check Answers ({Object.keys(answers).length} / {total})
+                        <ButtonGroup>
+                            <Button onClick={checkAnswers} disabled={Object.keys(answers).length !== total || isSubmitted}>
+                                {isSubmitted ? 'Answers Checked' : `Check Answers (${Object.keys(answers).length}/${total})`}
                             </Button>
-                        ) : (
-                            <ButtonGroup>
+                            {isSubmitted && (
                                 <Button onClick={reset} variant="outline">
                                     <RefreshCcw className="mr-2 h-4 w-4" /> Try Again
                                 </Button>
-                            </ButtonGroup>
-                        )}
+                            )}
+                        </ButtonGroup>
                     </div>
                 </div>
              )}
@@ -299,7 +314,9 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
     
     const subjectCode = paper.subjectCode?.toString() || 'S';
 
-    const [mainTitle, subTitle, englishTitle] = (isModelPaper && paper.content.title) ? paper.content.title.split('/') : [null, null, null];
+    const [mainTitle, subTitle, englishTitle] = (isModelPaper && typeof paper.title === 'string' && paper.title.includes('/')) 
+    ? paper.title.split('/') 
+    : [paper.title, '', ''];
 
 
     return (
@@ -345,7 +362,7 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                             <p className="font-bold leading-tight">Information & Communication Technology</p>
                         </div>
                          <div className="paper-info-code-boxes">
-                            <div className="paper-info-box-small">{isModelPaper ? '24' : paper.year.toString().slice(-2)}</div>
+                            <div className="paper-info-box-small">{isModelPaper ? paper.year.toString().slice(-2) : paper.year.toString().slice(-2)}</div>
                             <div className="paper-info-box-small">{subjectCode}</div>
                             <div className="paper-info-box-small">{paperType === 'I' ? 'I' : 'II'}</div>
                         </div>
