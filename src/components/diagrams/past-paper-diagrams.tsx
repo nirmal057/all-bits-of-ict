@@ -1,0 +1,304 @@
+
+"use client";
+
+import { cn } from "@/lib/utils";
+
+const KMapCell = ({ val, x, y, className }: { val: string, x: number, y: number, className?: string }) => (
+    <text x={x} y={y} textAnchor="middle" alignmentBaseline="middle" className={cn("text-lg font-bold", className)}>{val}</text>
+);
+
+export const KMap2024Q14 = () => (
+    <svg viewBox="0 0 200 150" className="w-full max-w-xs h-auto">
+        {/* Grid lines */}
+        <line x1="50" y1="50" x2="150" y2="50" className="stroke-foreground" />
+        <line x1="50" y1="90" x2="150" y2="90" className="stroke-foreground" />
+        <line x1="100" y1="10" x2="100" y2="130" className="stroke-foreground" />
+
+        {/* Labels */}
+        <text x="25" y="35" className="text-sm fill-muted-foreground">y</text>
+        <text x="5" y="70" className="text-sm fill-muted-foreground">0</text>
+        <text x="5" y="110" className="text-sm fill-muted-foreground">1</text>
+        <text x="45" y="20" className="text-sm fill-muted-foreground">xz</text>
+        <text x="75" y="35" className="text-sm fill-muted-foreground">00</text>
+        <text x="125" y="35" className="text-sm fill-muted-foreground">01</text>
+        <text x="175" y="35" className="text-sm fill-muted-foreground">11</text>
+        <text x="225" y="35" className="text-sm fill-muted-foreground">10</text>
+        
+        {/* K-Map values */}
+        <KMapCell val="0" x="75" y="70" />
+        <KMapCell val="1" x="125" y="70" />
+        <KMapCell val="0" x="175" y="70" />
+        <KMapCell val="0" x="225" y="70" />
+
+        <KMapCell val="0" x="75" y="110" />
+        <KMapCell val="1" x="125" y="110" />
+        <KMapCell val="0" x="175" y="110" />
+        <KMapCell val="0" x="225" y="110" />
+
+        {/* Grouping */}
+        <rect x="105" y="55" width="40" height="70" rx="5" ry="5" className="fill-primary/20 stroke-primary" strokeWidth="2" />
+    </svg>
+);
+
+
+export const LogicGate2024Q12 = () => (
+    <svg viewBox="0 0 300 150" className="w-full max-w-xs h-auto">
+        <line x1="20" y1="30" x2="80" y2="30" className="stroke-foreground" />
+        <text x="10" y="35">A</text>
+        <line x1="20" y1="70" x2="80" y2="70" className="stroke-foreground" />
+        <text x="10" y="75">B</text>
+
+        <rect x="80" y="20" width="60" height="60" rx="5" className="fill-card stroke-foreground" strokeWidth="1.5" />
+        <text x="110" y="55" textAnchor="middle" className="font-bold text-2xl">X</text>
+
+        <line x1="140" y1="50" x2="200" y2="50" className="stroke-foreground" />
+
+        <text x="250" y="55">C</text>
+    </svg>
+)
+
+export const MotherboardDiagram2024Q5 = () => (
+    <svg viewBox="0 0 400 300" className="w-full max-w-md h-auto bg-muted/10 p-2 border rounded-lg">
+        {/* Main board */}
+        <rect x="10" y="10" width="380" height="280" rx="10" className="fill-background stroke-border" strokeWidth="2"/>
+
+        {/* CPU Socket (X) */}
+        <rect x="150" y="100" width="100" height="100" className="fill-muted stroke-foreground" />
+        <text x="200" y="150" textAnchor="middle" className="font-bold">CPU</text>
+        <line x1="130" y1="130" x2="150" y2="130" className="stroke-foreground" marker-end="url(#arrow)" />
+        <text x="125" y="135" textAnchor="end" className="font-bold">X</text>
+
+        {/* RAM Slots (Y) */}
+        <rect x="270" y="80" width="20" height="140" className="fill-muted stroke-foreground" />
+        <rect x="300" y="80" width="20" height="140" className="fill-muted stroke-foreground" />
+        <line x1="330" y1="150" x2="300" y2="150" className="stroke-foreground" marker-end="url(#arrow)" />
+        <text x="335" y="155" className="font-bold">Y</text>
+
+        {/* PCIe Slot (Z) */}
+        <rect x="100" y="240" width="200" height="20" className="fill-muted stroke-foreground" />
+        <line x1="200" y1="230" x2="200" y2="240" className="stroke-foreground" marker-end="url(#arrow)" />
+        <text x="200" y="225" textAnchor="middle" className="font-bold">Z</text>
+
+
+        {/* Ports */}
+        <g transform="translate(20, 20)">
+            <rect width="60" height="100" className="fill-muted/50 stroke-border" />
+            <text x="30" y="-5" textAnchor="middle" className="text-xs">I/O Ports</text>
+
+            <rect y="10" width="15" height="15" className="fill-pink-400/50" />
+            <text x="20" y="22" className="font-bold text-xs">C</text>
+
+            <rect y="30" width="15" height="15" className="fill-blue-400/50" />
+             <text x="20" y="42" className="font-bold text-xs">E</text>
+
+            <rect y="50" width="15" height="15" className="fill-green-400/50" />
+            <text x="20" y="62" className="font-bold text-xs">D</text>
+        </g>
+        
+         {/* Storage Connector (A) */}
+        <g transform="translate(30, 240)">
+            <rect width="50" height="20" className="fill-muted stroke-foreground" />
+            <line x1="55" y1="10" x2="50" y2="10" className="stroke-foreground" marker-end="url(#arrow)"/>
+            <text x="60" y="15" className="font-bold">A</text>
+        </g>
+        
+         {/* ROM BIOS (B) */}
+        <g transform="translate(330, 30)">
+            <rect width="40" height="20" className="fill-black stroke-foreground" />
+             <line x1="320" y1="40" x2="330" y2="40" className="stroke-foreground" marker-end="url(#arrow)"/>
+            <text x="315" y="45" textAnchor="end" className="font-bold">B</text>
+        </g>
+    </svg>
+)
+
+export const DFD2023P1Q28 = () => (
+    <svg viewBox="0 0 450 300" className="w-full max-w-lg h-auto">
+      {/* External Entity */}
+      <rect x="20" y="125" width="80" height="50" rx="5" className="fill-card stroke-foreground" strokeWidth="1.5" />
+      <text x="60" y="152.5" textAnchor="middle">සාමාජිකයා</text>
+      
+      {/* Process 1 */}
+      <ellipse cx="200" cy="70" rx="60" ry="30" className="fill-card stroke-foreground" strokeWidth="1.5"/>
+      <text x="200" y="65" textAnchor="middle" className="text-sm">1.0</text>
+      <text x="200" y="80" textAnchor="middle" className="text-sm">පොත් සෙවීම</text>
+
+      {/* Process 2 */}
+       <ellipse cx="200" cy="230" rx="60" ry="30" className="fill-card stroke-foreground" strokeWidth="1.5"/>
+      <text x="200" y="225" textAnchor="middle" className="text-sm">2.0</text>
+      <text x="200" y="240" textAnchor="middle" className="text-sm">පොත් තාවකාලිකව</text>
+      
+      {/* Process 3 */}
+       <ellipse cx="370" cy="150" rx="60" ry="30" className="fill-card stroke-foreground" strokeWidth="1.5"/>
+      <text x="370" y="145" textAnchor="middle" className="text-sm">3.0</text>
+      <text x="370" y="160" textAnchor="middle" className="text-sm">පොත් නැවත භාරදීම</text>
+      
+      {/* Data Stores */}
+      <rect x="280" y="20" width="100" height="40" className="fill-card stroke-foreground" strokeWidth="1.5" strokeDasharray="5,5"/>
+      <text x="330" y="45" textAnchor="middle">D1 පොත්</text>
+      <line x1="280" y1="40" x2="380" y2="40" className="stroke-foreground" />
+      
+      <rect x="280" y="240" width="100" height="40" className="fill-card stroke-foreground" strokeWidth="1.5" strokeDasharray="5,5"/>
+      <text x="330" y="265" textAnchor="middle">D2 සාමාජිකයින්</text>
+      <line x1="280" y1="260" x2="380" y2="260" className="stroke-foreground" />
+
+      {/* Arrows */}
+      <line x1="100" y1="135" x2="180" y2="85" markerEnd="url(#arrow)" className="stroke-foreground" />
+      <text x="140" y="100" className="text-xs fill-muted-foreground">(P)</text>
+      <line x1="180" y1="55" x2="100" y2="125" markerEnd="url(#arrow)" className="stroke-foreground" />
+      <text x="120" y="80" className="text-xs fill-muted-foreground">සෙවුම් ප්‍රතිඵල</text>
+
+      <line x1="200" y1="100" x2="200" y2="200" markerEnd="url(#arrow)" className="stroke-foreground" />
+      <text x="205" y="150" className="text-xs fill-muted-foreground">(Q)</text>
+
+      <line x1="260" y1="230" x2="300" y2="240" markerEnd="url(#arrow)" className="stroke-foreground" />
+      <text x="280" y="225" className="text-xs fill-muted-foreground">(R)</text>
+
+      <line x1="280" y1="40" x2="250" y2="65" markerEnd="url(#arrow)" className="stroke-foreground" />
+      <line x1="330" y1="240" x2="350" y2="180" markerEnd="url(#arrow)" className="stroke-foreground" />
+
+      <line x1="100" y1="165" x2="310" y2="160" markerEnd="url(#arrow)" className="stroke-foreground" />
+      <text x="200" y="175" className="text-xs fill-muted-foreground">(S)</text>
+
+    </svg>
+);
+
+
+export const ERDiagram2023P1Q34 = () => (
+     <svg viewBox="0 0 350 250" className="w-full max-w-sm h-auto">
+        <rect x="125" y="100" width="100" height="50" rx="5" className="fill-card stroke-foreground" strokeWidth="1.5" />
+        <text x="175" y="128" textAnchor="middle" className="font-semibold">Employee</text>
+
+        {/* Attributes */}
+        <g>
+            <line x1="175" y1="100" x2="175" y2="50" className="stroke-foreground" />
+            <ellipse cx="175" cy="30" rx="60" ry="20" className="fill-card stroke-foreground" strokeWidth="1.5" />
+            <text x="175" y="33" textAnchor="middle" className="text-sm underline">Employee_Number</text>
+        </g>
+        <g>
+            <line x1="225" y1="110" x2="285" y2="80" className="stroke-foreground" />
+            <ellipse cx="295" cy="60" rx="50" ry="20" className="fill-card stroke-foreground" strokeWidth="1.5" />
+            <text x="295" y="63" textAnchor="middle" className="text-sm">Employee_Name</text>
+        </g>
+        <g>
+            <line x1="125" y1="110" x2="65" y2="80" className="stroke-foreground" />
+            <ellipse cx="55" cy="60" rx="50" ry="20" className="fill-card stroke-foreground" strokeWidth="1.5" />
+            <text x="55" y="63" textAnchor="middle" className="text-sm">Designation</text>
+        </g>
+         <g>
+            <line x1="125" y1="140" x2="65" y2="170" className="stroke-foreground" />
+            <ellipse cx="55" cy="190" rx="50" ry="20" className="fill-card stroke-foreground" strokeWidth="1.5" />
+            <text x="55" y="193" textAnchor="middle" className="text-sm">Qualifications</text>
+             <ellipse cx="55" cy="190" rx="45" ry="16" className="fill-card stroke-foreground" strokeWidth="1.5" />
+        </g>
+         <g>
+            <line x1="225" y1="140" x2="285" y2="170" className="stroke-foreground" />
+            <ellipse cx="295" cy="190" rx="55" ry="20" className="fill-card stroke-foreground" strokeWidth="1.5" />
+            <text x="295" y="193" textAnchor="middle" className="text-sm">Date_of_Birth</text>
+
+            <line x1="295" y1="210" x2="295" y2="225" className="stroke-foreground" />
+            <ellipse cx="295" cy="235" rx="25" ry="12" className="fill-card stroke-foreground" strokeDasharray="3" strokeWidth="1.5" />
+             <text x="295" y="238" textAnchor="middle" className="text-sm">Age</text>
+        </g>
+    </svg>
+)
+
+export const ERDiagram2023P1Q35 = () => (
+     <svg viewBox="0 0 400 150" className="w-full max-w-lg h-auto">
+        {/* Lecturer Entity */}
+        <rect x="20" y="50" width="100" height="50" rx="5" className="fill-card stroke-foreground" strokeWidth="1.5" />
+        <text x="70" y="78" textAnchor="middle" className="font-semibold">Lecturer</text>
+        
+        {/* Course Entity */}
+        <rect x="280" y="50" width="100" height="50" rx="5" className="fill-card stroke-foreground" strokeWidth="1.5" />
+        <text x="330" y="78" textAnchor="middle" className="font-semibold">Course</text>
+        
+        {/* Relationship */}
+        <path d="M 120 75 L 180 75 L 200 55 L 220 75 L 280 75" className="fill-none stroke-foreground" strokeWidth="1.5"/>
+        <text x="200" y="45" textAnchor="middle" className="text-sm">Teaches</text>
+
+        {/* Cardinality */}
+        <text x="130" y="70" className="text-sm">1</text>
+        <text x="260" y="70" className="text-sm">M</text>
+    </svg>
+);
+
+export const DFD2023P2Q4 = () => (
+     <svg viewBox="0 0 450 300" className="w-full max-w-lg h-auto">
+      {/* Entities */}
+      <rect x="10" y="50" width="100" height="50" rx="5" className="fill-card stroke-foreground" strokeWidth="1.5" />
+      <text x="60" y="78" textAnchor="middle" className="font-bold">(P)</text>
+      
+      <rect x="10" y="200" width="100" height="50" rx="5" className="fill-card stroke-foreground" strokeWidth="1.5" />
+      <text x="60" y="228" textAnchor="middle" className="font-bold">(W)</text>
+
+      {/* Processes */}
+      <ellipse cx="220" cy="50" rx="60" ry="30" className="fill-card stroke-foreground" strokeWidth="1.5"/>
+      <text x="220" y="45" textAnchor="middle" className="text-sm">1.0</text>
+      <text x="220" y="60" textAnchor="middle" className="font-bold text-sm">(R)</text>
+      
+      <ellipse cx="220" cy="150" rx="60" ry="30" className="fill-card stroke-foreground" strokeWidth="1.5"/>
+      <text x="220" y="145" textAnchor="middle" className="text-sm">2.0</text>
+      <text x="220" y="160" textAnchor="middle" className="font-bold text-sm">(U)</text>
+      
+      <ellipse cx="220" cy="250" rx="60" ry="30" className="fill-card stroke-foreground" strokeWidth="1.5"/>
+      <text x="220" y="245" textAnchor="middle" className="text-sm">3.0</text>
+      <text x="220" y="260" textAnchor="middle" className="font-bold text-sm">Student Mgt</text>
+
+      {/* Data Stores */}
+      <rect x="330" y="50" width="100" height="40" className="fill-card stroke-foreground" strokeWidth="1.5" strokeDasharray="5,5"/>
+      <text x="380" y="70" textAnchor="middle">D1 (S)</text>
+      <line x1="330" y1="70" x2="430" y2="70" className="stroke-foreground" />
+      
+      <rect x="330" y="230" width="100" height="40" className="fill-card stroke-foreground" strokeWidth="1.5" strokeDasharray="5,5"/>
+      <text x="380" y="250" textAnchor="middle">D2 (T)</text>
+      <line x1="330" y1="250" x2="430" y2="250" className="stroke-foreground" />
+      
+      {/* Arrows */}
+      <line x1="110" y1="60" x2="160" y2="60" markerEnd="url(#arrow)" className="stroke-foreground"/>
+      <text x="135" y="55" textAnchor="middle" className="text-xs">Student No + Req Details</text>
+      
+      <line x1="160" y1="40" x2="110" y2="40" markerEnd="url(#arrow)" className="stroke-foreground"/>
+      <text x="135" y="35" textAnchor="middle" className="text-xs">Results</text>
+      
+      <line x1="280" y1="65" x2="330" y2="65" markerEnd="url(#arrow)" className="stroke-foreground"/>
+      <text x="305" y="60" textAnchor="middle" className="text-xs">(Q)</text>
+      
+      <line x1="110" y1="150" x2="160" y2="150" markerEnd="url(#arrow)" className="stroke-foreground"/>
+      <text x="135" y="145" textAnchor="middle" className="text-xs">Student No</text>
+      
+      <line x1="160" y1="160" x2="110" y2="160" markerEnd="url(#arrow)" className="stroke-foreground"/>
+      <text x="135" y="175" textAnchor="middle" className="text-xs">Student Details</text>
+      
+      <line x1="110" y1="240" x2="160" y2="240" markerEnd="url(#arrow)" className="stroke-foreground"/>
+      <text x="135" y="235" textAnchor="middle" className="text-xs">Student Details</text>
+      
+      <line x1="160" y1="260" x2="110" y2="260" markerEnd="url(#arrow)" className="stroke-foreground"/>
+      <text x="135" y="275" textAnchor="middle" className="text-xs">Confirmation</text>
+      
+      <line x1="280" y1="250" x2="330" y2="250" markerEnd="url(#arrow)" className="stroke-foreground" />
+      <text x="305" y="245" textAnchor="middle" className="text-xs">Student Details</text>
+      
+      <line x1="330" y1="260" x2="280" y2="260" markerEnd="url(#arrow)" className="stroke-foreground" />
+      <text x="305" y="275" textAnchor="middle" className="text-xs">Student Details</text>
+
+    </svg>
+)
+
+const diagrams: Record<string, React.FC> = {
+    "2024-p1-q12": LogicGate2024Q12,
+    "2024-p1-q14": KMap2024Q14,
+    "2024-p1-q5": MotherboardDiagram2024Q5,
+    "2023-p1-q28": DFD2023P1Q28,
+    "2023-p1-q34": ERDiagram2023P1Q34,
+    "2023-p1-q35": ERDiagram2023P1Q35,
+    "2023-p2-q4a": DFD2023P2Q4,
+};
+
+export const PastPaperDiagram = ({ id }: { id: string }) => {
+    const DiagramComponent = diagrams[id];
+    if (!DiagramComponent) {
+        return <div className="p-4 bg-destructive/10 text-destructive-foreground border border-destructive rounded-md">Error: Diagram '{id}' not found.</div>;
+    }
+    return <div className="flex justify-center my-4"><DiagramComponent /></div>;
+};
+

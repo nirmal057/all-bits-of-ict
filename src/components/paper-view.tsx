@@ -13,6 +13,21 @@ import { Progress } from './ui/progress';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './ui/accordion';
 import { ButtonGroup } from './ui/button-group';
 import { NoteView } from './note-view';
+import { PastPaperDiagram } from './diagrams/past-paper-diagrams';
+
+
+const parseQuestionContent = (content: string) => {
+    const regex = /\[DIAGRAM:([^\]]+)\]/g;
+    const parts = content.split(regex);
+
+    return parts.map((part, index) => {
+        if (index % 2 === 1) { // This is a diagram ID
+            return <PastPaperDiagram key={index} id={part} />;
+        }
+        return <div key={index} dangerouslySetInnerHTML={{ __html: part }} />;
+    });
+};
+
 
 interface PaperViewProps {
     paper: Paper | Note; // Allow both Paper and Note for model papers
@@ -39,7 +54,7 @@ const MCQQuestionView = ({
         <div id={question.id} className={cn("p-4 rounded-lg border transition-colors", isSubmitted && (isCorrect ? 'border-green-500 bg-green-50 dark:bg-green-900/20' : isIncorrect ? 'border-red-500 bg-red-50 dark:bg-red-900/20' : ''))}>
             <div className="flex items-start mb-4">
                 <span className="font-bold mr-4">{question.questionNumber}.</span>
-                <div className="flex-grow prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: question.content }} />
+                <div className="flex-grow prose prose-sm max-w-none">{parseQuestionContent(question.content)}</div>
             </div>
             
             <RadioGroup 
@@ -107,7 +122,7 @@ const StructuredQuestionView = ({ question, onNoteLinkClick }: { question: Struc
         <div id={question.id} className="mb-8 break-inside-avoid">
              <div className="flex items-start mb-4">
                 <span className="font-bold mr-4">{question.questionNumber}.</span>
-                <div className="flex-grow prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: question.content }} />
+                <div className="flex-grow prose prose-sm max-w-none">{parseQuestionContent(question.content)}</div>
             </div>
 
             <div className="flex justify-end items-center gap-4 mt-4 no-print">
@@ -188,31 +203,32 @@ const PaperIView = ({ content, onNoteLinkClick }: { content: PaperI; onNoteLinkC
             </div>
 
             <div className="flex flex-wrap gap-4 items-center justify-between no-print border-t pt-6 mt-10">
-                {isSubmitted ? (
-                    <div className="flex-grow">
-                        <p className="text-sm font-semibold text-muted-foreground">Results</p>
-                        <div className='flex items-center gap-4'>
+                 {isSubmitted && (
+                    <Card className="p-4 flex-grow">
+                        <CardHeader className="p-0 pb-2">
+                           <CardTitle className="text-lg">Results</CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-0 flex items-center gap-4">
                             <p className="text-2xl font-bold">{score} / {total}</p>
                             <Progress value={(score/total) * 100} className="w-48" />
-                        </div>
-                    </div>
-                ) : (
-                    <div className='flex-grow'>
-                        {/* Placeholder to keep button on the right */}
-                    </div>
+                             <p className="font-semibold">{((score/total) * 100).toFixed(2)}%</p>
+                        </CardContent>
+                    </Card>
                 )}
                 
-                {!isSubmitted ? (
-                    <Button onClick={checkAnswers} disabled={Object.keys(answers).length !== total}>
-                       Check Answers ({Object.keys(answers).length} / {total})
-                    </Button>
-                ) : (
-                    <ButtonGroup>
-                        <Button onClick={reset} variant="outline">
-                            <RefreshCcw className="mr-2 h-4 w-4" /> Try Again
+                <div className="flex-grow flex justify-end">
+                    {!isSubmitted ? (
+                        <Button onClick={checkAnswers} disabled={Object.keys(answers).length !== total}>
+                           Check Answers ({Object.keys(answers).length} / {total})
                         </Button>
-                    </ButtonGroup>
-                )}
+                    ) : (
+                        <ButtonGroup>
+                            <Button onClick={reset} variant="outline">
+                                <RefreshCcw className="mr-2 h-4 w-4" /> Try Again
+                            </Button>
+                        </ButtonGroup>
+                    )}
+                </div>
             </div>
         </div>
     );

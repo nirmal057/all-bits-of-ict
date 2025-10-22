@@ -10,7 +10,7 @@ export const paper2023: Paper = {
     confidentiality: "Confidential",
     content: {
       title: "Paper I",
-      instructions: "* Answer all the questions.\n* Write your Index Number in the space provided in the answer sheet.\n* Instructions are also given on the back of the answer sheet. Follow those carefully.\n* In each of the questions 1 to 50, pick one of the alternatives from (1), (2), (3), (4), (5) which is correct or most appropriate and mark your response on the answer sheet with a cross (x) in accordance with the instructions given on the back of the answer sheet.\n* Use of calculators is not allowed.",
+      instructions: "* Answer all the questions.\\n* Write your Index Number in the space provided in the answer sheet.\\n* Instructions are also given on the back of the answer sheet. Follow those carefully.\\n* In each of the questions 1 to 50, pick one of the alternatives from (1), (2), (3), (4), (5) which is correct or most appropriate and mark your response on the answer sheet with a cross (x) in accordance with the instructions given on the back of the answer sheet.\\n* Use of calculators is not allowed.",
       questions: [
         {
           id: "pq-2023-p1-1",
@@ -103,7 +103,7 @@ export const paper2023: Paper = {
         {
             id: "pq-2023-p1-12",
             questionNumber: 12,
-            content: "<p>ආදාන දෙකක් සහිත තාර්කික ද්වාරයක් X මගින් දැක්වෙන පහත තර්කන පරිපථය සලකන්න.</p><img src='https://firebasestorage.googleapis.com/v0/b/firebase-studio-app-pro-p2.appspot.com/o/asset-mirror%2Fc63401fa-8086-4f47-8179-11c7755e3960?alt=media&token=4892c55b-eb9b-4395-8850-844c80b5550a' alt='Logic circuit diagram for Q12'/><p>A = 0 සහ B = 1 වන විට C ප්‍රතිදානය 0 වීමට X පහත කවරක් විය යුතු ද?</p><p>I – NAND ද්වාරයක්</p><p>II – NOR ද්වාරයක්</p><p>III – XOR ද්වාරයක්</p>",
+            content: `<p>ආදාන දෙකක් සහිත තාර්කික ද්වාරයක් X මගින් දැක්වෙන පහත තර්කන පරිපථය සලකන්න.</p><p>[DIAGRAM:2024-p1-q12]</p><p>A = 0 සහ B = 1 වන විට C ප්‍රතිදානය 0 වීමට X පහත කවරක් විය යුතු ද?</p><p>I – NAND ද්වාරයක්</p><p>II – NOR ද්වාරයක්</p><p>III – XOR ද්වාරයක්</p>`,
             options: ["I පමණි", "I සහ II පමණි", "I සහ III පමණි", "II සහ III පමණි", "I, II සහ III යන සියල්ලම"],
             correctAnswer: 2,
             relatedNoteId: "note-4-1-0"
@@ -119,102 +119,98 @@ export const paper2023: Paper = {
         {
             id: "pq-2023-p1-14",
             questionNumber: 14,
-            content: "<p>පරිගණකයක ක්‍රියාත්මක වන ක්‍රමලේඛයක්, ක්‍රියායනයක් (process) ලෙස හැඳින්වේ. ක්‍රියායනයකට අදාළ තත්ත්ව සංක්‍රාන්ති පිළිවෙළක් (state transition sequence) විය හැක්කේ පහත කවරක් ද?</p>",
-            options: ["නව → සූදානම් → ක්‍රියාත්මක → අවසන්", "නව → අවහිර කළ → අවසන්", "නව → සූදානම් → අවහිර කළ → ක්‍රියාත්මක → අවසන්", "නව → ක්‍රියාත්මක → සූදානම් → ක්‍රියාත්මක → අවසන්", "නව → අවහිර කළ → සූදානම් → ක්‍රියාත්මක → අවසන්"],
-            correctAnswer: 1,
-            relatedNoteId: "note-5-3-0"
+            content: "<p>දී ඇති කානෝ සිතියම හරහා ලබාගත හැකි සරලතම බූලීය ප්‍රකාශය කුමක් ද?</p><p>[DIAGRAM:2024-p1-q14]</p>",
+            options: ["y", "xz", "x̄z", "z̄", "y + x̄z"],
+            correctAnswer: 3,
+            relatedNoteId: "note-4-2-0"
         },
         {
             id: "pq-2023-p1-15",
             questionNumber: 15,
-            content: "<p>අමර පරිගණකය පණගන්වා පැතුරුම්පත් යෙදුමක් ආරම්භ කරයි. ඉන්පසු ඔහු වෙබ් අතරික්සුවක්ද විවෘත කරයි. ඔහුගේ පරිගණකයේ සකසනය මත ධාවනය වන්නන්ගේ නිවැරදි අනුපිළිවෙළක් විය හැක්කේ පහත කවරක් ද?</p>",
-            options: ["BIOS→ OS → පැතුරුම්පත් ක්‍රියායනය OS වෙබ් අතරික්සු ක්‍රියායනය → OS →", "BIOS → පැතුරුම්පත් ක්‍රියායනය OS වෙබ් අතරික්සු ක්‍රියායනය → OS → පැතුරුම්පත් ක්‍රියායනය", "BIOS → පැතුරුම්පත් ක්‍රියායනය වෙබ් අතරික්සු ක්‍රියායනය → OS", "BIOS→ OS → පැතුරුම්පත් ක්‍රියායනය → වෙබ් අතරික්සු ක්‍රියායනය → OS", "BIOS→ OS → පැතුරුම්පත් ක්‍රියායනය → වෙබ් අතරික්සු ක්‍රියායනය → පැතුරුම්පත් ක‍්‍රියායනය → වෙබ් අතරික්සු ක්‍රියායනය"],
-            correctAnswer: 1,
+            content: "<p>ක්‍රියායන පාලන ඛණ්ඩය (PCB) සම්බන්ධයෙන් පහත කවරක් නිවැරදි වේ ද?</p><p>A – එය ක්‍රියායනයක (process) තොරතුරු කළමනාකරණය කිරීම සඳහා මෙහෙයුම් පද්ධතිය විසින් භාවිත කරනු ලබන දත්ත ව්‍යුහයකි.</p><p>B – එය ක්‍රමලේඛයක් සම්පාදනයේ (compilation) දී සෑදේ.</p><p>C – PCB දෙකක Program Counter අගයන් එක සමාන විය හැකි ය.</p>",
+            options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C යන සියල්ල ම"],
+            correctAnswer: 3,
             relatedNoteId: "note-5-3-0"
         },
         {
             id: "pq-2023-p1-16",
             questionNumber: 16,
-            content: "<p>පහත කවර ප්‍රකාශ නිවැරදි වේ ද?</p><p>A – ජාලයකට ඇතුළුවන සියලු පැකට්ටු පරීක්ෂා කරන පැකට්ටු පෙරහනක් ලෙස ගිනිපවුරක් (firewall) ක්‍රියාකරයි.</p><p>B – සම්මත ක්‍රමලේඛයක් ලෙස පෙනී සිටිමින් පරිශීලකයන් රවටන අනිෂ්ට මෘදුකාංගයක් ට්‍රෝජන් අශ්වයකු ලෙස හැඳින්වේ.</p><p>C - ශක්තිමත් මුරපදයක (password) කැපිටල් අකුරු (upper case), කුඩා අකුරු (lower case), ඉලක්කම් සහ සංකේත (symbols) සංයෝජනයක් ප්‍රමාණවත් දිගකින් තිබිය යුතු ය.</p>",
-            options: ["A පමණි", "B පමණි.", "C පමණි.", "A සහ B පමණි", "A, B සහ C යන සියල්ලම"],
-            correctAnswer: 5,
-            relatedNoteId: "note-6-11-0"
+            content: "<p>අමර බහු-පරිශීලක පරිගණකයක් පණගන්වයි. එය ආරම්භ වූ විට සාමා එම පරිගණකයට ටර්මිනලයකින් පුරාන (login) වී වෙබ් අතරික්සුවක් අරඹයි. මද වේලාවකට පසුව සාමා තම පයිතන් කේතයේ වැඩකටයුතු කිරිම සඳහා පාඨ සංස්කාරකයක් ද (text editor) අරඹයි. ඉන්පසු රාණි ද මෙම පරිගණකයට වෙනත් ටර්මිනලයකින් පුරන වී වෙබ් අතරික්සුවක් අරඹයි. එම පරිගණකයේ සකසනය මත ධාවනය වන්නන්ගේ නිවැරදි අනුපිළිවෙළක් විය හැක්කේ පහත කවරක් ද?</p>",
+            options: ["BIOS → OS → සාමාගේ වෙබ් අතරික්සු ක්‍රියායනය → OS → සාමගේ පාඨ සංස්කාරක ක්‍රියායනය → OS → රාණිගේ වෙබ් අතරික්සු ක්‍රියායනය → OS -→ සාමගේ පාඨ සංස්කාරක ක්‍රියායනය → ...", "BIOS → OS → සාමාගේ වෙබ් අතරික්සු ක්‍රියායනය → සාමගේ පාඨ සංස්කාරක ක්‍රියායනය → OS → රාණිගේ වෙබ් අතරික්සු ක්‍රියායනය → OS → සාමාගේ වෙබ් අතරික්සු ක්‍රියායනය → ...", "BIOS → සාමාගේ වෙබ් අතරික්සු ක්‍රියායනය → සාමගේ පාඨ සංස්කාරක ක්‍රියායනය → OS → රාණිගේ වෙබ් අතරික්සු ක්‍රියායනය → OS → සාමිගේ පාඨ සංස්කාරක ක්‍රියායනය → ...", "OS → BIOS → සාමාගේ වෙබ් අතරික්සු ක්‍රියායනය → OS → සාමිගේ පාඨ සංස්කාරක ක‍්‍රියායනය → OS → රාණිගේ වෙබ් අතරික්සු ක්‍රියායනය → OS → සාමාගේ වෙබ් අතරික්සු ක්‍රියායනය → ...", "OS → BIOS → සාමාගේ වෙබ් අතරික්සු ක්‍රියායනය → සාමගේ පාඨ සංස්කාරක ක්‍රියායනය → OS → රාණිගේ වෙබ් අතරික්සු ක්‍රියායනය → OS → සාමාගේ වෙබ් අතරික්සු ක‍්‍රියායනය →..."],
+            correctAnswer: 1,
+            relatedNoteId: "note-5-3-0"
         },
         {
             id: "pq-2023-p1-17",
             questionNumber: 17,
-            content: "<p>පහත කවර ප්‍රකාශ නිවැරදි වේ ද?</p><p>A – ගුප්ත කේතනයේ (encryption) එක් භාවිතයක් වන්නේ දත්තවල රහස්‍යභාවය සහතික කර ගැනීමයි.</p><p>B – අසමමිතික (asymmetric) ගුප්ත කේතනය භාවිත කරන විට, සෑම පරිශීලකයෙක් සතුවම අසමාන යතුරු යුගලයක් තිබිය යුතු ය.</p><p>C - සමමිතික ගුප්ත කේතනය භාවිත කොට තොරතුරු හුවමාරු කරගැනීමේදී පරිශීලකයන් පොදු යතුරක් හවුලේ පරිහරණය කළ යුතු ය.</p>",
-            options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C යන සියල්ලම"],
-            correctAnswer: 3,
-            relatedNoteId: "note-6-11-0"
+            content: "<p>ඩිස්කයක කට්ටියක් (block) බයිට 512 ක් වේ. බයිට 1959 ක විශාලත්වයකින් යුත් ගොනුවක් එම ඩිස්කයේ ආචය කළ විට, එම ගොනුවට වෙන් කරන ලද බයිට කොපමණ සංඛ්‍යාවක් අපතේ යනු ඇති ද?</p>",
+            options: ["89", "423", "512", "601", "1447"],
+            correctAnswer: 1,
+            relatedNoteId: "note-5-2-0"
         },
         {
             id: "pq-2023-p1-18",
             questionNumber: 18,
-            content: "<p>ඉරට්ටේ සමතා (even parity) පද්ධතියක දෝෂ සහිතව ලද බයිටය ලෙස සැලකිය හැක්කේ පහත ඒවායින් කවරක් ද?</p>",
-            options: ["01010101", "10010011", "10110010", "11011001", "11100010"],
-            correctAnswer: 4,
+            content: `<p>පහත රූප දෙක සම්බන්ධයෙන් දී ඇති කවර වගන්ති (I, II, III) නිවැරදි ද? (සැ.යු. V – වෝල්ටීයතාව t - කාලය)</p><p>[DIAGRAM:2024-p1-q18]</p><p>I – A ප්‍රතිසම (analog) සංඥාවක් නිරූපණය කරයි.</p><p>II – B අංකිත (digital) සංඥාවක් නිරූපණය කරයි.</p><p>III – B යනු A හි සංඛ්‍යාංකනය (digitize) කළ ස්වරූපයයි.</p>`,
+            options: ["I පමණි", "II පමණි", "III පමණි", "II සහ III පමණි", "I, II සහ III යන සියල්ල ම"],
+            correctAnswer: 5,
             relatedNoteId: "note-6-3-0"
         },
         {
             id: "pq-2023-p1-19",
             questionNumber: 19,
-            content: `<p>පහත A සිට E තෙක් නම් කර ඇති උපාංග, 1 සිට 5 තෙක් නම් කර ඇති විස්තර සමග ගළපන්න.</p>
-            <table class="w-full">
-            <tr><td class="w-1/2"><b>උපාංගය</b><br>A. සේවාලාභියා (client)<br>B. නාභිය (hub)<br>C. මං හසුරුව (router)<br>D. සේවාදායකය (server)<br>E. ස්විචය</td>
-            <td class="w-1/2"><b>විස්තරය</b><br>1 – පරිශීලක භාවිතය සඳහා ජාල ක්‍රමලේඛ (network programs) සහ දත්ත ගොනු ගබඩා කරයි<br>2 - ස්ථානීය පෙදෙස් ජාලයක් (LAN) සහ පුළුල් පෙදෙස් ජාලයක් (WAN) සම්බන්ධ කළ හැකි උපාංගයකි<br>3 – පණිවිඩයක් ලද විට මෙය එම පණිවිඩය ලැබිය යුතු පරිගණකය සම්බන්ධ කර ඇති කෙවෙනියේ (port) පමණක් එය සම්ප්‍රේෂණය කරයි<br>4 - අනෙකුත් පරිගණකවලින් සේවා සහ අන්තර්ගත (content) ඉල්ලා සිටියි<br>5 – පණිවිඩයක් ලද විට මෙය එම පණිවිඩය සියලු කෙවෙනි හරහා සම්බන්ධිත සියලු සත්කාරක (hosts) වෙත විකාශ (broadcast) කරයි</td></tr>
-            </table>`,
-            options: ["A-1, B-5, C-4, D-2, E-3", "A-2, B-4, C-3, D-5, E-1", "A-3, B-2, C-1, D-4, E-5", "A-4, B-5, C-2, D-1, E-3", "A-5, B-1, C-2, D-3, E-4"],
-            correctAnswer: 4,
-            relatedNoteId: "note-6-7-0"
+            content: "<p>සමත්ව (parity) බිටු සම්බන්ධයෙන් පහත කවරක් නිවැරදි ද?</p>",
+            options: ["බිටු සමූහයක සමත්ව බිටුව, එම බිටු සමූහය සන්නිවේදනයෙන් පසුව හරිගැස්සවෙයි.", "බිටු සමූහයක සමත්ව බිටුව තෝරාගැනෙනුයේ එම සමූහයේ මුළු 1-බිටු ගණන ඉරට්ටේ හෝ ඔත්තේ හෝ වන පරිදි ය.", "සන්නිවේදනයක සම්ප්‍රේෂණ වේගය සමත්ව බිටු මගින් වැඩි කෙරේ.", "වැරදි නිවැරදි කිරීමට, සන්නිවේදනයකින් පසුව සමත්ව බිටු එකතු කෙරේ.", "දත්ත සම්ප්‍රේෂණයකට අවශ්‍ය ගුප්ත කේතනය (encryption) සමත්ව බිටු මගින් සැපයේ."],
+            correctAnswer: 2,
+            relatedNoteId: "note-6-3-0"
         },
         {
             id: "pq-2023-p1-20",
             questionNumber: 20,
-            content: "<p>පහත ඡේදයේ A සහ B හිස් තැන්වලට සුදුසු ආදේශක සහිත පිළිතුර තෝරාගන්න.</p><p>අන්තර්ජාලයේදී, සත්කාරකයක් (host) එහි IP යොමුවෙන් (address) හඳුනාගැනේ. IPv4 හිදී සත්කාරක හඳුනාගැනීමට සෑම IP යොමුවක්ම බිටු A කින් සමන්විත වේ. IPv6 ලෙස හඳුන්වන නව සංස්කරණයේදී IP යොමුවක් බිටු B කින් සමන්විත වේ.</p>",
-            options: ["A = 32, B = 48", "A = 32, B = 128", "A = 48, B = 32", "A = 48, B = 128", "A = 128, B = 32"],
-            correctAnswer: 2,
-            relatedNoteId: "note-6-6-0"
+            content: "<p>පොදු ස්විච දුරකථන ජාල (PSTN) මඟකින් ප්‍රතිසම (analog) සංඥාවක් ලද විට මොඩමයකින් කුමක් සිදු වේ ද?</p>",
+            options: ["වඩාත් පැහැදිලි ගුණය සඳහා එය සංඥාව විස්තාරණය (amplify) කරයි.", "ආචයනය (storage) සඳහා එය සංඥාව සම්පීඩනය (compress) කරයි.", "එය සංඥාව යළි අංකිත (digital) ස්වරූපයට විමුර්ඡනය (demodulate) කරයි.", "එය ආරක්ෂාව සඳහා සංඥාව ගුප්ත කේතනය (encrypt) කරයි.", "සම්ප්‍රේෂණය සඳහා එය සංඥාව තවදුරටත් මුර්ඡනය (modulate) කරයි."],
+            correctAnswer: 3,
+            relatedNoteId: "note-6-4-0"
         },
         {
             id: "pq-2023-p1-21",
             questionNumber: 21,
-            content: "<p>වසම් නාම පද්ධතිය (DNS) සම්බන්ධයෙන් පහත කවර ප්‍රකාශ නිවැරදි ද?</p><p>A – එය වෙබ් ලිපින IP යොමුවලට සහ IP යොමු වෙබ් ලිපිනවලට අනුරූපණය (map) කරයි.</p><p>B – HTTP, DNS මගින් සපයන සේවා භාවිත කරයි.</p><p>C - DNS වසම් නාම ධූරාවලියක් පවත්වා ගනියි.</p>",
-            options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C යන සියල්ලම"],
-            correctAnswer: 5,
-            relatedNoteId: "note-6-9-0"
+            content: "<p>ජාලයක ඇති ස්විචයක් වඩාත් හොඳින් විස්තර කරන්නේ පහත කුමන ප්‍රකාශයෙන් ද?</p>",
+            options: ["වඩාත් පැහැදිලි සම්ප්‍රේෂණය සඳහා එය දත්ත සංඥා විස්තාරණය (amplify) කරයි.", "එය සැමවිටම පිටතින් එන සියලු දත්ත ජාලයේ ඇති සෑම උපාංගයකටම විකාශය (broadcast) කරයි.", "වඩාත් කාර්යක්ෂම සම්ප්‍රේෂණය සඳහා එය දත්ත සම්පීඩනය (compress) කරයි.", "දත්ත අපේක්ෂිත උපාංගයට පමණක් එය දත්ත යොමු කරයි.", "අනාගත සැකසුම් (processing) සඳහා එය දත්ත ආචය (store) කරයි."],
+            correctAnswer: 4,
+            relatedNoteId: "note-6-7-0"
         },
         {
             id: "pq-2023-p1-22",
             questionNumber: 22,
-            content: "<p>IP යොමු (addresses) සම්බන්ධයෙන් පහත කවර ප්‍රකාශ නිවැරදි වේ ද?</p><p>A – C පන්තියේ ජාලවල පළමු අෂ්ටක අගය 192 සිට 223 තෙක් වේ.</p><p>B – IPv4 මගින් උපාංග මිලියන 4 ක් දක්වා IP යොමු පැවරීම කළ හැක.</p><p>C - 192.168.0.0 – 192.168.255.255 යනු පෞද්ගලික IP යොමු පරාසයකි.</p>",
-            options: ["A පමණි", "B පමණි", "C පමණි", "A සහ B පමණි", "A සහ C පමණි"],
-            correctAnswer: 5,
+            content: "<p>192.168.100.0/27 IP යොමු කාණ්ඩයේ භාවිතයට ගත හැකි සත්කාරක යොමු කොපමණ පවතී ද?</p>",
+            options: ["16", "30", "32", "62", "64"],
+            correctAnswer: 2,
             relatedNoteId: "note-6-7-0"
         },
         {
             id: "pq-2023-p1-23",
             questionNumber: 23,
-            content: "<p>අසමමිතික යතුරු කේතනය යොදා ගුප්ත කේතනය (encrypt) කළ පණිවිඩයක් අමරට පමණක් කියවීම සඳහා සුරේෂ්ට අවශ්‍ය නම්,</p>",
-            options: ["සුරේෂ් තම පොදු යතුර යොදා පණිවුඩය ගුප්ත කේතනය කළ යුතුය.", "සුරේෂ් තම පෞද්ගලික යතුර යොදා පණිවුඩය ගුප්ත කේතනය කළ යුතුය.", "සුරේෂ්, අමරගේ පොදු යතුර යොදා පණිවුඩය ගුප්ත කේතනය කළ යුතුය.", "සුරේෂ්, අමරගේ පෞද්ගලික යතුර යොදා පණිවුඩය ගුප්ත කේතනය කළ යුතුය.", "සුරේෂ්, අමරගේ පොදු සහ පෞද්ගලික යන යතුරු දෙකම යොදා පණිවුඩය ගුප්ත කේතනය කළ යුතුය."],
-            correctAnswer: 3,
-            relatedNoteId: "note-6-11-0"
+            content: "<p>සම්ප්‍රේෂණ පාලන නියමාවලියේ (TCP) ගුණාංග පහත ඒවායින් කවරක් ද?</p><p>A – සන්නිවේදනයක දෝෂ ඇත්නම් ඒවා හඳුනාගැනීම හා නිවැරදි කිරීම</p><p>B – දත්ත පැකට්ටුවක් ලැබුණු බව ලබන්නා (receiver) එවන්නාට (sender) දැන්විම</p><p>C – දත්ත පැකට්ටු පිළිවෙළින් ලැබෙන බවට සහතික වීම</p>",
+            options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C යන සියල්ල ම"],
+            correctAnswer: 5,
+            relatedNoteId: "note-6-8-0"
         },
         {
             id: "pq-2023-p1-24",
             questionNumber: 24,
-            content: "<p>පහත පද්ධති සඳහා වඩාත් සුදුසු ස්ථාපන ආකාර සහිත වරණය තෝරන්න.</p><p>A – ගුවන්තොටුපළක දැනට පවතින ගුවන් ගමනාගමන පාලන පද්ධතිය වෙනුවට නව පද්ධතියක්</p><p>B – දීප ව්‍යාප්ත සුපිරි වෙළඳසැල් දාමයක ගැණුම්කරුවන්ට මාර්ගගතව භාණ්ඩ ඇණවුම් කිරීමට පද්ධතියක්</p><p>C – කාර්යාලයකදී තමන් ලද සේවා අත්දැකීම් පිළිබඳ මහජන අදහස් ඇතුළත් කිරීමට පද්ධතියක්</p>",
-            options: ["A - ඍජු, B - ඍජු, C - සමාන්තර", "A - ඍජු, B - නියාමක, C - සමාන්තර", "A - සමාන්තර, B - නියාමක, C - ඍජු", "A - සමාන්තර, B - සමාන්තර, C - සමාන්තර", "A - සමාන්තර, B - සමාන්තර, C - නියාමක"],
-            correctAnswer: 3,
-            relatedNoteId: "note-7-9-0"
+            content: "<p>නව පද්ධතියක් නිශ්චිත දිනයක දී සේවාලාභියාට මුදා හැරිය යුතු ය. අර්ධ මුදා හැරීම් (partial deliveries) නොතිබිය යුතු ය. තවද කේතනය (coding) ඇරඹීමට පෙර, පද්ධති නිර්මිතය (system architecture) හා සැලසුම (design) සම්පූර්ණයෙන් නියම කර තිබිය යුතු ය. මෙම පද්ධතිය සංවර්ධනයට සුදුසු ආකෘති පහත ඒවායින් මොනවා ද?</p><p>A – දියඇලි (waterfall)</p><p>B – සර්පිල (spiral)</p><p>C – සුචල්‍ය (agile)</p>",
+            options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C යන සියල්ල ම"],
+            correctAnswer: 1,
+            relatedNoteId: "note-7-3-0"
         },
         {
             id: "pq-2023-p1-25",
             questionNumber: 25,
-            content: "<p>පහත කවරක් ඉ-වාණිජ්‍යය වෙබ් අඩවියකට කාර්යබද්ධ නොවන (non-functional) අවශ්‍යතාවක් වේද?</p>",
-            options: ["සාප්පු ට්‍රොලියට (shopping cart) අයිතම එකතු කිරීමේ හැකියාව", "මාර්ගගතව ගෙවීම් කිරීමට හැකිවීම", "ප්‍රවර්ගය අනුව අයිතම දැක බලා ගැනීමේ හැකියාව", "සෑම අයිතමයක්ම කුඩා ඡායාරූපයක් සහ විස්තරයක් සහිතව පෙන්විය යුතු වීම", "ජනප්‍රිය වෙබ් අතරික්සු හරහා ඉ-වාණිජ්‍යය වෙබ් අඩවියට ප්‍රවේශවීමේ හැකියාව"],
+            content: "<p>මෘදුකාංග සංවර්ධන ව්‍යාපෘතියක ශක්‍යතා විශ්ලේෂණයේදී හඳුනාගැනුනේ මෘදුකාංගය සංවර්ධනය කිරීමට සංවර්ධන කණ්ඩායමට දැනුම සහ කුසලතා නොමැති බව ය. ශක්‍යතා අධ්‍යයනයේ කුමන සංරචකය එම කරුණ හඳුනාගන්නට ඇති ද?</p>",
+            options: ["ආර්ථික ශක්‍යතාව", "නීතිමය ශක්‍යතාව", "මෙහෙයුම් ශක්‍යතාව", "කාල (schedule) ශක්‍යතාව", "තාක්ෂණික ශක්‍යතාව"],
             correctAnswer: 5,
-            relatedNoteId: "note-7-6-0"
+            relatedNoteId: "note-7-5-0"
         },
         {
           id: "pq-2023-p1-26",
@@ -235,7 +231,7 @@ export const paper2023: Paper = {
       {
           id: "pq-2023-p1-28",
           questionNumber: 28,
-          content: `<p>පුස්තකාල කළමනාකරණ පද්ධතියකට අදාළ පහත දත්ත ගැලීම් සටහනේ (P) සිට (S) තෙක් ලේබල සඳහා සුදුසු ආදේශක සහිත වරණය තෝරන්න.</p><img src="https://firebasestorage.googleapis.com/v0/b/firebase-studio-app-pro-p2.appspot.com/o/asset-mirror%2Fdfd-2023-p1-28.png?alt=media" alt="DFD for library system" />`,
+          content: "<p>පුස්තකාල කළමනාකරණ පද්ධතියකට අදාළ පහත දත්ත ගැලීම් සටහනේ (P) සිට (S) තෙක් ලේබල සඳහා සුදුසු ආදේශක සහිත වරණය තෝරන්න.</p><p>[DIAGRAM:2023-p1-q28]</p>",
           options: ["(P) – මූලපදය (keyword), (Q) – සාමාජික අංකය, (R) – පොත් විස්තර, (S) – පොත් විස්තර", "(P) – මූලපදය, (Q) – මූලපදය, (R) – පොත් විස්තර, (S) – සාමාජික අංකය", "(P) – මූලපදය, (Q) – මූලපදය, (R) – පොත් විස්තර, (S) – මූලපදය", "(P) – සාමාජික අංකය, (Q) – මූලපදය, (R) – සාමාජික අංකය, (S) – සාමාජික අංකය", "(P) – සාමාජික අංකය, (Q) – සාමාජික අංකය, (R) – පොත් විස්තර, (S) – පොත් විස්තර"],
           correctAnswer: 2,
           relatedNoteId: "note-7-6-0"
@@ -292,7 +288,7 @@ export const paper2023: Paper = {
       {
           id: "pq-2023-p1-34",
           questionNumber: 34,
-          content: `<p>රූපයේ Employee භූතාර්ථය දත්ත සමුදායක නිරූපණය කිරීමේදී පහත කවරක් ඇතුළත් නොකළ යුතු ද?</p><img src='https://firebasestorage.googleapis.com/v0/b/firebase-studio-app-pro-p2.appspot.com/o/asset-mirror%2Fer-2023-p1-34.png?alt=media' alt='ER Diagram for Employee' />`,
+          content: "<p>රූපයේ Employee භූතාර්ථය දත්ත සමුදායක නිරූපණය කිරීමේදී පහත කවරක් ඇතුළත් නොකළ යුතු ද?</p><p>[DIAGRAM:2023-p1-q34]</p>",
           options: ["Date_of_Birth", "Designation", "Employee_Name", "Employee_Number", "Qualifications"],
           correctAnswer: 1, 
           relatedNoteId: "note-8-2-0"
@@ -300,7 +296,7 @@ export const paper2023: Paper = {
       {
           id: "pq-2023-p1-35",
           questionNumber: 35,
-          content: `<p>පහත ER රූපසටහන, සම්බන්ධක ආකෘතියට (relational model) නිවැරදිව අනුරූපණය (map) කළ විට දී ලැයිස්තුගත කර ඇති කවර සම්බන්ධතා ලැබේ ද?</p><img src='https://firebasestorage.googleapis.com/v0/b/firebase-studio-app-pro-p2.appspot.com/o/asset-mirror%2Fer-2023-p1-35.png?alt=media' alt='ER Diagram for Lecturer and Course' /><p>A – Lecturer(NIC, LecturerName, DOB, Address)</p><p>B – Lecturer(NIC, LecturerName, DOB, Address, CourseId)</p><p>C – Teaches(NIC, CourseId, Hours)</p><p>D – Course(CourseId, CourseName, Hours, NIC)</p>`,
+          content: "<p>පහත ER රූපසටහන, සම්බන්ධක ආකෘතියට (relational model) නිවැරදිව අනුරූපණය (map) කළ විට දී ලැයිස්තුගත කර ඇති කවර සම්බන්ධතා ලැබේ ද?</p><p>[DIAGRAM:2023-p1-q35]</p><p>A – Lecturer(NIC, LecturerName, DOB, Address)</p><p>B – Lecturer(NIC, LecturerName, DOB, Address, CourseId)</p><p>C – Teaches(NIC, CourseId, Hours)</p><p>D – Course(CourseId, CourseName, Hours, NIC)</p>",
           options: ["A සහ B පමණි", "A සහ C පමණි", "A සහ D පමණි", "B සහ C පමණි", "A, C සහ D පමණි"],
           correctAnswer: 3,
           relatedNoteId: "note-8-4-0"
@@ -332,7 +328,8 @@ export const paper2023: Paper = {
       {
           id: "pq-2023-p1-39",
           questionNumber: 39,
-          content: `<p>a = 10, b = 4, සහ c = 7 වන විට පහත පයිතන් කේතයේ ප්‍රතිදානය කුමක් වේද?</p><pre><code>ans = a*b+c//(a-b)\nprint (ans)</code></pre>`,
+          content: `<p>a = 10, b = 4, සහ c = 7 වන විට පහත පයිතන් කේතයේ ප්‍රතිදානය කුමක් වේද?</p><pre><code>ans = a*b+c//(a-b)
+print (ans)</code></pre>`,
           options: ["3", "5", "7", "9", "11"],
           correctAnswer: 1, 
           relatedNoteId: "note-9-7-0"
@@ -340,7 +337,11 @@ export const paper2023: Paper = {
       {
           id: "pq-2023-p1-40",
           questionNumber: 40,
-          content: `<p>පහත පයිතන් කේතය ක්‍රියාත්මක කළ පසු 'result' විචල්‍යයේ අගය කුමක් වේද?</p><pre><code>def func1(a,b):\n  return a+b\ndef func2(a,b):\n  return a*b\nresult = func1(3,func2(2,4))</code></pre>`,
+          content: `<p>පහත පයිතන් කේතය ක්‍රියාත්මක කළ පසු 'result' විචල්‍යයේ අගය කුමක් වේද?</p><pre><code>def func1(a,b):
+  return a+b
+def func2(a,b):
+  return a*b
+result = func1(3,func2(2,4))</code></pre>`,
           options: ["11", "12", "14", "15", "20"],
           correctAnswer: 1,
           relatedNoteId: "note-9-9-0"
@@ -348,7 +349,11 @@ export const paper2023: Paper = {
       {
           id: "pq-2023-p1-41",
           questionNumber: 41,
-          content: `<p>පහත පයිතන් කේතය ක්‍රියාත්මක කළ විට ප්‍රතිදානය කුමක් වේද?</p><pre><code>def modify_string(input_string):\n  input_string += " World"\ntext = "Hello"\nmodify_string(text)\nprint(text)</code></pre>`,
+          content: `<p>පහත පයිතන් කේතය ක්‍රියාත්මක කළ විට ප්‍රතිදානය කුමක් වේද?</p><pre><code>def modify_string(input_string):
+  input_string += " World"
+text = "Hello"
+modify_string(text)
+print(text)</code></pre>`,
           options: ["Hello", "Hello Hello", "Hello World", "World", "World Hello"],
           correctAnswer: 1,
           relatedNoteId: "note-9-9-0"
@@ -356,7 +361,12 @@ export const paper2023: Paper = {
       {
           id: "pq-2023-p1-42",
           questionNumber: 42,
-          content: `<p>පහත පයිතන් කේතය ක්‍රියාත්මක කළ විට ප්‍රතිදානය කුමක් වේද?</p><pre><code>original_list=[1,2,3,4,5]\nnew_list=original_list.copy()\nnew_list.clear()\noriginal_list.append(6)\nprint(original_list)\nprint(new_list)</code></pre>`,
+          content: `<p>පහත පයිතන් කේතය ක්‍රියාත්මක කළ විට ප්‍රතිදානය කුමක් වේද?</p><pre><code>original_list=[1,2,3,4,5]
+new_list=original_list.copy()
+new_list.clear()
+original_list.append(6)
+print(original_list)
+print(new_list)</code></pre>`,
           options: ["[1, 2, 3, 4, 5, 6]\n[]", "[1, 2, 3, 4, 5]\n[]", "[]\n[1, 2, 3, 4, 5, 6]", "[]\n[1, 2, 3, 4, 5]", "[]\n[]"],
           correctAnswer: 1,
           relatedNoteId: "note-9-10-0"
@@ -364,7 +374,14 @@ export const paper2023: Paper = {
       {
           id: "pq-2023-p1-43",
           questionNumber: 43,
-          content: `<p>පහත ක්‍රමලේඛය, ‘*’ කොපමණ ප්‍රමාණයක් ප්‍රතිදානය කරයි ද?</p><pre><code>i=7\nwhile i>0:\n  i-=3\n  print('*')\n  if i<=2:\n    break\n  else:\n    print('*')</code></pre>`,
+          content: `<p>පහත ක්‍රමලේඛය, ‘*’ කොපමණ ප්‍රමාණයක් ප්‍රතිදානය කරයි ද?</p><pre><code>i=7
+while i>0:
+  i-=3
+  print('*')
+  if i<=2:
+    break
+  else:
+    print('*')</code></pre>`,
           options: ["1", "3", "5", "7", "9"],
           correctAnswer: 2,
           relatedNoteId: "note-9-8-7"
@@ -380,7 +397,10 @@ export const paper2023: Paper = {
       {
           id: "pq-2023-p1-45",
           questionNumber: 45,
-          content: `<p>පහත පයිතන් කේතයේ ප්‍රතිදානය කුමක් වේද?</p><pre><code>for i in range(1, 4):\n  for j in range(1, i + 1):\n    print(j * i, end=' ')\n  print()</code></pre>`,
+          content: `<p>පහත පයිතන් කේතයේ ප්‍රතිදානය කුමක් වේද?</p><pre><code>for i in range(1, 4):
+  for j in range(1, i + 1):
+    print(j * i, end=' ')
+  print()</code></pre>`,
           options: ["1\n2 2\n3 3 3", "1\n2 4\n3 6", "1\n2 4\n3 6 9", "1 2 3\n2 4 6\n3 6 9", "1 2\n2 4 6\n3 6 9 12"],
           correctAnswer: 3,
           relatedNoteId: "note-9-8-7"
@@ -388,7 +408,15 @@ export const paper2023: Paper = {
       {
           id: "pq-2023-p1-46",
           questionNumber: 46,
-          content: `<p>HTML ගොනුවක ඇති පහත කේත ඛණ්ඩය සලකන්න.</p><pre><code>&lt;style&gt;\nbody {\n  color: yellow;\n  font-family: Arial, Cambria;\n}\n.highlight {\n  color: red;\n}\n&lt;/style&gt;</code></pre><p>‘highlight’ පන්තිය (class), ඉහත ගොනුවේ &lt;html&gt; සහ &lt;/html&gt; ටැගයන අතර ඇති &lt;div&gt; මූලාංගයකට යෙදවූ විට කුමක් සිදු වේ ද?</p>`,
+          content: `<p>HTML ගොනුවක ඇති පහත කේත ඛණ්ඩය සලකන්න.</p><pre><code>&lt;style&gt;
+body {
+  color: yellow;
+  font-family: Arial, Cambria;
+}
+.highlight {
+  color: red;
+}
+&lt;/style&gt;</code></pre><p>‘highlight’ පන්තිය (class), ඉහත ගොනුවේ &lt;html&gt; සහ &lt;/html&gt; ටැගයන අතර ඇති &lt;div&gt; මූලාංගයකට යෙදවූ විට කුමක් සිදු වේ ද?</p>`,
           options: ["<div> මූලාංගයේ පාඨ (text) රතු පාටට හැරේ.", "<div> මූලාංගයේ පාඨ කහ පාටට හැරේ.", "<div> මූලාංගයේ අකුරුවල ප්‍රමාණය විශාල වේ.", "<div> මූලාංගයේ අකුරු Cambria වර්ගයට හැරේ.", "<div> මූලාංගයේ දාර (border) වර්ණය රතු පාටට හැරේ."],
           correctAnswer: 1,
           relatedNoteId: "note-10-5-0"
@@ -429,4 +457,5 @@ export const paper2023: Paper = {
     }
   };
     
+
 
