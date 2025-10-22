@@ -305,10 +305,10 @@
 }
 
 pre {
-    @apply p-4 rounded-md text-foreground bg-muted/30;
+    @apply p-4 rounded-md text-foreground bg-muted;
 }
 .dark pre {
-    @apply bg-muted/20;
+    @apply bg-muted/50;
 }
     
 @keyframes grid {
@@ -324,5 +324,6 @@ pre {
 }
 
   
+
 
 
