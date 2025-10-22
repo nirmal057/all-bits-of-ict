@@ -80,10 +80,10 @@ export const topics_structure: Topic[] = [
         id: "topic-2-2",
         title: "වොන් නියුමාන් නිර්මිතය",
         notes: [
+            { id: "note-2-2-0" },
             { id: "note-2-2-1" },
             { id: "note-2-2-2" },
             { id: "note-2-2-3" },
-            { id: "note-2-2-4" },
         ]
       },
       {
