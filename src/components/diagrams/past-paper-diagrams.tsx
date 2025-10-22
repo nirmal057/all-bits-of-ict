@@ -120,7 +120,7 @@ export const MotherboardDiagram2024Q5 = () => (
 export const DFD2023P1Q28 = () => (
      <svg viewBox="0 0 450 300" className="w-full max-w-lg h-auto">
       <defs>
-        <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" className="fill-foreground" /></marker>
+        <marker id="arrow-dfd" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" className="fill-foreground" /></marker>
       </defs>
       {/* External Entity */}
       <rect x="20" y="125" width="80" height="50" rx="5" className="fill-card stroke-foreground" strokeWidth="1.5" />
@@ -151,21 +151,21 @@ export const DFD2023P1Q28 = () => (
       <line x1="280" y1="260" x2="380" y2="260" className="stroke-foreground" />
 
       {/* Arrows */}
-      <line x1="100" y1="135" x2="180" y2="85" markerEnd="url(#arrow)" className="stroke-foreground" />
+      <line x1="100" y1="135" x2="180" y2="85" markerEnd="url(#arrow-dfd)" className="stroke-foreground" />
       <text x="140" y="100" className="text-xs fill-muted-foreground">(P)</text>
-      <line x1="180" y1="55" x2="100" y2="125" markerEnd="url(#arrow)" className="stroke-foreground" />
+      <line x1="180" y1="55" x2="100" y2="125" markerEnd="url(#arrow-dfd)" className="stroke-foreground" />
       <text x="120" y="80" className="text-xs fill-muted-foreground">සෙවුම් ප්‍රතිඵල</text>
 
-      <line x1="200" y1="100" x2="200" y2="200" markerEnd="url(#arrow)" className="stroke-foreground" />
+      <line x1="200" y1="100" x2="200" y2="200" markerEnd="url(#arrow-dfd)" className="stroke-foreground" />
       <text x="205" y="150" className="text-xs fill-muted-foreground">(Q)</text>
 
-      <line x1="260" y1="230" x2="300" y2="240" markerEnd="url(#arrow)" className="stroke-foreground" />
+      <line x1="260" y1="230" x2="300" y2="240" markerEnd="url(#arrow-dfd)" className="stroke-foreground" />
       <text x="280" y="225" className="text-xs fill-muted-foreground">(R)</text>
 
-      <line x1="280" y1="40" x2="250" y2="65" markerEnd="url(#arrow)" className="stroke-foreground" />
-      <line x1="330" y1="240" x2="350" y2="180" markerEnd="url(#arrow)" className="stroke-foreground" />
+      <line x1="280" y1="40" x2="250" y2="65" markerEnd="url(#arrow-dfd)" className="stroke-foreground" />
+      <line x1="330" y1="240" x2="350" y2="180" markerEnd="url(#arrow-dfd)" className="stroke-foreground" />
 
-      <line x1="100" y1="165" x2="310" y2="160" markerEnd="url(#arrow)" className="stroke-foreground" />
+      <line x1="100" y1="165" x2="310" y2="160" markerEnd="url(#arrow-dfd)" className="stroke-foreground" />
       <text x="200" y="175" className="text-xs fill-muted-foreground">(S)</text>
 
     </svg>
@@ -234,7 +234,7 @@ export const ERDiagram2023P1Q35 = () => (
 export const DFD2023P2Q4 = () => (
      <svg viewBox="0 0 450 300" className="w-full max-w-lg h-auto">
       <defs>
-        <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" className="fill-foreground" /></marker>
+        <marker id="arrow-dfd2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" className="fill-foreground" /></marker>
       </defs>
       {/* Entities */}
       <rect x="10" y="50" width="100" height="50" rx="5" className="fill-card stroke-foreground" strokeWidth="1.5" />
@@ -266,31 +266,31 @@ export const DFD2023P2Q4 = () => (
       <line x1="330" y1="250" x2="430" y2="250" className="stroke-foreground" />
       
       {/* Arrows */}
-      <line x1="110" y1="60" x2="160" y2="60" markerEnd="url(#arrow)" className="stroke-foreground"/>
+      <line x1="110" y1="60" x2="160" y2="60" markerEnd="url(#arrow-dfd2)" className="stroke-foreground"/>
       <text x="135" y="55" textAnchor="middle" className="text-xs">Student No + Req Details</text>
       
-      <line x1="160" y1="40" x2="110" y2="40" markerEnd="url(#arrow)" className="stroke-foreground"/>
+      <line x1="160" y1="40" x2="110" y2="40" markerEnd="url(#arrow-dfd2)" className="stroke-foreground"/>
       <text x="135" y="35" textAnchor="middle" className="text-xs">Results</text>
       
-      <line x1="280" y1="65" x2="330" y2="65" markerEnd="url(#arrow)" className="stroke-foreground"/>
+      <line x1="280" y1="65" x2="330" y2="65" markerEnd="url(#arrow-dfd2)" className="stroke-foreground"/>
       <text x="305" y="60" textAnchor="middle" className="text-xs">(Q)</text>
       
-      <line x1="110" y1="150" x2="160" y2="150" markerEnd="url(#arrow)" className="stroke-foreground"/>
+      <line x1="110" y1="150" x2="160" y2="150" markerEnd="url(#arrow-dfd2)" className="stroke-foreground"/>
       <text x="135" y="145" textAnchor="middle" className="text-xs">Student No</text>
       
-      <line x1="160" y1="160" x2="110" y2="160" markerEnd="url(#arrow)" className="stroke-foreground"/>
+      <line x1="160" y1="160" x2="110" y2="160" markerEnd="url(#arrow-dfd2)" className="stroke-foreground"/>
       <text x="135" y="175" textAnchor="middle" className="text-xs">Student Details</text>
       
-      <line x1="110" y1="240" x2="160" y2="240" markerEnd="url(#arrow)" className="stroke-foreground"/>
+      <line x1="110" y1="240" x2="160" y2="240" markerEnd="url(#arrow-dfd2)" className="stroke-foreground"/>
       <text x="135" y="235" textAnchor="middle" className="text-xs">Student Details</text>
       
-      <line x1="160" y1="260" x2="110" y2="260" markerEnd="url(#arrow)" className="stroke-foreground"/>
+      <line x1="160" y1="260" x2="110" y2="260" markerEnd="url(#arrow-dfd2)" className="stroke-foreground"/>
       <text x="135" y="275" textAnchor="middle" className="text-xs">Confirmation</text>
       
-      <line x1="280" y1="250" x2="330" y2="250" markerEnd="url(#arrow)" className="stroke-foreground" />
+      <line x1="280" y1="250" x2="330" y2="250" markerEnd="url(#arrow-dfd2)" className="stroke-foreground" />
       <text x="305" y="245" textAnchor="middle" className="text-xs">Student Details</text>
       
-      <line x1="330" y1="260" x2="280" y2="260" markerEnd="url(#arrow)" className="stroke-foreground" />
+      <line x1="330" y1="260" x2="280" y2="260" markerEnd="url(#arrow-dfd2)" className="stroke-foreground" />
       <text x="305" y="275" textAnchor="middle" className="text-xs">Student Details</text>
 
     </svg>
@@ -318,6 +318,115 @@ export const AnalogDigitalSignal2024Q18 = () => (
     </svg>
 )
 
+export const SequentialLogicCircuit2019Q10 = () => (
+     <svg viewBox="0 0 300 150" className="w-full max-w-sm h-auto">
+      <defs>
+        <marker id="arrow-seq" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" className="fill-foreground" /></marker>
+      </defs>
+      
+      {/* Input */}
+      <line x1="10" y1="75" x2="50" y2="75" markerEnd="url(#arrow-seq)" className="stroke-foreground"/>
+      <text x="25" y="70" textAnchor="middle" className="text-sm">Input</text>
+      
+      {/* Block A */}
+      <rect x="50" y="50" width="100" height="50" rx="5" className="fill-card stroke-foreground" strokeWidth="1.5" />
+      <text x="100" y="78" textAnchor="middle" className="font-bold">A</text>
+      
+      {/* Output */}
+       <line x1="150" y1="75" x2="200" y2="75" markerEnd="url(#arrow-seq)" className="stroke-foreground"/>
+      <text x="175" y="70" textAnchor="middle" className="text-sm">Output</text>
+      
+      {/* Block B and loop */}
+      <rect x="200" y="50" width="50" height="50" rx="5" className="fill-card stroke-foreground" strokeWidth="1.5" />
+      <text x="225" y="78" textAnchor="middle" className="font-bold">B</text>
+      
+      <line x1="225" y1="100" x2="225" y2="120" className="stroke-foreground"/>
+      <line x1="225" y1="120" x2="75" y2="120" className="stroke-foreground"/>
+      <line x1="75" y1="120" x2="75" y2="100" markerEnd="url(#arrow-seq)" className="stroke-foreground"/>
+
+    </svg>
+)
+
+export const NANDGateCircuit2019Q11 = () => (
+     <svg viewBox="0 0 400 200" className="w-full max-w-md h-auto">
+        {/* Inputs */}
+        <text x="10" y="25">A</text><line x1="20" y1="20" x2="50" y2="20" className="stroke-foreground"/>
+        <text x="10" y="55">B</text><line x1="20" y1="50" x2="50" y2="50" className="stroke-foreground"/>
+        <text x="10" y="125">X</text><line x1="20" y1="120" x2="50" y2="120" className="stroke-foreground"/>
+        <text x="10" y="155">Y</text><line x1="20" y1="150" x2="50" y2="150" className="stroke-foreground"/>
+
+        {/* First layer of NAND gates */}
+        {/* NAND 1 (A,B) */}
+        <path d="M 50 10 C 70 10, 70 60, 50 60 L 50 10 Z" className="fill-card stroke-foreground" strokeWidth="1.5" />
+        <circle cx="80" cy="35" r="3" className="fill-card stroke-foreground" strokeWidth="1.5"/>
+        <line x1="83" y1="35" x2="120" y2="35" className="stroke-foreground"/>
+
+         {/* NAND 2 (X,Y) */}
+        <path d="M 50 110 C 70 110, 70 170, 50 170 L 50 110 Z" className="fill-card stroke-foreground" strokeWidth="1.5" />
+        <circle cx="80" cy="140" r="3" className="fill-card stroke-foreground" strokeWidth="1.5"/>
+        <line x1="83" y1="140" x2="120" y2="140" className="stroke-foreground"/>
+        
+        {/* Second layer of NAND gates */}
+        <line x1="120" y1="35" x2="150" y2="70" className="stroke-foreground"/>
+        <line x1="120" y1="140" x2="150" y2="110" className="stroke-foreground"/>
+
+        <path d="M 150 60 C 170 60, 170 120, 150 120 L 150 60 Z" className="fill-card stroke-foreground" strokeWidth="1.5" />
+        <circle cx="180" cy="90" r="3" className="fill-card stroke-foreground" strokeWidth="1.5"/>
+        <line x1="183" y1="90" x2="220" y2="90" className="stroke-foreground"/>
+        <text x="230" y="95">F</text>
+    </svg>
+)
+
+export const Flowchart2019Q32 = () => (
+    <svg viewBox="0 0 250 350" className="w-full max-w-xs h-auto">
+        <defs>
+            <marker id="arrow-flow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" className="fill-foreground" /></marker>
+        </defs>
+
+        <g className="text-sm text-center">
+            {/* Start */}
+            <ellipse cx="125" cy="20" rx="40" ry="15" className="fill-card stroke-foreground" />
+            <text x="125" y="24" textAnchor="middle">Start</text>
+            <line x1="125" y1="35" x2="125" y2="55" markerEnd="url(#arrow-flow)" className="stroke-foreground"/>
+            
+            {/* Input */}
+            <path d="M 75 55 L 175 55 L 165 85 L 65 85 Z" className="fill-card stroke-foreground"/>
+            <text x="125" y="74" textAnchor="middle">Read L, K</text>
+            <line x1="125" y1="85" x2="125" y2="105" markerEnd="url(#arrow-flow)" className="stroke-foreground"/>
+
+            {/* Initialization */}
+            <rect x="75" y="105" width="100" height="30" className="fill-card stroke-foreground"/>
+            <text x="125" y="124" textAnchor="middle">n ← len(L)</text>
+            <line x1="125" y1="135" x2="125" y2="155" markerEnd="url(#arrow-flow)" className="stroke-foreground"/>
+            <rect x="75" y="155" width="100" height="30" className="fill-card stroke-foreground"/>
+            <text x="125" y="174" textAnchor="middle">count ← 0</text>
+            <line x1="125" y1="185" x2="125" y2="205" markerEnd="url(#arrow-flow)" className="stroke-foreground"/>
+
+            {/* Loop Condition */}
+            <path d="M 125 205 L 165 225 L 125 245 L 85 225 Z" className="fill-card stroke-foreground"/>
+            <text x="125" y="229" textAnchor="middle">Q</text>
+            <line x1="165" y1="225" x2="200" y2="225" markerEnd="url(#arrow-flow)" className="stroke-foreground"/>
+            <text x="182" y="220" textAnchor="middle" className="text-xs">False</text>
+             <line x1="125" y1="245" x2="125" y2="265" markerEnd="url(#arrow-flow)" className="stroke-foreground"/>
+             <text x="115" y="258" textAnchor="middle" className="text-xs">True</text>
+
+            {/* Loop Body */}
+            <rect x="100" y="265" width="50" height="30" className="fill-card stroke-foreground"/>
+            <text x="125" y="284" textAnchor="middle">P</text>
+            
+            {/* Loop back */}
+            <line x1="125" y1="295" x2="125" y2="305" className="stroke-foreground"/>
+            <line x1="125" y1="305" x2="50" y2="305" className="stroke-foreground"/>
+            <line x1="50" y1="305" x2="50" y2="225" className="stroke-foreground"/>
+            <line x1="50" y1="225" x2="85" y2="225" markerEnd="url(#arrow-flow)" className="stroke-foreground"/>
+
+            {/* Output */}
+            <path d="M 200 210 L 250 210 L 240 240 L 190 240 Z" className="fill-card stroke-foreground"/>
+            <text x="215" y="229" textAnchor="middle">Print count</text>
+        </g>
+    </svg>
+)
+
 
 const diagrams: Record<string, React.FC> = {
     "2024-p1-q5": MotherboardDiagram2024Q5,
@@ -328,6 +437,9 @@ const diagrams: Record<string, React.FC> = {
     "2023-p1-q34": ERDiagram2023P1Q34,
     "2023-p1-q35": ERDiagram2023P1Q35,
     "2023-p2-q4a": DFD2023P2Q4,
+    "2019-p1-q10": SequentialLogicCircuit2019Q10,
+    "2019-p1-q11": NANDGateCircuit2019Q11,
+    "2019-p1-q32": Flowchart2019Q32,
 };
 
 export const PastPaperDiagram = ({ id }: { id: string }) => {
