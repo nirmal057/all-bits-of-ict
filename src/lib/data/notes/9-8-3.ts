@@ -10,7 +10,7 @@ export const note_9_8_3: Note = {
       <p><code>if-else</code> ප්‍රකාශය, කොන්දේසියක් මත පදනම්ව ක්‍රියාත්මක විය යුතු මාර්ග දෙකක් (two paths) තෝරා ගැනීමට ඉඩ සලසයි. කොන්දේසිය සත්‍ය (True) නම් <code>if</code> කොටස ක්‍රියාත්මක වන අතර, කොන්දේසිය අසත්‍ය (False) නම් <code>else</code> කොටස ක්‍රියාත්මක වේ. ඕනෑම අවස්ථාවක මෙම කොටස් දෙකෙන් එකක් පමණක් ක්‍රියාත්මක වීම සහතික කෙරේ.</p>
       
       <h4 class="mt-4">Syntax</h4>
-      <pre class="bg-muted p-3 rounded-md mt-2"><code>if condition:
+      <pre class="p-3 rounded-md mt-2"><code>if condition:
     # block of code if condition is true
     statement_A
 else:

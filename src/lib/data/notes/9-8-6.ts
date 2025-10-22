@@ -10,7 +10,7 @@ export const note_9_8_6: Note = {
       <p><code>for</code> ලූපය, අනුක්‍රමයක් (sequence) - එනම් ලැයිස්තුවක් (list), ටියුපලයක් (tuple), ශබ්දකෝෂයක් (dictionary), කට්ටලයක් (set), හෝ තන්තුවක් (string) - හරහා පුනරාවර්තනය වීමට (iterate) භාවිතා කරයි. මෙය බොහෝ විට "නිශ්චිත පුනරාවර්තනයක්" (definite iteration) ලෙස හැඳින්වේ, මන්ද ලූපය ක්‍රියාත්මක වන වාර ගණන අනුක්‍රමයේ දිග මත තීරණය වන බැවිනි.</p>
 
       <h4 class="mt-4">Syntax</h4>
-      <pre class="bg-muted p-3 rounded-md mt-2"><code>for item in sequence:
+      <pre class="p-3 rounded-md mt-2"><code>for item in sequence:
     # block of code to be executed for each item
 </code></pre>
       

@@ -1,4 +1,3 @@
-
 import type { Note } from "../../types";
 
 export const note_9_13_0: Note = {
@@ -67,5 +66,6 @@ print("Sorted list is:", my_list)\`}/>
 };
 
   
+
 
 

@@ -33,7 +33,7 @@ export const note_3_2_1: Note = {
                 </ul>
             </li>
             <li><b>පියවර 2:</b> මෙම ද්විමය අගයන් පිළිවෙලට එකට ලියන්න.
-                <p class="font-mono bg-muted p-2 rounded mt-1">01001001 01000011 01010100</p>
+                <p class="font-mono bg-muted/50 p-2 rounded mt-1">01001001 01000011 01010100</p>
             </li>
         </ol>
       </div>
@@ -43,7 +43,7 @@ export const note_3_2_1: Note = {
         <p><code>01000001 01100010</code> ද්විමය කේතය අක්ෂර බවට හරවන ආකාරය බලමු.</p>
         <ol class="list-decimal pl-5 mt-4 space-y-2">
             <li><b>පියවර 1:</b> ද්විමය තන්තුව 8-bit කාණ්ඩ (bytes) වලට වෙන් කරන්න.
-                 <p class="font-mono bg-muted p-2 rounded mt-1">01000001 සහ 01100010</p>
+                 <p class="font-mono bg-muted/50 p-2 rounded mt-1">01000001 සහ 01100010</p>
             </li>
             <li><b>පියවර 2:</b> එක් එක් 8-bit කාණ්ඩය දශම අගයකට පරිවර්තනය කරන්න.
                  <ul class="font-mono text-sm mt-2 space-y-1">
@@ -58,7 +58,7 @@ export const note_3_2_1: Note = {
                 </ul>
             </li>
             <li><b>පියවර 4:</b> අක්ෂර එකට එකතු කරන්න.
-                <p class="font-mono bg-muted p-2 rounded mt-1">Ab</p>
+                <p class="font-mono bg-muted/50 p-2 rounded mt-1">Ab</p>
             </li>
         </ol>
       </div>

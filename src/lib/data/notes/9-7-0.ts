@@ -19,7 +19,7 @@ export const note_9_7_0: Note = {
 # This line assigns the text "ICT" to the variable 'name'
 name = "ICT" 
 
-print(name) # This will print the value of the 'name' variable\`}/>
+print(name) # This will print the value of the 'name' variable\`} />
 
       <h3>නියත සහ විචල්‍ය (Constants and Variables)</h3>
       <ul>
@@ -36,7 +36,7 @@ print("New age:", age)
 
 # A constant (by convention) to store the value of PI
 PI = 3.14159
-print("The value of PI is:", PI)\`}/>
+print("The value of PI is:", PI)\`} />
       
       <h3>ප්‍රාථමික දත්ත වර්ග (Primitive Data Types)</h3>
       <ul>
@@ -54,7 +54,7 @@ is_passing = True       # Boolean
 print("Number of students:", num_students, type(num_students))
 print("Average score:", avg_score, type(avg_score))
 print("Subject:", subject_name, type(subject_name))
-print("Is passing:", is_passing, type(is_passing))\`}/>
+print("Is passing:", is_passing, type(is_passing))\`} />
 
       <h3>කාරක (Operators)</h3>
       <p>විචල්‍ය සහ අගයන් මත මෙහෙයුම් සිදු කිරීමට කාරක භාවිතා කරයි.</p>

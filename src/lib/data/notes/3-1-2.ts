@@ -108,7 +108,7 @@ export const note_3_1_2: Note = {
       <p>දශම භාගික කොටසක් පරිවර්තනය කිරීමට, අපි එම භාගය පරිවර්තනය කළ යුතු පාදයෙන් නැවත නැවත ගුණ කරමු. එක් එක් ගුණ කිරීමෙන් පසුව, ලැබෙන පිළිතුරේ 'පූර්ණ සංඛ්‍යා' කොටස (දශම ලක්ෂයට වම් පස ඇති කොටස) සටහන් කරගෙන, ඉතිරි භාගික කොටස නැවත ගුණ කිරීම සඳහා යොදා ගනිමු. භාගික කොටස 0 වන තුරු (හෝ අවශ්‍ය නිරවද්‍යතාව දක්වා) මෙය සිදු කරයි. අවසානයේ, සටහන් කරගත් පූර්ණ සංඛ්‍යා කොටස්, <b>ආරම්භයේ සිට අවසානයට (ඉහළ සිට පහළට)</b> පිළිවෙලට ලිවීමෙන් නව පාදයේ භාගික සංඛ්‍යාව ලැබේ.</p>
       <div class="p-4 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300 rounded-md my-2 text-sm"><b>විභාග ඉලක්කය:</b> 2024 Paper I, Q7 වැනි ප්‍රශ්න සඳහා මෙම පරිවර්තන ක්‍රමය අත්‍යවශ්‍ය වේ.</div>
       <p><b>උදාහරණය: 0.125₁₀ ද්විමයට හරවමු.</b></p>
-      <div class="font-mono text-sm p-4 bg-muted rounded-md my-2 overflow-x-auto">
+      <div class="font-mono text-sm p-4 bg-muted/50 rounded-md my-2 overflow-x-auto">
         <b>පියවර 1:</b> 0.125, 2න් ගුණ කරන්න. → 0.25. පූර්ණ සංඛ්‍යා කොටස <b class="text-primary">0</b>. ඉතිරි භාගය 0.25.<br/>
         <b>පියවර 2:</b> 0.25, 2න් ගුණ කරන්න. → 0.5. පූර්ණ සංඛ්‍යා කොටස <b class="text-primary">0</b>. ඉතිරි භාගය 0.5.<br/>
         <b>පියවර 3:</b> 0.5, 2න් ගුණ කරන්න. → 1.0. පූර්ණ සංඛ්‍යා කොටස <b class="text-primary">1</b>. ඉතිරි භාගය 0.0, එබැවින් නවත්වන්න.<br/><br/>
@@ -120,7 +120,7 @@ export const note_3_1_2: Note = {
       
       <p class="mt-2"><b>උදාහරණය: 101011₂ දශමයට හරවමු.</b></p>
       <p class="text-sm text-muted-foreground">මෙම ද්විමය සංඛ්‍යාවේ එක් එක් '1' හෝ '0' ඉලක්කම, එය පිහිටන ස්ථානය අනුව 2 හි බලයකින් ගුණ කරමු. දකුණුපසම ඉලක්කම 2⁰ ස්ථානයයි.</p>
-      <div class="font-mono text-sm p-4 bg-muted rounded my-2 overflow-x-auto">
+      <div class="font-mono text-sm p-4 bg-muted/50 rounded my-2 overflow-x-auto">
       <b>පියවර 1:</b> එක් එක් ඉලක්කම එහි ස්ථානීය අගයෙන් ගුණ කරන්න.<br>
       = (1 × 2⁵) + (0 × 2⁴) + (1 × 2³) + (0 × 2²) + (1 × 2¹) + (1 × 2⁰)<br><br>
       <b>පියවර 2:</b> එක් එක් බලයේ අගය ගණනය කරන්න.<br>
@@ -130,7 +130,7 @@ export const note_3_1_2: Note = {
 
       <p class="mt-2"><b>උදාහරණය: 2B₁₆ දශමයට හරවමු.</b></p>
        <p class="text-sm text-muted-foreground">මෙහි B යනු දශම ක්‍රමයේ 11 ට සමාන වේ. ඉලක්කම් දෙක ඒවායේ ස්ථානීය අගයන් වන 16¹ සහ 16⁰ වලින් ගුණ කරමු.</p>
-      <div class="font-mono text-sm p-4 bg-muted rounded my-2 overflow-x-auto">
+      <div class="font-mono text-sm p-4 bg-muted/50 rounded my-2 overflow-x-auto">
       <b>පියවර 1:</b> එක් එක් ඉලක්කම (B=11) එහි ස්ථානීය අගයෙන් ගුණ කරන්න.<br>
       = (2 × 16¹) + (11 × 16⁰)<br><br>
       <b>පියවර 2:</b> ගුණිතයන් ගණනය කරන්න.<br>

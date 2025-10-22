@@ -10,7 +10,7 @@ export const note_9_8_5: Note = {
       <p><code>while</code> ලූපය, ලබා දී ඇති කොන්දේසියක් සත්‍ය (True) ව පවතින තාක් කල්, ඊට අදාළ කේත කුට්ටිය නැවත නැවත ක්‍රියාත්මක කරයි. කොන්දේසිය ආරම්භයේදීම අසත්‍ය නම්, ලූපය කිසිසේත්ම ක්‍රියාත්මක නොවේ. ලූපය අනන්ත වාරයක් ක්‍රියාත්මක වීම වැළැක්වීමට (infinite loop), ලූපය තුළ කොන්දේසියට බලපාන විචල්‍යය යාවත්කාලීන කිරීම අත්‍යවශ්‍ය වේ.</p>
       
       <h4 class="mt-4">Syntax</h4>
-      <pre class="bg-muted p-3 rounded-md mt-2"><code>while condition:
+      <pre class="p-3 rounded-md mt-2"><code>while condition:
     # block of code to be executed
     # ...
     # update the variable in the condition
