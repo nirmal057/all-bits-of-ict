@@ -116,7 +116,7 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
 };
 
 
-const PapersMenu = ({ pastPapers, modelPapers, onItemSelect, selectedItemId }: { pastPapers: Paper[], modelPapers: Note[], onItemSelect: (id: string, type: 'paper') => void, selectedItemId: string | null }) => {
+const PapersMenu = ({ pastPapers, modelPapers, onItemSelect, selectedItemId }: { pastPapers: Paper[], modelPapers: Paper[], onItemSelect: (id: string, type: 'paper') => void, selectedItemId: string | null }) => {
     const groupedPastPapers = useMemo(() => {
         return pastPapers.reduce((acc, paper) => {
             const year = paper.year;
@@ -182,35 +182,18 @@ const PapersMenu = ({ pastPapers, modelPapers, onItemSelect, selectedItemId }: {
                     Model Papers
                 </AccordionTrigger>
                  <AccordionContent className="pl-4">
-                     <Accordion type="multiple" defaultValue={['lesson-papers']}>
-                        <AccordionItem value="lesson-papers">
-                             <AccordionTrigger className="text-sm font-semibold">
-                                Lesson Papers
-                            </AccordionTrigger>
-                             <AccordionContent className="pl-4">
-                                {modelPapers.map(paper => ( // Assuming all current model papers are "Lesson Papers"
-                                     <button 
-                                        key={paper.id} 
-                                        onClick={() => onItemSelect(paper.id, 'paper')} 
-                                        className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-2 rounded hover:bg-muted",
-                                            selectedItemId === paper.id && "bg-primary/10 text-primary font-semibold"
-                                        )}
-                                        >
-                                        <Book className="h-4 w-4 flex-shrink-0" />
-                                        <span className="flex-grow">{paper.title}</span>
-                                    </button>
-                                ))}
-                            </AccordionContent>
-                        </AccordionItem>
-                        <AccordionItem value="target-papers">
-                             <AccordionTrigger className="text-sm font-semibold">
-                                Target Papers
-                            </AccordionTrigger>
-                             <AccordionContent className="pl-4">
-                                <p className="text-sm text-muted-foreground p-2">No target papers available yet.</p>
-                             </AccordionContent>
-                        </AccordionItem>
-                     </Accordion>
+                    {modelPapers.map(paper => (
+                         <button 
+                            key={paper.id} 
+                            onClick={() => onItemSelect(paper.id, 'paper')} 
+                            className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-2 rounded hover:bg-muted",
+                                selectedItemId === paper.id && "bg-primary/10 text-primary font-semibold"
+                            )}
+                            >
+                            <Book className="h-4 w-4 flex-shrink-0" />
+                            <span className="flex-grow">{paper.title}</span>
+                        </button>
+                    ))}
                 </AccordionContent>
             </AccordionItem>
         </Accordion>

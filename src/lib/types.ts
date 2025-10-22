@@ -4,6 +4,7 @@
 
 
 
+
 export type Activity =
   | 'activity-data-vs-info-quiz'
   | 'activity-data-processing-animation'
@@ -76,7 +77,7 @@ export interface StructuredQuestion {
 export interface PaperPart {
   title: string;
   instructions: string;
-  questions: StructuredQuestion[];
+  questions: (MCQQuestion | StructuredQuestion)[];
 }
 
 export interface PaperI {
@@ -98,7 +99,8 @@ export interface Paper {
   subject: string;
   subjectCode?: number;
   time: string;
-  confidentiality: string;
+  issuer?: string;
+  confidentiality?: string;
   content: PaperI | PaperII;
 }
 
@@ -114,9 +116,7 @@ export interface DataStructure {
   topics: Topic[];
   notes: Note[];
   pastPapers: Paper[];
-  modelPapers: Note[];
+  modelPapers: Paper[];
   tools: Note[];
   glossary: GlossaryTerm[];
 }
-
-    

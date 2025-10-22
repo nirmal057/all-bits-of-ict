@@ -22,13 +22,18 @@ const rawData: DataStructure = {
 // --- Relationship Building ---
 
 // 1. Extract all questions from all papers into a single array
-const allQuestions: (MCQQuestion | StructuredQuestion)[] = rawData.pastPapers.flatMap(paper => {
-    if ('questions' in paper.content) {
-        return (paper.content as PaperI).questions;
+const allQuestions: (MCQQuestion | StructuredQuestion)[] = [...rawData.pastPapers, ...rawData.modelPapers].flatMap(paper => {
+    if ('questions' in paper.content) { // PaperI or partA of PaperII
+      const content = paper.content as PaperI | PaperPart;
+      return content.questions;
     }
+    // Handle PaperII structure
     const paperII = paper.content as PaperII;
-    return [...(paperII.partA?.questions || []), ...(paperII.partB?.questions || [])];
+    const partAQuestions = paperII.partA?.questions || [];
+    const partBQuestions = paperII.partB?.questions || [];
+    return [...partAQuestions, ...partBQuestions];
 });
+
 
 // 2. Build a Map to link notes to their related questions.
 // This runs once when the module is loaded (at build time).

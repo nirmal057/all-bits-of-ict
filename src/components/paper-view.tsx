@@ -170,16 +170,8 @@ const StructuredQuestionView = ({ question, onNoteLinkClick }: { question: Struc
 };
 
 const PaperPartView = ({ part, onNoteLinkClick }: { part: PaperPart, onNoteLinkClick: (noteId: string) => void; }) => {
-    return (
-        <div className="mb-8">
-            <h3 className="font-headline text-lg font-bold mb-2 text-center">{part.title}</h3>
-            <p className="text-center italic mb-6 text-sm">{part.instructions}</p>
-            {part.questions.map(q => <StructuredQuestionView key={q.id} question={q} onNoteLinkClick={onNoteLinkClick} />)}
-        </div>
-    );
-}
+    const isMCQPart = (q: any): q is MCQQuestion => q.hasOwnProperty('options');
 
-const PaperIView = ({ content, onNoteLinkClick }: { content: PaperI; onNoteLinkClick: (noteId: string) => void; }) => {
     const [answers, setAnswers] = useState<Record<string, string>>({});
     const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -197,17 +189,20 @@ const PaperIView = ({ content, onNoteLinkClick }: { content: PaperI; onNoteLinkC
         setIsSubmitted(false);
     }
     
+    const mcqQuestions = part.questions.filter(isMCQPart);
     const { score, total } = React.useMemo(() => {
-        if (!isSubmitted) return { score: 0, total: content.questions.length };
-        const correctAnswers = content.questions.filter(q => answers[q.id] === q.correctAnswer.toString()).length;
-        return { score: correctAnswers, total: content.questions.length };
-    }, [isSubmitted, answers, content.questions]);
+        if (!isSubmitted || mcqQuestions.length === 0) return { score: 0, total: mcqQuestions.length };
+        const correctAnswers = mcqQuestions.filter(q => answers[q.id] === q.correctAnswer.toString()).length;
+        return { score: correctAnswers, total: mcqQuestions.length };
+    }, [isSubmitted, answers, mcqQuestions]);
 
 
     return (
-        <div className="space-y-6 mt-4">
-            <div className="space-y-4">
-                {content.questions.map((q) => 
+        <div className="mb-8">
+            <h3 className="font-headline text-lg font-bold mb-2 text-center">{part.title}</h3>
+            <p className="text-center italic mb-6 text-sm">{part.instructions}</p>
+            {part.questions.map(q => 
+                isMCQPart(q) ? (
                     <MCQQuestionView 
                         key={q.id} 
                         question={q} 
@@ -216,39 +211,45 @@ const PaperIView = ({ content, onNoteLinkClick }: { content: PaperI; onNoteLinkC
                         onAnswerChange={handleAnswerChange}
                         isSubmitted={isSubmitted}
                     />
-                )}
-            </div>
-
-            <div className="flex flex-wrap gap-4 items-center justify-between no-print border-t pt-6 mt-10">
-                 {isSubmitted && (
-                    <Card className="p-4 flex-grow">
-                        <CardHeader className="p-0 pb-2">
-                           <CardTitle className="text-lg">Results</CardTitle>
-                        </CardHeader>
-                        <CardContent className="p-0 flex items-center gap-4">
-                            <p className="text-2xl font-bold">{score} / {total}</p>
-                            <Progress value={(score/total) * 100} className="w-48" />
-                             <p className="font-semibold">{((score/total) * 100).toFixed(2)}%</p>
-                        </CardContent>
-                    </Card>
-                )}
-                
-                <div className="flex-grow flex justify-end">
-                    {!isSubmitted ? (
-                        <Button onClick={checkAnswers} disabled={Object.keys(answers).length !== total}>
-                           Check Answers ({Object.keys(answers).length} / {total})
-                        </Button>
-                    ) : (
-                        <ButtonGroup>
-                            <Button onClick={reset} variant="outline">
-                                <RefreshCcw className="mr-2 h-4 w-4" /> Try Again
-                            </Button>
-                        </ButtonGroup>
+                ) : (
+                    <StructuredQuestionView key={q.id} question={q as StructuredQuestion} onNoteLinkClick={onNoteLinkClick} />
+                )
+            )}
+             {mcqQuestions.length > 0 && (
+                <div className="flex flex-wrap gap-4 items-center justify-between no-print border-t pt-6 mt-10">
+                    {isSubmitted && (
+                        <Card className="p-4 flex-grow">
+                            <CardHeader className="p-0 pb-2">
+                            <CardTitle className="text-lg">Results</CardTitle>
+                            </CardHeader>
+                            <CardContent className="p-0 flex items-center gap-4">
+                                <p className="text-2xl font-bold">{score} / {total}</p>
+                                <Progress value={(score/total) * 100} className="w-48" />
+                                <p className="font-semibold">{((score/total) * 100).toFixed(2)}%</p>
+                            </CardContent>
+                        </Card>
                     )}
+                    <div className="flex-grow flex justify-end">
+                        {!isSubmitted ? (
+                            <Button onClick={checkAnswers} disabled={Object.keys(answers).length !== total}>
+                                Check Answers ({Object.keys(answers).length} / {total})
+                            </Button>
+                        ) : (
+                            <ButtonGroup>
+                                <Button onClick={reset} variant="outline">
+                                    <RefreshCcw className="mr-2 h-4 w-4" /> Try Again
+                                </Button>
+                            </ButtonGroup>
+                        )}
+                    </div>
                 </div>
-            </div>
+             )}
         </div>
     );
+}
+
+const PaperIView = ({ content, onNoteLinkClick }: { content: PaperI; onNoteLinkClick: (noteId: string) => void; }) => {
+    return <PaperPartView part={content as PaperPart} onNoteLinkClick={onNoteLinkClick} />;
 };
 
 const PaperIIView = ({ content, onNoteLinkClick }: { content: PaperII, onNoteLinkClick: (noteId: string) => void; }) => {
@@ -258,7 +259,7 @@ const PaperIIView = ({ content, onNoteLinkClick }: { content: PaperII, onNoteLin
                  <h2 className="font-headline text-lg font-bold">{content.title}</h2>
             </div>
             <PaperPartView part={content.partA} onNoteLinkClick={onNoteLinkClick} />
-            {content.partB.questions.length > 0 && <PaperPartView part={content.partB} onNoteLinkClick={onNoteLinkClick} />}
+            {content.partB && content.partB.questions.length > 0 && <PaperPartView part={content.partB} onNoteLinkClick={onNoteLinkClick} />}
         </div>
     );
 };
@@ -274,15 +275,28 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         return <NoteView note={paper as Note} onQuestionLinkClick={onNoteLinkClick} />;
     }
 
-    const isPaperI = (content: PaperI | PaperII): content is PaperI => {
-        return 'questions' in content && Array.isArray((content as PaperI).questions);
-    }
+    const isPaperI = (content: PaperI | PaperII): content is PaperI => 'questions' in content && Array.isArray((content as any).questions);
     const paperType = isPaperI(paper.content) ? "I" : "II";
 
-    const instructions = isPaperI(paper.content)
-      ? paper.content.instructions
-      : (paper.content as PaperII).partA.instructions;
+    const instructions = 'instructions' in paper.content 
+        ? paper.content.instructions 
+        : paper.content.partA?.instructions;
 
+    const defaultIssuer = {
+        sinhala: "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
+        tamil: "இலங்கைப் பரீட்சைத் திணைக்களம்",
+        english: "Department of Examinations, Sri Lanka"
+    };
+
+    const getIssuer = (p: Paper) => {
+        if (!p.issuer) return defaultIssuer;
+        if (typeof p.issuer === 'string') {
+            return { sinhala: p.issuer, tamil: p.issuer, english: p.issuer };
+        }
+        return { ...defaultIssuer, ...p.issuer };
+    };
+
+    const issuer = getIssuer(paper);
 
     return (
         <div className="a4-page">
@@ -294,9 +308,9 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                     <div className="paper-top-strip">
                         <div className="logo-placeholder"><Book className="h-6 w-6 text-muted-foreground"/></div>
                         <div className="text-center leading-tight">
-                            <p className="font-bold">ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව</p>
-                            <p className="font-bold">இலங்கைப் பரீட்சைத் திணைக்களம்</p>
-                            <p className="font-bold">Department of Examinations, Sri Lanka</p>
+                            <p className="font-bold">{issuer.sinhala}</p>
+                            <p className="font-bold">{issuer.tamil}</p>
+                            <p className="font-bold">{issuer.english}</p>
                         </div>
                         <div className="logo-placeholder"><Book className="h-6 w-6 text-muted-foreground"/></div>
                     </div>

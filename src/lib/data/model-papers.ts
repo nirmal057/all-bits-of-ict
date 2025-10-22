@@ -1,11 +1,6 @@
-import type { Note } from "../types";
+import type { Paper } from "../types";
+import { nalanda2020_ut1 } from "./past-papers/nalanda-2020-ut1";
 
-export const modelPapers: Note[] = [
-  {
-    id: "model-paper-1",
-    title: "2024 Model Paper 1",
-    type: "html",
-    content: "# 2024 Model Paper 1\n\nContent for the 2024 model paper will be available here.",
-    tags: ["model paper", "2024"],
-  },
+export const modelPapers: Paper[] = [
+    nalanda2020_ut1
 ];
