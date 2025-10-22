@@ -27,8 +27,7 @@ export const note_4_2_0: Note = {
       <h4>1. වීජ ගණිතමය ක්‍රමය (Algebraic Simplification)</h4>
       <p>ඉහත සඳහන් බූලීය නීති සහ ප්‍රත්‍යක්ෂ භාවිතා කර, තාර්කික ප්‍රකාශනයක් පියවරෙන් පියවර සුළු කිරීම මෙමගින් සිදු වේ.</p>
       <div class="my-6 p-4 border rounded-lg bg-background">
-        <h4 class="font-bold text-lg mb-2">වීජ ගණිතමය සුළු කිරීමේ උදාහරණයක්</h4>
-        <p>ප්‍රකාශනය: <code>Z = A'B'C + A'BC + AB'C</code></p>
+        <h4 class="font-bold text-lg mb-2">උදාහරණය: Z = A'B'C + A'BC + AB'C සුළු කිරීම</h4>
         <ol class="list-decimal pl-5 mt-2 space-y-2 text-sm">
             <li><b>පියවර 1:</b> පළමු පද දෙකෙන් පොදු සාධකය (A'C) ඉවතට ගන්න.<br/>
                 <code>Z = A'C(B' + B) + AB'C</code>
@@ -42,11 +41,12 @@ export const note_4_2_0: Note = {
             <li><b>පියවර 4:</b> දැන්, පොදු සාධකය (C) ඉවතට ගන්න.<br/>
                  <code>Z = C(A' + AB')</code>
             </li>
-             <li><b>පියවර 5:</b> විඝටන නීතිය (Distributive Law) නැවත යොදන්න (X + YZ = (X+Y)(X+Z)). මෙහි X=A', Y=A, Z=B'.<br/>
-                 <code>Z = C(A' + A)(A' + B')</code>
+             <li><b>පියවර 5:</b> විඝටන නීතිය (Distributive Law) නැවත යොදන්න. මෙහිදී X + YZ = (X+Y)(X+Z) යන නීතිය භාවිතා කරයි. (X=A', Y=A, Z=B').<br/>
+                 <code>Z = C((A' + A)(A' + B'))</code>
             </li>
-             <li><b>පියවර 6:</b> අනුපූරක (A'+A=1) සහ සර්වසාම්‍ය නීති යොදන්න.<br/>
-                 <code>Z = C(1)(A' + B') = C(A' + B')</code>
+             <li><b>පියවර 6:</b> අනුපූරක නීතිය (A'+A = 1) සහ සර්වසාම්‍ය නීතිය යොදන්න.<br/>
+                 <code>Z = C(1 . (A' + B'))</code><br/>
+                 <code>Z = C(A' + B')</code>
             </li>
         </ol>
         <p class="mt-2 font-bold text-center">සරල කළ ප්‍රකාශනය: <code>Z = A'C + B'C</code></p>
@@ -57,7 +57,7 @@ export const note_4_2_0: Note = {
       <p><b>කානෝ සිතියමක් භාවිතා කිරීමේ පියවර:</b></p>
       <ol>
         <li>ප්‍රකාශනයට අදාළ සත්‍යතා වගුව නිර්මාණය කිරීම.</li>
-        <li>විචල්‍ය ගණනට ගැලපෙන කානෝ සිතියමක් ඇඳීම.</li>
+        <li>විචල්‍ය ගණනට ගැලපෙන කානෝ සිතියමක් ඇඳීම (මෙහිදී Gray කේත අනුපිළිවෙල වැදගත් වේ, එනම් 00, 01, 11, 10).</li>
         <li>සත්‍යතා වගුවේ ප්‍රතිදාන ('1' සහ '0') කානෝ සිතියමේ අදාළ කොටුවල සලකුණු කිරීම.</li>
         <li>යාබද '1' කොටු, දෙකේ බලයන්හි (1, 2, 4, 8...) හැකි විශාලතම කාණ්ඩ වලට (groups) එකතු කිරීම. (කාණ්ඩ කිරීම තිරස්ව, සිරස්ව හෝ දාර වටා එතීමෙන් කළ හැක).</li>
         <li>සෑම කාණ්ඩයක් සඳහාම, එම කාණ්ඩය පුරා අගය වෙනස් නොවන විචල්‍යයන් හඳුනාගෙන, ඒවායින් සුළු කළ පදය (term) ලිවීම.</li>
@@ -65,7 +65,6 @@ export const note_4_2_0: Note = {
       </ol>
     `,
     tags: ["boolean algebra", "simplification", "karnaugh map", "k-map", "sop"],
-    relatedQuestions: ["pq-2022-p1-10", "pq-2022-p1-11", "pq-2022-p2-5a", "pq-2020-p1-9"],
+    relatedQuestions: ["pq-2022-p1-10", "pq-2022-p1-11", "pq-2022-p2-5a", "pq-2020-p1-9", "pq-2024-p1-9"],
 };
-
     

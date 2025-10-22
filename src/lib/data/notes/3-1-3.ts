@@ -8,7 +8,7 @@ export const note_3_1_3: Note = {
     content: `
       <h2>සෘණ සංඛ්‍යා නිරූපණය (Signed Number Representation)</h2>
       <p>පරිගණකයකට "-" ලකුණ තේරුම් ගත නොහැක. එබැවින් ධන (+) සහ සෘණ (-) සංඛ්‍යා වෙන්කර දැක්වීමට විශේෂ ක්‍රමවේද භාවිතා කරයි. මේ සඳහා බිටු අනුක්‍රමයේ වම්පසම ඇති බිටුව, වැඩිම තැන්ගී බිටුව (Most Significant Bit - MSB), ලකුණ නිරූපණය කිරීමට යොදා ගනී.</p>
-      <ul>
+      <ul class="list-disc pl-5">
         <li><b>MSB = 0</b> නම්, සංඛ්‍යාව <b>ධන (+)</b> වේ.</li>
         <li><b>MSB = 1</b> නම්, සංඛ්‍යාව <b>සෘණ (-)</b> වේ.</li>
       </ul>
@@ -27,25 +27,28 @@ export const note_3_1_3: Note = {
       <p>වර්තමාන පරිගණක වල සෘණ සංඛ්‍යා නිරූපණය සඳහා බහුලවම භාවිතා වන සම්මත ක්‍රමය මෙයයි. මෙහි ඇති ප්‍රධාන වාසිය නම් අඩු කිරීමේ ගණිත කර්මය, එකතු කිරීමක් ලෙසම සරලව සිදු කිරීමට හැකි වීමයි. මෙය පරිගණකයේ සැකසුම් ඒකකයේ (CPU) පරිපථ නිර්මාණය කිරීම පහසු කරයි.</p>
       
       <div class="my-6 p-4 border rounded-lg bg-background">
-        <h4 class="font-bold text-lg mb-2">දෙකෙහි අනුපූරකය ගණනය කිරීම: -41₁₀ (බිටු 8)</h4>
+        <h4 class="font-bold text-lg mb-2">දෙකෙහි අනුපූරකය ගණනය කිරීම: -32₁₀ (බිටු 8)</h4>
         <ol class="list-decimal pl-5 mt-2 space-y-2">
-            <li><b>පියවර 1: ධන අගය ද්විමයට හරවන්න.</b><br/>
-                41₁₀ = 32 + 8 + 1 = 2⁵ + 2³ + 2⁰<br/>
-                බිටු 8 කින්: <code class="bg-muted p-1 rounded">00101001₂</code>
+            <li>
+                <b>පියවර 1: ධන අගය ද්විමයට හරවන්න.</b><br/>
+                32₁₀ = 2⁵<br/>
+                බිටු 8 කින්: <code class="bg-muted p-1 rounded">00100000₂</code>
             </li>
-            <li><b>පියවර 2: එකෙහි අනුපූරකය සොයන්න (සියලු බිටු පෙරළන්න).</b><br/>
-                <code class="bg-muted p-1 rounded">00101001</code> → <code class="bg-muted p-1 rounded">11010110₂</code>
+            <li>
+                <b>පියවර 2: එකෙහි අනුපූරකය සොයන්න (සියලු බිටු පෙරළන්න - Invert).</b><br/>
+                <code class="bg-muted p-1 rounded">00100000</code> → <code class="bg-muted p-1 rounded">11011111₂</code>
             </li>
-            <li><b>පියවර 3: එකක් එකතු කරන්න.</b><br/>
+            <li>
+                <b>පියවර 3: එකක් එකතු කරන්න.</b><br/>
                 <pre class="font-mono bg-muted p-2 rounded">
-  11010110
+  11011111
 +        1
 -----------
-  11010111
+  11100000
                 </pre>
             </li>
         </ol>
-        <p class="mt-2 font-bold text-center">එබැවින්, -41₁₀ හි දෙකෙහි අනුපූරක නිරූපණය <code class="bg-primary/20 text-primary p-1 rounded">11010111₂</code> වේ.</p>
+        <p class="mt-2 font-bold text-center">එබැවින්, -32₁₀ හි දෙකෙහි අනුපූරක නිරූපණය <code class="bg-primary/20 text-primary p-1 rounded">11100000₂</code> වේ.</p>
       </div>
 
       <div class="p-4 my-4 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded-md text-sm">
@@ -58,7 +61,5 @@ export const note_3_1_3: Note = {
       
     `,
     tags: ["signed numbers", "two's complement", "one's complement", "sign-magnitude"],
-    relatedQuestions: ["pq-2022-p1-6", "pq-2020-p1-6", "pq-2020-p1-7"],
+    relatedQuestions: ["pq-2022-p1-6", "pq-2020-p1-6", "pq-2020-p1-7", "pq-2024-p1-6"],
 };
-
-    

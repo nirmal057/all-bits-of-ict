@@ -3,33 +3,72 @@ import type { Note } from "../../types";
 
 export const note_2_2_3: Note = {
     id: "note-2-2-3",
-    title: "පද්ධති පථ සහ තේරීම්-ක්‍රියාත්මක චක්‍රය",
+    title: "පද්ධති පථ (System Bus)",
     type: "html",
     content: `
       <h2>පද්ධති පථ (System Bus)</h2>
-      <p>වොන් නියුමාන් නිර්මිතයේ සියලුම සංරචක (මධ්‍ය සැකසුම් ඒකකය, මතකය, ආදාන/ප්‍රතිදාන) එකිනෙකට සම්බන්ධ කරන "සන්නිවේදන මහා මාර්ග පද්ධතිය" පද්ධති පථය ලෙස හැඳින්වේ. මෙය දත්ත සහ සංඥා ගමන් කරන විද්‍යුත් රැහැන් සමූහයකි.</p>
+      <p>වොන් නියුමාන් නිර්මිතයේ සියලුම ප්‍රධාන සංරචක (මධ්‍ය සැකසුම් ඒකකය, මතකය, ආදාන/ප්‍රතිදාන) එකිනෙකට සම්බන්ධ කරන, දත්ත සහ පාලන සංඥා ගමන් කරන විද්‍යුත් "මහා මාර්ග පද්ධතිය" පද්ධති පථය ලෙස හැඳින්වේ. මෙය භෞතිකව, මවු පුවරුවේ (Motherboard) ඇති සන්නායක පථ (conductive tracks) සමූහයකි.</p>
+      <p>පද්ධති පථය ප්‍රධාන උප-පථ තුනකින් සමන්විත වේ:</p>
       
-      <h4>උප-පථ (Sub-Buses):</h4>
-      <ul>
-        <li><b>දත්ත පථය (Data Bus):</b> දත්ත සහ උපදෙස්, මධ්‍ය සැකසුම් ඒකකය, මතකය, සහ ආදාන/ප්‍රතිදාන උපාංග අතර එහා මෙහා රැගෙන යයි. මෙය ද්වි-මාර්ග (bi-directional) පථයකි.</li>
-        <li><b>ලිපින පථය (Address Bus):</b> මධ්‍ය සැකසුම් ඒකකය මගින් මතකයේ දත්ත කියවීමට හෝ ලිවීමට අවශ්‍ය නිශ්චිත ස්ථානයේ ලිපිනය (memory location) රැගෙන යයි. මෙය ඒක-මාර්ග (uni-directional) පථයකි (මධ්‍ය සැකසුම් ඒකකයේ සිට මතකය වෙතට).</li>
-        <li><b>පාලන පථය (Control Bus):</b> පාලන ඒකකය මගින් ජනනය කරන පාලන සංඥා (උදා: මතක කියවීමේ/ලිවීමේ සංඥා) සහ පද්ධතියේ තත්ත්ව සංඥා (timing signals) රැගෙන යයි.</li>
-      </ul>
+      <div class="overflow-x-auto my-4">
+        <table class="w-full border">
+            <thead class="bg-muted">
+                <tr>
+                    <th class="p-2 border">පථය (Bus)</th>
+                    <th class="p-2 border">ගැලීමේ දිශාව</th>
+                    <th class="p-2 border">කාර්යය</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="p-2 border font-semibold">ලිපින පථය (Address Bus)</td>
+                    <td class="p-2 border">ඒක-මාර්ග (Uni-directional)</td>
+                    <td class="p-2 border">CPU එක මගින් මතකයේ හෝ I/O උපාංගයක දත්ත කියවීමට හෝ ලිවීමට අවශ්‍ය නිශ්චිත ස්ථානයේ ලිපිනය (memory location) රැගෙන යයි. මෙය CPU සිට අනෙකුත් උපාංග වෙතට පමණක් ගමන් කරයි.</td>
+                </tr>
+                <tr>
+                    <td class="p-2 border font-semibold">දත්ත පථය (Data Bus)</td>
+                    <td class="p-2 border">ද්වි-මාර්ග (Bi-directional)</td>
+                    <td class="p-2 border">CPU, මතකය, සහ I/O උපාංග අතර සැබෑ දත්ත සහ උපදෙස් රැගෙන යයි. දත්ත CPU වෙතට සහ CPU වෙතින් පිටතට ගමන් කරන නිසා මෙය ද්වි-මාර්ග වේ.</td>
+                </tr>
+                <tr>
+                    <td class="p-2 border font-semibold">පාලන පථය (Control Bus)</td>
+                    <td class="p-2 border">ද්වි-මාර්ග (Bi-directional)</td>
+                    <td class="p-2 border">පද්ධතියේ සියලුම ක්‍රියාකාරකම් සම්බන්ධීකරණය කරන පාලන සංඥා සහ තත්ත්ව සංඥා රැගෙන යයි. උදා: මතක කියවීමේ/ලිවීමේ සංඥා (Memory Read/Write signals), ඔරලෝසු ස්පන්දන (Clock signals), සහ අතුරු බිඳුම් (Interrupts).</td>
+                </tr>
+            </tbody>
+        </table>
+      </div>
+      
+      <div class="my-6 p-4 border rounded-lg bg-background flex justify-center">
+        <svg viewBox="0 0 400 200" class="w-full max-w-lg h-auto">
+            <defs>
+                <marker id="arrow-unidir" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" /></marker>
+                <marker id="arrow-bidir-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" /></marker>
+                <marker id="arrow-bidir-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" /></marker>
+            </defs>
 
-      <h2>තේරීම්-ක්‍රියාත්මක චක්‍රය (Fetch-Execute Cycle)</h2>
-      <p>මධ්‍ය සැකසුම් ඒකකය, මතකයේ ඇති වැඩසටහනක උපදෙස් එකින් එක ක්‍රියාත්මක කරන්නේ "තේරීම්-ක්‍රියාත්මක චක්‍රය" (Fetch-Execute Cycle) නැවත නැවත සිදු කිරීමෙනි. එය පරිගණකයේ "හද ගැස්ම" වැනිය. මධ්‍ය සැකසුම් ඒකකයක වේගය (උදා: 3.4 GHz) යනු මෙම චක්‍රය තත්පරයට බිලියන 3.4 වාරයක් සිදු කළ හැකි බවයි.</p>
-      
-      <h4>චක්‍රයේ මූලික පියවර:</h4>
-      <ol>
-        <li><b>තේරීම (Fetch):</b> පාලන ඒකකය, වැඩසටහන් ගණකයේ (Program Counter - PC) ඇති ලිපිනය, මතක ලිපින රෙජිස්තරයට (MAR) යවයි. ඉන්පසු එම මතක ස්ථානයේ ඇති උපදෙස දත්ත පථය හරහා මතක දත්ත රෙජිස්තරයට (MDR) ගෙන, අවසානයේ උපදෙස් රෙජිස්තරයේ (Instruction Register - IR) තැන්පත් කරයි.</li>
-        <li><b>විකේතනය (Decode):</b> පාලන ඒකකය, IR හි ඇති උපදෙස විශ්ලේෂණය කර එය කුමන ක්‍රියාවක්දැයි (උදා: අංක ගණිත හා තාර්කික ඒකකයට දත්ත දෙකක් එකතු කිරීමට යැවීම, මතකයෙන් දත්ත ලබා ගැනීම) තේරුම් ගනී.</li>
-        <li><b>ක්‍රියාත්මක කිරීම (Execute):</b> උපදෙසට අදාළ ක්‍රියාව සිදු කරනු ලැබේ. පාලන ඒකකය විසින් අදාළ සංරචක වලට (උදා: අංක ගණිත හා තාර්කික ඒකකය) අවශ්‍ය පාලන සංඥා නිකුත් කරයි.</li>
-        <li><b>ගබඩා කිරීම (Store):</b> ක්‍රියාත්මක කිරීමෙන් ලැබුණු ප්‍රතිඵලය රෙජිස්තරයක හෝ නැවත ප්‍රධාන මතකයේ ගබඩා කරනු ලැබේ.</li>
-      </ol>
-      <p>මෙම චක්‍රය, වැඩසටහන අවසන් වන තුරු හෝ පරිගණකය ක්‍රියා විරහිත කරන තුරු අඛණ්ඩව සිදුවේ. පහත දැක්වෙන අන්තර්ක්‍රියාකාරී සිමියුලේටරය භාවිතයෙන් මෙම චක්‍රය ක්‍රියාත්මක වන ආකාරය ගවේෂණය කරන්න.</p>
-       <Activity id="activity-fetch-decode-execute-simulator"/>
+            <rect x="20" y="75" width="80" height="50" rx="5" class="fill-card stroke-foreground" />
+            <text x="60" y="103" text-anchor="middle" class="font-semibold">CPU</text>
+
+            <rect x="300" y="75" width="80" height="50" rx="5" class="fill-card stroke-foreground" />
+            <text x="340" y="103" text-anchor="middle" class="font-semibold">Memory</text>
+
+            <!-- Address Bus -->
+            <line x1="100" y1="90" x2="300" y2="90" class="stroke-foreground" marker-end="url(#arrow-unidir)" />
+            <text x="200" y="85" text-anchor="middle" font-size="12">Address Bus</text>
+
+            <!-- Data Bus -->
+            <line x1="100" y1="110" x2="300" y2="110" class="stroke-foreground" marker-start="url(#arrow-bidir-start)" marker-end="url(#arrow-bidir-end)" />
+            <text x="200" y="125" text-anchor="middle" font-size="12">Data Bus</text>
+
+             <!-- Control Bus -->
+            <path d="M 100 100 L 150 100 L 150 140 L 250 140 L 250 100 L 300 100" class="stroke-foreground fill-none" marker-start="url(#arrow-bidir-start)" marker-end="url(#arrow-bidir-end)" />
+            <text x="200" y="155" text-anchor="middle" font-size="12">Control Bus</text>
+        </svg>
+      </div>
+
     `,
-    tags: ["system bus", "fetch-execute cycle", "cpu cycle", "von neumann"],
+    tags: ["system bus", "address bus", "data bus", "control bus", "architecture"],
     relatedQuestions: ["pq-2017-p1-1"],
 };
     
