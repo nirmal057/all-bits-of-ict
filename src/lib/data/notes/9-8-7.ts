@@ -1,4 +1,3 @@
-
 import type { Note } from "../../types";
 
 export const note_9_8_7: Note = {
@@ -72,8 +71,9 @@ for i in range(1, 11):  # Numbers from 1 to 10
     
     # This line only runs for even numbers
     print(f"Found even number: {i}")
-\`}/>
+\`} />
     `,
     tags: ["nested loops", "loop control", "break", "continue", "python"],
-    relatedQuestions: [{ id: "pq-2022-p2-3b", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2022-p2-8a-i", content: "", questionNumber: "", totalMarks: 0}],
+    relatedQuestions: [{ id: "pq-2022-p2-3b", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2022-p2-8a-i", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2023-p1-43", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2023-p1-45", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
 };
+

@@ -1,4 +1,3 @@
-
 import type { Note } from "../../types";
 
 export const note_9_10_0: Note = {
@@ -59,9 +58,10 @@ my_dict["subject"] = "ICT"
 print("After adding subject:", my_dict)\`}/>
     `,
     tags: ["data structures", "python", "lists", "tuples", "dictionaries", "strings"],
-    relatedQuestions: [{ id: "pq-2022-p1-40", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
+    relatedQuestions: [{ id: "pq-2022-p1-40", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2023-p1-42", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2023-p1-44", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
 };
 
   
+
 
 

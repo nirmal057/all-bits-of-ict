@@ -1,4 +1,3 @@
-
 import type { Note } from "../../types";
 
 export const note_7_5_0: Note = {
@@ -30,5 +29,6 @@ export const note_7_5_0: Note = {
       </ul>
     `,
     tags: ["feasibility study", "technical", "economic", "operational"],
-    relatedQuestions: [{ id: "pq-2022-p2-2a", content: "", questionNumber: "", totalMarks: 0}],
+    relatedQuestions: [{ id: "pq-2022-p2-2a", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2023-p1-27", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
 };
+

@@ -1,4 +1,3 @@
-
 import type { Note } from "../../types";
 
 export const note_11_2_0: Note = {
@@ -29,6 +28,6 @@ export const note_11_2_0: Note = {
       </ol>
     `,
     tags: ["iot", "applications", "arduino", "sensors"],
-    relatedQuestions: ["pq-2022-p2-7a"],
+    relatedQuestions: ["pq-2022-p2-7a", "pq-2023-p1-50"],
 };
     

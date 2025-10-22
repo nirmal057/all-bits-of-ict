@@ -1,4 +1,3 @@
-
 import type { Note } from "../../types";
 
 export const note_9_9_0: Note = {
@@ -72,9 +71,10 @@ my_func()
 
     `,
     tags: ["functions", "procedures", "subprograms", "python", "scope"],
-    relatedQuestions: [{ id: "pq-2022-p1-38", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p1-39", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p1-42", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-8b", content: "", questionNumber: "", totalMarks: 0}],
+    relatedQuestions: [{ id: "pq-2022-p1-38", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p1-39", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p1-42", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-8b", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2023-p1-40", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2023-p1-41", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
 };
 
   
+
 
 

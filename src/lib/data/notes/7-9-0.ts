@@ -1,4 +1,3 @@
-
 import type { Note } from "../../types";
 
 export const note_7_9_0: Note = {
@@ -55,5 +54,6 @@ export const note_7_9_0: Note = {
       </ul>
     `,
     tags: ["system implementation", "deployment", "direct", "parallel", "phased", "pilot"],
-    relatedQuestions: [{ id: "pq-2022-p1-23", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
+    relatedQuestions: [{ id: "pq-2022-p1-23", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2023-p1-24", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2023-p1-30", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
 };
+

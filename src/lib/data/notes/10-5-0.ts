@@ -1,4 +1,3 @@
-
 import type { Note } from "../../types";
 
 export const note_10_5_0: Note = {
@@ -19,8 +18,7 @@ export const note_10_5_0: Note = {
           <b>අභ්‍යන්තර CSS (Internal CSS):</b> <code>&lt;head&gt;</code> කොටස තුළ <code>&lt;style&gt;</code> ටැගය භාවිතා කර, එක් HTML පිටුවකට පමණක් විලාසිතා යෙදීම.
         </li>
         <li>
-          <b>බාහිර CSS (External CSS):</b> වෙනම <code>.css</code> ගොනුවක විලාසිතා නිර්වචනය කර, <code>&lt;link&gt;</code> ටැගය භාවිතයෙන් එය HTML පිටු එකකට හෝ කිහිපයකට සම්බන්ධ කිරීම. වෙබ් අඩවියක් පුරාම එකම පෙනුමක් පවත්වාගෙන යාමට මෙය හොඳම ක්‍රමයයි.
-        </li>
+          <b>බාහිර CSS (External CSS):</b> වෙනම <code>.css</code> ගොනුවක විලාසිතා නිර්වචනය කර, <code>&lt;link&gt;</code> ටැගය භාවිතයෙන් එය HTML පිටු එකකට හෝ කිහිපයකට සම්බන්ධ කිරීම. වෙබ් අඩවියක් පුරාම එකම පෙනුමක් පවත්වාගෙන යාමට මෙය හොඳම ක්‍රමයයි.</li>
       </ol>
       
       <Activity id="html-sandbox" code={\`<!DOCTYPE html>
@@ -55,6 +53,7 @@ export const note_10_5_0: Note = {
 \`} />
     `,
     tags: ["css", "stylesheets", "inline", "internal", "external"],
-    relatedQuestions: [{ id: "pq-2022-p1-45", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-1b", content: "", questionNumber: "", totalMarks: 0}],
+    relatedQuestions: [{ id: "pq-2022-p1-45", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-1b", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2023-p1-46", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
 };
     
+

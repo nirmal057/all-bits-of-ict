@@ -1,4 +1,3 @@
-
 import type { Note } from "../../types";
 
 export const note_8_6_0: Note = {
@@ -44,5 +43,6 @@ export const note_8_6_0: Note = {
       <Activity id="tool-sql-sandbox"/>
     `,
     tags: ["dbms", "sql", "ddl", "dml"],
-    relatedQuestions: [{ id: "pq-2022-p1-31", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-9b-i", content: "", questionNumber: "", totalMarks: 0}],
+    relatedQuestions: [{ id: "pq-2022-p1-31", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-9b-i", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2023-p1-32", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2023-p1-33", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
 };
+

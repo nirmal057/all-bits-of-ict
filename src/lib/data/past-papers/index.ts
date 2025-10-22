@@ -9,6 +9,7 @@ import { paper2021 } from "./2021";
 import { paper2022_p1 } from "./2022-p1";
 import { paper2022_p2 } from "./2022-p2";
 import { paper2023 } from "./2023";
+import { paper2023_p2 } from "./2023-p2";
 import { paper2024 } from "./2024";
 
 
@@ -23,6 +24,7 @@ export const pastPapers: Paper[] = [
     paper2022_p1,
     paper2022_p2,
     paper2023,
+    paper2023_p2,
     paper2024,
 ];
 

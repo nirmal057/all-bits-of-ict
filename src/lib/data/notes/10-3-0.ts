@@ -1,4 +1,3 @@
-
 import type { Note } from "../../types";
 
 export const note_10_3_0: Note = {
@@ -43,6 +42,7 @@ export const note_10_3_0: Note = {
 \`} />
     `,
     tags: ["html", "tags", "structure", "formatting"],
-    relatedQuestions: [{ id: "pq-2022-p1-43", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p1-44", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-1a", content: "", questionNumber: "", totalMarks: 0}],
+    relatedQuestions: [{ id: "pq-2022-p1-43", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p1-44", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2022-p2-1a", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2023-p1-47", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
 };
     
+
