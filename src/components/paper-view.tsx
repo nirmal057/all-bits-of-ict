@@ -255,9 +255,6 @@ const PaperIView = ({ content, onNoteLinkClick }: { content: PaperI; onNoteLinkC
 const PaperIIView = ({ content, onNoteLinkClick }: { content: PaperII, onNoteLinkClick: (noteId: string) => void; }) => {
     return (
         <div>
-            <div className="text-center my-4">
-                 <h2 className="font-headline text-lg font-bold">{content.title}</h2>
-            </div>
             <PaperPartView part={content.partA} onNoteLinkClick={onNoteLinkClick} />
             {content.partB && content.partB.questions.length > 0 && <PaperPartView part={content.partB} onNoteLinkClick={onNoteLinkClick} />}
         </div>
@@ -294,6 +291,12 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         tamil: "மாதிரி வினாத்தாள் திணைக்களம்",
         english: "Model Paper Department"
     };
+    
+    const modelPaperTitles = {
+        sinhala: "ඒකකය 1: තොරතුරු හා සන්නිවේදන තාක්ෂණයේ මූලික සංකල්ප",
+        tamil: "அலகு 1: தகவல் மற்றும் தொடர்பாடல் தொழில்நுட்பத்தின் அடிப்படைக் கருத்துக்கள்",
+        english: "Unit 1: Fundamental Concepts of Information and Communication Technology"
+    };
 
     const getIssuer = (p: Paper) => {
         if (isModelPaper) return modelPaperIssuer;
@@ -328,7 +331,11 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                      <div className="paper-title-section text-center justify-center">
                         <div className="text-center leading-tight">
                             {isModelPaper ? (
-                                <p className="font-bold">{paper.content.title}</p>
+                                <>
+                                 <p className="font-bold">{modelPaperTitles.sinhala}</p>
+                                 <p className="font-bold">{modelPaperTitles.tamil}</p>
+                                 <p className="font-bold">{modelPaperTitles.english}</p>
+                                </>
                              ) : (
                                 <>
                                  <p className="font-bold">අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය, {paper.year}({new Date(paper.year, 0, 1).getFullYear() + 1})</p>
@@ -352,9 +359,9 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                             <div className="paper-info-box-small">{paperType === 'I' ? 'I' : 'II'}</div>
                         </div>
                         <div className="paper-info-box text-left">
-                             <p className="italic leading-tight">පැය තුනයි</p>
-                             <p className="italic leading-tight">மூன்று மணித்தியாலம்</p>
-                             <p className="font-bold italic leading-tight">Three hours</p>
+                             <p className="italic leading-tight">{paper.time.split('/')[0]}</p>
+                             <p className="italic leading-tight">{paper.time.split('/')[1]}</p>
+                             <p className="font-bold italic leading-tight">{paper.time.split('/')[2]}</p>
                         </div>
                     </div>
                 </div>

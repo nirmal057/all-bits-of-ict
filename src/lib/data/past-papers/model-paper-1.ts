@@ -6,7 +6,8 @@ export const modelPaper1: Paper = {
     title: "ආදර්ශ ප්‍රශ්න පත්‍රය 1 (ඒකකය 1)",
     year: 2024,
     subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය",
-    time: "පැය දෙකයි",
+    subjectCode: 24,
+    time: "පැය දෙකයි/இரண்டு மணித்தியாலம்/Two hours",
     content: {
       title: "ඒකකය 1: තොරතුරු හා සන්නිවේදන තාක්ෂණයේ මූලික සංකල්ප",
       partA: {
