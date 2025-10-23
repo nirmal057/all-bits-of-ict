@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import React, { useState } from 'react';
@@ -24,42 +23,31 @@ import {
 } from "@/components/ui/dialog";
 import { ScrollArea } from './ui/scroll-area';
 import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from './ui/tooltip';
+import { CodeBlock } from './ui/code-block';
 
 
 const parseQuestionContent = (content: string) => {
-    const regex = /\[(DIAGRAM):([^\]]+)\]|\[(CODE:python|CODE:php|CODE:html|CODE:text)\]([\s\S]*?)\[\/\3\]/g;
-    const parts = [];
-    let lastIndex = 0;
-    let match;
+    // Regex to split by our custom tags, but keep the tags as part of the result array
+    const regex = /(\[CODE:[a-z]+\][\s\S]*?\[\/CODE\]|\[DIAGRAM:[^\]]+\])/g;
+    const parts = content.split(regex).filter(part => part); // filter out empty strings
 
-    while ((match = regex.exec(content)) !== null) {
-        // Add the text before the match
-        if (match.index > lastIndex) {
-            parts.push(<div key={lastIndex} dangerouslySetInnerHTML={{ __html: content.substring(lastIndex, match.index) }} />);
+    return parts.map((part, index) => {
+        const codeMatch = part.match(/\[CODE:([a-z]+)\]([\s\S]*?)\[\/CODE\]/);
+        const diagramMatch = part.match(/\[DIAGRAM:([^\]]+)\]/);
+
+        if (codeMatch) {
+            const lang = codeMatch[1];
+            const code = codeMatch[2];
+            // Using a simple pre/code for now, can be replaced with a proper syntax highlighter component
+            return <CodeBlock key={index} code={code} />;
+        } else if (diagramMatch) {
+            const diagramId = diagramMatch[1];
+            return <PastPaperDiagram key={index} id={diagramId} />;
+        } else {
+            // This is a regular text part
+            return <div key={index} dangerouslySetInnerHTML={{ __html: part }} />;
         }
-
-        const diagramType = match[1];
-        const diagramId = match[2];
-        const codeType = match[3];
-        const codeContent = match[4];
-
-        if (diagramType === 'DIAGRAM') {
-            parts.push(<PastPaperDiagram key={match.index} id={diagramId} />);
-        } else if (codeType) {
-             const language = codeType.split(':')[1];
-             const preContent = codeContent.replace(/\\n/g, '\n');
-             parts.push(<pre key={match.index} className="p-4 rounded-md bg-muted/50 text-sm overflow-x-auto"><code className={`language-${language} font-mono`}>{preContent}</code></pre>);
-        }
-        
-        lastIndex = regex.lastIndex;
-    }
-
-    // Add any remaining text after the last match
-    if (lastIndex < content.length) {
-        parts.push(<div key={lastIndex} dangerouslySetInnerHTML={{ __html: content.substring(lastIndex) }} />);
-    }
-
-    return parts;
+    });
 };
 
 
@@ -406,7 +394,3 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         </div>
     );
 }
-
-    
-
-    
