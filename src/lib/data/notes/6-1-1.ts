@@ -42,4 +42,3 @@ export const note_6_1_1: Note = {
     tags: ["parity bit", "error detection", "networking", "even parity", "odd parity"],
     relatedQuestions: [{id: "pq-2024-p1-19"}],
 };
-`
