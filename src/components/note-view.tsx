@@ -35,6 +35,7 @@ const CharacterEncoder = dynamic(() => import('./activities/character-encoder').
 const BinaryCalculator = dynamic(() => import('./activities/binary-calculator').then(mod => mod.BinaryCalculator), { ssr: false, loading: () => <ActivitySkeleton /> });
 const PythonSandbox = dynamic(() => import('./activities/python-sandbox').then(mod => mod.PythonSandbox), { ssr: false, loading: () => <ActivitySkeleton /> });
 const SQLSandbox = dynamic(() => import('./activities/sql-sandbox').then(mod => mod.SQLSandbox), { ssr: false, loading: () => <ActivitySkeleton /> });
+const KMapSimulator = dynamic(() => import('./activities/k-map-simulator').then(mod => mod.KMapSimulator), { ssr: false, loading: () => <ActivitySkeleton /> });
 
 // --- Dynamic Imports for Diagrams ---
 import { componentMap } from './diagrams';
@@ -114,7 +115,7 @@ const RelatedQuestions = ({ questionIds, onQuestionLinkClick }: { questionIds: s
     )
 }
 
-export const ActivityRenderer = ({ activity, code, isPrintView, defaultEncoding }: { activity: Activity, code?: string, isPrintView: boolean, defaultEncoding?: any }) => {
+export const ActivityRenderer = ({ activity, code, isPrintView, defaultEncoding, defaultVars }: { activity: Activity, code?: string, isPrintView: boolean, defaultEncoding?: any, defaultVars?: any }) => {
     switch (activity) {
         case 'activity-data-vs-info-quiz':
             return <DataVsInfoQuiz isPrintView={isPrintView} />;
@@ -156,6 +157,8 @@ export const ActivityRenderer = ({ activity, code, isPrintView, defaultEncoding 
             return <CharacterEncoder isPrintView={isPrintView} defaultEncoding={defaultEncoding}/>;
         case 'activity-binary-calculator':
             return <BinaryCalculator isPrintView={isPrintView} />;
+        case 'k-map-simulator':
+            return <KMapSimulator isPrintView={isPrintView} defaultVars={defaultVars} />;
         default:
             return null;
     }
@@ -166,7 +169,7 @@ export const parseAndRenderContent = (htmlContent: string, isPrintView: boolean)
     if (!htmlContent || typeof htmlContent !== 'string') {
         return null;
     }
-    const regex = /(<Activity\s+id="[^"]+"(?:\s+code={`([^`]*|[\s\S]*?)}`)?(?:\s+defaultEncoding="([^"]+)")?\s*\/>)|(<Component\s+id="[^"]+"\s*\/>)/g;
+    const regex = /(<Activity\s+id="[^"]+"(?:\s+code={`([^`]*|[\s\S]*?)}`)?(?:\s+defaultEncoding="([^"]+)")?(?:\s+defaultVars="([^"]+)")?\s*\/>)|(<Component\s+id="[^"]+"\s*\/>)/g;
     const parts = htmlContent.split(regex);
 
     return parts.map((part, index) => {
@@ -179,15 +182,17 @@ export const parseAndRenderContent = (htmlContent: string, isPrintView: boolean)
             const code = codeMatch ? codeMatch[1] : undefined;
             const encodingMatch = part.match(/defaultEncoding="([^"]+)"/);
             const defaultEncoding = encodingMatch ? encodingMatch[1] : undefined;
+            const varsMatch = part.match(/defaultVars="([^"]+)"/);
+            const defaultVars = varsMatch ? varsMatch[1] : undefined;
             
             if(activityId) {
                 return (
                   <div key={index} className="my-6">
                      <div className={isPrintView ? 'hidden' : 'web-view'}>
-                        <ActivityRenderer activity={activityId} code={code} isPrintView={false} defaultEncoding={defaultEncoding} />
+                        <ActivityRenderer activity={activityId} code={code} isPrintView={false} defaultEncoding={defaultEncoding} defaultVars={defaultVars} />
                      </div>
                       <div className={isPrintView ? 'print-view p-4 border rounded-lg bg-slate-50 break-inside-avoid' : 'hidden'}>
-                        <ActivityRenderer activity={activityId} code={code} isPrintView={true} defaultEncoding={defaultEncoding} />
+                        <ActivityRenderer activity={activityId} code={code} isPrintView={true} defaultEncoding={defaultEncoding} defaultVars={defaultVars} />
                      </div>
                   </div>
                 );
@@ -217,6 +222,7 @@ export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewP
     const isTool = note.tags.includes("tool");
     if(isTool) {
          const activityId = note.content.match(/id="([^"]+)"/)?.[1] as Activity | undefined;
+         const defaultVars = note.content.match(/defaultVars="([^"]+)"/)?.[1];
          if (activityId) {
             return (
                  <div 
@@ -225,7 +231,7 @@ export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewP
                 >
                     <h1 className="font-headline text-4xl font-bold mb-2">{note.title}</h1>
                     <div className="my-6">
-                        <ActivityRenderer activity={activityId} isPrintView={false} />
+                        <ActivityRenderer activity={activityId} isPrintView={false} defaultVars={defaultVars || '3'} />
                     </div>
                 </div>
             )
@@ -271,6 +277,8 @@ export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewP
         </div>
     );
 }
+
+    
 
     
 

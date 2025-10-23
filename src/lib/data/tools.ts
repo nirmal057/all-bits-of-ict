@@ -54,8 +54,11 @@ export const tools: Note[] = [
     id: "tool-k-map-simulator",
     title: "Karnaugh Map Simulator",
     type: "html",
-    content: `<Activity id="k-map-simulator" />`,
+    content: `<Activity id="k-map-simulator" defaultVars="3" />`,
     tags: ["tool", "k-map", "boolean", "logic"],
     relatedNoteId: "note-4-2-2",
   }
 ];
+
+
+    
