@@ -13,10 +13,10 @@ export const note_2_4_0: Note = {
         <svg viewBox="0 0 350 240" class="w-full max-w-md h-auto">
             <defs>
                 <marker id="arrow-up" viewBox="0 0 10 10" refX="5" refY="0" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 5 0 L 0 10 L 10 10 z" fill="currentColor" />
+                    <path d="M 5 0 L 0 10 L 10 10 z" class="fill-foreground" />
                 </marker>
                  <marker id="arrow-down" viewBox="0 0 10 10" refX="5" refY="10" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 0 L 10 0 L 5 10 z" fill="currentColor" />
+                    <path d="M 0 0 L 10 0 L 5 10 z" class="fill-foreground" />
                 </marker>
             </defs>
 
