@@ -204,10 +204,9 @@ export const topics_structure: Topic[] = [
       {
         id: "topic-5-2", 
         title: "ගොනු කළමනාකරණය", 
-        notes: [],
+        notes: [{ id: "note-5-2-0" }],
         subTopics: [
-          { id: "topic-5-2-1", title: "ගොනු පද්ධති සහ හැඩතල ගැන්වීම", notes: [{ id: "note-5-2-0" }]},
-          { id: "topic-5-2-2", title: "ගබඩා වෙන් කිරීමේ ක්‍රම", notes: [{ id: "note-5-2-1" }]},
+          { id: "topic-5-2-1", title: "ගබඩා වෙන් කිරීමේ ක්‍රම", notes: [{ id: "note-5-2-1" }]},
         ]
       },
       {

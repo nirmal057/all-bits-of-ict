@@ -1,3 +1,4 @@
+
 import type { Note } from "../../types";
 
 export const note_9_8_7: Note = {
@@ -16,7 +17,7 @@ for i in range(1, 4):  # Rows 1, 2, 3
     # The inner loop controls the columns for each row
     for j in ['A', 'B']: # Columns A, B
         print(f"Cell ({i}, {j})")
-    print("--- End of row ---")\`}/>
+    print("--- End of row ---")\`} />
 
       <h4>උදාහරණය 2: නීඩිත <code>if</code> ප්‍රකාශන</h4>
       <p>පරිශීලකයෙකු ලොග් වීමේදී, පරිශීලක නාමය සහ මුරපදය යන දෙකම නිවැරදි දැයි පරීක්ෂා කිරීමට නීඩිත if භාවිතා කළ හැක.</p>
@@ -55,7 +56,7 @@ for num in numbers:
         break  # Exit the loop immediately
     print(f"{num} is not 12, continuing...")
 
-print("Loop finished.")\`}/>
+print("Loop finished.")\`} />
 
       <h3 class="mt-4"><code>continue</code> ප්‍රකාශය</h3>
       <p><code>continue</code> ප්‍රකාශය මගින්, ලූපයේ වත්මන් පුනරාවර්තනය (current iteration) පමණක් නතර කර, ඊළඟ පුනරාවර්තනය ආරම්භ කරයි. එනම්, <code>continue</code> ප්‍රකාශයට පසුව ඇති ලූපය තුළ වූ කේත කොටස එම වාරය සඳහා මඟ හැරේ.</p>
@@ -76,4 +77,3 @@ for i in range(1, 11):  # Numbers from 1 to 10
     tags: ["nested loops", "loop control", "break", "continue", "python"],
     relatedQuestions: [{ id: "pq-2022-p2-3b", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2022-p2-8a-i", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2023-p1-43", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2023-p1-45", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
 };
-

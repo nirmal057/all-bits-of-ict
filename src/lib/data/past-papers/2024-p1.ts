@@ -32,7 +32,7 @@ export const paper2024_p1: Paper = {
         {
             id: "pq-2024-p1-2",
             questionNumber: 2,
-            content: "<p>පහත කවරක් කාණ්ඩ සැකසුම (batch processing) සඳහා හොඳ උදාහරණ වේ ද?</p><p>A - දැනට හිස්, තමන්ට ආසන්නම රිය ගාල් කිරීමේ ස්ථානය, පරිශීලකයකුට ප්‍රතිදානය කරන පද්ධතියක්</p><p>B - පරිගණකයක ගොනු, සෑම දිනකම දවස අවසානයේදී, ස්වයංක්‍රීයව උපස්ථනය (backup) කරන පද්ධතියක්</p><p>C - දවසක් ඇතුළත ලද පාරිභෝගික ඇනවුම්, වටිනාකමේ අනුපිළිවෙළට සකසන පද්ධතියක්</p>",
+            content: "<p>පහත කවරක් කාණ්ඩ සැකසුම (batch processing) සඳහා හොඳ උදාහරණ වේ ද?</p><p>A - දැනට හිස්, තමන්ට ආසන්නම රිය ගාල් කිරීමේ ස්ථානය, පරිශීලකයකුට ප්‍රතිදානය කරන පද්ධතියක්</p><p>B - පරිගණකයක ගොනු, සෑම දිනකම දවස අවසානයේදී, ස්වයංක්‍රීයව උපස්ථනය (backup) කරන පද්ධතියක්</p><p>C - දවසක් ඇතුළת ලද පාරිභෝගික ඇනවුම්, වටිනාකමේ අනුපිළිවෙළට සකසන පද්ධතියක්</p>",
             options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C යන සියල්ල ම"],
             correctAnswer: 4,
             relatedNoteId: "note-1-5-1"
@@ -328,15 +328,15 @@ export const paper2024_p1: Paper = {
         {
           id: "pq-2024-p1-39",
           questionNumber: 39,
-          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p><pre><code>qns = [\"a\", \"b\"]\nfor x in range (1,3):\n  for y in qns:\n    print(x,y, end=' ')</code></pre>",
+          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p><pre><code>qns = [\"a\", \"b\"]\\nfor x in range (1,3):\\n  for y in qns:\\n    print(x,y, end=' ')</code></pre>",
           options: ["0a2b", "1a3b", "1a1b2a2b", "1a1b3a3b", "1a3a1b3b"],
           correctAnswer: 3,
-          relatedNoteId: "note-9-8-0"
+          relatedNoteId: "note-9-8-7"
         },
         {
           id: "pq-2024-p1-40",
           questionNumber: 40,
-          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]def list_operation(nlist):\n  for i in range(len(nlist)):\n    if i % 2 == 0:\n      nlist[i] = nlist[i] ** 2\n    else:\n      nlist[i] = nlist[i] + 3\n  return nlist\nnumbers = [1, 2, 3, 4, 5]\noutput = list_operation(numbers)\nprint(output)[/CODE]",
+          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]def list_operation(nlist):\\n  for i in range(len(nlist)):\\n    if i % 2 == 0:\\n      nlist[i] = nlist[i] ** 2\\n    else:\\n      nlist[i] = nlist[i] + 3\\n  return nlist\\nnumbers = [1, 2, 3, 4, 5]\\noutput = list_operation(numbers)\\nprint(output)[/CODE]",
           options: ["[1, 5, 9, 7, 25]", "[1, 5, 9, 7, 5]", "[1, 2, 3, 4, 5]", "[1, 4, 9, 16, 25]", "[2, 5, 4, 7, 6]"],
           correctAnswer: 1,
           relatedNoteId: "note-9-9-0"
@@ -344,15 +344,15 @@ export const paper2024_p1: Paper = {
         {
           id: "pq-2024-p1-41",
           questionNumber: 41,
-          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]marks = [(1, \"amara\", 96), (2, \"rajah\", 34),\n(3, \"rani\", 49), (4, \"fahim\", 68)]\ni = -1\nwhile i < (len(marks) - 1):\n  i += 1\n  if marks[i][2] < 50:\n    continue\n  print(marks[i][1], end=\" \")[/CODE]",
+          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]marks = [(1, \"amara\", 96), (2, \"rajah\", 34),\\n(3, \"rani\", 49), (4, \"fahim\", 68)]\\ni = -1\\nwhile i < (len(marks) - 1):\\n  i += 1\\n  if marks[i][2] < 50:\\n    continue\\n  print(marks[i][1], end=\" \")[/CODE]",
           options: ["14", "1 amara 4 fahim", "amara fahim", "rajah", "rajah rani"],
           correctAnswer: 3,
-          relatedNoteId: "note-9-8-0"
+          relatedNoteId: "note-9-8-7"
         },
         {
           id: "pq-2024-p1-42",
           questionNumber: 42,
-          content: "<p>රූපය 42.3 හි ඇති පයිතන් කේතයේ P – U ලේබලවලින් දැක්වෙන හිස්තැන් සඳහා සුදුසු ආදේශක යොදා එය ක්‍රියාත්මක කිරීමෙන්, රූපය 42.1 හි ඇති exports_imports.txt ගොනුව භාවිත කොට රූපය 42.2 න් දැක්වෙන ප්‍රතිදානය ලබාගත හැක.</p><p><b>රූපය 42.1: exports_imports.txt ගොනුව</b></p>[CODE:text]Garments E 45%\nFuel I 20%\nMachinery I 15%\nTea E 20%\nChemicals I 10%\nRubber E 15%[/CODE]<p><b>රූපය 42.2: ප්‍රතිදානය</b></p>[CODE:text]Garments : 45%\nTea : 20%\nRubber : 15%[/CODE]<p><b>රූපය 42.3: පයිතන් කේතය</b></p>[CODE:python]P = open('exports_imports.txt','r')\nwhile True:\n  Q = P.readline()\n  if not Q:\n    R\n  item = Q.split()\n  if item[S] == \"E\":\n    print(item[T],\":\",item[U])\nP.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආදේශක දැක්වෙන වරණය කුමක් ද?</p>",
+          content: "<p>රූපය 42.3 හි ඇති පයිතන් කේතයේ P – U ලේබලවලින් දැක්වෙන හිස්තැන් සඳහා සුදුසු ආදේශක යොදා එය ක්‍රියාත්මක කිරීමෙන්, රූපය 42.1 හි ඇති exports_imports.txt ගොනුව භාවිත කොට රූපය 42.2 න් දැක්වෙන ප්‍රතිදානය ලබාගත හැක.</p><p><b>රූපය 42.1: exports_imports.txt ගොනුව</b></p>[CODE:text]Garments E 45%\\nFuel I 20%\\nMachinery I 15%\\nTea E 20%\\nChemicals I 10%\\nRubber E 15%[/CODE]<p><b>රූපය 42.2: ප්‍රතිදානය</b></p>[CODE:text]Garments : 45%\\nTea : 20%\\nRubber : 15%[/CODE]<p><b>රූපය 42.3: පයිතන් කේතය</b></p>[CODE:python]P = open('exports_imports.txt','r')\\nwhile True:\\n  Q = P.readline()\\n  if not Q:\\n    R\\n  item = Q.split()\\n  if item[S] == \"E\":\\n    print(item[T],\":\",item[U])\\nP.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආදේශක දැක්වෙන වරණය කුමක් ද?</p>",
           options: ["P-file, Q-line, R-break, S-1, T-0, U-2", "P-file, Q-line, R-continue, S-2, T-1, U-3", "P-file, Q-line, R-continue, S-1, T-0, U-2", "P-line, Q-file, R-continue, S-1, T-0, U-2", "P-line, Q-file, R-break, S-1, T-0, U-2"],
           correctAnswer: 1,
           relatedNoteId: "note-9-11-0"
@@ -424,7 +424,3 @@ export const paper2024_p1: Paper = {
       ]
     }
   };
-
-    
-
-    
