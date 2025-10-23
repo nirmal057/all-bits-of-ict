@@ -10,35 +10,62 @@ export const note_2_4_0: Note = {
       <p>පරිගණක පද්ධතියක් කාර්යක්ෂමව ක්‍රියා කිරීමට දත්ත ගබඩා කිරීම අත්‍යවශ්‍ය වේ. නමුත්, සියලුම මතක වර්ග එක සමාන නොවේ. සමහර මතක වර්ග ඉතා වේගවත් නමුත් මිල අධික වන අතර, අනෙක්වා මන්දගාමී නමුත් විශාල දත්ත ප්‍රමාණයක් අඩු වියදමකින් ගබඩා කළ හැක. මෙම වේගය, ධාරිතාව, සහ පිරිවැය අතර ඇති සම්මුතිය (trade-off) කළමනාකරණය කිරීම සඳහා, පරිගණක මතකය ධූරාවලියක් හෙවත් පිරමීඩයක ආකාරයට සකසා ඇත.</p>
 
       <div class="my-6 p-4 border rounded-lg bg-muted/30 flex justify-center">
-          <svg viewBox="0 0 300 220" class="w-full max-w-sm h-auto">
-              <polygon points="150,10 280,210 20,210" class="fill-background stroke-border" stroke-width="1"/>
-              
-              <text x="150" y="30" text-anchor="middle" font-size="10" font-weight="bold" fill="hsl(var(--primary))">Registers</text>
-              <line x1="60" y1="40" x2="240" y2="40" class="stroke-border" stroke-dasharray="2,2"/>
-              
-              <text x="150" y="60" text-anchor="middle" font-size="10" font-weight="bold" fill="hsl(var(--primary))">Cache (L1, L2, L3)</text>
-              <line x1="45" y1="75" x2="255" y2="75" class="stroke-border" stroke-dasharray="2,2"/>
-              
-              <text x="150" y="100" text-anchor="middle" font-size="10" font-weight="bold" fill="hsl(var(--primary))">Main Memory (RAM)</text>
-              <line x1="35" y1="125" x2="265" y2="125" class="stroke-border" stroke-dasharray="2,2"/>
-              
-              <text x="150" y="160" text-anchor="middle" font-size="10" font-weight="bold" fill="hsl(var(--primary))">Secondary Storage</text>
-              <text x="150" y="175" text-anchor="middle" font-size="8" fill="hsl(var(--foreground))">(HDD, SSD, Flash Drives)</text>
-
-              <!-- Arrow for Speed/Cost -->
-              <line x1="290" y1="15" x2="290" y2="205" stroke="currentColor" marker-end="url(#arrow)"/>
-              <text x="300" y="100" writing-mode="vertical-rl" text-anchor="middle" font-size="8">Speed & Cost per Bit Increase</text>
-
-               <!-- Arrow for Capacity -->
-              <line x1="10" y1="205" x2="10" y2="15" stroke="currentColor" marker-end="url(#arrow)"/>
-              <text x="0" y="100" writing-mode="vertical-rl" text-anchor="middle" font-size="8">Capacity Increases</text>
-              
-              <defs><marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" /></marker></defs>
-          </svg>
+          <div class="w-full max-w-lg flex items-center justify-center space-x-4">
+              <div class="text-center text-sm font-semibold space-y-20">
+                  <div>↑<br/>ප්‍රවේශ වේගය<br/>සහ පිරිවැය<br/>වැඩි වේ</div>
+                  <div>↓<br/>ධාරිතාව<br/>වැඩි වේ</div>
+              </div>
+              <div class="relative w-48 h-64">
+                  <div class="absolute inset-x-0 top-0 h-8 bg-primary/20 flex items-center justify-center text-xs font-bold" style="clip-path: polygon(25% 0, 75% 0, 100% 100%, 0% 100%);">රෙජිස්තර</div>
+                  <div class="absolute inset-x-0 top-8 h-10 bg-primary/30 flex items-center justify-center text-xs font-bold" style="clip-path: polygon(15% 0, 85% 0, 100% 100%, 0% 100%); margin-top: -1px;">නිහිත මතකය (Cache)</div>
+                  <div class="absolute inset-x-0 top-[76px] h-16 bg-primary/40 flex items-center justify-center text-sm font-bold" style="clip-path: polygon(5% 0, 95% 0, 100% 100%, 0% 100%); margin-top:-2px;">ප්‍රධාන මතකය (RAM)</div>
+                  <div class="absolute inset-x-0 top-[140px] h-24 bg-primary/50 flex items-center justify-center text-sm font-bold" style="clip-path: polygon(0% 0, 100% 0, 100% 100%, 0% 100%); margin-top:-3px;">ද්විතියික ආචයනය</div>
+              </div>
+          </div>
+      </div>
+       <div class="p-4 my-4 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded-md text-sm">
+          <h4 class="font-bold">සරල උදාහරණයක්:</h4>
+          <p>මෙය, කාර්මිකයෙකුගේ වැඩ බංකුවක් (workbench) මෙන් සිතන්න. නිතරම අවශ්‍ය වන ඉස්කුරුප්පු නියන වැනි මෙවලම් ඔහු අතේම (රෙජිස්තර) තබා ගනී. නිතර දෙවේලේ අවශ්‍ය නමුත් හැමවිටම අතේ තබාගත නොහැකි මෙවලම් (ස්පැනර් සෙට් එක) වැඩ බංකුව මත (නිහිත මතකය) තබා ගනී. අනෙක් මෙවලම්, වැඩ බංකුව අසල ඇති කබඩ් එකක (ප්‍රධාන මතකය) තබා ගන්නා අතර, ඉතා කලාතුරකින් අවශ්‍ය වන විශාල මෙවලම්, වෙනම කාමරයක ඇති ස්ටෝරුවක (ද්විතියික ආචයනය) තබා ගනී.</p>
       </div>
 
-      <h3>මතක ධූරාවලියේ අවශ්‍යතාවය</h3>
-      <p>මධ්‍ය සැකසුම් ඒකකයේ (CPU) වේගය ඉතා ඉහළය. එයට අවශ්‍ය දත්ත සෑම විටම මන්දගාමී මතකයකින් ලබා ගැනීමට සිදුවුවහොත්, CPU එකට බොහෝ වේලාවක් නිකරුනේ බලා සිටීමට (idle) සිදුවේ. මෙය පද්ධතියේ සමස්ත කාර්යසාධනය අඩු කරයි. මතක ධූරාවලිය මගින්, CPU එකට නිතරම අවශ්‍ය වන දත්ත, වේගවත්ම මතක ස්ථරවල (රෙජිස්තර, නිහිත මතකය) තබා ගැනීමෙන් මෙම ගැටලුව විසඳයි.</p>
+      <h3>ධූරාවලියේ එක් එක් මට්ටම</h3>
+      <ol class="space-y-4">
+        <li><b>රෙජිස්තර (Registers):</b>
+          <ul class="list-disc pl-5">
+            <li><b>ස්ථානය:</b> CPU චිපය තුළම පිහිටා ඇත.</li>
+            <li><b>වේගය:</b> වේගවත්ම මතක වර්ගයයි. CPU එකට එකම clock cycle එකක් තුළ ප්‍රවේශ විය හැක.</li>
+            <li><b>ධාරිතාව:</b> ඉතා කුඩායි (බයිට කිහිපයක්).</li>
+            <li><b>කාර්යය:</b> CPU එක දැනට ක්‍රියාත්මක කරන උපදෙස, දත්ත, සහ ගණනය කිරීමක අතරමැදි ප්‍රතිඵල තාවකාලිකව රඳවා තබා ගැනීම.</li>
+          </ul>
+        </li>
+        <li><b>නිහිත මතකය (Cache Memory):</b>
+          <ul class="list-disc pl-5">
+            <li><b>ස්ථානය:</b> CPU සහ RAM අතර පිහිටා ඇත (බොහෝ විට CPU චිපය තුළම).</li>
+            <li><b>වේගය:</b> රෙජිස්තර වලට වඩා මන්දගාමී නමුත් RAM එකට වඩා බෙහෙවින් වේගවත්ය.</li>
+            <li><b>ධාරිතාව:</b> කුඩායි (කිලෝබයිට් (KB) සිට මෙගාබයිට් (MB) කිහිපයක් දක්වා).</li>
+            <li><b>කාර්යය:</b> ප්‍රධාන මතකයෙන් (RAM) නිතර ඉල්ලා සිටින දත්ත සහ උපදෙස් වල පිටපතක් තාවකාලිකව ගබඩා කර තබා ගැනීම. මෙමගින් CPU එකට RAM වෙත යාමට ගතවන කාලය අඩු කර, කාර්යසාධනය වැඩි කරයි. L1, L2, L3 ලෙස මට්ටම් කිහිපයක් ඇත.</li>
+          </ul>
+        </li>
+        <li><b>ප්‍රධාන මතකය (Main Memory / RAM):</b>
+          <ul class="list-disc pl-5">
+            <li><b>ස්ථානය:</b> මවු පුවරුව මත පිහිටා ඇත.</li>
+            <li><b>වේගය:</b> නිහිත මතකයට වඩා මන්දගාමී නමුත් ද්විතීයික ආචයනයට වඩා ඉතා වේගවත්ය.</li>
+            <li><b>ධාරිතාව:</b> විශාලයි (ගිගාබයිට් (GB) වලින් මනිනු ලැබේ).</li>
+            <li><b>කාර්යය:</b> දැනට ක්‍රියාත්මක වන මෙහෙයුම් පද්ධතිය, යෙදුම් වැඩසටහන්, සහ ඒවාට අවශ්‍ය දත්ත තාවකාලිකව ගබඩා කර තබා ගැනීම. මෙය නශ්‍ය (volatile) මතකයකි.</li>
+          </ul>
+        </li>
+        <li><b>ද්විතීයික ආචයනය (Secondary Storage):</b>
+          <ul class="list-disc pl-5">
+            <li><b>ස්ථානය:</b> වෙනම උපාංග ලෙස පවතී.</li>
+            <li><b>වේගය:</b> මතක ධූරාවලියේ මන්දගාමීම කොටසයි.</li>
+            <li><b>ධාරිතාව:</b> ඉතා විශාලයි (ගිගාබයිට් (GB) සිට ටෙරාබයිට් (TB) දක්වා).</li>
+            <li><b>කාර්යය:</b> දත්ත සහ වැඩසටහන් ස්ථිරව ගබඩා කර තබා ගැනීම. මෙය නශ්‍ය නොවන (non-volatile) මතකයකි. උදා: දෘඪ තැටි (HDD), ඝන-තත්ත්ව ධාවක (SSD), USB ධාවක.</li>
+          </ul>
+        </li>
+      </ol>
+      
+      <h3>ධූරාවලියේ අවශ්‍යතාවය</h3>
+      <p>මධ්‍ය සැකසුම් ඒකකයේ (CPU) වේගය ඉතා ඉහළය. එයට අවශ්‍ය දත්ත සෑම විටම මන්දගාමී මතකයකින් (උදා: HDD) ලබා ගැනීමට සිදුවුවහොත්, CPU එකට බොහෝ වේලාවක් නිකරුනේ බලා සිටීමට (idle) සිදුවේ. මෙය පද්ධතියේ සමස්ත කාර්යසාධනය අඩු කරයි. මතක ධූරාවලිය මගින්, CPU එකට නිතරම අවශ්‍ය වන දත්ත, වේගවත්ම මතක ස්ථරවල (රෙජිස්තර, නිහිත මතකය) තබා ගැනීමෙන් මෙම ගැටලුව විසඳයි.</p>
 
       <h3>සැසඳීමේ නිර්ණායක</h3>
       <div class="overflow-x-auto"><table class="w-full my-4 border">
@@ -54,3 +81,5 @@ export const note_2_4_0: Note = {
     tags: ["memory system", "hierarchy", "cache", "registers", "storage"],
     relatedQuestions: ["pq-2022-p1-3", "pq-2020-p1-1", "pq-2020-p1-2", "pq-2018-p1-12", "pq-2018-p1-13", "pq-2019-p1-1"],
 };
+
+    
