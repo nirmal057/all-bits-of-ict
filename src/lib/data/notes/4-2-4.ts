@@ -32,7 +32,7 @@ export const note_4_2_4: Note = {
         <h4 class="font-bold text-lg mb-2">උදාහරණය: 2024 A/L Paper I, Q14</h4>
         <p>දී ඇති K-map එක සලකා බලන්න:</p>
         <div class="flex justify-center my-4">
-           [DIAGRAM:2024-p1-14]
+           <Component id="diagram-2024-p1-14" />
         </div>
         <p><b>පියවර 1:</b> '1' ඇති කොටු කාණ්ඩ කරන්න. මෙහිදී, x̅yz' (010) සහ x̅yz (011) යනුවෙන් වැරදියට වටහා ගත හැක. නිවැරදි විචල්‍ය නම් y, z, x වේ. K-map එකේ අනුපිළිවෙල අනුව, පේළි y, තීරු xz වේ.</p>
         <ul class="text-sm list-decimal pl-5 mt-2">
@@ -52,4 +52,3 @@ export const note_4_2_4: Note = {
     tags: ["k-map", "boolean algebra", "3-variable", "simplification"],
     relatedQuestions: [{ id: "pq-2024-p1-14" }],
 };
-`

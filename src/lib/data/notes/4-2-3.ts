@@ -68,4 +68,3 @@ export const note_4_2_3: Note = {
     tags: ["k-map", "boolean algebra", "2-variable", "simplification"],
     relatedQuestions: [],
 };
-`

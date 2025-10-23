@@ -36,8 +36,8 @@ export const note_4_2_6: Note = {
             <text x="225" y="110" class="text-lg font-bold text-red-500">X</text>
             <text x="175" y="70" class="text-lg font-bold">1</text>
             <!-- Grouping -->
-            <rect x="55" y="95" width="190" height="40" rx="5" class="fill-blue-500/20 stroke-blue-500" stroke-width="2" />
-            <rect x="155" y="55" width="40" height="90" rx="5" class="fill-green-500/20 stroke-green-500" stroke-width="2" />
+            <rect x="55" y="95" width="190" height="40" rx="5" class="fill-blue-500/20" stroke="hsl(var(--primary))" stroke-width="2" />
+            <rect x="155" y="55" width="40" height="90" rx="5" class="fill-green-500/20" stroke="hsl(var(--chart-2))" stroke-width="2" />
           </svg>
         </div>
         <p><b>පැහැදිලි කිරීම:</b></p>
@@ -54,4 +54,3 @@ export const note_4_2_6: Note = {
     tags: ["k-map", "boolean algebra", "don't care", "x conditions", "simplification"],
     relatedQuestions: [],
 };
-`

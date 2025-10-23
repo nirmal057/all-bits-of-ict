@@ -62,4 +62,3 @@ export const note_4_2_5: Note = {
     tags: ["k-map", "boolean algebra", "4-variable", "simplification", "wrap-around"],
     relatedQuestions: [],
 };
-`
