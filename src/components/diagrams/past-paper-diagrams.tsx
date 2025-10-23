@@ -3,6 +3,7 @@
 
 import { cn } from "@/lib/utils";
 import React from "react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../ui/table";
 
 const FlowchartNode = ({ label, x, y, type = "process" }: { label: string, x: number, y: number, type?: "process" | "decision" | "terminal" | "io" }) => {
     const commonProps = {
@@ -176,6 +177,94 @@ const KMap2024P2Q5c = () => (
         <text x="225" y="45" textAnchor="middle">10</text>
         <text x="35" y="70" textAnchor="middle">0</text>
     </svg>
+);
+
+const ArduinoCircuit2024P2Q7a = () => (
+  <svg viewBox="0 0 400 200" className="w-full max-w-md h-auto">
+    <title>Arduino Circuit for 2024 Paper 2 Q7a</title>
+    {/* ATmega328P Chip */}
+    <rect x="100" y="50" width="200" height="100" rx="5" className="fill-card stroke-foreground" strokeWidth="1.5"/>
+    <text x="200" y="105" textAnchor="middle" className="font-bold">ATmega328P</text>
+
+    {/* Power and Ground */}
+    <line x1="20" y1="20" x2="380" y2="20" className="stroke-red-500" strokeWidth="1"/>
+    <text x="15" y="18" className="text-xs fill-red-500">+5V</text>
+    <line x1="20" y1="180" x2="380" y2="180" className="stroke-blue-500" strokeWidth="1"/>
+    <text x="15" y="185" className="text-xs fill-blue-500">GND</text>
+    
+    {/* Buzzer */}
+    <circle cx="350" cy="100" r="15" className="fill-muted stroke-foreground" strokeWidth="1.5"/>
+    <text x="350" y="105" textAnchor="middle">Buzzer</text>
+    <line x1="335" y1="100" x2="280" y2="100" className="stroke-foreground"/>
+    <text x="285" y="95" className="text-xs">Pin 14 (D8)</text>
+    <line x1="280" y1="100" x2="200" y2="100" className="stroke-foreground"/>
+    
+    {/* Sensor and Resistor */}
+    <rect x="20" y="80" width="40" height="20" className="fill-muted stroke-foreground"/>
+    <text x="40" y="95" textAnchor="middle" className="text-xs">Sensor</text>
+    <line x1="60" y1="90" x2="100" y2="90" className="stroke-foreground"/>
+    <line x1="120" y1="90" x2="120" y2="20" className="stroke-foreground"/>
+    <line x1="120" y1="90" x2="150" y2="90" className="stroke-foreground"/>
+    <text x="155" y="85" className="text-xs">Pin 15 (D9)</text>
+    
+    {/* Pull-down resistor */}
+    <rect x="115" y="110" width="10" height="40" className="fill-none stroke-foreground"/>
+    <text x="130" y="130" className="text-xs">10k</text>
+    <line x1="120" y1="90" x2="120" y2="110" className="stroke-foreground"/>
+    <line x1="120" y1="150" x2="120" y2="180" className="stroke-foreground"/>
+  </svg>
+);
+
+
+const ResultTable2024P2Q9b = () => (
+    <div className="overflow-x-auto my-4 text-sm">
+        <Table>
+            <TableHeader>
+                <TableRow>
+                    <TableHead>Student_ID</TableHead>
+                    <TableHead>Student_Name</TableHead>
+                    <TableHead>Subject_ID</TableHead>
+                    <TableHead>Subject_Name</TableHead>
+                    <TableHead>Teacher_ID</TableHead>
+                    <TableHead>Teacher_Name</TableHead>
+                    <TableHead>Exam_Date</TableHead>
+                    <TableHead>Mark</TableHead>
+                </TableRow>
+            </TableHeader>
+            <TableBody>
+                <TableRow><TableCell>101</TableCell><TableCell>Arun</TableCell><TableCell>SU101</TableCell><TableCell>ICT</TableCell><TableCell>2001</TableCell><TableCell>Smith</TableCell><TableCell>2024-09-20</TableCell><TableCell>85</TableCell></TableRow>
+                <TableRow><TableCell>102</TableCell><TableCell>Kamal</TableCell><TableCell>SU102</TableCell><TableCell>Physics</TableCell><TableCell>2002</TableCell><TableCell>Johnson</TableCell><TableCell>2024-09-21</TableCell><TableCell>78</TableCell></TableRow>
+                <TableRow><TableCell>103</TableCell><TableCell>Fernando</TableCell><TableCell>SU101</TableCell><TableCell>ICT</TableCell><TableCell>2001</TableCell><TableCell>Smith</TableCell><TableCell>2024-09-20</TableCell><TableCell>90</TableCell></TableRow>
+                <TableRow><TableCell>104</TableCell><TableCell>Haran</TableCell><TableCell>SU103</TableCell><TableCell>Maths</TableCell><TableCell>2003</TableCell><TableCell>Williams</TableCell><TableCell>2024-09-19</TableCell><TableCell>88</TableCell></TableRow>
+                <TableRow><TableCell>105</TableCell><TableCell>Bob</TableCell><TableCell>SU101</TableCell><TableCell>ICT</TableCell><TableCell>2001</TableCell><TableCell>Smith</TableCell><TableCell>2024-09-20</TableCell><TableCell>65</TableCell></TableRow>
+                <TableRow><TableCell>101</TableCell><TableCell>Arun</TableCell><TableCell>SU102</TableCell><TableCell>Physics</TableCell><TableCell>2002</TableCell><TableCell>Johnson</TableCell><TableCell>2024-09-21</TableCell><TableCell>68</TableCell></TableRow>
+                <TableRow><TableCell>103</TableCell><TableCell>Fernando</TableCell><TableCell>SU103</TableCell><TableCell>Maths</TableCell><TableCell>2003</TableCell><TableCell>Williams</TableCell><TableCell>2024-09-19</TableCell><TableCell>76</TableCell></TableRow>
+            </TableBody>
+        </Table>
+    </div>
+);
+
+const PageTable2024P2Q10d = () => (
+    <div className="overflow-x-auto my-4 text-sm">
+        <Table>
+            <TableHeader>
+                <TableRow>
+                    <TableHead>Page Number</TableHead>
+                    <TableHead>Frame Number (Binary)</TableHead>
+                    <TableHead>Valid Bit</TableHead>
+                </TableRow>
+            </TableHeader>
+            <TableBody>
+                <TableRow><TableCell>0</TableCell><TableCell>111</TableCell><TableCell>1</TableCell></TableRow>
+                <TableRow><TableCell>1</TableCell><TableCell>100</TableCell><TableCell>1</TableCell></TableRow>
+                <TableRow><TableCell>2</TableCell><TableCell>110</TableCell><TableCell>1</TableCell></TableRow>
+                <TableRow><TableCell>3</TableCell><TableCell>101</TableCell><TableCell>1</TableCell></TableRow>
+                <TableRow><TableCell>4</TableCell><TableCell>000</TableCell><TableCell>0</TableCell></TableRow>
+                <TableRow><TableCell>5</TableCell><TableCell>000</TableCell><TableCell>0</TableCell></TableRow>
+                <TableRow><TableCell>6</TableCell><TableCell>000</TableCell><TableCell>0</TableCell></TableRow>
+            </TableBody>
+        </Table>
+    </div>
 );
 
 
@@ -832,6 +921,12 @@ export const PastPaperDiagram = ({ id }: DiagramProps) => {
         return <LogicGate2024P2Q5a />;
     case "2024-p2-q5c-ii":
         return <KMap2024P2Q5c />;
+    case "2024-p2-q7a":
+        return <ArduinoCircuit2024P2Q7a />;
+    case "2024-p2-q9b-table":
+        return <ResultTable2024P2Q9b />;
+    case "2024-p2-q10d-table":
+        return <PageTable2024P2Q10d />;
     default:
       return <div className="text-red-500">Diagram not found: {id}</div>;
   }
