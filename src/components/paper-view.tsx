@@ -26,7 +26,8 @@ import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from './ui/t
 import { CodeBlock } from './ui/code-block';
 
 const parseQuestionContent = (content: string) => {
-    const parts = content.split(/(\[CODE:(?:python|text|html)\][\s\S]*?\[\/CODE\]|\[DIAGRAM:[^\]]+\])/g);
+    const regex = /(\[CODE:(?:python|text|html)\][\s\S]*?\[\/CODE\]|\[DIAGRAM:[^\]]+\])/g;
+    const parts = content.split(regex);
 
     return parts.map((part, index) => {
         if (!part) return null;

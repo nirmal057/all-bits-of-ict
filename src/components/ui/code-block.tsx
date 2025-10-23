@@ -3,7 +3,8 @@
 
 import React from "react";
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
-import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import { vscDarkPlus, vsc as vscLight } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import { useTheme } from "next-themes";
 
 interface CodeBlockProps {
   language: string;
@@ -11,13 +12,12 @@ interface CodeBlockProps {
   showLineNumbers?: boolean;
 }
 
-// Custom function to highlight blank variables (currently not used, but can be enabled)
-function highlightBlankVariables(code: string): string {
-  // For blanks like P, Q, R, S, T, U in Python code
-  return code.replace(/\b([P-U])\b(?=\s|$|:|=)/g, '⚠️$1⚠️');
-}
-
 export function CodeBlock({ language, code, showLineNumbers }: CodeBlockProps) {
+  const { theme } = useTheme();
+  
+  // Choose theme based on the current app theme
+  const style = theme === 'dark' ? vscDarkPlus : vscLight;
+  
   return (
     <div className="my-4 rounded-lg border bg-background not-prose">
         <div className="flex justify-between items-center px-4 py-1.5 border-b bg-muted/50 rounded-t-lg">
@@ -25,13 +25,15 @@ export function CodeBlock({ language, code, showLineNumbers }: CodeBlockProps) {
         </div>
         <SyntaxHighlighter
             language={language === 'text' ? 'plaintext' : language}
-            style={vscDarkPlus}
+            style={style}
             showLineNumbers={showLineNumbers}
             customStyle={{
                 margin: 0,
                 borderRadius: '0 0 8px 8px',
                 fontSize: '14px',
-                backgroundColor: 'transparent'
+                backgroundColor: 'transparent',
+                whiteSpace: 'pre-wrap', // Enforce wrapping
+                wordBreak: 'break-all',   // Break long words
             }}
             wrapLongLines={true}
         >
