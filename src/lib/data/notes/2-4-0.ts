@@ -10,43 +10,43 @@ export const note_2_4_0: Note = {
       <p>පරිගණක පද්ධතියක් කාර්යක්ෂමව ක්‍රියා කිරීමට දත්ත ගබඩා කිරීම අත්‍යවශ්‍ය වේ. නමුත්, සියලුම මතක වර්ග එක සමාන නොවේ. සමහර මතක වර්ග ඉතා වේගවත් නමුත් මිල අධික වන අතර, අනෙක්වා මන්දගාමී නමුත් විශාල දත්ත ප්‍රමාණයක් අඩු වියදමකින් ගබඩා කළ හැක. මෙම වේගය, ධාරිතාව, සහ පිරිවැය අතර ඇති සම්මුතිය (trade-off) කළමනාකරණය කිරීම සඳහා, පරිගණක මතකය ධූරාවලියක් හෙවත් පිරමීඩයක ආකාරයට සකසා ඇත.</p>
 
       <div class="my-8 flex justify-center p-4">
-        <svg viewBox="0 0 350 280" class="w-full max-w-lg h-auto">
+        <svg viewBox="0 0 400 250" class="w-full max-w-sm h-auto">
             <defs>
-                <marker id="arrow-up-marker" viewBox="0 0 10 10" refX="5" refY="0" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 5 0 L 0 10 L 10 10 z" class="fill-foreground" />
+                <marker id="arrow-marker-up" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 5 L 10 5 L 5 0 z" class="fill-foreground" />
                 </marker>
-                 <marker id="arrow-down-marker" viewBox="0 0 10 10" refX="5" refY="10" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 0 L 10 0 L 5 10 z" class="fill-foreground" />
+                <marker id="arrow-marker-down" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 5 L 10 5 L 5 10 z" class="fill-foreground" />
                 </marker>
             </defs>
+            
+            <!-- Pyramid Structure -->
+            <g transform="translate(100, 10)">
+                <polygon points="100,0 200,200 0,200" class="fill-none stroke-foreground" stroke-width="1.5"/>
 
-            <!-- Pyramid structure -->
-            <g transform="translate(100, 0)">
-              <polygon points="125,20 250,220 0,220" class="fill-none stroke-foreground" stroke-width="1.5"/>
+                <!-- Level 1: Registers -->
+                <text x="100" y="30" text-anchor="middle" font-size="12" font-weight="bold" class="fill-foreground">රෙජිස්තර</text>
+                <line x1="40" y1="45" x2="160" y2="45" class="stroke-border" stroke-dasharray="2,2"/>
 
-              <!-- Level 1: Registers -->
-              <text x="125" y="45" text-anchor="middle" font-size="12" font-weight="bold" class="fill-foreground">රෙජිස්තර</text>
-              <line x1="50" y1="60" x2="200" y2="60" class="stroke-border" stroke-dasharray="3,3"/>
+                <!-- Level 2: Cache -->
+                <text x="100" y="75" text-anchor="middle" font-size="12" font-weight="bold" class="fill-foreground">නිහිත මතකය</text>
+                <line x1="30" y1="90" x2="170" y2="90" class="stroke-border" stroke-dasharray="2,2"/>
+                
+                <!-- Level 3: Main Memory -->
+                <text x="100" y="125" text-anchor="middle" font-size="12" font-weight="bold" class="fill-foreground">ප්‍රධාන මතකය</text>
+                <line x1="15" y1="145" x2="185" y2="145" class="stroke-border" stroke-dasharray="2,2"/>
 
-              <!-- Level 2: Cache -->
-              <text x="125" y="85" text-anchor="middle" font-size="12" font-weight="bold" class="fill-foreground">නිහිත මතකය</text>
-              <line x1="40" y1="100" x2="210" y2="100" class="stroke-border" stroke-dasharray="3,3"/>
-              
-              <!-- Level 3: Main Memory -->
-              <text x="125" y="135" text-anchor="middle" font-size="12" font-weight="bold" class="fill-foreground">ප්‍රධාන මතකය (RAM)</text>
-              <line x1="20" y1="160" x2="230" y2="160" class="stroke-border" stroke-dasharray="3,3"/>
-
-              <!-- Level 4: Secondary Storage -->
-              <text x="125" y="195" text-anchor="middle" font-size="12" font-weight="bold" class="fill-foreground">ද්විතීයික ආචයනය</text>
+                <!-- Level 4: Secondary Storage -->
+                <text x="100" y="180" text-anchor="middle" font-size="12" font-weight="bold" class="fill-foreground">ද්විතීයික ආචයනය</text>
             </g>
             
-            <!-- Left Arrow and Text -->
-            <line x1="40" y1="180" x2="40" y2="60" class="stroke-foreground" stroke-width="1.5" marker-end="url(#arrow-up-marker)"/>
-            <text x="30" y="120" writing-mode="vertical-rl" text-anchor="middle" font-size="10" class="fill-muted-foreground">වේගය සහ පිරිවැය ↑</text>
+            <!-- Left Arrow and Text (Speed/Cost) -->
+            <line x1="60" y1="180" x2="60" y2="50" class="stroke-foreground" stroke-width="1.5" marker-start="url(#arrow-marker-up)"/>
+            <text x="50" y="115" writing-mode="vertical-rl" text-anchor="middle" font-size="10" class="fill-muted-foreground">වේගය සහ පිරිවැය ↑</text>
             
-             <!-- Right Arrow and Text -->
-            <line x1="310" y1="60" x2="310" y2="180" class="stroke-foreground" stroke-width="1.5" marker-end="url(#arrow-down-marker)"/>
-            <text x="320" y="120" writing-mode="vertical-rl" text-anchor="middle" font-size="10" class="fill-muted-foreground">ධාරිතාව ↑</text>
+            <!-- Right Arrow and Text (Capacity) -->
+            <line x1="340" y1="50" x2="340" y2="180" class="stroke-foreground" stroke-width="1.5" marker-end="url(#arrow-marker-down)"/>
+            <text x="350" y="115" writing-mode="vertical-rl" text-anchor="middle" font-size="10" class="fill-muted-foreground">ධාරිතාව ↑</text>
         </svg>
       </div>
 
