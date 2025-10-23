@@ -160,11 +160,25 @@ export const topics_structure: Topic[] = [
       {
         id: "topic-4-2",
         title: "බූලීය වීජ ගණිතය සහ ප්‍රකාශන සුළු කිරීම",
-        notes: [
-          { id: "note-4-2-0" },
-          { id: "note-4-2-1" },
-          { id: "note-4-2-2" },
-        ],
+        notes: [],
+        subTopics: [
+            {
+                id: "topic-4-2-1",
+                title: "බූලීය වීජ ගණිත නීති",
+                notes: [{id: "note-4-2-1"}]
+            },
+            {
+                id: "topic-4-2-2",
+                title: "කානෝ සිතියම් (Karnaugh Maps)",
+                notes: [
+                    { id: "note-4-2-2" },
+                    { id: "note-4-2-3" },
+                    { id: "note-4-2-4" },
+                    { id: "note-4-2-5" },
+                    { id: "note-4-2-6" },
+                ]
+            }
+        ]
       },
       {
         id: "topic-4-3",
@@ -204,6 +218,11 @@ export const topics_structure: Topic[] = [
     id: "topic-6",
     title: "දත්ත සන්නිවේදනය සහ ජාලකරණය",
     subTopics: [
+      {
+          id: "topic-6-1",
+          title: "දත්ත සන්නිවේදන මූලධර්ම",
+          notes: [{id: "note-6-1-1"}]
+      },
       { id: "topic-6-2", title: "සම්ප්‍රේෂණ මාධ්‍ය", notes: [{ id: "note-6-2-0" }] },
       { id: "topic-6-3", title: "අංකිත දත්ත ආකේතනය", notes: [{ id: "note-6-3-0" }] },
       { id: "topic-6-4", title: "PSTN භාවිතය", notes: [{ id: "note-6-4-0" }] },
