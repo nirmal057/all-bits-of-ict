@@ -201,11 +201,23 @@ export const topics_structure: Topic[] = [
         title: "මෙහෙයුම් පද්ධති හැඳින්වීම",
         notes: [{ id: "note-5-1-0" }],
       },
-      { id: "topic-5-2", title: "ගොනු කළමනාකරණය", notes: [{ id: "note-5-2-0" }] },
+      {
+        id: "topic-5-2", 
+        title: "ගොනු කළමනාකරණය", 
+        notes: [],
+        subTopics: [
+          { id: "topic-5-2-1", title: "ගොනු පද්ධති සහ හැඩතල ගැන්වීම", notes: [{ id: "note-5-2-0" }]},
+          { id: "topic-5-2-2", title: "ගබඩා වෙන් කිරීමේ ක්‍රම", notes: [{ id: "note-5-2-1" }]},
+        ]
+      },
       {
         id: "topic-5-3",
         title: "ක්‍රියායන කළමනාකරණය",
         notes: [{ id: "note-5-3-0" }],
+         subTopics: [
+          { id: "topic-5-3-1", title: "ක්‍රියායන අවස්ථා සහ සංක්‍රාන්ති", notes: [{ id: "note-5-3-1" }]},
+          { id: "topic-5-3-2", title: "ක්‍රියායන පාලන ඛණ්ඩකය සහ සන්දර්භ ස්විචය", notes: [{ id: "note-5-3-2" }]},
+        ]
       },
       {
         id: "topic-5-4",
@@ -228,7 +240,14 @@ export const topics_structure: Topic[] = [
       { id: "topic-6-4", title: "PSTN භාවිතය", notes: [{ id: "note-6-4-0" }] },
       { id: "topic-6-5", title: "ජාල ස්ථලකය", notes: [{ id: "note-6-5-0" }] },
       { id: "topic-6-6", title: "මාධ්‍ය ප්‍රවේශ පාලනය (MAC)", notes: [{ id: "note-6-6-0" }] },
-      { id: "topic-6-7", title: "ජාල අන්තර්සම්බන්ධ කිරීම", notes: [{ id: "note-6-7-0" }] },
+      { 
+        id: "topic-6-7", 
+        title: "ජාල අන්තර්සම්බන්ධ කිරීම", 
+        notes: [{ id: "note-6-7-0" }],
+        subTopics: [
+          { id: "topic-6-7-1", title: "උපජාලකරණය", notes: [{ id: "note-6-7-1" }] }
+        ]
+      },
       { id: "topic-6-8", title: "ප්‍රවාහන නියමාවලි", notes: [{ id: "note-6-8-0" }] },
       { id: "topic-6-9", title: "යෙදුම් ස්තරය", notes: [{ id: "note-6-9-0" }] },
       { id: "topic-6-10", title: "ජාල නිර්මිත යොමු ආකෘති", notes: [{ id: "note-6-10-0" }] },
