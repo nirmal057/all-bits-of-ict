@@ -10,6 +10,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { BrainCircuit, RotateCcw, Lightbulb, Check, Info } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
+import { motion, AnimatePresence } from 'framer-motion';
+
 
 // --- TYPE DEFINITIONS ---
 type KMapValue = '0' | '1' | 'X';
@@ -19,9 +21,14 @@ type PrimeImplicant = { term: string; cells: number[]; covers: number[] };
 
 // --- CONSTANTS ---
 const COLORS = [
-  'border-red-500', 'border-blue-500', 'border-green-500', 
-  'border-yellow-500', 'border-purple-500', 'border-pink-500', 
-  'border-orange-500', 'border-cyan-500'
+  'bg-red-500/20 border-red-500',
+  'bg-blue-500/20 border-blue-500',
+  'bg-green-500/20 border-green-500',
+  'bg-yellow-500/20 border-yellow-500',
+  'bg-purple-500/20 border-purple-500',
+  'bg-pink-500/20 border-pink-500',
+  'bg-orange-500/20 border-orange-500',
+  'bg-cyan-500/20 border-cyan-500',
 ];
 const GRAY_CODE_MAP = [0, 1, 3, 2]; // For 4-wide grids
 
@@ -335,17 +342,35 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
         className="border-2 border-foreground w-16 h-16 text-center text-2xl font-bold cursor-pointer relative transition-all hover:bg-muted/50"
         onClick={() => handleCellClick(index)}
       >
-        <span className={cn(map[index] === 'X' && 'text-muted-foreground', isHovered && 'text-black scale-125 font-extrabold')}>{map[index]}</span>
+        <AnimatePresence mode="wait">
+            <motion.span
+                 key={map[index]}
+                 initial={{ opacity: 0, scale: 0.5 }}
+                 animate={{ opacity: 1, scale: 1 }}
+                 exit={{ opacity: 0, scale: 0.5 }}
+                 transition={{ duration: 0.2 }}
+                 className={cn(
+                    'absolute inset-0 flex items-center justify-center',
+                    map[index] === 'X' && 'text-muted-foreground',
+                 )}
+            >
+                {map[index]}
+            </motion.span>
+        </AnimatePresence>
         <div className="absolute inset-0 pointer-events-none">
           {cellGroups.map((group, i) => (
-             <div 
+             <motion.div 
                 key={group.term} 
                 className={cn(
-                  "absolute inset-0 border-4 transition-all",
+                  "absolute inset-0 border-4",
                   group.color,
-                  (isHovered && group.term === hoveredGroupTerm) ? 'opacity-100 scale-110' : 'opacity-70',
-                  !isHovered && "scale-100"
                 )}
+                initial={{ opacity: 0}}
+                animate={{ 
+                    opacity: (isHovered && group.term === hoveredGroupTerm) ? 1 : 0.7,
+                    scale: (isHovered && group.term === hoveredGroupTerm) ? 1.1 : 1,
+                    transition: { duration: 0.2 }
+                }}
                 style={{ clipPath: `inset(-2px ${i*4}px ${i*4}px -2px)` }}
              />
           ))}
@@ -443,15 +468,16 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
                 <h4 className="font-semibold mb-2">Final Groups</h4>
                 <div className="space-y-2">
                   {solution.groups.map((group) => (
-                    <div 
+                    <motion.div 
                       key={group.term}
                       className={cn(
-                        "p-3 rounded-md border-4 cursor-pointer transition-all",
+                        "p-3 rounded-lg border-2 cursor-pointer",
                         group.color,
-                        hoveredGroupTerm === group.term && "ring-2 ring-black scale-105 bg-muted"
                       )}
                       onMouseEnter={() => setHoveredGroupTerm(group.term)}
                       onMouseLeave={() => setHoveredGroupTerm(null)}
+                      whileHover={{ scale: 1.05 }}
+                      transition={{ duration: 0.2 }}
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-mono font-bold text-lg">{group.term || '1'}</span>
@@ -460,7 +486,7 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
                       <p className="text-xs text-muted-foreground mt-1">
                         Covers minterms: {group.cells.filter(c => map[c] === '1').sort((a, b) => a - b).join(', ')}
                       </p>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
               </div>
