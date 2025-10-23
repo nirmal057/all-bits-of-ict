@@ -336,16 +336,7 @@ export const paper2024_p1: Paper = {
         {
           id: "pq-2024-p1-40",
           questionNumber: 40,
-          content: `<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]def list_operation(nlist):
-  for i in range(len(nlist)):
-    if i % 2 == 0:
-      nlist[i] = nlist[i] ** 2
-    else:
-      nlist[i] = nlist[i] + 3
-  return nlist
-numbers = [1, 2, 3, 4, 5]
-output = list_operation(numbers)
-print(output)[/CODE]`,
+          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]def list_operation(nlist):\n  for i in range(len(nlist)):\n    if i % 2 == 0:\n      nlist[i] = nlist[i] ** 2\n    else:\n      nlist[i] = nlist[i] + 3\n  return nlist\nnumbers = [1, 2, 3, 4, 5]\noutput = list_operation(numbers)\nprint(output)[/CODE]",
           options: ["[1, 5, 9, 7, 25]", "[1, 5, 9, 7, 5]", "[1, 2, 3, 4, 5]", "[1, 4, 9, 16, 25]", "[2, 5, 4, 7, 6]"],
           correctAnswer: 1,
           relatedNoteId: "note-9-9-0"
@@ -353,14 +344,7 @@ print(output)[/CODE]`,
         {
           id: "pq-2024-p1-41",
           questionNumber: 41,
-          content: `<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]marks = [(1, "amara", 96), (2, "rajah", 34),
-(3, "rani", 49), (4, "fahim", 68)]
-i = -1
-while i < (len(marks) - 1):
-  i += 1
-  if marks[i][2] < 50:
-    continue
-  print(marks[i][1], end=" ")[/CODE]`,
+          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]marks = [(1, \"amara\", 96), (2, \"rajah\", 34),\n(3, \"rani\", 49), (4, \"fahim\", 68)]\ni = -1\nwhile i < (len(marks) - 1):\n  i += 1\n  if marks[i][2] < 50:\n    continue\n  print(marks[i][1], end=\" \")[/CODE]",
           options: ["14", "1 amara 4 fahim", "amara fahim", "rajah", "rajah rani"],
           correctAnswer: 3,
           relatedNoteId: "note-9-8-0"
@@ -368,28 +352,7 @@ while i < (len(marks) - 1):
         {
           id: "pq-2024-p1-42",
           questionNumber: 42,
-          content: `<p>රූපය 42.3 හි ඇති පයිතන් කේතයේ P – U ලේබලවලින් දැක්වෙන හිස්තැන් සඳහා සුදුසු ආදේශක යොදා එය ක්‍රියාත්මක කිරීමෙන්, රූපය 42.1 හි ඇති exports_imports.txt ගොනුව භාවිත කොට රූපය 42.2 න් දැක්වෙන ප්‍රතිදානය ලබාගත හැක.</p>
-          <p><b>රූපය 42.1: exports_imports.txt ගොනුව</b></p>
-          [CODE:text]Garments E 45%
-Fuel I 20%
-Machinery I 15%
-Tea E 20%
-Chemicals I 10%
-Rubber E 15%[/CODE]
-          <p><b>රූපය 42.2: ප්‍රතිදානය</b></p>
-          [CODE:text]Garments : 45%
-Tea : 20%
-Rubber : 15%[/CODE]
-          <p><b>රූපය 42.3: පයිතන් කේතය</b></p>
-          [CODE:python]P = open('exports_imports.txt','r')
-while True:
-  Q = P.readline()
-  if not Q:
-    R
-  item = Q.split()
-  if item[S] == "E":
-    print(item[T],":",item[U])
-P.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආදේශක දැක්වෙන වරණය කුමක් ද?</p>`,
+          content: "<p>රූපය 42.3 හි ඇති පයිතන් කේතයේ P – U ලේබලවලින් දැක්වෙන හිස්තැන් සඳහා සුදුසු ආදේශක යොදා එය ක්‍රියාත්මක කිරීමෙන්, රූපය 42.1 හි ඇති exports_imports.txt ගොනුව භාවිත කොට රූපය 42.2 න් දැක්වෙන ප්‍රතිදානය ලබාගත හැක.</p><p><b>රූපය 42.1: exports_imports.txt ගොනුව</b></p>[CODE:text]Garments E 45%\nFuel I 20%\nMachinery I 15%\nTea E 20%\nChemicals I 10%\nRubber E 15%[/CODE]<p><b>රූපය 42.2: ප්‍රතිදානය</b></p>[CODE:text]Garments : 45%\nTea : 20%\nRubber : 15%[/CODE]<p><b>රූපය 42.3: පයිතන් කේතය</b></p>[CODE:python]P = open('exports_imports.txt','r')\nwhile True:\n  Q = P.readline()\n  if not Q:\n    R\n  item = Q.split()\n  if item[S] == \"E\":\n    print(item[T],\":\",item[U])\nP.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආදේශක දැක්වෙන වරණය කුමක් ද?</p>",
           options: ["P-file, Q-line, R-break, S-1, T-0, U-2", "P-file, Q-line, R-continue, S-2, T-1, U-3", "P-file, Q-line, R-continue, S-1, T-0, U-2", "P-line, Q-file, R-continue, S-1, T-0, U-2", "P-line, Q-file, R-break, S-1, T-0, U-2"],
           correctAnswer: 1,
           relatedNoteId: "note-9-11-0"
@@ -445,7 +408,7 @@ P.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආ�
         {
           id: "pq-2024-p1-49",
           questionNumber: 49,
-          content: "<p>පහත කවර වගන්ති සත්‍ය වේ ද?</p><p>A - ජනක කෘත්‍රිම බුද්ධි (generative AI) මෙවලම්වලට, ඔවුන් ඉගෙනගත් රටාවන්ට අනුව අලුත් අන්තර්ගත (content) හෝ දත්ත හෝ නිෂ්පාදනය කළ හැකි ය.</p><p>B - පරිශීලක ප්‍රේරක (user prompts) සහිත GPT වැනි ජනක කෘත්‍රිම බुद्धि මෙවලම් භාවිතය යන්ත්‍ර-යන්ත්‍ර සහපැවැත්ම (coexistence) සඳහා උදාහරණයකි.</p><p>C - කෘත්‍රිම බුද්ධිය දැනට භාවිත වුවද, ප්‍රබල කෘත්‍රිම බුද්ධිය (strong AI) [මිනිස් සංජානනයට (cognition) සමාන සාමාන්‍ය බුද්ධිය හා හැකියාවන් සහිත යන්ත්‍ර] තවමත් න්‍යායාත්මක සංකල්පයක්ව පවතී.</p>",
+          content: "<p>පහත කවර වගන්ති සත්‍ය වේ ද?</p><p>A - ජනක කෘත්‍රිම බුද්ධි (generative AI) මෙවලම්වලට, ඔවුන් ඉගෙනගත් රටාවන්ට අනුව අලුත් අන්තර්ගත (content) හෝ දත්ත හෝ නිෂ්පාදනය කළ හැකි ය.</p><p>B - පරිශීලක ප්‍රේරක (user prompts) සහිත GPT වැනි ජනක කෘත්‍රිම බුද්ධි මෙවලම් භාවිතය යන්ත්‍ර-යන්ත්‍ර සහපැවැත්ම (coexistence) සඳහා උදාහරණයකි.</p><p>C - කෘත්‍රිම බුද්ධිය දැනට භාවිත වුවද, ප්‍රබල කෘත්‍රිම බුද්ධිය (strong AI) [මිනිස් සංජානනයට (cognition) සමාන සාමාන්‍ය බුද්ධිය හා හැකියාවන් සහිත යන්ත්‍ර] තවමත් න්‍යායාත්මක සංකල්පයක්ව පවතී.</p>",
           options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C යන සියල්ල ම"],
           correctAnswer: 3,
           relatedNoteId: "note-13-1-0"
@@ -453,7 +416,7 @@ P.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආ�
         {
           id: "pq-2024-p1-50",
           questionNumber: 50,
-          content: "<p>පහත P හා Q වගන්ති සලකන්න:</p><p>P – ක්වන්ටම් පරිගණකයක කියුබිටයක් (qubit), සාම්ප්‍රදායික පරිගණකයක බිටුවකට වඩා වැඩි තත්ව (states) දැරිය හැකි ය.</p><p>Q – දැනට සාම්ප්‍රදායික පරිගණකවලට ළඟා විය නොහැකි ගණනය කිරීම්, ඇදහිය නොහැකි වේගයකින් කිරීමට ක්වන්ටම් පරිගණකය පෙරනිමිති පාදයි.</p><p>ඉහත වගන්ති දෙක සම්බන්ධයෙන් පහත කවරක් නිවැරදි වේද?</p>",
+          content: "<p>පහත P හා Q වගන්ති සලකන්න:</p><p>P – ක්වොන්ටම් පරිගණකයක කියුබිටයක් (qubit), සාම්ප්‍රදායික පරිගණකයක බිටුවකට වඩා වැඩි තත්ව (states) දැරිය හැකි ය.</p><p>Q – දැනට සාම්ප්‍රදායික පරිගණකවලට ළඟා විය නොහැකි ගණනය කිරීම්, ඇදහිය නොහැකි වේගයකින් කිරීමට ක්වොන්ටම් පරිගණකය පෙරනිමිති පාදයි.</p><p>ඉහත වගන්ති දෙක සම්බන්ධයෙන් පහත කවරක් නිවැරදි වේද?</p>",
           options: ["P හා Q යන වගන්ති දෙකම නිවැරදි වන අතර, P වගන්තිය, Q වගන්තියට හේතුව දක්වයි.", "P හා Q යන වගන්ති දෙකම නිවැරදි වන නමුත්, එම වගන්ති දෙකෙන් ඉදිරිපත් කෙරෙන කරුණු අතර සම්බන්ධයක් නැත.", "P වගන්තිය නිවැරදි වන අතර Q වගන්තිය වැරදි වේ.", "P වගන්තිය වැරදි වන අතර Q වගන්තිය නිවැරදි වේ.", "P හා Q වගන්ති දෙකම වැරදි වේ."],
           correctAnswer: 1,
           relatedNoteId: "note-13-3-0"
@@ -461,5 +424,7 @@ P.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආ�
       ]
     }
   };
+
+    
 
     
