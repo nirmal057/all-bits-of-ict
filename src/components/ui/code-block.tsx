@@ -3,7 +3,7 @@
 
 import React from "react";
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
-import { vscDarkPlus, vsc as vscLight } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import { vscDarkPlus, prism as vscLight } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import { useTheme } from "next-themes";
 
 interface CodeBlockProps {
@@ -29,11 +29,12 @@ export function CodeBlock({ language, code, showLineNumbers }: CodeBlockProps) {
             showLineNumbers={showLineNumbers}
             customStyle={{
                 margin: 0,
+                padding: '1rem',
                 borderRadius: '0 0 8px 8px',
                 fontSize: '14px',
                 backgroundColor: 'transparent',
-                whiteSpace: 'pre-wrap', // Enforce wrapping
-                wordBreak: 'break-all',   // Break long words
+                whiteSpace: 'pre-wrap', 
+                wordBreak: 'break-all',   
             }}
             wrapLongLines={true}
         >
@@ -42,3 +43,5 @@ export function CodeBlock({ language, code, showLineNumbers }: CodeBlockProps) {
     </div>
   );
 }
+
+    

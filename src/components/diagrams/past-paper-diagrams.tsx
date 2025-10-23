@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import { cn } from "@/lib/utils";
@@ -23,9 +22,9 @@ const FlowchartRenderer: React.FC<FlowchartProps> = ({ mermaidCode }) => {
   const [error, setError] = React.useState<string | null>(null);
 
   useEffect(() => {
-    if (mermaidCode) {
+    if (mermaidCode && ref.current) {
       try {
-        mermaid.render('flowchart-svg', mermaidCode).then(({ svg }) => {
+        mermaid.render('flowchart-svg' + Date.now(), mermaidCode).then(({ svg }) => {
             setSvg(svg);
             setError(null);
         }).catch(e => {
@@ -658,5 +657,7 @@ export const PastPaperDiagram = ({ id }: { id: string }) => {
     }
     return <div className="flex justify-center my-4"><DiagramComponent /></div>;
 };
+
+    
 
     

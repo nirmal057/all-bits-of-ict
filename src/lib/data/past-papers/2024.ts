@@ -88,16 +88,14 @@ export const paper2024: Paper = {
           questionNumber: 9,
           content: "<p>පහත කවරක් නිවැරදි වේ ද?</p><p>I : EB7₁₆ = 1110 1011 0111₂</p><p>II : 84₁₀ = 1010100₂</p><p>III : 753₈ = 1001011₂</p>",
           options: ["I පමණි", "I සහ II පමණි", "I සහ III පමණි", "II සහ III පමණි", "I, II සහ III යන සියල්ල ම"],
-          correctAnswer: 2,
-          relatedNoteId: "note-4-2-0"
+          correctAnswer: 2
         },
         {
           id: "pq-2024-p1-10",
           questionNumber: 10,
-          content: "<p>පහත වගුවේ දෙවැනි සහ තුන්වැනි පේළිවල ඉංග්‍රීසි වචන දෙකක් සහ ASCII කේතයට අනුව ඒවායේ ද්විමය නිරූපණයන් ඇත. No! හි ද්විමය නිරූපණය හිස්ව තබා ඇත.</p>[CODE:text]Word     Binary Representation\nno       1101110 1101111\nN!       1001110 0100001\nNo!      [/CODE]<p>හිස්තැනට සුදුසු ආදේශකය කුමක් ද?</p>",
+          content: "<p>පහත වගුවේ දෙවැනි සහ තුන්වැනි පේළිවල ඉංග්‍රීසි වචන දෙකක් සහ ASCII කේතයට අනුව ඒවායේ ද්විමය නිරූපණයන් ඇත. No! හි ද්විමය නිරූපණය හිස්ව තබා ඇත.</p>[DIAGRAM:2024-p1-q10]<p>හිස්තැනට සුදුසු ආදේශකය කුමක් ද?</p>",
           options: ["0100001 1001110 1101111", "1001110 0100001 1101111", "1001110 1101111 0100001", "1101110 0100001 1101111", "1101110 1101111 0100001"],
-          correctAnswer: 3,
-          relatedNoteId: "note-5-3-0"
+          correctAnswer: 3
         },
         {
           id: "pq-2024-p1-11",
@@ -246,7 +244,7 @@ export const paper2024: Paper = {
         {
           id: "pq-2024-p1-29",
           questionNumber: 29,
-          content: "<p>සිසුන්ට හා අන් අයට කණ්ඩායම් ක්‍රීඩා සඳහා පාසල් ක්‍රීඩාපිටිය (පාසලට යාබදව් ඇති) වෙන්කර ගැනීම සඳහා ක්‍රීඩාපිටිය වෙන් කරගැනීමේ පද්ධතියක් අවශ්‍ය ය. සෑම වෙන් කිරීමක්ම පැය දෙකක් සඳහා ය. සිසුන් නොවන සැම තම වෙන් කරගැනීම් සඳහා ගෙවීමක් කළ යුතු ය. වෙන් කරගැනීම් සිදු කරනුයේ ජාතික හැඳුනුම්පත් (NIC) අංක භාවිතයෙන් ය. ක්‍රීඩාපිටියේ ගේට්ටුවෙන් යම් කණ්ඩායමක් ඇතුල් කිරීමට පෙර NIC පත් පිරික්සීම සිදු වේ. වෙන් කරගැනීමේ ක‍්‍රියාවලිය සඳහා භාවිත කළ හැකි ඇල්ගොරිතමයක් A සිට D තෙක් හිස්තැන් ලේබල ද සහිතව පහත දැක්වේ.</p>[DIAGRAM:2024-p1-q29]<p>ඉහත හිස්තැන් සඳහා නිවැරදි ආදේශක දක්වන්නේ පහත කවරක් ද?</p>",
+          content: "<p>ප්‍රශ්න අංක 29 හා 30 සඳහා පිළිතුරු දීමට පහත විස්තරය කියවන්න.</p><p>සිසුන්ට හා අන් අයට කණ්ඩායම් ක්‍රීඩා සඳහා පාසල් ක්‍රීඩාපිටිය (පාසලට යාබදව ඇති) වෙන්කර ගැනීම සඳහා ක්‍රීඩාපිටිය වෙන් කරගැනීමේ පද්ධතියක් අවශ්‍ය ය. සෑම වෙන් කිරීමක්ම පැය දෙකක් සඳහා ය. සිසුන් නොවන සැම තම වෙන් කරගැනීම් සඳහා ගෙවීමක් කළ යුතු ය. වෙන් කරගැනීම් සිදු කරනුයේ ජාතික හැඳුනුම්පත් (NIC) අංක භාවිතයෙන් ය. ක්‍රීඩාපිටියේ ගේට්ටුවෙන් යම් කණ්ඩායමක් ඇතුල් කිරීමට පෙර NIC පත් පිරික්සීම සිදු වේ. වෙන් කරගැනීමේ ක්‍රියාවලිය සඳහා භාවිත කළ හැකි ඇල්ගොරිතමයක් A සිට D තෙක් හිස්තැන් ලේබල ද සහිතව පහත දැක්වේ.</p>[DIAGRAM:2024-p1-q29]<p>ඉහත හිස්තැන් සඳහා නිවැරදි ආදේශක දක්වන්නේ පහත කවරක් ද?</p>",
           options: ["A – දැනට ඇති වෙන් කිරීම් පෙන්වන්න B – දිනය වේලාව ලබාගන්න C - NIC අංකය ලබාගන්න D – පරිශීලකයාගේ හර ණය පත් ගෙවීම සම්පූර්ණ කරන්න", "A – දැනට ඇති වෙන් කිරීම් පෙන්වන්න B – දිනය වේලාව ලබාගන්න C - පරිශීලකයාගේ හර ණය පත් ගෙවීම සම්පූර්ණ කරන්න D – NIC අංකය ලබාගන්න", "A – දැනට ඇති වෙන් කිරීම් පෙන්වන්න B – NIC අංකය ලබාගන්න C - පරිශීලකයාගේ හර ණය පත් ගෙවීම සම්පූර්ණ කරන්න D – දිනය/වේලාව ලබාගන්න", "A – දිනය/වේලාව ලබාගන්න B – දැනට ඇති වෙන් කිරීම් පෙන්වන්න C – NIC අංකය ලබාගන්න D - පරිශීලකයාගේ හර/ණය පත් ගෙවීම සම්පූර්ණ කරන්න", "A – NIC අංකය ලබාගන්න B – දැනට ඇති වෙන් කිරීම් පෙන්වන්න C – දිනය වේලාව ලබාගන්න D – පරිශීලකයාගේ හර/ණය පත් ගෙවීම සම්පූර්ණ කරන්න"],
           correctAnswer: 1,
           relatedNoteId: "note-9-3-0"
@@ -262,7 +260,7 @@ export const paper2024: Paper = {
         {
           id: "pq-2024-p1-31",
           questionNumber: 31,
-          content: "<p>ආයතනයක වැඩසටහනකට ලියාපදිංචි වී ඇති සිසුවකුට අදාළ පහත සම්බන්ධය සලකන්න.</p><p>STUDENT(Sno, Snic, Sname, Sphone, Prog_number)</p><p>සටහන: Sno – සිසුවාගේ අනන්‍ය ලියාපදිංචි අංකය<br>Snic – සිසුවාගේ ජාතික හැඳුනුම්පත් අංකය<br>Sname – සිසුවාගේ නම<br>Sphone – සිසුවාගේ දුරකථන අංකය<br>Prog_number – සිසුවා ලියාපදිංචි වී ඇති වැඩසටහනේ අනන්‍ය අංකය</p><p>පහත කවරක් නිවැරදි ද?</p><p>A - Sno ප්‍රාථමික (primary) යතුරක් විය හැකි ය.</p><p>B - Snic නිරූප්‍ය (candidate) යතුරක් විය හැකි ය.</p><p>C - Prog_number ආගන්තුක (foreign) යතුරක් විය හැකි ය.</p>",
+          content: "<p>ආයතනයක වැඩසටහනකට ලියාපදිංචි වී ඇති සිසුවකුට අදාළ පහත සම්බන්ධය සලකන්න.</p><p>STUDENT(Sno, Snic, Sname, Sphone, Prog_number)</p><p>සටහන:<br/>Sno - සිසුවාගේ අනන්‍ය ලියාපදිංචි අංකය<br/>Snic – සිසුවාගේ ජාතික හැඳුනුම්පත් අංකය<br/>Sname – සිසුවාගේ නම<br/>Sphone – සිසුවාගේ දුරකථන අංකය<br/>Prog_number – සිසුවා ලියාපදිංචි වී ඇති වැඩසටහනේ අනන්‍ය අංකය</p><p>පහත කවරක් නිවැරදි ද?</p><p>A - Sno ප්‍රාථමික (primary) යතුරක් විය හැකි ය.</p><p>B - Snic නිරූප්‍ය (candidate) යතුරක් විය හැකි ය.</p><p>C - Prog_number ආගන්තුක (foreign) යතුරක් විය හැකි ය.</p>",
           options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C යන සියල්ල ම"],
           correctAnswer: 5,
           relatedNoteId: "note-8-2-0"
@@ -318,7 +316,8 @@ export const paper2024: Paper = {
         {
           id: "pq-2024-p1-38",
           questionNumber: 38,
-          content: "<p>පහත පයිතන් කේතයේ a = 5, b = 3, c = 2 සහ d = 6 නම් එහි ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]x = (a - b) ** c + d % c\nprint(x)[/CODE]",
+          content: `<p>පහත පයිතන් කේතයේ a = 5, b = 3, c = 2 සහ d = 6 නම් එහි ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]x = (a - b) ** c + d % c
+print(x)[/CODE]`,
           options: ["-22", "0", "1", "4", "7"],
           correctAnswer: 4,
           relatedNoteId: "note-9-7-0"
@@ -326,7 +325,10 @@ export const paper2024: Paper = {
         {
           id: "pq-2024-p1-39",
           questionNumber: 39,
-          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]qns = [\"a\", \"b\"]\nfor x in range (1,3):\n  for y in qns:\n    print(x,y, end=' ')[/CODE]",
+          content: `<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]qns = ["a", "b"]
+for x in range (1,3):
+  for y in qns:
+    print(x,y, end=' ')[/CODE]`,
           options: ["0a 2b", "1a 3b", "1a 1b 2a 2b", "1a 1b 3a 3b", "1a 3a 1b 3b"],
           correctAnswer: 3,
           relatedNoteId: "note-9-8-7"
@@ -334,7 +336,16 @@ export const paper2024: Paper = {
         {
           id: "pq-2024-p1-40",
           questionNumber: 40,
-          content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]def list_operation(nlist):\n  for i in range(len(nlist)):\n    if i % 2 == 0:\n      nlist[i] = nlist[i] ** 2\n    else:\n      nlist[i] = nlist[i] + 3\n  return nlist\nnumbers = [1, 2, 3, 4, 5]\noutput = list_operation(numbers)\nprint(output)[/CODE]",
+          content: `<p>පහත දැක්වෙන පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]def list_operation(nlist):
+  for i in range(len(nlist)):
+    if i % 2 == 0:
+      nlist[i] = nlist[i] ** 2
+    else:
+      nlist[i] = nlist[i] + 3
+  return nlist
+numbers = [1, 2, 3, 4, 5]
+output = list_operation(numbers)
+print(output)[/CODE]`,
           options: ["[1, 5, 9, 7, 25]", "[1, 5, 9, 4, 25]", "[1, 2, 9, 4, 25]", "[4, 5, 12, 7, 30]", "[25, 5, 9, 7, 1]"],
           correctAnswer: 1,
           relatedNoteId: "note-9-9-0"
@@ -342,7 +353,13 @@ export const paper2024: Paper = {
         {
           id: "pq-2024-p1-41",
           questionNumber: 41,
-          content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]marks = [(1, \"amara\", 96), (2, \"rajah\", 34), (3, \"rani\", 49), (4, \"fahim\", 68)]\ni = -1\nwhile i < (len(marks) - 1):\n  i += 1\n  if marks[i][2] < 50:\n    continue\n  print(marks[i][1], end=\" \")[/CODE]",
+          content: `<p>පහත දැක්වෙන පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]marks = [(1, "amara", 96), (2, "rajah", 34), (3, "rani", 49), (4, "fahim", 68)]
+i = -1
+while i < (len(marks) - 1):
+  i += 1
+  if marks[i][2] < 50:
+    continue
+  print(marks[i][1], end=" ")[/CODE]`,
           options: ["14", "1 amara 4 fahim", "amara fahim", "rajah", "rajah rani"],
           correctAnswer: 3,
           relatedNoteId: "note-9-8-7"
@@ -350,7 +367,22 @@ export const paper2024: Paper = {
         {
           id: "pq-2024-p1-42",
           questionNumber: 42,
-          content: "<p>රූපය 42.3 හි ඇති පයිතන් කේතයේ P – U ලේබලවලින් දැක්වෙන හිස්තැන් සඳහා සුදුසු ආදේශක යොදා එය ක්‍රියාත්මක කිරීමෙන්, රූපය 42.1 හි ඇති exports_imports.txt ගොනුව භාවිත කොට රූපය 42.2 න් දැක්වෙන ප්‍රතිදානය ලබාගත හැක.</p><p><b>රූපය 42.1: exports_imports.txt ගොනුව</b></p>[CODE:text]Garments E 45%\\nFuel I 20%\\nMachinery I 15%\\nTea E 20%\\nChemicals I 10%\\nRubber E 15%[/CODE]<p><b>රූපය 42.2: ප්‍රතිදානය</b></p>[CODE:text]Garments : 45%\\nTea : 20%\\nRubber : 15%[/CODE]<p><b>රූපය 42.3: පයිතන් කේතය</b></p>[CODE:python]P = open('exports_imports.txt','r')\nwhile True:\n  Q = P.readline()\n  if not Q:\n    R\n  item = Q.split()\n  if item[S] == \"E\":\n    print(item[T],\":\",item[U])\nP.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආදේශක දැක්වෙන වරණය කුමක් ද?</p>",
+          content: `<p>රූපය 42.3 හි ඇති පයිතන් කේතයේ P – U ලේබලවලින් දැක්වෙන හිස්තැන් සඳහා සුදුසු ආදේශක යොදා එය ක්‍රියාත්මක කිරීමෙන්, රූපය 42.1 හි ඇති exports_imports.txt ගොනුව භාවිත කොට රූපය 42.2 න් දැක්වෙන ප්‍රතිදානය ලබාගත හැක.</p><p><b>රූපය 42.1: exports_imports.txt ගොනුව</b></p>[CODE:text]Garments E 45%
+Fuel I 20%
+Machinery I 15%
+Tea E 20%
+Chemicals I 10%
+Rubber E 15%[/CODE]<p><b>රූපය 42.2: ප්‍රතිදානය</b></p>[CODE:text]Garments : 45%
+Tea : 20%
+Rubber : 15%[/CODE]<p><b>රූපය 42.3: පයිතන් කේතය</b></p>[CODE:python]P = open('exports_imports.txt','r')
+while True:
+  Q = P.readline()
+  if not Q:
+    R
+  item = Q.split()
+  if item[S] == "E":
+    print(item[T],":",item[U])
+P.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආදේශක දැක්වෙන වරණය කුමක් ද?</p>`,
           options: ["P-file, Q-line, R-break, S-1, T-0, U-2", "P-file, Q-line, R-continue, S-2, T-1, U-3", "P-file, Q-line, R-continue, S-1, T-0, U-2", "P-line, Q-file, R-continue, S-1, T-0, U-2", "P-line, Q-file, R-break, S-1, T-0, U-2"],
           correctAnswer: 1,
           relatedNoteId: "note-9-11-0"
@@ -405,8 +437,7 @@ export const paper2024: Paper = {
         },
         {
             id: "pq-2024-p1-49",
-            questionNumber: 49,
-            content: "<p>පහත කවර වගන්ති සත්‍ය වේ ද?<br/>A – ජනක කෘතිම බුද්ධි (generative AI) මෙවලම්වලට, ඔවුන් ඉගෙනගත් රටාවන්ට අනුව අලුත් අන්තර්ගත (content) හෝ දත්ත හෝ නිෂ්පාදනය කළ හැකි ය.<br/>B – පරිශීලක ප්‍රේරක (user prompts) සහිත GPT වැනි ජනක කෘත්‍රිම බුද්ධි මෙවලම් භාවිතය යන්ත්‍ර-යන්ත්‍ර සහපැවැත්ම (coexistence) සඳහා උදාහරණයකි.<br/>C – කෘතිම බුද්ධිය දැනට භාවිත වුවද, ප්‍රබල කෘතිම බුද්ධිය (strong AI) [මිනිස් සංජානනයට (cognition) සමාන සාමාන්‍ය බුද්ධිය හා හැකියාවන් සහිත යන්ත්‍ර] තවමත් න්‍යායාත්මක සංකල්පයක්ව පවතී.</p>",
+            content: "<p>පහත කවර වගන්ති සත්‍ය වේ ද?<br/>A – ජනක කෘත්‍රිම බුද්ධි (generative AI) මෙවලම්වලට, ඔවුන් ඉගෙනගත් රටාවන්ට අනුව අලුත් අන්තර්ගත (content) හෝ දත්ත හෝ නිෂ්පාදනය කළ හැකි ය.<br/>B – පරිශීලක ප්‍රේරක (user prompts) සහිත GPT වැනි ජනක කෘත්‍රිම බුද්ධි මෙවලම් භාවිතය යන්ත්‍ර-යන්ත්‍ර සහපැවැත්ම (coexistence) සඳහා උදාහරණයකි.<br/>C – කෘතිම බුද්ධිය දැනට භාවිත වුවද, ප්‍රබල කෘතිම බුද්ධිය (strong AI) [මිනිස් සංජානනයට (cognition) සමාන සාමාන්‍ය බුද්ධිය හා හැකියාවන් සහිත යන්ත්‍ර] තවමත් න්‍යායාත්මක සංකල්පයක්ව පවතී.</p>",
             options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C යන සියල්ල ම"],
             correctAnswer: 3,
             relatedNoteId: "note-13-1-0"
@@ -423,3 +454,4 @@ export const paper2024: Paper = {
     }
   };
 
+    
