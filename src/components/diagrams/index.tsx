@@ -27,4 +27,5 @@ pastPaperDiagramIds.forEach(id => {
     // This is a bit of a trick. The PastPaperDiagram component itself
     // looks up the correct SVG to render based on the 'id' prop.
     // So we map each ID to the same generic component.
-    componentMap[id] = (props: any)
+    componentMap[id] = (props: any) => <PastPaperDiagram id={id} {...props} />;
+});

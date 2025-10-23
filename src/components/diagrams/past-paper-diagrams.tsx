@@ -1,4 +1,3 @@
-
 "use client";
 
 import { cn } from "@/lib/utils";
@@ -10,7 +9,7 @@ const FlowchartNode = ({ label, x, y, type = "process" }: { label: string, x: nu
         strokeWidth: "1.5"
     };
 
-    const textProps = {
+    const textProps: React.SVGProps<SVGTextElement> = {
         x,
         y,
         textAnchor: "middle",
@@ -454,7 +453,7 @@ export const Flowchart2019Q32 = () => (
 
 
 export const Flowchart2024Q29 = () => (
-    <svg viewBox="0 0 450 500" className="w-full max-w-sm h-auto">
+    <svg viewBox="0 0 450 550" className="w-full max-w-sm h-auto">
         <FlowchartNode label="ආරම්භය" x={225} y={30} type="terminal" />
         <Arrow from={{ x: 225, y: 45 }} to={{ x: 225, y: 80 }} />
         
@@ -464,8 +463,8 @@ export const Flowchart2024Q29 = () => (
         <FlowchartNode label={"පරිශීලකයාට වෙන් කිරීමක්\nසිදු කිරීමට අවශ්‍ය නම්"} x={225} y={180} type="decision" />
         <Arrow from={{ x: 225, y: 205 }} to={{ x: 225, y: 240 }} label="Yes" />
         <Arrow from={{ x: 295, y: 180 }} to={{ x: 370, y: 180 }} label="No" />
-        <line x1="370" y1="180" x2="370" y2="455" className="stroke-foreground" />
-        <Arrow from={{ x: 370, y: 455 }} to={{ x: 275, y: 455 }} />
+        <line x1="370" y1="180" x2="370" y2="475" className="stroke-foreground" />
+        <Arrow from={{ x: 370, y: 475 }} to={{ x: 275, y: 475 }} />
 
         <FlowchartNode label="B" x={225} y={260} />
         <Arrow from={{ x: 225, y: 280 }} to={{ x: 225, y: 310 }} />
@@ -474,19 +473,21 @@ export const Flowchart2024Q29 = () => (
         <Arrow from={{ x: 225, y: 350 }} to={{ x: 225, y: 385 }} />
 
         <FlowchartNode label={"පරිශීලකයා සිසුවකු\nනොවේ නම්"} x={225} y={410} type="decision" />
-        <Arrow from={{ x: 155, y: 410 }} to={{ x: 80, y: 410 }} label="No" />
-        <line x1="80" y1="410" x2="80" y2="455" className="stroke-foreground" />
-        <Arrow from={{ x: 80, y: 455 }} to={{ x: 150, y: 455 }} />
+        
+        <line x1="155" y1="410" x2="80" y2="410" className="stroke-foreground" />
+        <Arrow from={{ x: 80, y: 410 }} to={{ x: 80, y: 455 }} label="No" />
+        <Arrow from={{ x: 80, y: 475 }} to={{ x: 150, y: 475 }} />
 
-        <Arrow from={{ x: 225, y: 435 }} to={{ x: 225, y: 470 }} label="Yes" />
-        <FlowchartNode label="D" x={225} y={490} />
-        <Arrow from={{ x: 225, y: 510 }} to={{ x: 180, y: 510 }} />
-        <line x1="180" y1="510" x2="180" y2="465" className="stroke-foreground" />
+        <Arrow from={{ x: 225, y: 435 }} to={{ x: 225, y: 500 }} label="Yes" />
+        <FlowchartNode label="D" x={225} y={520} />
+        <line x1="225" y1="540" x2="180" y2="540" className="stroke-foreground" />
+        <Arrow from={{ x: 180, y: 540 }} to={{ x: 180, y: 485 }} />
+        
 
-        <FlowchartNode label={"වෙන් කිරීම ස්ථිර කර\nවෙන් කිරීමේ දත්ත සමුදාය\nයාවත්කාලීන කරන්න."} x={225} y={455} />
-        <Arrow from={{ x: 225, y: 475 }} to={{ x: 225, y: 510 }} />
+        <FlowchartNode label={"වෙන් කිරීම ස්ථිර කර\nවෙන් කිරීමේ දත්ත සමුදාය\nයාවත්කාලීන කරන්න."} x={225} y={475} />
+         <Arrow from={{ x: 225, y: 495 }} to={{ x: 225, y: 520 }} />
 
-        <FlowchartNode label="අවසානය" x={225} y={530} type="terminal" />
+        <FlowchartNode label="අවසානය" x={225} y={540} type="terminal" />
     </svg>
 );
 
@@ -555,27 +556,27 @@ export const MemoryHierarchyPyramid = () => (
         <svg viewBox="0 0 320 220" className="w-full max-w-sm h-auto">
             <polygon points="160,10 290,210 30,210" className="fill-background stroke-border" strokeWidth="1"/>
             
-            <text x="160" y="45" text-anchor="middle" font-size="14" font-weight="bold" fill="hsl(var(--primary))">A</text>
+            <text x="160" y="45" text-anchor="middle" fontSize="14" fontWeight="bold" fill="hsl(var(--primary))">A</text>
             <line x1="70" y1="60" x2="250" y2="60" className="stroke-border" stroke-dasharray="2,2"/>
             
-            <text x="160" y="85" text-anchor="middle" font-size="14" font-weight="bold" fill="hsl(var(--primary))">B</text>
+            <text x="160" y="85" text-anchor="middle" fontSize="14" fontWeight="bold" fill="hsl(var(--primary))">B</text>
             <line x1="55" y1="105" x2="265" y2="105" className="stroke-border" stroke-dasharray="2,2"/>
             
-            <text x="160" y="130" text-anchor="middle" font-size="14" font-weight="bold" fill="hsl(var(--primary))">C</text>
+            <text x="160" y="130" text-anchor="middle" fontSize="14" fontWeight="bold" fill="hsl(var(--primary))">C</text>
             <line x1="45" y1="150" x2="275" y2="150" className="stroke-border" stroke-dasharray="2,2"/>
 
-            <text x="160" y="175" text-anchor="middle" font-size="14" font-weight="bold" fill="hsl(var(--primary))">D</text>
+            <text x="160" y="175" text-anchor="middle" fontSize="14" fontWeight="bold" fill="hsl(var(--primary))">D</text>
             <line x1="35" y1="190" x2="285" y2="190" className="stroke-border" stroke-dasharray="2,2"/>
 
-            <text x="160" y="205" text-anchor="middle" font-size="14" font-weight="bold" fill="hsl(var(--primary))">E</text>
+            <text x="160" y="205" text-anchor="middle" fontSize="14" fontWeight="bold" fill="hsl(var(--primary))">E</text>
 
             {/* Arrow for Capacity */}
             <line x1="20" y1="210" x2="20" y2="10" stroke="currentColor" marker-end="url(#arrow)"/>
-            <text x="10" y="110" writing-mode="vertical-rl" text-anchor="middle" font-size="10">ධාරිතාව</text>
+            <text x="10" y="110" writing-mode="vertical-rl" text-anchor="middle" fontSize="10">ධාරිතාව</text>
 
             {/* Arrow for Access Speed */}
             <line x1="300" y1="10" x2="300" y2="210" stroke="currentColor" marker-end="url(#arrow)"/>
-            <text x="310" y="110" writing-mode="vertical-rl" text-anchor="middle" font-size="10">ප්‍රවේශ වේගය</text>
+            <text x="310" y="110" writing-mode="vertical-rl" text-anchor="middle" fontSize="10">ප්‍රවේශ වේගය</text>
             
             <defs><marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" /></marker></defs>
         </svg>
@@ -637,4 +638,100 @@ export const ProcessStateTransition2024Q10 = () => (
         {/* Arrows */}
         <Arrow from={{ x: 125, y: 125 }} to={{ x: 190, y: 65 }} />
         <Arrow from={{ x: 250, y: 80 }} to={{ x: 250, y: 170 }} label="B" />
-        <Arrow from={{ x: 250, y
+        <Arrow from={{ x: 250, y: 170 }} to={{ x: 190, y: 80 }} label="C" />
+        <Arrow from={{ x: 310, y: 200 }} to={{ x: 365, y: 200 }} label="A" />
+        <Arrow from={{ x: 310, y: 50 }} to={{ x: 365, y: 50 }} label="D" />
+        <Arrow from={{ x: 425, y: 170 }} to={{ x: 425, y: 80 }} label="E" />
+    </svg>
+);
+
+
+export const FATTable2024Q12 = () => (
+    <div className="w-full overflow-x-auto text-sm">
+        <table className="border-collapse border border-foreground">
+            <thead className="bg-muted">
+                <tr><th className="border p-2">Location</th><th className="border p-2">Content</th></tr>
+            </thead>
+            <tbody>
+                {[
+                    {loc: 100, con: 102}, {loc: 101, con: "end"}, {loc: 102, con: 105},
+                    {loc: 103, con: "end"}, {loc: 104, con: "free"}, {loc: 105, con: "end"},
+                    {loc: 106, con: 109}, {loc: 107, con: 111}, {loc: 108, con: "end"},
+                    {loc: 109, con: "end"}, {loc: 110, con: "free"}, {loc: 111, con: 106}
+                ].map(row => (
+                    <tr key={row.loc}>
+                        <td className="border p-2 text-center">{row.loc}</td>
+                        <td className="border p-2 text-center">{row.con}</td>
+                    </tr>
+                ))}
+            </tbody>
+        </table>
+    </div>
+);
+
+export const SystemTypesMatch2024Q21 = () => (
+    <div className="w-full overflow-x-auto text-sm">
+        <table className="border-collapse border border-foreground">
+             <thead className="bg-muted">
+                <tr><th className="border p-2">A ලැයිස්තුව</th><th className="border p-2">B ලැයිස්තුව</th></tr>
+            </thead>
+            <tbody>
+                <tr><td className="border p-2">P – ගනුදෙනු සැකසුම් පද්ධති (TPS)</td><td className="border p-2">1 – කළමනාකරුවන්ට තීරණ ගැනීමට දත්ත සැකසුම් හා වාර්තා ඉදිරිපත් කෙරේ.</td></tr>
+                <tr><td className="border p-2">Q – කළමනාකරණ තොරතුරු පද්ධති (MIS)</td><td className="border p-2">2 – ආයතනයේ පුළුල් පරාසයක විවිධ ක්‍රියාකාරකම් කළමනාකරණය සඳහා දත්ත එකතු කිරීම, ගබඩා කිරීම සහ සැකසීම සිදු කරයි.</td></tr>
+                <tr><td class="p-2 border">R – තීරණ සහාය පද්ධති (DSS)</td><td className="border p-2">3 – ආයතනයක එදිනෙදා මෙහෙයුම් සඳහා සහාය වන දත්ත එකතු කිරීම, ගබඩා කිරීම, සහ ලබාදීම සිදු කරයි.</td></tr>
+                <tr><td className="border p-2">S – විධායක සහාය පද්ධති (ESS)</td><td class="p-2 border">4 – ජ්‍යෙෂ්ඨ කළමනාකරුවන්ට තොරතුරු ලබාදීමෙන් උපායමාර්ගික තීරණ ගැනීමට සහාය වේ.</td></tr>
+            </tbody>
+        </table>
+    </div>
+);
+
+
+type DiagramProps = {
+  id: string;
+};
+
+// Generic component to render the correct SVG based on ID
+export const PastPaperDiagram = ({ id }: DiagramProps) => {
+  switch (id) {
+    case "computer-architecture-block":
+      return <ComputerArchitectureBlockDiagram />;
+    case "2024-p1-q5":
+      return <MotherboardDiagram2024Q5 />;
+    case "2024-p1-q12":
+       return <LogicGate2024Q12 />;
+    case "2024-p1-q14":
+        return <KMap2024Q14 />;
+    case "2024-p1-q18":
+        return <AnalogDigitalSignal2024Q18 />;
+    case "2024-p1-q29":
+        return <Flowchart2024Q29 />;
+    case "2024-p1-q34":
+        return <NormalizationTable2024Q34 />;
+    case "2023-p1-q28":
+        return <DFD2023P1Q28 />;
+    case "2023-p1-q34":
+        return <ERDiagram2023P1Q34 />;
+    case "2023-p1-q35":
+        return <ERDiagram2023P1Q35 />;
+    case "2023-p2-q4a":
+        return <DFD2023P2Q4 />;
+    case "2019-p1-q10":
+        return <SequentialLogicCircuit2019Q10 />;
+    case "2019-p1-q11":
+        return <NANDGateCircuit2019Q11 />;
+    case "2019-p1-q32":
+        return <Flowchart2019Q32 />;
+    case "memory-hierarchy-pyramid":
+        return <MemoryHierarchyPyramid />;
+    case "k-map-and-circuit-2024-9":
+        return <KMapAndCircuit2024Q9 />;
+    case "process-state-transition-2024-10":
+        return <ProcessStateTransition2024Q10 />;
+    case "fat-table-2024-12":
+        return <FATTable2024Q12 />;
+    case "system-types-match-2024-21":
+        return <SystemTypesMatch2024Q21 />;
+    default:
+      return <div className="text-red-500">Diagram not found: {id}</div>;
+  }
+};
