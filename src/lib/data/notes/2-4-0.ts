@@ -9,17 +9,8 @@ export const note_2_4_0: Note = {
       <h2>පරිගණක මතක ධූරාවලිය (Computer Memory Hierarchy)</h2>
       <p>පරිගණක පද්ධතියක් කාර්යක්ෂමව ක්‍රියා කිරීමට දත්ත ගබඩා කිරීම අත්‍යවශ්‍ය වේ. නමුත්, සියලුම මතක වර්ග එක සමාන නොවේ. සමහර මතක වර්ග ඉතා වේගවත් නමුත් මිල අධික වන අතර, අනෙක්වා මන්දගාමී නමුත් විශාල දත්ත ප්‍රමාණයක් අඩු වියදමකින් ගබඩා කළ හැක. මෙම වේගය, ධාරිතාව, සහ පිරිවැය අතර ඇති සම්මුතිය (trade-off) කළමනාකරණය කිරීම සඳහා, පරිගණක මතකය ධූරාවලියක් හෙවත් පිරමීඩයක ආකාරයට සකසා ඇත.</p>
 
-      <div class="my-8 p-4 not-prose flex justify-center items-start gap-4 bg-muted/50 rounded-lg">
-          <div class="text-center text-sm font-semibold space-y-20 pt-4">
-              <div>↑<br/>ප්‍රවේශ වේගය<br/>සහ පිරිවැය<br/>වැඩි වේ</div>
-              <div class="mt-4">↓<br/>ධාරිතාව<br/>වැඩි වේ</div>
-          </div>
-          <div class="w-48 flex flex-col text-center font-bold text-sm">
-              <div class="bg-primary/20 p-2 border-b-2 border-primary/30">Registers</div>
-              <div class="bg-primary/30 p-3 border-b-2 border-primary/40">Cache (L1, L2, L3)</div>
-              <div class="bg-primary/40 p-5 border-b-2 border-primary/50">Main Memory (RAM)</div>
-              <div class="bg-primary/50 p-8">Secondary Storage<br/><span class="text-xs font-normal">(HDD, SSD)</span></div>
-          </div>
+      <div class="my-6">
+        <Component id="memory-hierarchy-pyramid" />
       </div>
        <div class="p-4 my-4 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded-md text-sm">
           <h4 class="font-bold">සරල උදාහරණයක්:</h4>
