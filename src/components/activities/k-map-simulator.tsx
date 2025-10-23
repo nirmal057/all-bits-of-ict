@@ -123,6 +123,10 @@ export const KMapSimulator = ({ isPrintView, defaultVars = '3' }: { isPrintView:
   const grayCode = ['00', '01', '11', '10'];
 
   useEffect(() => {
+    setNumVars(defaultVars);
+  }, [defaultVars]);
+
+  useEffect(() => {
     const size = Math.pow(2, parseInt(numVars));
     setMap(Array(size).fill('0'));
     setSolution(null);
