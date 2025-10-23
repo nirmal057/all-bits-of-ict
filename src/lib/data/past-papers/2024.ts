@@ -80,17 +80,7 @@ export const paper2024: Paper = {
         {
             id: "pq-2024-p1-8",
             questionNumber: 8,
-            content: `<p>ගොනුවක ඇති සෑම බයිටයකම අගය දශමය ආකාරයෙන් දැක්වීමට යම් විධානයක් භාවිත කළ හැක. එක්තරා ගොනුවක් පහත පාඨයෙන් සමන්විත යැයි සිතන්න.</p><pre><code>Love trees!</code></pre><p>පහත දක්වා ඇති සටහන් (i) සහ (ii) සලකා බලමින්, එකී විධානය ඉහත ගොනුව මත ක්‍රියාත්මක කළ විට ලබාදෙන නිවැරදි ප්‍රතිදානය තෝරන්න.</p><p><b>සටහන්:</b><br/>(i) ගොනුව LINEFEED අනුලක්ෂණයෙන් අවසන් වේ.</p><p>(ii) ASCII වගුවේ තෝරාගත් පේළි කිහිපයක් පහත දැක්වේ.</p><div class="overflow-x-auto"><table class='w-full border-collapse my-2 text-sm'>
-            <thead class='bg-muted'><tr class='text-left'><th class='p-2 border'>අනු ලක්ෂණය</th><th class='p-2 border'>දශමය</th><th class='p-2 border'>අනු ලක්ෂණය</th><th class='p-2 border'>දශමය</th></tr></thead>
-            <tbody>
-                <tr><td class='p-1 border'>(LINE FEED)</td><td class='p-1 border'>10</td><td class='p-1 border'>l</td><td class='p-1 border'>108</td></tr>
-                <tr><td class='p-1 border'>(SPACE)</td><td class='p-1 border'>32</td><td class='p-1 border'>o</td><td class='p-1 border'>111</td></tr>
-                <tr><td class='p-1 border'>!</td><td class='p-1 border'>33</td><td class='p-1 border'>r</td><td class='p-1 border'>114</td></tr>
-                <tr><td class='p-1 border'>L</td><td class='p-1 border'>76</td><td class='p-1 border'>s</td><td class='p-1 border'>115</td></tr>
-                <tr><td class='p-1 border'>e</td><td class='p-1 border'>101</td><td class='p-1 border'>t</td><td class='p-1 border'>116</td></tr>
-                <tr><td class='p-1 border'></td><td class='p-1 border'></td><td class='p-1 border'>v</td><td class='p-1 border'>118</td></tr>
-              </tbody>
-            </table></div>`,
+            content: "<p>ගොනුවක ඇති සෑම බයිටයකම අගය දශමය ආකාරයෙන් දැක්වීමට යම් විධානයක් භාවිත කළ හැක. එක්තරා ගොනුවක් පහත පාඨයෙන් සමන්විත යැයි සිතන්න.</p>[CODE:text]Love trees![/CODE]<p>පහත දක්වා ඇති සටහන් (i) සහ (ii) සලකා බලමින්, එකී විධානය ඉහත ගොනුව මත ක්‍රියාත්මක කළ විට ලබාදෙන නිවැරදි ප්‍රතිදානය තෝරන්න.</p><p><b>සටහන්:</b><br/>(i) ගොනුව LINEFEED අනුලක්ෂණයෙන් අවසන් වේ.</p><p>(ii) ASCII වගුවේ තෝරාගත් පේළි කිහිපයක් පහත දැක්වේ.</p><div class='overflow-x-auto'><table class='w-full border-collapse my-2 text-sm'><thead><tr class='bg-muted'><th class='p-2 border text-left'>අනු ලක්ෂණය</th><th class='p-2 border text-left'>දශමය</th><th class='p-2 border text-left'>අනු ලක්ෂණය</th><th class='p-2 border text-left'>දශමය</th></tr></thead><tbody><tr><td class='p-1 border'>(LINE FEED)</td><td class='p-1 border'>10</td><td class='p-1 border'>l</td><td class='p-1 border'>108</td></tr><tr><td class='p-1 border'>(SPACE)</td><td class='p-1 border'>32</td><td class='p-1 border'>o</td><td class='p-1 border'>111</td></tr><tr><td class='p-1 border'>!</td><td class='p-1 border'>33</td><td class='p-1 border'>r</td><td class='p-1 border'>114</td></tr><tr><td class='p-1 border'>L</td><td class='p-1 border'>76</td><td class='p-1 border'>s</td><td class='p-1 border'>115</td></tr><tr><td class='p-1 border'>e</td><td class='p-1 border'>101</td><td class='p-1 border'>t</td><td class='p-1 border'>116</td></tr><tr><td class='p-1 border'></td><td class='p-1 border'></td><td class='p-1 border'>v</td><td class='p-1 border'>118</td></tr></tbody></table></div>",
             options: ["76 111 118 101 32 116 114 101 101 115 10", "76 111 118 101 116 114 101 101 115 33 10", "76 111 118 101 32 116 114 101 101 115 33 10", "108 111 118 101 116 114 101 101 115 33 10", "108 111 118 101 32 116 114 101 101 115 33 10"],
             correctAnswer: 3,
             relatedNoteId: "note-3-2-1"
@@ -186,7 +176,7 @@ export const paper2024: Paper = {
         {
           id: "pq-2024-p1-20",
           questionNumber: 20,
-          content: "<p>A, B සහ C ලෙස හිස්තැන් තුනක් සහිත පහත ඡේදය සලකන්න.<p>කාර්යාලයක පරිගණක කිහිපයක් ඇති විට, එම එක් එක් පරිගණකයට පෞද්ගලික IP යොමුවක් (address) දිය හැක. කාර්යාලයේ මං හසුරුවට (router) ......A...... IP යොමුවක් ලැබෙන අතර, නියමු/නියමු නොවන මාධ්‍ය හරහා එම මං හසුරුවට සම්බන්ධ අනෙකුත් එක් එක් පරිගණකයට, ......B....... වෙතින් ............C.......... නියමාවලිය හරහා පෞද්ගලික IP යොමුවක් ලබා දේ.</p><p>ඉහත A, B සහ C හිස්තැන්වලට සුදුසු නිවැරදි සංයෝජනය පහත කවරක් ද?</p>",
+          content: "<p>A, B සහ C ලෙස හිස්තැන් තුනක් සහිත පහත ඡේදය සලකන්න.</p><p>කාර්යාලයක පරිගණක කිහිපයක් ඇති විට, එම එක් එක් පරිගණකයට පෞද්ගලික IP යොමුවක් (address) දිය හැක. කාර්යාලයේ මං හසුරුවට (router) ......A...... IP යොමුවක් ලැබෙන අතර, නියමු/නියමු නොවන මාධ්‍ය හරහා එම මං හසුරුවට සම්බන්ධ අනෙකුත් එක් එක් පරිගණකයට, ......B....... වෙතින් ............C.......... නියමාවලිය හරහා පෞද්ගලික IP යොමුවක් ලබා දේ.</p><p>ඉහත A, B සහ C හිස්තැන්වලට සුදුසු නිවැරදි සංයෝජනය පහත කවරක් ද?</p>",
           options: ["A – පෞද්ගලික (private), B – ගොනු සේවාදායකය (file server), C – HTTP", "A – පෞද්ගලික, B – අන්තර්ජාලය, C – DHCP", "A – පෞද්ගලික, B – මං හසුරුව, C – FTP", "A – පොදු (public), B – ගොනු සේවාදායකය, C – FTP", "A – පොදු, B – මං හසුරුව, C – DHCP"],
           correctAnswer: 5,
           relatedNoteId: "note-6-12-0"
@@ -299,7 +289,7 @@ export const paper2024: Paper = {
             id: "pq-2024-p1-34",
             questionNumber: 34,
             content: "<p>පහත 0 සිට 3 තෙක් ලේබල කර ඇති ප්‍රමත අවස්ථා A සිට D තෙක් ලේබල කර ඇති විස්තර සමග ගලපන්න.</p>[DIAGRAM:2024-p1-q34]",
-            options: ["0–A, 1–B, 2–C, 3–D", "0–A, 1–C, 2–B, 3–D", "0–B, 1–C, 2–A, 3–D", "0–C, 1–A, 2-D, 3-B", "0–D, 1–B, 2–C, 3–A"],
+            options: ["0–A, 1–B, 2–C, 3–D", "0–A, 1–C, 2–B, 3–D", "0–B, 1–C, 2–A, 3–D", "0–C, 1–A, 2–D, 3–B", "0–D, 1–B, 2–C, 3–A"],
             correctAnswer: 4,
             relatedNoteId: "note-8-7-0"
         },
@@ -362,16 +352,8 @@ export const paper2024: Paper = {
         {
           id: "pq-2024-p1-42",
           questionNumber: 42,
-          content: `<p>පහත කේතයේ P – U ලේබලවලින් දැක්වෙන හිස්තැන් සඳහා සුදුසු ආදේශක යොදා එය ක්‍රියාත්මක කිරීමෙන්, exports_imports.txt ගොනුව භාවිත කොට පහත ප්‍රතිදානය ලබාගත හැක.</p><p><b>exports_imports.txt:</b></p><pre><code>Garments E 45%\\nFuel I 20%\\nMachinery I 15%\\nTea E 20%\\nChemicals I 10%\\nRubber E 15%</code></pre><p><b>ප්‍රතිදානය:</b></p><pre><code>Garments : 45%\\nTea : 20%\\nRubber : 15%</code></pre><p><b>Python කේතය:</b></p>[CODE:python]P = open('exports_imports.txt','r')
-while True:
-  Q = P.readline()
-  if not Q:
-    R
-  item = Q.split()
-  if item[S] == "E":
-    print(item[T],":",item[U])
-P.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආදේශක දැක්වෙන වරණය කුමක් ද?</p>`,
-          options: ["P-file Q-line R-break S-1 T-0 U-2", "P-file Q-line R-continue S-2 T-1 U-3", "P-file Q-line R-continue S-1 T-0 U-2", "P-line Q-file R-continue S-1 T-0 U-2", "P-line Q-file R-break S-1 T-0 U-2"],
+          content: "<p>පහත කේතයේ P – U ලේබලවලින් දැක්වෙන හිස්තැන් සඳහා සුදුසු ආදේශක යොදා එය ක්‍රියාත්මක කිරීමෙන්, exports_imports.txt ගොනුව භාවිත කොට පහත ප්‍රතිදානය ලබාගත හැක.</p><p><b>exports_imports.txt:</b></p>[CODE:text]Garments E 45%\\nFuel I 20%\\nMachinery I 15%\\nTea E 20%\\nChemicals I 10%\\nRubber E 15%[/CODE]<p><b>ප්‍රතිදානය:</b></p>[CODE:text]Garments : 45%\\nTea : 20%\\nRubber : 15%[/CODE]<p><b>Python කේතය:</b></p>[CODE:python]P = open('exports_imports.txt','r')\nwhile True:\n  Q = P.readline()\n  if not Q:\n    R\n  item = Q.split()\n  if item[S] == \\\"E\\\":\n    print(item[T],\\\":\\\",item[U])\nP.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආදේශක දැක්වෙන වරණය කුමක් ද?</p>",
+          options: ["P-file, Q-line, R-break, S-1, T-0, U-2", "P-file, Q-line, R-continue, S-2, T-1, U-3", "P-file, Q-line, R-continue, S-1, T-0, U-2", "P-line, Q-file, R-continue, S-1, T-0, U-2", "P-line, Q-file, R-break, S-1, T-0, U-2"],
           correctAnswer: 1,
           relatedNoteId: "note-9-11-0"
         },
@@ -426,7 +408,7 @@ P.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආ�
         {
             id: "pq-2024-p1-49",
             questionNumber: 49,
-            content: "<p>පහත කවර වගන්ති සත්‍ය වේ ද?<br/>A – ජනක කෘත්‍රිම බුද්ධි (generative AI) මෙවලම්වලට, ඔවුන් ඉගෙනගත් රටාවන්ට අනුව අලුත් අන්තර්ගත (content) හෝ දත්ත හෝ නිෂ්පාදනය කළ හැකි ය.<br/>B – පරිශීලක ප්‍රේරක (user prompts) සහිත GPT වැනි ජනක කෘත්‍රිම බුද්ධි මෙවලම් භාවිතය යන්ත්‍ර-යන්ත්‍ර සහපැවැත්ම (coexistence) සඳහා උදාහරණයකි.<br/>C – කෘත්‍රිම බුද්ධිය දැනට භාවිත වුවද, ප්‍රබල කෘත්‍රිම බුද්ධිය (strong AI) [මිනිස් සංජානනයට (cognition) සමාන සාමාන්‍ය බුද්ධිය හා හැකියාවන් සහිත යන්ත්‍ර] තවමත් න්‍යායාත්මක සංකල්පයක්ව පවතී.</p>",
+            content: "<p>පහත කවර වගන්ති සත්‍ය වේ ද?<br/>A – ජනන කෘතිම බුද්ධි (generative AI) මෙවලම්වලට, ඔවුන් ඉගෙනගත් රටාවන්ට අනුව අලුත් අන්තර්ගත (content) හෝ දත්ත හෝ නිෂ්පාදනය කළ හැකි ය.<br/>B – පරිශීලක ප්‍රේරක (user prompts) සහිත GPT වැනි ජනක කෘතිම බුද්ධි මෙවලම් භාවිතය යන්ත්‍ර-යන්ත්‍ර සහපැවැත්ම (coexistence) සඳහා උදාහරණයකි.<br/>C – කෘතිම බුද්ධිය දැනට භාවිත වුවද, ප්‍රබල කෘතිම බුද්ධිය (strong AI) [මිනිස් සංජානනයට (cognition) සමාන සාමාන්‍ය බුද්ධිය හා හැකියාවන් සහිත යන්ත්‍ර] තවමත් න්‍යායාත්මක සංකල්පයක්ව පවතී.</p>",
             options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C යන සියල්ල ම"],
             correctAnswer: 3,
             relatedNoteId: "note-13-1-0"
@@ -434,7 +416,7 @@ P.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආ�
         {
             id: "pq-2024-p1-50",
             questionNumber: 50,
-            content: "<p>පහත P හා Q වගන්ති සලකන්න:<br/>P – ක්වොන්ටම් පරිගණකයක කියුබිට් (qubit), සාම්ප්‍රදායික පරිගණකයක බිටුවකට වඩා වැඩි තත්ව (states) දැරිය හැකි ය.<br/>Q – දැනට සාම්ප්‍රදායික පරිගණකවලට ළඟා විය නොහැකි ගණනය කිරීම්, ඇදහිය නොහැකි වේගයකින් කිරීමට ක්වොන්ටම් පරිගණකය පෙරනිමිති පාදයි.<br/>ඉහත වගන්ති දෙක සම්බන්ධයෙන් පහත කවරක් නිවැරදි වේද?</p>",
+            content: "<p>පහත P හා Q වගන්ති සලකන්න:<br/>P – ක්වොන්ටම් පරිගණකයක කියුබිට් (qubit), සාම්ප්‍රදායික පරිගණකයක බිටුවකට වඩා වැඩි තත්ව (states) ගණනක් තිබිය හැකි ය.<br/>Q – දැනට සාම්ප්‍රදායික පරිගණකවලට ළඟා විය නොහැකි ගණනය කිරීම්, ඇදහිය නොහැකි වේගයකින් කිරීමට ක්වොන්ටම් පරිගණකය පෙරනිමිති පාදයි.<br/>ඉහත වගන්ති දෙක සම්බන්ධයෙන් පහත කවරක් නිවැරදි වේද?</p>",
             options: ["P හා Q යන වගන්ති දෙකම නිවැරදි වන අතර, P වගන්තිය, Q වගන්තියට හේතුව දක්වයි.", "P හා Q යන වගන්ති දෙකම නිවැරදි වන නමුත්, එම වගන්ති දෙකෙන් ඉදිරිපත් කෙරෙන කරුණු අතර සම්බන්ධයක් නැත.", "P වගන්තිය නිවැරදි වන අතර Q වගන්තිය වැරදි වේ.", "P වගන්තිය වැරදි වන අතර Q වගන්තිය නිවැරදි වේ.", "P හා Q වගන්ති දෙකම වැරදි වේ."],
             correctAnswer: 1,
             relatedNoteId: "note-13-3-0"

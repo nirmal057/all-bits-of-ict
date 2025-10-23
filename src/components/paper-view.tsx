@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import React, { useState } from 'react';
@@ -26,7 +27,7 @@ import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from './ui/t
 
 
 const parseQuestionContent = (content: string) => {
-    const regex = /\[(DIAGRAM):([^\]]+)\]|\[(CODE:python|CODE:php|CODE:html)\]([\s\S]*?)\[\/\3\]/g;
+    const regex = /\[(DIAGRAM):([^\]]+)\]|\[(CODE:python|CODE:php|CODE:html|CODE:text)\]([\s\S]*?)\[\/\3\]/g;
     const parts = [];
     let lastIndex = 0;
     let match;
@@ -45,7 +46,9 @@ const parseQuestionContent = (content: string) => {
         if (diagramType === 'DIAGRAM') {
             parts.push(<PastPaperDiagram key={match.index} id={diagramId} />);
         } else if (codeType) {
-             parts.push(<pre key={match.index} className="p-4 rounded-md bg-muted/50 text-sm overflow-x-auto"><code className="font-mono">{codeContent}</code></pre>);
+             const language = codeType.split(':')[1];
+             const preContent = codeContent.replace(/\\n/g, '\n');
+             parts.push(<pre key={match.index} className="p-4 rounded-md bg-muted/50 text-sm overflow-x-auto"><code className={`language-${language} font-mono`}>{preContent}</code></pre>);
         }
         
         lastIndex = regex.lastIndex;
@@ -403,3 +406,5 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         </div>
     );
 }
+
+    
