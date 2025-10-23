@@ -1,3 +1,4 @@
+
 "use client";
 
 import { cn } from "@/lib/utils";
@@ -108,20 +109,89 @@ export const KMap2024Q14 = () => (
     </svg>
 );
 
+const ASCIITable2024Q10 = () => (
+    <div className="w-full overflow-x-auto my-4">
+        <table className="border-collapse border w-full text-sm">
+            <thead className="bg-muted">
+                <tr>
+                    <th className="p-2 border">Word</th>
+                    <th className="p-2 border">Binary Representation</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td className="p-2 border font-mono">no</td>
+                    <td className="p-2 border font-mono">1101110 1101111</td>
+                </tr>
+                 <tr>
+                    <td className="p-2 border font-mono">N!</td>
+                    <td className="p-2 border font-mono">1001110 0100001</td>
+                </tr>
+                 <tr>
+                    <td className="p-2 border font-mono">No!</td>
+                    <td className="p-2 border font-mono"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+);
+
+const LogicGate2024P2Q5a = () => (
+  <svg viewBox="0 0 300 150" className="w-full max-w-sm h-auto">
+    <title>Logic Circuit for 2024 Paper 2 Q5a</title>
+    
+    <text x="10" y="25">A</text>
+    <line x1="20" y1="20" x2="80" y2="20" className="stroke-foreground"/>
+    
+    <text x="10" y="55">B</text>
+    <line x1="20" y1="50" x2="80" y2="50" className="stroke-foreground"/>
+    
+    <text x="10" y="105">C</text>
+    <line x1="20" y1="100" x2="160" y2="100" className="stroke-foreground"/>
+
+    <path d="M 80 10 C 100 10, 100 60, 80 60 L 80 10 Z" className="fill-card stroke-foreground" strokeWidth="1.5" />
+    <circle cx="110" cy="35" r="3" className="fill-card stroke-foreground" strokeWidth="1.5"/>
+    <line x1="113" y1="35" x2="160" y2="35" className="stroke-foreground"/>
+
+    <path d="M 160 30 L 160 105 C 180 105, 180 30, 160 30 Z" className="fill-card stroke-foreground" strokeWidth="1.5"/>
+    <line x1="190" y1="67.5" x2="220" y2="67.5" className="stroke-foreground"/>
+    <text x="230" y="72.5">Z</text>
+  </svg>
+);
+
+const KMap2024P2Q5c = () => (
+    <svg viewBox="0 0 250 150" className="w-full max-w-xs h-auto">
+        <title>Karnaugh Map for 2024 Paper 2 Q5c</title>
+        <rect x="50" y="50" width="200" height="80" className="fill-none stroke-foreground" strokeWidth="1.5" />
+        <line x1="50" y1="90" x2="250" y2="90" className="stroke-foreground" />
+        <line x1="100" y1="50" x2="100" y2="130" className="stroke-foreground" />
+        <line x1="150" y1="50" x2="150" y2="130" className="stroke-foreground" />
+        <line x1="200" y1="50" x2="200" y2="130" className="stroke-foreground" />
+        <text x="25" y="70" textAnchor="middle">C</text>
+        <text x="25" y="110" textAnchor="middle">1</text>
+        <text x="125" y="35" textAnchor="middle">AB</text>
+        <text x="75" y="45" textAnchor="middle">00</text>
+        <text x="125" y="45" textAnchor="middle">01</text>
+        <text x="175" y="45" textAnchor="middle">11</text>
+        <text x="225" y="45" textAnchor="middle">10</text>
+        <text x="35" y="70" textAnchor="middle">0</text>
+    </svg>
+);
+
 
 export const LogicGate2024Q12 = () => (
     <svg viewBox="0 0 300 100" className="w-full max-w-[250px] h-auto">
       <text x="10" y="25">X</text><line x1="20" y1="20" x2="50" y2="20" className="stroke-foreground"/>
       <text x="10" y="55">Y</text><line x1="20" y1="50" x2="50" y2="50" className="stroke-foreground"/>
-      <text x="10" y="85">Z</text><line x1="20" y1="80" x2="160" y2="80" className="stroke-foreground"/>
+      <text x="10" y="85">Z</text><line x1="20" y1="80" x2="140" y2="80" className="stroke-foreground"/>
 
       <path d="M 50 10 C 70 10, 70 60, 50 60 L 50 10 Z" className="fill-card stroke-foreground" strokeWidth="1.5" />
       <circle cx="80" cy="35" r="3" className="fill-card stroke-foreground" strokeWidth="1.5"/>
-      <line x1="83" y1="35" x2="120" y2="35" className="stroke-foreground"/>
+      <line x1="83" y1="35" x2="140" y2="35" className="stroke-foreground"/>
 
-      <path d="M 160 30 L 160 85 C 180 85, 180 30, 160 30 Z" transform="translate(-20,0)" className="fill-card stroke-foreground" strokeWidth="1.5"/>
-      <line x1="183" y1="57.5" x2="220" y2="57.5" className="stroke-foreground"/>
-      <text x="230" y="62.5">F</text>
+      <path d="M 140 30 L 140 85 C 160 85, 160 30, 140 30 Z" className="fill-card stroke-foreground" strokeWidth="1.5"/>
+      <line x1="170" y1="57.5" x2="200" y2="57.5" className="stroke-foreground"/>
+      <text x="210" y="62.5">F</text>
     </svg>
 );
 
@@ -215,6 +285,29 @@ export const DFD2023P1Q28 = () => (
       <line x1="100" y1="165" x2="310" y2="160" markerEnd="url(#arrow-dfd)" className="stroke-foreground" />
       <text x="200" y="175" className="text-xs fill-muted-foreground">(S)</text>
 
+    </svg>
+);
+
+export const DFD2023P1Q25 = () => (
+     <svg viewBox="0 0 450 150" className="w-full max-w-lg h-auto">
+      <defs>
+        <marker id="arrow-dfd-25" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" className="fill-foreground" /></marker>
+      </defs>
+      <rect x="20" y="50" width="80" height="50" rx="5" className="fill-card stroke-foreground" strokeWidth="1.5" />
+      <text x="60" y="77.5" textAnchor="middle">E1</text>
+      
+      <ellipse cx="200" cy="75" rx="60" ry="30" className="fill-card stroke-foreground" strokeWidth="1.5"/>
+      <text x="200" y="70" textAnchor="middle" className="text-sm">P1</text>
+      
+       <ellipse cx="350" cy="75" rx="60" ry="30" className="fill-card stroke-foreground" strokeWidth="1.5"/>
+      <text x="350" y="70" textAnchor="middle" className="text-sm">P2</text>
+      
+      <rect x="200" y="10" width="100" height="40" className="fill-card stroke-foreground" strokeWidth="1.5" strokeDasharray="5,5"/>
+      <text x="250" y="35" textAnchor="middle">D1</text>
+      <line x1="200" y1="30" x2="300" y2="30" className="stroke-foreground" />
+
+      <line x1="100" y1="75" x2="140" y2="75" markerEnd="url(#arrow-dfd-25)" className="stroke-foreground" />
+      <line x1="260" y1="75" x2="290" y2="75" markerEnd="url(#arrow-dfd-25)" className="stroke-foreground" />
     </svg>
 );
 
@@ -697,6 +790,8 @@ export const PastPaperDiagram = ({ id }: DiagramProps) => {
       return <ComputerArchitectureBlockDiagram />;
     case "2024-p1-q5":
       return <MotherboardDiagram2024Q5 />;
+    case "2024-p1-q10":
+      return <ASCIITable2024Q10 />;
     case "2024-p1-q12":
        return <LogicGate2024Q12 />;
     case "2024-p1-q14":
@@ -707,6 +802,8 @@ export const PastPaperDiagram = ({ id }: DiagramProps) => {
         return <Flowchart2024Q29 />;
     case "2024-p1-q34":
         return <NormalizationTable2024Q34 />;
+    case "2023-p1-q25":
+        return <DFD2023P1Q25 />;
     case "2023-p1-q28":
         return <DFD2023P1Q28 />;
     case "2023-p1-q34":
@@ -731,6 +828,10 @@ export const PastPaperDiagram = ({ id }: DiagramProps) => {
         return <FATTable2024Q12 />;
     case "system-types-match-2024-21":
         return <SystemTypesMatch2024Q21 />;
+    case "2024-p2-q5a":
+        return <LogicGate2024P2Q5a />;
+    case "2024-p2-q5c-ii":
+        return <KMap2024P2Q5c />;
     default:
       return <div className="text-red-500">Diagram not found: {id}</div>;
   }
