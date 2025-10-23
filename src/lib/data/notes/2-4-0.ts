@@ -22,28 +22,26 @@ export const note_2_4_0: Note = {
 
             <!-- Pyramid structure -->
             <g transform="translate(75, 0)">
-              <polygon points="100,20 220,220 -20,220" class="fill-muted/20 stroke-foreground/30" stroke-width="1"/>
+              <polygon points="100,20 220,220 -20,220" class="fill-muted/20 stroke-foreground/50" stroke-width="1"/>
 
               <!-- Level 1: Registers -->
               <polygon points="100,20 120,60 80,60" class="fill-primary/20"/>
-              <text x="100" y="45" text-anchor="middle" font-size="10" font-weight="bold" class="fill-foreground">රෙජිස්තර</text>
+              <text x="100" y="45" text-anchor="middle" font-size="12" font-weight="bold" class="fill-foreground">රෙජිස්තර</text>
               <line x1="45" y1="60" x2="155" y2="60" class="stroke-border" stroke-dasharray="3,3"/>
 
               <!-- Level 2: Cache -->
               <polygon points="120,60 145,100 55,100 80,60" class="fill-primary/30"/>
-              <text x="100" y="80" text-anchor="middle" font-size="10" font-weight="bold" class="fill-foreground">නිහිත මතකය</text>
-              <text x="100" y="92" text-anchor="middle" font-size="8" class="fill-foreground">(L1, L2, L3)</text>
+              <text x="100" y="85" text-anchor="middle" font-size="12" font-weight="bold" class="fill-foreground">නිහිත මතකය</text>
               <line x1="30" y1="100" x2="170" y2="100" class="stroke-border" stroke-dasharray="3,3"/>
               
               <!-- Level 3: Main Memory -->
               <polygon points="145,100 185,160 15,160 55,100" class="fill-primary/40"/>
-              <text x="100" y="135" text-anchor="middle" font-size="10" font-weight="bold" class="fill-foreground">ප්‍රධාන මතකය (RAM)</text>
+              <text x="100" y="135" text-anchor="middle" font-size="12" font-weight="bold" class="fill-foreground">ප්‍රධාන මතකය (RAM)</text>
               <line x1="0" y1="160" x2="200" y2="160" class="stroke-border" stroke-dasharray="3,3"/>
 
               <!-- Level 4: Secondary Storage -->
               <polygon points="185,160 220,220 -20,220 15,160" class="fill-primary/50"/>
-              <text x="100" y="195" text-anchor="middle" font-size="10" font-weight="bold" class="fill-foreground">ද්විතීයික ආචයනය</text>
-             <text x="100" y="210" text-anchor="middle" font-size="8" class="fill-foreground">(SSD, HDD)</text>
+              <text x="100" y="195" text-anchor="middle" font-size="12" font-weight="bold" class="fill-foreground">ද්විතීයික ආචයනය</text>
             </g>
             
             <!-- Left Arrow and Text -->
