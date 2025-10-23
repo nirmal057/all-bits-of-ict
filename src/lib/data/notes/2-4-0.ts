@@ -21,35 +21,35 @@ export const note_2_4_0: Note = {
             </defs>
 
             <!-- Pyramid structure -->
-            <polygon points="175,20 290,220 60,220" class="fill-muted/50 stroke-foreground" stroke-width="1.5"/>
+            <polygon points="175,20 290,220 60,220" class="fill-muted/20 stroke-foreground" stroke-width="1.5"/>
 
             <!-- Level 1: Registers -->
-            <polygon points="175,20 195,60 155,60" class="fill-primary/10"/>
-            <text x="175" y="45" text-anchor="middle" font-size="12" font-weight="bold" class="fill-primary-foreground">Registers</text>
+            <polygon points="175,20 195,60 155,60" class="fill-primary/20"/>
+            <text x="175" y="45" text-anchor="middle" font-size="12" font-weight="bold" class="fill-foreground">Registers</text>
             <line x1="110" y1="60" x2="240" y2="60" class="stroke-border" stroke-dasharray="3,3"/>
 
             <!-- Level 2: Cache -->
-            <polygon points="195,60 215,100 135,100 155,60" class="fill-primary/20"/>
-            <text x="175" y="85" text-anchor="middle" font-size="12" font-weight="bold" class="fill-primary-foreground">Cache (L1, L2, L3)</text>
+            <polygon points="195,60 215,100 135,100 155,60" class="fill-primary/30"/>
+            <text x="175" y="85" text-anchor="middle" font-size="12" font-weight="bold" class="fill-foreground">Cache (L1, L2, L3)</text>
             <line x1="100" y1="100" x2="250" y2="100" class="stroke-border" stroke-dasharray="3,3"/>
             
             <!-- Level 3: Main Memory -->
-            <polygon points="215,100 255,160 95,160 135,100" class="fill-primary/30"/>
-            <text x="175" y="135" text-anchor="middle" font-size="12" font-weight="bold" class="fill-primary-foreground">Main Memory (RAM)</text>
+            <polygon points="215,100 255,160 95,160 135,100" class="fill-primary/40"/>
+            <text x="175" y="135" text-anchor="middle" font-size="12" font-weight="bold" class="fill-foreground">Main Memory (RAM)</text>
             <line x1="80" y1="160" x2="270" y2="160" class="stroke-border" stroke-dasharray="3,3"/>
 
             <!-- Level 4: Secondary Storage -->
-            <polygon points="255,160 290,220 60,220 95,160" class="fill-primary/40"/>
-            <text x="175" y="195" text-anchor="middle" font-size="12" font-weight="bold" class="fill-primary-foreground">Secondary Storage</text>
-             <text x="175" y="210" text-anchor="middle" font-size="10" class="fill-primary-foreground">(HDD, SSD)</text>
+            <polygon points="255,160 290,220 60,220 95,160" class="fill-primary/50"/>
+            <text x="175" y="195" text-anchor="middle" font-size="12" font-weight="bold" class="fill-foreground">Secondary Storage</text>
+             <text x="175" y="210" text-anchor="middle" font-size="10" class="fill-foreground">(HDD, SSD)</text>
 
             <!-- Left Arrow and Text -->
             <line x1="40" y1="180" x2="40" y2="60" class="stroke-foreground" stroke-width="1.5" marker-end="url(#arrow-up)"/>
-            <text x="30" y="120" writing-mode="vertical-rl" text-anchor="middle" font-size="10">ප්‍රවේශ වේගය සහ පිරිවැය වැඩි වේ</text>
+            <text x="30" y="120" writing-mode="vertical-rl" text-anchor="middle" font-size="10" class="fill-muted-foreground">ප්‍රවේශ වේගය සහ පිරිවැය වැඩි වේ</text>
 
             <!-- Right Arrow and Text -->
             <line x1="310" y1="60" x2="310" y2="180" class="stroke-foreground" stroke-width="1.5" marker-end="url(#arrow-down)"/>
-            <text x="320" y="120" writing-mode="vertical-rl" text-anchor="middle" font-size="10">ධාරිතාව වැඩි වේ</text>
+            <text x="320" y="120" writing-mode="vertical-rl" text-anchor="middle" font-size="10" class="fill-muted-foreground">ධාරිතාව වැඩි වේ</text>
         </svg>
       </div>
 
