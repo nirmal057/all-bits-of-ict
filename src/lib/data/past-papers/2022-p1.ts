@@ -3,7 +3,7 @@ import type { Paper } from "../../types";
 
 export const paper2022_p1: Paper = {
     id: "past-paper-2022-p1",
-    title: "2022 A/L ICT Paper I",
+    title: "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය, 2022/க.பொ.த (உயர் தர)ப் பரீட்சை, 2022/General Certificate of Education (Adv. Level) Examination, 2022",
     year: 2022,
     issuer: {
       sinhala: "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
@@ -80,7 +80,6 @@ export const paper2022_p1: Paper = {
         },
         {
           id: "pq-2022-p1-8",
-          questionNumber: 8,
           content: `<p>පාඨ ගොනුවක් (text file) එහි ද්විමය ආකාරයෙන් පෙන්වීමට යම් විධානයක් භාවිත කළ හැක. එක්තරා ගොනුවක් පහත පාඨයෙන් සමන්විත යැයි උපකල්පනය කරන්න.</p><pre><code>0 Waste!</code></pre><p>පහත දක්වා ඇති වැදගත් සටහන් (i) සහ (ii) සලකා බලමින් එකී විධානය ඉහත ගොනුව මත ක්‍රියාත්මක කළ විට ලබාදෙන නිවැරදි ප්‍රතිදානය තෝරන්න.</p><p><b>වැදගත් සටහන්:</b><br/>(i) ගොනුව LINE FEED අනු ලක්ෂණයෙන් අවසන් වේ.<br/>(ii) 7-bit ASCII වගුවේ තෝරාගත් පේළි කිහිපයක් පහත දැක්වේ.</p><table class='w-full border-collapse my-2 text-sm'>
             <thead class='bg-muted'><tr class='text-left'><th class='p-2 border'>Char</th><th class='p-2 border'>Binary</th><th class='p-2 border'>Char</th><th class='p-2 border'>Binary</th></tr></thead>
             <tbody>
@@ -91,6 +90,7 @@ export const paper2022_p1: Paper = {
               <tr><td class='p-1 border'>W</td><td class='p-1 border'>1010111</td><td class='p-1 border'>w</td><td class='p-1 border'>1110111</td></tr>
             </tbody>
           </table>`,
+          questionNumber: 8,
           options: ["00110000 00100000 01010111 01100001 01110011 01110100 01100101 00001010", "00110000 01010111 01100001 01110011 01110100 01100101 00100001 00001010", "00110000 00100000 01010111 01100001 01110011 01110100 01100101 00100001 00001010", "00110000 00100000 01110111 01100001 01110011 01110100 01100101 00100001 00001010", "00110000 00100000 01010111 01100001 01110011 01110100 01100101 00100000 00001010"],
           correctAnswer: 3,
           relatedNoteId: "note-3-2-0",
@@ -138,7 +138,7 @@ export const paper2022_p1: Paper = {
         {
           id: "pq-2022-p1-14",
           questionNumber: 14,
-          content: "<p>ඩිස්කයක එක් කාණ්ඩයක විශාලත්වය (block size) 4KB වේ. එම ඩිස්කයේ ගොනු විභජන වගුවේ (FAT) කොටසක්... average.py ගොනුවේ නාමාවලි තොරතුර සහ average.py ගොනුව සඳහා ඩිස්කයේ වෙන් කර ඇති ඉඩ ප්‍රමාණය පිළිවෙළින් දැක්වෙන්නේ පහත කවරක ද?</p>",
+          content: "<p>ඩිස්කයක එක් කාණ්ඩයක විශාලත්වය (block size) 4KB වේ. එම ඩිස්කයේ ගොනු විභජන වගුවේ (FAT) කොටසක් එක්තරා අවස්ථාවකදී පහත ආකාරයේ වේ. එම කොටස මගින් myprog.py ගොනුවේ කාණ්ඩද දැක්වේ. average.py ගොනුවේ නාමාවලි තොරතුර සහ average.py ගොනුව සඳහා ඩිස්කයේ වෙන් කර ඇති ඉඩ ප්‍රමාණය පිළිවෙළින් දැක්වෙන්නේ පහත කවරක ද?</p>",
           options: ["200, 12KB", "200, 16KB", "200, 20KB", "203, 16KB", "203, 20KB"],
           correctAnswer: 4,
           relatedNoteId: "note-5-2-0",

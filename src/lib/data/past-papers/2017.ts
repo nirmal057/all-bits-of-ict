@@ -3,7 +3,7 @@ import type { Paper } from "../../types";
 
 export const paper2017: Paper = {
     id: "past-paper-2017",
-    title: "2017 A/L ICT Paper I",
+    title: "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය, 2017/க.பொ.த (உயர் தர)ப் பரீட்சை, 2017/General Certificate of Education (Adv. Level) Examination, 2017",
     year: 2017,
     issuer: {
       sinhala: "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",

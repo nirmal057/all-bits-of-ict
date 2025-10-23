@@ -3,7 +3,7 @@ import type { Paper } from "../../types";
 
 export const paper2023: Paper = {
     id: "past-paper-2023",
-    title: "2023 A/L ICT Paper I",
+    title: "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය, 2023/க.பொ.த (உயர் தர)ப் பரீட்சை, 2023/General Certificate of Education (Adv. Level) Examination, 2023",
     year: 2023,
     issuer: {
       sinhala: "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
@@ -168,7 +168,6 @@ export const paper2023: Paper = {
         },
         {
             id: "pq-2023-p1-42",
-            questionNumber: 42,
             content: `[CODE:python]def myfunc(text):
   x = text.split()
   return x[0], x[-1]
@@ -176,6 +175,7 @@ export const paper2023: Paper = {
 mytext = "An apple a day keeps the doctor away"
 y, z = myfunc(mytext)
 print(y, "-", z)[/CODE]`,
+            questionNumber: 42,
             options: ["An - away", "An - day", "away - An", "apple - doctor", "day - An"],
             correctAnswer: 1,
             relatedNoteId: "note-9-10-0",

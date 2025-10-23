@@ -3,7 +3,7 @@ import type { Paper } from "../../types";
 
 export const paper2022_p2: Paper = {
     id: "past-paper-2022-p2",
-    title: "2022 A/L ICT Paper II",
+    title: "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය, 2022/க.பொ.த (உயர் தர)ப் பரீட்சை, 2022/General Certificate of Education (Adv. Level) Examination, 2022",
     year: 2022,
     issuer: {
       sinhala: "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
