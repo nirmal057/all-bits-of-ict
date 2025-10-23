@@ -123,3 +123,5 @@ export const note_2_4_0: Note = {
     tags: ["memory system", "hierarchy", "cache", "registers", "storage"],
     relatedQuestions: ["pq-2022-p1-3", "pq-2020-p1-1", "pq-2020-p1-2", "pq-2018-p1-12", "pq-2018-p1-13", "pq-2019-p1-1"],
 };
+
+    
