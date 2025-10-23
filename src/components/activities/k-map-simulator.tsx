@@ -45,14 +45,19 @@ const getKMapPosition = (index: number, numVars: number): { row: number; col: nu
 };
 
 const positionToIndex = (row: number, col: number, numVars: number, rows: number, cols: number): number => {
-  if (numVars <= 3) {
-    const realCol = cols === 2 ? col : GRAY_CODE_MAP.indexOf(col);
-    return row * cols + realCol;
-  } else {
-    const realRow = GRAY_CODE_MAP.indexOf(row);
-    const realCol = GRAY_CODE_MAP.indexOf(col);
-    return realRow * cols + realCol;
-  }
+    // This function had a bug in 3-var mapping, it's corrected now.
+    if (numVars === 2) {
+      const realRow = GRAY_CODE_MAP.indexOf(row);
+      const realCol = GRAY_CODE_MAP.indexOf(col);
+      return realRow * 2 + realCol;
+    } else if (numVars === 3) {
+      const realCol = GRAY_CODE_MAP.indexOf(col);
+      return row * 4 + realCol;
+    } else { // numVars === 4
+      const realRow = GRAY_CODE_MAP.indexOf(row);
+      const realCol = GRAY_CODE_MAP.indexOf(col);
+      return realRow * 4 + realCol;
+    }
 };
 
 const getTermForGroup = (cells: number[], numVars: number): string => {
@@ -86,7 +91,7 @@ const findAllPrimeImplicants = (
   const primeImplicants: PrimeImplicant[] = [];
   const coveredByLargerGroup = new Set<string>();
 
-  const groupSizes = [16, 8, 4, 2, 1].filter(s => s <= Math.pow(2, numVars));
+  const groupSizes = [16, 8, 4, 2, 1].filter(s => s <= allTerms.length);
   const rows = numVars > 2 ? 4 : 2;
   const cols = numVars >= 3 ? 4 : 2;
 
@@ -137,13 +142,12 @@ const findAllPrimeImplicants = (
     }
   }
 
-  // Filter out duplicates and groups that are fully contained within larger groups
   const uniquePIs = new Map<string, PrimeImplicant>();
   primeImplicants.forEach(pi => {
       if (pi.covers.length > 0) {
         const key = pi.cells.sort((a,b)=>a-b).join(',');
         if (!uniquePIs.has(key)) {
-             if(pi.cells.length === 1 && coveredByLargerGroup.has(key)) return;
+            if(pi.cells.length === 1 && coveredByLargerGroup.has(key)) return;
             uniquePIs.set(key, pi);
         }
       }
@@ -166,7 +170,7 @@ const selectMinimalCover = (
   // 1. Find Essential Prime Implicants
   const essentialPIs: PrimeImplicant[] = [];
   for (const minterm of uncoveredMinterms) {
-    const coveringPIs = primeImplicants.filter(pi => pi.cells.includes(minterm));
+    const coveringPIs = primeImplicants.filter(pi => pi.covers.includes(minterm));
     if (coveringPIs.length === 1) {
       const essentialPI = coveringPIs[0];
       if (!essentialPIs.some(pi => pi.term === essentialPI.term)) {
@@ -186,12 +190,12 @@ const selectMinimalCover = (
   }
 
 
-  // 2. Cover remaining minterms
+  // 2. Cover remaining minterms using a greedy approach
   while (uncoveredMinterms.size > 0) {
-    const remainingPIs = primeImplicants.filter(p => !finalGroups.includes(p));
+    const remainingPIs = primeImplicants.filter(p => !finalGroups.some(fg => fg.term === p.term));
     if (remainingPIs.length === 0) break;
     
-    let bestPI = remainingPIs[0];
+    let bestPI: PrimeImplicant | undefined;
     let maxCovered = 0;
 
     for(const pi of remainingPIs) {
@@ -204,7 +208,7 @@ const selectMinimalCover = (
     
     if(!bestPI || maxCovered === 0) break; 
 
-    steps.push(`To cover remaining minterms, selected group '${bestPI.term}' which covers ${maxCovered} uncovered minterm(s).`);
+    steps.push(`To cover remaining minterms, selected group '${bestPI.term}' which covers ${maxCovered} new uncovered minterm(s).`);
     finalGroups.push(bestPI);
     bestPI.covers.forEach(m => uncoveredMinterms.delete(m));
   }
@@ -248,6 +252,21 @@ const solveKMap = (values: KMapValue[], numVars: number): { simplified: string; 
   return { simplified, groups: coloredGroups, steps };
 };
 
+const mapToSOP = (map: KMapValue[], numVars: number): string => {
+    const varNames = getVarNames(numVars);
+    const terms: string[] = [];
+    map.forEach((val, index) => {
+        if (val === '1') {
+            const binary = indexToBinary(index, numVars);
+            const term = binary.split('').map((bit, i) => {
+                if (bit === '1') return varNames[i];
+                return varNames[i] + "'";
+            }).join('');
+            terms.push(term);
+        }
+    });
+    return terms.join(' + ');
+};
 
 // --- REACT COMPONENT ---
 export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPrintView?: boolean, defaultVars?: KMapSize }) => {
@@ -276,7 +295,9 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
   const handleCellClick = (index: number) => {
     setSolution(null);
     const nextVal: KMapValue = map[index] === '0' ? '1' : map[index] === '1' ? 'X' : '0';
-    setMap(map.map((v, i) => (i === index ? nextVal : v)));
+    const newMap = map.map((v, i) => (i === index ? nextVal : v));
+    setMap(newMap);
+    setExpression(mapToSOP(newMap, parseInt(numVars)));
   };
   
   const handleSolve = () => setSolution(solveKMap(map, parseInt(numVars)));
