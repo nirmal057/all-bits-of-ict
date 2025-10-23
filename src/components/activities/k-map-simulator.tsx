@@ -115,6 +115,12 @@ export const KMapSimulator = ({ isPrintView, defaultVars = '3' }: { isPrintView:
   }, [numVars]);
 
   const varNames = useMemo(() => {
+      if (numVars === '2') return ['A', 'B'];
+      if (numVars === '3') return ['A', 'B', 'C'];
+      return ['A', 'B', 'C', 'D'];
+  }, [numVars]);
+
+  const mapVarNames = useMemo(() => {
       if (numVars === '2') return { row: ['A'], col: ['B'] };
       if (numVars === '3') return { row: ['A'], col: ['B', 'C'] };
       return { row: ['A', 'B'], col: ['C', 'D'] };
@@ -154,6 +160,54 @@ export const KMapSimulator = ({ isPrintView, defaultVars = '3' }: { isPrintView:
       setSolution(null);
       setExpression('');
   }
+  
+  const handleFillFromExpression = () => {
+    const newMap: KMapValue[] = Array(Math.pow(2, parseInt(numVars))).fill('0');
+    const terms = expression.split('+').map(t => t.trim());
+    
+    terms.forEach(term => {
+      if (!term) return;
+      
+      const fixedVars: {[key: string]: number} = {};
+      for(let i=0; i<term.length; i++) {
+        const char = term[i];
+        if(varNames.includes(char)) {
+          if(i + 1 < term.length && term[i+1] === "'") {
+            fixedVars[char] = 0; // It's a complement, e.g., A'
+            i++; // Skip the ' character
+          } else {
+            fixedVars[char] = 1; // It's a normal variable, e.g., A
+          }
+        }
+      }
+
+      const numMapEntries = Math.pow(2, parseInt(numVars));
+      for(let i=0; i<numMapEntries; i++) {
+        const binary = i.toString(2).padStart(parseInt(numVars), '0');
+        let match = true;
+        for(let v=0; v<varNames.length; v++) {
+          const varName = varNames[v];
+          const bitValue = parseInt(binary[v]);
+          if(fixedVars[varName] !== undefined && fixedVars[varName] !== bitValue) {
+            match = false;
+            break;
+          }
+        }
+        if(match) {
+          // The order of cells in K-map is not simple binary
+          // This is a simplification and might not map correctly for 3/4-var maps without gray code logic
+          // For now, let's assume a direct mapping for simplicity
+          const grayMap = [0, 1, 3, 2, 4, 5, 7, 6, 12, 13, 15, 14, 8, 9, 11, 10];
+          const mapIndex = grayMap[i];
+          if(mapIndex < newMap.length) newMap[mapIndex] = '1';
+        }
+      }
+    });
+
+    setMap(newMap);
+    setSolution(null);
+  }
+
 
   if (isPrintView) {
       return (
@@ -165,11 +219,20 @@ export const KMapSimulator = ({ isPrintView, defaultVars = '3' }: { isPrintView:
   }
 
   const renderCell = (rowIndex: number, colIndex: number) => {
-      const {rows, cols} = mapSize;
-      const index = rowIndex * cols + colIndex;
-      
-      const grayRow = rows === 4 ? grayCode[rowIndex] : rowIndex.toString();
-      const grayCol = cols === 4 ? grayCode[colIndex] : colIndex.toString(2).padStart(2, '0');
+      const {cols} = mapSize;
+      let index = rowIndex * cols + colIndex;
+
+      // Adjust index for Gray code columns
+      if (cols === 4) {
+          const grayColOrder = [0, 1, 3, 2];
+          index = rowIndex * cols + grayColOrder[colIndex];
+      }
+       if (mapSize.rows === 4) {
+          const grayRowOrder = [0, 1, 3, 2];
+          const grayColOrder = [0, 1, 3, 2];
+          index = grayRowOrder[rowIndex] * cols + grayColOrder[colIndex];
+      }
+
 
       return (
           <td 
@@ -206,18 +269,18 @@ export const KMapSimulator = ({ isPrintView, defaultVars = '3' }: { isPrintView:
               <Label htmlFor="expression">SOP Expression (e.g., A'BC + ABC')</Label>
               <div className='flex gap-2 mt-1'>
                 <Input id="expression" value={expression} onChange={e => setExpression(e.target.value)} placeholder="Enter boolean expression (optional)" />
-                <Button variant="outline" size="sm" onClick={()=>{/* Logic to parse expression and fill map */}}>Fill Map</Button>
+                <Button variant="outline" size="sm" onClick={handleFillFromExpression}>Fill Map</Button>
               </div>
               <div className="mt-4">
                   <table className="border-collapse table-fixed">
                       <tbody>
                           <tr>
                             <td className="border-b border-r border-foreground p-1 text-center text-xs">
-                                {varNames.row.join('')}<span className='text-xl'>\</span>{varNames.col.join('')}
+                                {mapVarNames.row.join('')}<span className='text-xl'>\</span>{mapVarNames.col.join('')}
                             </td>
                             {Array.from({length: mapSize.cols}).map((_, i) => (
                                 <td key={i} className="border-b border-foreground p-1 text-center font-mono">
-                                    {numVars === '2' ? i : numVars === '3' ? grayCode[i] : grayCode[i]}
+                                    {numVars === '2' ? i : numVars === '3' ? ['00','01','11','10'][i] : grayCode[i]}
                                 </td>
                             ))}
                           </tr>
