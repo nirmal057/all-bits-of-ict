@@ -15,9 +15,15 @@ interface CodeBlockProps {
 export function CodeBlock({ language, code, showLineNumbers }: CodeBlockProps) {
   const { theme } = useTheme();
   
-  // Choose theme based on the current app theme
   const style = theme === 'dark' ? vscDarkPlus : vscLight;
   
+  const codeProps = {
+    style: {
+      whiteSpace: 'pre-wrap',
+      wordBreak: 'break-all',
+    }
+  };
+
   return (
     <div className="my-4 rounded-lg border bg-background not-prose">
         <div className="flex justify-between items-center px-4 py-1.5 border-b bg-muted/50 rounded-t-lg">
@@ -36,6 +42,7 @@ export function CodeBlock({ language, code, showLineNumbers }: CodeBlockProps) {
                 whiteSpace: 'pre-wrap', 
                 wordBreak: 'break-all',   
             }}
+            codeTagProps={codeProps}
             wrapLongLines={true}
         >
             {code}
@@ -44,4 +51,4 @@ export function CodeBlock({ language, code, showLineNumbers }: CodeBlockProps) {
   );
 }
 
-  
+    
