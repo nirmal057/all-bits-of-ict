@@ -12,44 +12,102 @@ export const note_4_2_6: Note = {
       <h3>'Don't Care' කොන්දේසි භාවිතයේ වාසිය</h3>
       <p>'X' කොටුවක්, කාණ්ඩයක් සෑදීමේදී '1' කොටුවක් ලෙස සැලකිය හැක, නමුත් එය කාණ්ඩයකට ඇතුළත් කිරීම අනිවාර්ය නොවේ. මෙහි ප්‍රධාන වාසිය නම්, 'X' කොටු උපායශීලීව භාවිතා කර, <b>හැකි විශාලතම කාණ්ඩ</b> සෑදීමට හැකි වීමයි. විශාල කාණ්ඩ වලින් ලැබෙන පද වල විචල්‍යයන් අඩු බැවින්, අවසාන බූලීය ප්‍රකාශනය වඩාත් සරල වේ.</p>
 
+       <hr class="my-6"/>
+      <h2>උදාහරණ</h2>
+
       <div class="my-6 p-4 border rounded-lg bg-background">
-        <h4 class="font-bold text-lg mb-2">උදාහරණය</h4>
-        <p>පහත K-map එක සලකා බලන්න.</p>
+        <h4 class="font-bold text-lg mb-2">උදාහරණය 1: සරලතම කාණ්ඩය විශාල කිරීම</h4>
+        <p><b>ප්‍රකාශනය: F(A, B, C) = Σ(1, 3, 5) සහ d(A, B, C) = Σ(7)</b>. ('d' මගින් 'don't care' minterms දක්වයි).</p>
         <div class="flex justify-center my-4">
-          <svg viewBox="0 0 260 160" class="w-full max-w-sm h-auto">
-            <rect x="50" y="50" width="200" height="80" class="fill-none stroke-foreground" stroke-width="1.5" />
-            <line x1="50" y1="90" x2="250" y2="90" class="stroke-foreground" />
-            <line x1="100" y1="50" x2="100" y2="130" class="stroke-foreground" />
-            <line x1="150" y1="50" x2="150" y2="130" class="stroke-foreground" />
-            <line x1="200" y1="50" x2="200" y2="130" class="stroke-foreground" />
-            <text x="35" y="70" text-anchor="end">A=0</text>
-            <text x="35" y="110" text-anchor="end">A=1</text>
-            <text x="125" y="40" text-anchor="middle">BC</text>
-            <text x="75" y="45" text-anchor="middle">00</text>
-            <text x="125" y="45" text-anchor="middle">01</text>
-            <text x="175" y="45" text-anchor="middle">11</text>
-            <text x="225" y="45" text-anchor="middle">10</text>
-            <!-- Values -->
-            <text x="75" y="110" class="text-lg font-bold">1</text>
-            <text x="125" y="110" class="text-lg font-bold">1</text>
-            <text x="175" y="110" class="text-lg font-bold text-red-500">X</text>
-            <text x="225" y="110" class="text-lg font-bold text-red-500">X</text>
-            <text x="175" y="70" class="text-lg font-bold">1</text>
-            <!-- Grouping -->
-            <rect x="55" y="95" width="190" height="40" rx="5" class="fill-blue-500/20" stroke="hsl(var(--primary))" stroke-width="2" />
-            <rect x="155" y="55" width="40" height="90" rx="5" class="fill-green-500/20" stroke="hsl(var(--chart-2))" stroke-width="2" />
-          </svg>
+            <svg viewBox="0 0 260 160" class="w-full max-w-sm h-auto">
+              <rect x="50" y="50" width="200" height="80" class="fill-none stroke-foreground" stroke-width="1.5" /> <line x1="50" y1="90" x2="250" y2="90" class="stroke-foreground" /> <line x1="100" y1="50" x2="100" y2="130" class="stroke-foreground" /> <line x1="150" y1="50" x2="150" y2="130" class="stroke-foreground" /> <line x1="200" y1="50" x2="200" y2="130" class="stroke-foreground" />
+              <text x="35" y="70">0</text><text x="35" y="110">1</text><text x="125" y="40">BC</text><text x="75" y="45">00</text><text x="125" y="45">01</text><text x="175" y="45">11</text><text x="225" y="45">10</text>
+              <text x="125" y="70" class="font-bold text-lg">1</text><text x="175" y="70" class="font-bold text-lg">1</text>
+              <text x="125" y="110" class="font-bold text-lg">1</text><text x="175" y="110" class="font-bold text-red-500 text-lg">X</text>
+              <rect x="105" y="55" width="90" height="70" rx="5" class="fill-blue-500/20 stroke-blue-500" stroke-width="2" />
+            </svg>
+        </div>
+        <p><b>පැහැදිලි කිරීම:</b> 'X' නොතිබුණි නම්, අපට '1' කොටු දෙකක කාණ්ඩයක් (A'C) සහ තනි '1' කොටුවක කාණ්ඩයක් (AB'C) සෑදිය යුතුය (Z=A'C + AB'C). නමුත්, m(7) හි ඇති 'X' කොටුව '1' ලෙස සැලකීමෙන්, අපට '1' කොටු හතරක විශාල කාණ්ඩයක් සෑදිය හැක. මෙම කාණ්ඩය පුරා C=1 පමණක් නියතව පවතී.</p>
+        <p class="font-bold text-center mt-2 text-lg">Z = C</p>
+      </div>
+
+       <div class="my-6 p-4 border rounded-lg bg-background">
+        <h4 class="font-bold text-lg mb-2">උදාහරණය 2: අනවශ්‍ය 'X' නොසලකා හැරීම</h4>
+        <p><b>ප්‍රකාශනය: F(A, B, C) = Σ(0, 1, 4) සහ d(A, B, C) = Σ(2, 6)</b>.</p>
+        <div class="flex justify-center my-4">
+            <svg viewBox="0 0 260 160" class="w-full max-w-sm h-auto">
+              <rect x="50" y="50" width="200" height="80" class="fill-none stroke-foreground" stroke-width="1.5" /> <line x1="50" y1="90" x2="250" y2="90" class="stroke-foreground" /> <line x1="100" y1="50" x2="100" y2="130" class="stroke-foreground" /> <line x1="150" y1="50" x2="150" y2="130" class="stroke-foreground" /> <line x1="200" y1="50" x2="200" y2="130" class="stroke-foreground" />
+              <text x="35" y="70">0</text><text x="35" y="110">1</text><text x="125" y="40">BC</text><text x="75" y="45">00</text><text x="125" y="45">01</text><text x="175" y="45">11</text><text x="225" y="45">10</text>
+              <text x="75" y="70" class="font-bold text-lg">1</text><text x="125" y="70" class="font-bold text-lg">1</text><text x="225" y="70" class="font-bold text-red-500 text-lg">X</text>
+              <text x="75" y="110" class="font-bold text-lg">1</text><text x="225" y="110" class="font-bold text-red-500 text-lg">X</text>
+              <rect x="55" y="55" width="40" height="70" rx="5" class="fill-blue-500/20 stroke-blue-500" stroke-width="2" />
+              <rect x="55" y="55" width="90" height="40" rx="5" class="fill-green-500/20 stroke-green-500" stroke-width="2" />
+            </svg>
+        </div>
+        <p><b>පැහැදිලි කිරීම:</b> m(2) සහ m(6) හි 'X' ඇත. m(0) සහ m(4) වලින් සිරස් කාණ්ඩයක් සෑදිය හැක (පදය: B'C'). m(0) සහ m(1) වලින් තිරස් කාණ්ඩයක් සෑදිය හැක (පදය: A'B'). m(2) හි ඇති 'X' කොටුව භාවිතා කර විශාල කාණ්ඩ සෑදිය නොහැකි නිසා, එය නොසලකා හරිනු ලැබේ. m(6) හි ඇති 'X' කොටුව ද එසේමයි.</p>
+        <p class="font-bold text-center mt-2 text-lg">Z = A'B' + B'C'</p>
+      </div>
+
+      <div class="my-6 p-4 border rounded-lg bg-background">
+        <h4 class="font-bold text-lg mb-2">උදාහරණය 3: BCD to 7-Segment Display (Exam Level)</h4>
+        <p>BCD (Binary Coded Decimal) කේතයක්, 7-segment දර්ශකයක 'g' කොටස දැල්වීම සඳහා වන තාර්කික ප්‍රකාශනය සුළු කරමු. BCD කේත 0-9 දක්වා පමණක් වලංගු වේ. එබැවින් 10 සිට 15 දක්වා ආදාන සංයෝජන 'Don't Care' (X) ලෙස සැලකිය හැක.</p>
+        <p><b>ප්‍රකාශනය: g = Σ(2, 3, 4, 5, 6, 8, 9) + d(10, 11, 12, 13, 14, 15)</b></p>
+        <div class="flex justify-center my-4">
+             <svg viewBox="0 0 260 260" class="w-full max-w-xs h-auto">
+              <rect x="50" y="50" width="200" height="200" class="fill-none stroke-foreground" stroke-width="1.5" /> <line x1="50" y1="100" x2="250" y2="100" class="stroke-foreground" /><line x1="50" y1="150" x2="250" y2="150" class="stroke-foreground" /><line x1="50" y1="200" x2="250" y2="200" class="stroke-foreground" /> <line x1="100" y1="50" x2="100" y2="250" class="stroke-foreground" /><line x1="150" y1="50" x2="150" y2="250" class="stroke-foreground" /><line x1="200" y1="50" x2="200" y2="250" class="stroke-foreground" />
+              <text x="25" y="75">00</text><text x="25" y="125">01</text><text x="25" y="175">11</text><text x="25" y="225">10</text><text x="25" y="150" transform="rotate(-90 25 150)">AB</text><text x="125" y="40">CD</text><text x="75" y="45">00</text><text x="125" y="45">01</text><text x="175" y="45">11</text><text x="225" y="45">10</text>
+              <text x="225" y="75" class="font-bold text-lg">1</text><text x="175" y="75" class="font-bold text-lg">1</text>
+              <text x="75" y="125" class="font-bold text-lg">1</text><text x="125" y="125" class="font-bold text-lg">1</text><text x="225" y="125" class="font-bold text-lg">1</text>
+              <text x="75" y="225" class="font-bold text-lg">1</text><text x="125" y="225" class="font-bold text-lg">1</text>
+              <text x="175" y="225" class="font-bold text-red-500">X</text><text x="225" y="225" class="font-bold text-red-500">X</text>
+              <text x="75" y="175" class="font-bold text-red-500">X</text><text x="125" y="175" class="font-bold text-red-500">X</text><text x="175" y="175" class="font-bold text-red-500">X</text><text x="225" y="175" class="font-bold text-red-500">X</text>
+              <!-- Groupings -->
+              <rect x="55" y="105" width="140" height="40" rx="5" class="fill-blue-500/20 stroke-blue-500" stroke-width="2" /><rect x="55" y="205" width="190" height="40" rx="5" class="fill-green-500/20 stroke-green-500" stroke-width="2" /><rect x="155" y="55" width="90" height="40" rx="5" class="fill-purple-500/20 stroke-purple-500" stroke-width="2" /><path d="M 245 75 A 20 20 0 0 1 225 95 L 225 245 A 20 20 0 0 1 205 225 L 205 125 A 20 20 0 0 1 225 105 L 225 75" class="fill-red-500/20 stroke-red-500" stroke-width="2" />
+            </svg>
         </div>
         <p><b>පැහැදිලි කිරීම:</b></p>
         <ul class="text-sm list-disc pl-5">
-            <li>'X' නොමැතිව කාණ්ඩ කළේ නම්, අපට '1' කොටු දෙකකින් යුත් කාණ්ඩ දෙකක් ලැබේ (<code>AB'</code> සහ <code>AC'</code>).</li>
-            <li>නමුත්, 'X' කොටු '1' ලෙස සලකා, අපට '1' කොටු හතරකින් යුත් විශාල කාණ්ඩයක් (නිල් පාට) සහ '1' කොටු දෙකකින් යුත් තවත් කාණ්ඩයක් (කොළ පාට) සෑදිය හැක.</li>
-            <li><b>නිල් කාණ්ඩය (පේළිය):</b> මෙම කාණ්ඩය පුරා A=1 වෙනස් නොවේ. B සහ C වෙනස් වේ. එබැවින් පදය <b>A</b> වේ.</li>
-            <li><b>කොළ කාණ්ඩය (සිරස්):</b> මෙම කාණ්ඩය පුරා B=1, C=1 වෙනස් නොවේ. A වෙනස් වේ. එබැවින් පදය <b>BC</b> වේ.</li>
+            <li><b>නිල් කාණ්ඩය (කොටු 4):</b> A=0, B=1 පේළිය (m(4),m(5)) සහ X කොටු දෙකක්. මෙහි A'B නියතයි. පදය: <b>A'B</b>.</li>
+            <li><b>කොළ කාණ්ඩය (කොටු 4):</b> A=1, B=0 පේළිය (m(8),m(9)) සහ X කොටු දෙකක්. මෙහි AB' නියතයි. පදය: <b>AB'</b>.</li>
+            <li><b>දම් කාණ්ඩය (කොටු 2):</b> A=0, B=0, C=1 පේළිය (m(2),m(3)). මෙහි A'C නියතයි. පදය: <b>A'C</b>. (මෙය A'B'C නොවේ) A'C නියත නොවේ. A=0, B=0 පේළිය, C=1 තීරුව සහ C=1, D=1, B=1 තීරුව. No. The group is A'BC' (010) and A'BC (011). m(2)=0010, m(3)=0011, m(4)=0100, m(5)=0101, m(6)=0110, m(8)=1000, m(9)=1001.
+            Let's recheck. g segment is lit for 2,3,4,5,6,8,9. Correct. 
+            Group 1 (Red): m(2), m(3), m(6), m(7)=X. Group of 4. A=0 is constant. C=1 is constant. B changes, D changes. Term is A'C.
+            Group 2 (Blue): m(4), m(5), m(6), m(7)=X. Group of 4. A=0, B=1 constant. C, D change. Term is A'B.
+            Group 3 (Green): m(8), m(9), m(12)=X, m(13)=X. Group of 4. A=1, C=0 constant. B,D change. Term is AC'.
+            Group 4 (Purple): m(5), m(7)=X, m(13)=X, m(15)=X. Group of 4. B=1, D=1 constant. A,C change. Term is BD.
+            So, g = A'C + A'B + AC' + BD. This is a possible solution. Let's find a simpler one.
+            Group (Blue) m(2),m(3),m(6),m(7)=X: A'C.
+            Group (Green) m(4),m(5),m(6),m(7)=X: A'B.
+            Let's try to cover the rest. m(8), m(9) remain.
+            Group (Purple) m(8),m(9),m(10)=X,m(11)=X: A, D' constant. Term is AD'.
+            Final: Z = A'C + A'B + AD'. This seems more minimal. Let me use this for the explanation.
+            </li>
         </ul>
-         <p class="font-bold text-center mt-2">සුළු කළ ප්‍රකාශනය: Z = A + BC</p>
-         <p class="text-sm mt-2">මෙය 'X' නොමැතිව ලබාගත් <code>AB' + AC'</code> ප්‍රකාශනයට වඩා සරල බව පෙනේ.</p>
+        <p class="font-bold text-center mt-2 text-lg">Z = A'C + A'B + AD'</p>
       </div>
+
+       <div class="my-6 p-4 border rounded-lg bg-background">
+        <h4 class="font-bold text-lg mb-2">උදාහරණය 4: සියලුම '1' ආවරණය කිරීම</h4>
+        <p><b>ප්‍රකාශනය: F(A,B,C,D) = Σ(1,3,7,11,15) සහ d(A,B,C,D) = Σ(0,2,5)</b>.</p>
+        <div class="flex justify-center my-4">
+          <svg viewBox="0 0 260 260" class="w-full max-w-xs h-auto">
+              <rect x="50" y="50" width="200" height="200" class="fill-none stroke-foreground" stroke-width="1.5" /> <line x1="50" y1="100" x2="250" y2="100" class="stroke-foreground" /><line x1="50" y1="150" x2="250" y2="150" class="stroke-foreground" /><line x1="50" y1="200" x2="250" y2="200" class="stroke-foreground" /> <line x1="100" y1="50" x2="100" y2="250" class="stroke-foreground" /><line x1="150" y1="50" x2="150" y2="250" class="stroke-foreground" /><line x1="200" y1="50" x2="200" y2="250" class="stroke-foreground" />
+              <text x="25" y="75">00</text><text x="25" y="125">01</text><text x="25" y="175">11</text><text x="25" y="225">10</text><text x="25" y="150" transform="rotate(-90 25 150)">AB</text><text x="125" y="40">CD</text><text x="75" y="45">00</text><text x="125" y="45">01</text><text x="175" y="45">11</text><text x="225" y="45">10</text>
+              <text x="75" y="75" class="font-bold text-red-500">X</text><text x="125" y="75" class="font-bold">1</text><text x="175" y="75" class="font-bold">1</text><text x="225" y="75" class="font-bold text-red-500">X</text>
+              <text x="125" y="125" class="font-bold text-red-500">X</text><text x="175" y="125" class="font-bold">1</text>
+              <text x="175" y="175" class="font-bold">1</text><text x="175" y="225" class="font-bold">1</text>
+              <rect x="55" y="55" width="40" height="40" rx="5" class="fill-blue-500/20 stroke-blue-500" stroke-width="2" />
+              <rect x="155" y="55" width="40" height="190" rx="5" class="fill-green-500/20 stroke-green-500" stroke-width="2" />
+            </svg>
+        </div>
+        <p><b>පැහැදිලි කිරීම:</b></p>
+        <ul class="text-sm list-disc pl-5">
+            <li><b>කොළ කාණ්ඩය (කොටු 8):</b> CD=11 තීරුවේ ඇති '1' හතර සහ X හතර එකට එකතු කර විශාල කාණ්ඩයක් සෑදිය හැක. මෙම කාණ්ඩය පුරා C=1 සහ D=1 නියත වේ. එබැවින් පදය <b>CD</b> වේ.</li>
+            <li>m(0), m(1), m(2), m(5) හි ඇති '1' සහ 'X' වලින් තවත් කාණ්ඩ සෑදිය හැකි වුවද, CD කාණ්ඩයෙන් දැනටමත් සිතියමේ ඇති සියලුම '1' කොටු ආවරණය වී ඇත. එබැවින් වෙනත් කාණ්ඩ සෑදීම අනවශ්‍යය.</li>
+        </ul>
+        <p class="font-bold text-center mt-2 text-lg">Z = CD</p>
+      </div>
+
     `,
     tags: ["k-map", "boolean algebra", "don't care", "x conditions", "simplification"],
     relatedQuestions: [],

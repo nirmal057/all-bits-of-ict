@@ -35,10 +35,13 @@ export const note_4_2_3: Note = {
         <li><b>අතිච්ඡාදනය (Overlapping):</b> විශාලම හැකි කාණ්ඩ සෑදීම සඳහා, කාණ්ඩ එකිනෙක මතින් යාමට (overlap) අවසර ඇත.</li>
         <li><b>අවම කාණ්ඩ ගණන:</b> සිතියමේ ඇති සෑම '1' කොටුවක්ම අවම වශයෙන් එක් කාණ්ඩයකට හෝ ඇතුළත් වන පරිදි, හැකි අවම කාණ්ඩ සංඛ්‍යාවක් සාදන්න.</li>
       </ol>
-
+      <hr class="my-6"/>
+      <h2>උදාහරණ</h2>
+      
       <div class="my-6 p-4 border rounded-lg bg-background">
-        <h4 class="font-bold text-lg mb-2">උදාහරණය: Z = A'B + AB' + AB</h4>
-        <p><b>පියවර 1:</b> සත්‍යතා වගුවෙන් හෝ ප්‍රකාශනයෙන් K-map එක පුරවන්න. A'B (01), AB' (10), සහ AB (11) යන කොටු වලට '1' යොදන්න.</p>
+        <h4 class="font-bold text-lg mb-2">උදාහරණය 1: සරල OR ද්වාරය</h4>
+        <p><b>ප්‍රකාශනය: Z = A + B</b></p>
+        <p><b>පියවර 1:</b> සත්‍යතා වගුවෙන් K-map එක පුරවන්න. A=0, B=0 හැර අනෙක් සෑම අවස්ථාවකම Z=1 වේ.</p>
         <div class="flex justify-center my-4">
             <svg viewBox="0 0 160 150" class="w-48 h-auto">
               <rect x="50" y="50" width="100" height="100" class="fill-none stroke-foreground" stroke-width="1.5" />
@@ -65,7 +68,54 @@ export const note_4_2_3: Note = {
         <p><b>පියවර 3:</b> එක් එක් කාණ්ඩයෙන් ලැබුණු පද, OR (+) කාරකය භාවිතයෙන් එකතු කරන්න.</p>
         <p class="font-bold text-center mt-2 text-lg">Z = A + B</p>
       </div>
+
+      <div class="my-6 p-4 border rounded-lg bg-background">
+        <h4 class="font-bold text-lg mb-2">උදාහරණය 2: තනි කාණ්ඩයක්</h4>
+        <p><b>ප්‍රකාශනය: Z = A'B' + A'B</b></p>
+        <div class="flex justify-center my-4">
+            <svg viewBox="0 0 160 150" class="w-48 h-auto">
+              <rect x="50" y="50" width="100" height="100" class="fill-none stroke-foreground" stroke-width="1.5" /><line x1="50" y1="100" x2="150" y2="100" class="stroke-foreground" /><line x1="100" y1="50" x2="100" y2="150" class="stroke-foreground" />
+              <text x="25" y="75" text-anchor="middle">A=0</text><text x="25" y="125" text-anchor="middle">A=1</text><text x="75" y="40" text-anchor="middle">B=0</text><text x="125" y="40" text-anchor="middle">B=1</text>
+              <text x="75" y="75" text-anchor="middle" class="text-lg font-bold">1</text><text x="125" y="75" text-anchor="middle" class="text-lg font-bold">1</text><text x="75" y="125" text-anchor="middle" class="text-lg">0</text><text x="125" y="125" text-anchor="middle" class="text-lg">0</text>
+              <rect x="55" y="55" width="90" height="40" rx="5" class="fill-blue-500/20 stroke-blue-500" stroke-width="2" />
+            </svg>
+        </div>
+        <p><b>පැහැදිලි කිරීම:</b> මෙහි ඇත්තේ තනි තිරස් කාණ්ඩයක් පමණි. එම කාණ්ඩය පුරා A හි අගය (0) නියතව පවතින අතර, B හි අගය 0 සිට 1 දක්වා වෙනස් වේ. එබැවින් B ඉවත් වී, A හි අගය 0 නිසා <b>A'</b> ඉතිරි වේ.</p>
+        <p class="font-bold text-center mt-2 text-lg">Z = A'</p>
+      </div>
+
+      <div class="my-6 p-4 border rounded-lg bg-background">
+        <h4 class="font-bold text-lg mb-2">උදාහරණය 3: කාණ්ඩ කළ නොහැකි '1' කොටු (XOR ද්වාරය)</h4>
+        <p><b>ප්‍රකාශනය: Z = A'B + AB'</b></p>
+        <div class="flex justify-center my-4">
+            <svg viewBox="0 0 160 150" class="w-48 h-auto">
+              <rect x="50" y="50" width="100" height="100" class="fill-none stroke-foreground" stroke-width="1.5" /><line x1="50" y1="100" x2="150" y2="100" class="stroke-foreground" /><line x1="100" y1="50" x2="100" y2="150" class="stroke-foreground" />
+              <text x="25" y="75" text-anchor="middle">A=0</text><text x="25" y="125" text-anchor="middle">A=1</text><text x="75" y="40" text-anchor="middle">B=0</text><text x="125" y="40" text-anchor="middle">B=1</text>
+              <text x="75" y="75" text-anchor="middle" class="text-lg">0</text><text x="125" y="75" text-anchor="middle" class="text-lg font-bold">1</text><text x="75" y="125" text-anchor="middle" class="text-lg font-bold">1</text><text x="125" y="125" text-anchor="middle" class="text-lg">0</text>
+              <rect x="105" y="55" width="40" height="40" rx="5" class="fill-red-500/20 stroke-red-500" stroke-width="2" /><rect x="55" y="105" width="40" height="40" rx="5" class="fill-red-500/20 stroke-red-500" stroke-width="2" />
+            </svg>
+        </div>
+        <p><b>පැහැදිලි කිරීම:</b> මෙහි '1' කොටු දෙක එකිනෙකට යාබද නොවේ (විකර්ණව පිහිටයි). එබැවින් ඒවා එකට කාණ්ඩ කළ නොහැක. එක් එක් '1' කොටුව වෙන වෙනම කාණ්ඩ ලෙස සැලකිය යුතුය. එම නිසා ප්‍රකාශනය තවදුරටත් සුළු කළ නොහැක.</p>
+        <p class="font-bold text-center mt-2 text-lg">Z = A'B + AB'</p>
+      </div>
+
+       <div class="my-6 p-4 border rounded-lg bg-background">
+        <h4 class="font-bold text-lg mb-2">උදාහරණය 4: සියලු කොටු '1' වීම</h4>
+        <p><b>ප්‍රකාශනය: Z = 1</b> (සෑම ආදාන සංයෝජනයක් සඳහාම ප්‍රතිදානය 1 වේ)</p>
+        <div class="flex justify-center my-4">
+            <svg viewBox="0 0 160 150" class="w-48 h-auto">
+              <rect x="50" y="50" width="100" height="100" class="fill-none stroke-foreground" stroke-width="1.5" /><line x1="50" y1="100" x2="150" y2="100" class="stroke-foreground" /><line x1="100" y1="50" x2="100" y2="150" class="stroke-foreground" />
+              <text x="25" y="75" text-anchor="middle">A=0</text><text x="25" y="125" text-anchor="middle">A=1</text><text x="75" y="40" text-anchor="middle">B=0</text><text x="125" y="40" text-anchor="middle">B=1</text>
+              <text x="75" y="75" text-anchor="middle" class="text-lg font-bold">1</text><text x="125" y="75" text-anchor="middle" class="text-lg font-bold">1</text><text x="75" y="125" text-anchor="middle" class="text-lg font-bold">1</text><text x="125" y="125" text-anchor="middle" class="text-lg font-bold">1</text>
+              <rect x="55" y="55" width="90" height="90" rx="5" class="fill-purple-500/20 stroke-purple-500" stroke-width="2" />
+            </svg>
+        </div>
+        <p><b>පැහැදිලි කිරීම:</b> මෙහි සියලුම කොටු '1' වන බැවින්, අපට හැකි විශාලතම කාණ්ඩය වන කොටු 4 කින් යුත් කාණ්ඩයක් සෑදිය හැක. මෙම කාණ්ඩය පුරා ගමන් කිරීමේදී A සහ B යන විචල්‍ය දෙකම 0 සිට 1 ට වෙනස් වේ. සියලුම විචල්‍යයන් ඉවත් වන බැවින්, ප්‍රතිඵලය 1 වේ.</p>
+        <p class="font-bold text-center mt-2 text-lg">Z = 1</p>
+      </div>
+
     `,
     tags: ["k-map", "boolean algebra", "2-variable", "simplification"],
     relatedQuestions: [],
 };
+    
