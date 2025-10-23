@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState } from 'react';
+import React from 'react';
 import type { Paper, PaperI, PaperII, MCQQuestion, StructuredQuestion, PaperPart, MarkingComponent, Note } from "@/lib/types";
 import { Button } from "./ui/button";
 import { Link, CheckCircle, XCircle, RefreshCcw, Award } from "lucide-react";
@@ -25,26 +25,26 @@ import { ScrollArea } from './ui/scroll-area';
 import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from './ui/tooltip';
 import { CodeBlock } from './ui/code-block';
 
-
 const parseQuestionContent = (content: string) => {
-    // Regex to find [CODE:lang]...[/CODE] or [DIAGRAM:id] tags
-    const regex = /(\[CODE:([a-z]+)\]([\s\S]*?)\[\/CODE\]|\[DIAGRAM:([^\]]+)\])/g;
-    const parts = content.split(regex).filter(part => part);
+    const parts = content.split(/(\[CODE:(?:python|text|html)\][\s\S]*?\[\/CODE\]|\[DIAGRAM:[^\]]+\])/g);
 
     return parts.map((part, index) => {
-        const codeMatch = part.match(/\[CODE:([a-z]+)\]([\s\S]*?)\[\/CODE\]/);
-        const diagramMatch = part.match(/\[DIAGRAM:([^\]]+)\]/);
+        if (!part) return null;
 
+        const codeMatch = part.match(/\[CODE:(python|text|html)\]([\s\S]*?)\[\/CODE\]/);
         if (codeMatch) {
-            const code = codeMatch[2];
-            return <CodeBlock key={index} code={code} />;
-        } else if (diagramMatch) {
+            const lang = codeMatch[1];
+            const code = codeMatch[2].trim();
+            return <CodeBlock key={index} language={lang} code={code} />;
+        }
+
+        const diagramMatch = part.match(/\[DIAGRAM:([^\]]+)\]/);
+        if (diagramMatch) {
             const diagramId = diagramMatch[1];
             return <PastPaperDiagram key={index} id={diagramId} />;
-        } else {
-            // This is a regular text part
-            return <div key={index} dangerouslySetInnerHTML={{ __html: part }} />;
         }
+
+        return <div key={index} dangerouslySetInnerHTML={{ __html: part.replace(/\\n/g, '<br/>') }} />;
     });
 };
 
@@ -189,8 +189,8 @@ const StructuredQuestionView = ({ question, onNoteLinkClick }: { question: Struc
 const PaperPartView = ({ part, onNoteLinkClick }: { part: PaperPart, onNoteLinkClick: (noteId: string) => void; }) => {
     const isMCQPart = (q: any): q is MCQQuestion => q.hasOwnProperty('options');
 
-    const [answers, setAnswers] = useState<Record<string, string>>({});
-    const [isSubmitted, setIsSubmitted] = useState(false);
+    const [answers, setAnswers] = React.useState<Record<string, string>>({});
+    const [isSubmitted, setIsSubmitted] = React.useState(false);
 
     const handleAnswerChange = (questionId: string, answer: string) => {
         if(isSubmitted) return;
@@ -217,6 +217,8 @@ const PaperPartView = ({ part, onNoteLinkClick }: { part: PaperPart, onNoteLinkC
     return (
         <div className="mb-8">
             <h3 className="font-headline text-lg font-bold mb-2 text-center">{part.title}</h3>
+            <div className="prose prose-sm max-w-none mb-6" dangerouslySetInnerHTML={{ __html: part.instructions.replace(/\\n/g, '<br />') }} />
+
             
             <div className="space-y-4">
                 {part.questions.map(q => 
@@ -284,33 +286,25 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
     const isFullPaper = (p: Paper | Note): p is Paper => 'year' in p && 'content' in p && typeof p.content === 'object';
     
     if (!isFullPaper(paper)) {
-        // Handle model papers that might be structured as a simple note
         return <NoteView note={paper as Note} onQuestionLinkClick={onNoteLinkClick} />;
     }
 
     const isModelPaper = paper.id.startsWith("model-paper");
     const isPaperI = (content: PaperI | PaperII): content is PaperI => 'questions' in content && Array.isArray((content as any).questions);
     const paperType = isPaperI(paper.content) ? "I" : "II";
-
-    const instructions = 'instructions' in paper.content 
-        ? paper.content.instructions 
-        : paper.content.partA?.instructions;
-
-    const defaultIssuer = {
-        sinhala: "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
-        tamil: "இலங்கைப் பரீட்சைத் திணைக்களம்",
-        english: "Department of Examinations, Sri Lanka"
-    };
     
     const getIssuer = (p: Paper) => {
         if (p.issuer && typeof p.issuer === 'object') {
             return p.issuer;
         }
-        // This handles old string format for model papers if needed
         if (isModelPaper && p.issuer && typeof p.issuer === 'string') { 
             return { sinhala: p.issuer, tamil: p.issuer, english: p.issuer };
         }
-        return defaultIssuer;
+        return {
+            sinhala: "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
+            tamil: "இலங்கைப் பரீட்சைத் திணைக்களம்",
+            english: "Department of Examinations, Sri Lanka"
+        };
     };
 
     const issuer = getIssuer(paper);
@@ -359,7 +353,7 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                             <p className="font-bold leading-tight">Information & Communication Technology</p>
                         </div>
                          <div className="paper-info-code-boxes">
-                            <div className="paper-info-box-small">{isModelPaper ? paper.year.toString().slice(-2) : paper.year.toString().slice(-2)}</div>
+                            <div className="paper-info-box-small">{paper.year.toString().slice(-2)}</div>
                             <div className="paper-info-box-small">{subjectCode}</div>
                             <div className="paper-info-box-small">{paperType === 'I' ? 'I' : 'II'}</div>
                         </div>
@@ -368,15 +362,6 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                              <p className="italic leading-tight">{time.tamil}</p>
                              <p className="font-bold italic leading-tight">{time.english}</p>
                         </div>
-                    </div>
-                </div>
-
-                <div className="paper-instructions-section mt-2">
-                    <p className="font-bold mb-2">උපදෙස්:</p>
-                    <div className="italic text-sm space-y-1">
-                        {instructions && instructions.split('\\n').map((line, index) => (
-                            <p key={index}>{line}</p>
-                        ))}
                     </div>
                 </div>
 

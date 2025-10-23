@@ -3,6 +3,43 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import React, { useEffect, useRef } from "react";
+import mermaid from 'mermaid';
+
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'default',
+  securityLevel: 'loose',
+  fontFamily: 'inherit'
+});
+
+interface FlowchartProps {
+  mermaidCode: string;
+}
+
+const FlowchartRenderer: React.FC<FlowchartProps> = ({ mermaidCode }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [svg, setSvg] = React.useState<string | null>(null);
+
+  useEffect(() => {
+    if (ref.current && mermaidCode) {
+      mermaid.render('flowchart-svg', mermaidCode).then(({ svg }) => {
+        setSvg(svg);
+      }).catch(e => console.error(e));
+    }
+  }, [mermaidCode]);
+
+  return (
+    <div className="flex justify-center my-4">
+      {svg ? (
+        <div ref={ref} dangerouslySetInnerHTML={{ __html: svg }} />
+      ) : (
+        <p>Loading diagram...</p>
+      )}
+    </div>
+  );
+};
+
 
 const KMapCell = ({ val, x, y, className }: { val: string, x: number, y: number, className?: string }) => (
     <text x={x} y={y} textAnchor="middle" alignmentBaseline="middle" className={cn("text-lg font-bold", className)}>{val}</text>
@@ -61,63 +98,41 @@ export const LogicGate2024Q12 = () => (
     </svg>
 );
 
-
 export const MotherboardDiagram2024Q5 = () => (
-    <svg viewBox="0 0 400 300" className="w-full max-w-md h-auto bg-muted/10 p-2 border rounded-lg">
-         <defs>
-            <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" className="fill-foreground" /></marker>
-        </defs>
-        {/* Main board */}
-        <rect x="10" y="10" width="380" height="280" rx="10" className="fill-background stroke-border" strokeWidth="2"/>
+  <FlowchartRenderer mermaidCode={`
+    graph TD
+      subgraph Motherboard
+        direction TB
+        subgraph CPU_Area [X - CPU Socket]
+          CPU[CPU]
+        end
+        subgraph RAM_Area [Y - RAM Slots]
+          RAM1[Slot] & RAM2[Slot]
+        end
+        subgraph PCIe_Area [Z - PCIe Slot]
+          PCIe[Slot for Video Card]
+        end
+        subgraph IO_Ports [I/O Ports]
+          C[C: Audio]
+          E[E: USB]
+          D[D: Network]
+        end
+        subgraph Storage_Connector [A - Storage Connector]
+          SATA[SATA]
+        end
+        subgraph BIOS_Chip [B - ROM BIOS]
+          BIOS[BIOS]
+        end
 
-        {/* CPU Socket (X) */}
-        <rect x="150" y="100" width="100" height="100" className="fill-muted stroke-foreground" />
-        <text x="200" y="150" textAnchor="middle" className="font-bold">CPU</text>
-        <line x1="130" y1="130" x2="150" y2="130" className="stroke-foreground" marker-end="url(#arrow)" />
-        <text x="125" y="135" textAnchor="end" className="font-bold">X</text>
+        CPU_Area --> PCIe_Area
+        CPU_Area --> RAM_Area
+        Storage_Connector --> CPU_Area
+        IO_Ports --> CPU_Area
+        BIOS_Chip --> CPU_Area
+      end
+  `} />
+);
 
-        {/* RAM Slots (Y) */}
-        <rect x="270" y="80" width="20" height="140" className="fill-muted stroke-foreground" />
-        <rect x="300" y="80" width="20" height="140" className="fill-muted stroke-foreground" />
-        <line x1="330" y1="150" x2="320" y2="150" className="stroke-foreground" marker-end="url(#arrow)" />
-        <text x="335" y="155" className="font-bold">Y</text>
-
-        {/* PCIe Slot (Z) */}
-        <rect x="100" y="240" width="200" height="20" className="fill-muted stroke-foreground" />
-        <line x1="200" y1="230" x2="200" y2="240" className="stroke-foreground" marker-end="url(#arrow)" />
-        <text x="200" y="225" textAnchor="middle" className="font-bold">Z</text>
-
-
-        {/* Ports */}
-        <g transform="translate(20, 20)">
-            <rect width="60" height="100" className="fill-muted/50 stroke-border" />
-            <text x="30" y="-5" textAnchor="middle" className="text-xs">I/O Ports</text>
-
-            <rect y="10" width="15" height="15" className="fill-pink-400/50" />
-            <text x="20" y="22" className="font-bold text-xs">C</text>
-
-            <rect y="30" width="15" height="15" className="fill-blue-400/50" />
-             <text x="20" y="42" className="font-bold text-xs">E</text>
-
-            <rect y="50" width="15" height="15" className="fill-green-400/50" />
-            <text x="20" y="62" className="font-bold text-xs">D</text>
-        </g>
-        
-         {/* Storage Connector (A) */}
-        <g transform="translate(30, 240)">
-            <rect width="50" height="20" className="fill-muted stroke-foreground" />
-            <line x1="55" y1="10" x2="50" y2="10" className="stroke-foreground" marker-end="url(#arrow)"/>
-            <text x="60" y="15" className="font-bold">A</text>
-        </g>
-        
-         {/* ROM BIOS (B) */}
-        <g transform="translate(330, 30)">
-            <rect width="40" height="20" className="fill-black stroke-foreground" />
-             <line x1="320" y1="40" x2="330" y2="40" className="stroke-foreground" marker-end="url(#arrow)"/>
-            <text x="315" y="45" textAnchor="end" className="font-bold">B</text>
-        </g>
-    </svg>
-)
 
 export const DFD2023P1Q28 = () => (
      <svg viewBox="0 0 450 300" className="w-full max-w-lg h-auto">
@@ -380,99 +395,37 @@ export const NANDGateCircuit2019Q11 = () => (
 )
 
 export const Flowchart2019Q32 = () => (
-    <svg viewBox="0 0 250 350" className="w-full max-w-xs h-auto">
-        <defs>
-            <marker id="arrow-flow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" className="fill-foreground" /></marker>
-        </defs>
+    <FlowchartRenderer mermaidCode={`
+        flowchart TD
+            Start((Start)) --> Read[Read L, K]
+            Read --> InitN[n ← len(L)]
+            InitN --> InitCount[count ← 0]
+            InitCount --> Condition{Q}
+            Condition -- True --> ProcessP[P]
+            ProcessP --> LoopBack
+            subgraph Loop
+              direction LR
+              LoopBack( ) -.-> Condition
+            end
+            Condition -- False --> Print[Print count]
+    `} />
+);
 
-        <g className="text-sm text-center">
-            {/* Start */}
-            <ellipse cx="125" cy="20" rx="40" ry="15" className="fill-card stroke-foreground" />
-            <text x="125" y="24" textAnchor="middle">Start</text>
-            <line x1="125" y1="35" x2="125" y2="55" markerEnd="url(#arrow-flow)" className="stroke-foreground"/>
-            
-            {/* Input */}
-            <path d="M 75 55 L 175 55 L 165 85 L 65 85 Z" className="fill-card stroke-foreground"/>
-            <text x="125" y="74" textAnchor="middle">Read L, K</text>
-            <line x1="125" y1="85" x2="125" y2="105" markerEnd="url(#arrow-flow)" className="stroke-foreground"/>
-
-            {/* Initialization */}
-            <rect x="75" y="105" width="100" height="30" className="fill-card stroke-foreground"/>
-            <text x="125" y="124" textAnchor="middle">n ← len(L)</text>
-            <line x1="125" y1="135" x2="125" y2="155" markerEnd="url(#arrow-flow)" className="stroke-foreground"/>
-            <rect x="75" y="155" width="100" height="30" className="fill-card stroke-foreground"/>
-            <text x="125" y="174" textAnchor="middle">count ← 0</text>
-            <line x1="125" y1="185" x2="125" y2="205" markerEnd="url(#arrow-flow)" className="stroke-foreground"/>
-
-            {/* Loop Condition */}
-            <path d="M 125 205 L 165 225 L 125 245 L 85 225 Z" className="fill-card stroke-foreground"/>
-            <text x="125" y="229" textAnchor="middle">Q</text>
-            <line x1="165" y1="225" x2="200" y2="225" markerEnd="url(#arrow-flow)" className="stroke-foreground"/>
-            <text x="182" y="220" textAnchor="middle" className="text-xs">False</text>
-             <line x1="125" y1="245" x2="125" y2="265" markerEnd="url(#arrow-flow)" className="stroke-foreground"/>
-             <text x="115" y="258" textAnchor="middle" className="text-xs">True</text>
-
-            {/* Loop Body */}
-            <rect x="100" y="265" width="50" height="30" className="fill-card stroke-foreground"/>
-            <text x="125" y="284" textAnchor="middle">P</text>
-            
-            {/* Loop back */}
-            <line x1="125" y1="295" x2="125" y2="305" className="stroke-foreground"/>
-            <line x1="125" y1="305" x2="50" y2="305" className="stroke-foreground"/>
-            <line x1="50" y1="305" x2="50" y2="225" className="stroke-foreground"/>
-            <line x1="50" y1="225" x2="85" y2="225" markerEnd="url(#arrow-flow)" className="stroke-foreground"/>
-
-            {/* Output */}
-            <path d="M 200 210 L 250 210 L 240 240 L 190 240 Z" className="fill-card stroke-foreground"/>
-            <text x="215" y="229" textAnchor="middle">Print count</text>
-        </g>
-    </svg>
-)
 
 export const Flowchart2024Q29 = () => (
-    <svg viewBox="0 0 300 450" className="w-full max-w-xs h-auto">
-        <defs>
-            <marker id="arrow-flow-q29" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" className="fill-foreground" /></marker>
-        </defs>
-        <g className="text-sm text-center">
-            <ellipse cx="150" cy="30" rx="50" ry="20" className="fill-card stroke-foreground" />
-            <text x="150" y="34" textAnchor="middle">ආරම්භය</text>
-            <line x1="150" y1="50" x2="150" y2="70" markerEnd="url(#arrow-flow-q29)" className="stroke-foreground" />
-            
-            <rect x="100" y="70" width="100" height="40" className="fill-card stroke-foreground" />
-            <text x="150" y="95" textAnchor="middle">A</text>
-            <line x1="150" y1="110" x2="150" y2="130" markerEnd="url(#arrow-flow-q29)" className="stroke-foreground" />
-
-            <path d="M 150 130 L 200 150 L 150 170 L 100 150 Z" className="fill-card stroke-foreground"/>
-            <text x="150" y="154" textAnchor="middle">පරිශීලකයාට වෙන්<br/>කිරීමක් අවශ්‍ය ද?</text>
-            <line x1="150" y1="170" x2="150" y2="190" markerEnd="url(#arrow-flow-q29)" className="stroke-foreground" />
-            <text x="160" y="185" textAnchor="start" className="text-xs">Yes</text>
-
-            <rect x="100" y="190" width="100" height="40" className="fill-card stroke-foreground" />
-            <text x="150" y="215" textAnchor="middle">B</text>
-            <line x1="150" y1="230" x2="150" y2="250" markerEnd="url(#arrow-flow-q29)" className="stroke-foreground" />
-
-            <rect x="100" y="250" width="100" height="40" className="fill-card stroke-foreground" />
-            <text x="150" y="275" textAnchor="middle">C</text>
-            <line x1="150" y1="290" x2="150" y2="310" markerEnd="url(#arrow-flow-q29)" className="stroke-foreground" />
-
-            <path d="M 150 310 L 200 330 L 150 350 L 100 330 Z" className="fill-card stroke-foreground"/>
-            <text x="150" y="334" textAnchor="middle">පරිශීලකයා<br/>සිසුවකු නොවේ ද?</text>
-            <line x1="200" y1="330" x2="250" y2="330" className="stroke-foreground" />
-             <text x="225" y="325" textAnchor="middle" className="text-xs">No</text>
-            <line x1="150" y1="350" x2="150" y2="370" markerEnd="url(#arrow-flow-q29)" className="stroke-foreground" />
-            <text x="160" y="365" textAnchor="start" className="text-xs">Yes</text>
-
-            <rect x="250" y="310" width="50" height="40" className="fill-card stroke-foreground" />
-            <text x="275" y="335" textAnchor="middle">D</text>
-
-            <rect x="100" y="370" width="100" height="40" className="fill-card stroke-foreground" />
-            <text x="150" y="395" textAnchor="middle">වෙන් කිරීම තහවුරු කරන්න</text>
-
-             <line x1="275" y1="350" x2="275" y2="390" className="stroke-foreground" />
-             <line x1="275" y1="390" x2="200" y2="390" markerEnd="url(#arrow-flow-q29)" className="stroke-foreground" />
-        </g>
-    </svg>
+    <FlowchartRenderer mermaidCode={`
+      flowchart TD
+        Start[ආරම්භය] --> A[A]
+        A --> Decision1{පරිශීලකයාට වෙන් කිරීමක් සිදු කිරීමට අවශ්‍ය නම්}
+        Decision1 -- Yes --> B[B]
+        Decision1 -- No --> End[අවසානය]
+        B --> C[C]
+        C --> Decision2{පරිශීලකයා සිසුවකු නොවේ නම්}
+        Decision2 -- Yes --> D[D]
+        Decision2 -- No --> Confirm[වෙන් කිරීම ස්ථිර කර...]
+        D --> Confirm
+        Confirm --> End
+    `} />
 );
 
 export const NormalizationTable2024Q34 = () => (
@@ -611,44 +564,15 @@ export const KMapAndCircuit2024Q9 = () => (
 );
 
 export const ProcessStateTransition2024Q10 = () => (
-    <svg viewBox="0 0 400 300" className="w-full max-w-lg h-auto">
-         <defs>
-            <marker id="arrow-state" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" className="fill-foreground" /></marker>
-        </defs>
-        <g className="text-center" textAnchor="middle">
-            <rect x="20" y="130" width="80" height="40" rx="5" className="fill-card stroke-foreground"/>
-            <text x="60" y="155" className="text-sm">නව (New)</text>
-            <line x1="100" y1="150" x2="140" y2="150" marker-end="url(#arrow-state)" className="stroke-foreground"/>
-            <text x="120" y="145" className="text-xs">ඇතුළු කිරීම</text>
-
-            <rect x="140" y="130" width="80" height="40" rx="5" className="fill-card stroke-foreground"/>
-            <text x="180" y="155" className="text-sm">සූදානම් (Ready)</text>
-
-            <rect x="280" y="50" width="80" height="40" rx="5" className="fill-card stroke-foreground"/>
-            <text x="320" y="75" className="text-sm">ධාවනය වන (Running)</text>
-
-            <rect x="280" y="210" width="80" height="40" rx="5" className="fill-card stroke-foreground"/>
-            <text x="320" y="235" className="text-sm">අවහිර කළ (Blocked)</text>
-
-            <rect x="420" y="50" width="80" height="40" rx="5" className="fill-card stroke-foreground"/>
-            <text x="460" y="75" className="text-sm">අවසන් (Terminated)</text>
-
-            <path d="M 220 150 L 280 80" marker-end="url(#arrow-state)" className="stroke-foreground fill-none"/>
-            <text x="250" y="105" className="text-xs">B</text>
-
-            <path d="M 280 60 L 220 130" marker-end="url(#arrow-state)" className="stroke-foreground fill-none"/>
-            <text x="250" y="85" className="text-xs">A (මුදා හැරීම)</text>
-
-            <path d="M 300 90 L 300 210" marker-end="url(#arrow-state)" className="stroke-foreground fill-none"/>
-            <text x="305" y="150" className="text-xs">C</text>
-
-             <path d="M 280 220 L 200 170" marker-end="url(#arrow-state)" className="stroke-foreground fill-none"/>
-            <text x="240" y="185" className="text-xs">D</text>
-
-            <line x1="360" y1="70" x2="420" y2="70" marker-end="url(#arrow-state)" className="stroke-foreground"/>
-            <text x="390" y="65" className="text-xs">අවසන්</text>
-        </g>
-    </svg>
+    <FlowchartRenderer mermaidCode={`
+        graph TD
+            New(නව) --> Ready(සූදානම්)
+            Ready -- B --> Running(ධාවනය වන)
+            Running -- A --> Ready
+            Running -- C --> Blocked(අවහිර කළ)
+            Blocked -- D --> Ready
+            Running --> Terminated(අවසන්)
+    `} />
 );
 
 export const FATTable2024Q12 = () => (
@@ -694,7 +618,7 @@ export const SystemTypesMatch2024Q21 = () => (
 );
 
 
-const diagrams: Record<string, React.FC> = {
+const diagrams: Record<string, React.FC<any>> = {
     "computer-architecture-block": ComputerArchitectureBlockDiagram,
     "2024-p1-q5": MotherboardDiagram2024Q5,
     "2024-p1-q12": LogicGate2024Q12,
@@ -709,7 +633,6 @@ const diagrams: Record<string, React.FC> = {
     "2019-p1-q10": SequentialLogicCircuit2019Q10,
     "2019-p1-q11": NANDGateCircuit2019Q11,
     "2019-p1-q32": Flowchart2019Q32,
-    // New diagrams for 2024 paper from user prompt
     "memory-hierarchy-pyramid": MemoryHierarchyPyramid,
     "k-map-and-circuit-2024-9": KMapAndCircuit2024Q9,
     "process-state-transition-2024-10": ProcessStateTransition2024Q10,
@@ -724,12 +647,3 @@ export const PastPaperDiagram = ({ id }: { id: string }) => {
     }
     return <div className="flex justify-center my-4"><DiagramComponent /></div>;
 };
-
-    
-
-
-    
-
-
-
-    
