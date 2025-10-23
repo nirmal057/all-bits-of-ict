@@ -9,23 +9,21 @@ export const note_2_4_0: Note = {
       <h2>පරිගණක මතක ධූරාවලිය (Computer Memory Hierarchy)</h2>
       <p>පරිගණක පද්ධතියක් කාර්යක්ෂමව ක්‍රියා කිරීමට දත්ත ගබඩා කිරීම අත්‍යවශ්‍ය වේ. නමුත්, සියලුම මතක වර්ග එක සමාන නොවේ. සමහර මතක වර්ග ඉතා වේගවත් නමුත් මිල අධික වන අතර, අනෙක්වා මන්දගාමී නමුත් විශාල දත්ත ප්‍රමාණයක් අඩු වියදමකින් ගබඩා කළ හැක. මෙම වේගය, ධාරිතාව, සහ පිරිවැය අතර ඇති සම්මුතිය (trade-off) කළමනාකරණය කිරීම සඳහා, පරිගණක මතකය ධූරාවලියක් හෙවත් පිරමීඩයක ආකාරයට සකසා ඇත.</p>
 
-      <div class="my-6 p-4 border rounded-lg bg-muted/30 flex justify-center">
-          <div class="w-full max-w-lg flex items-center justify-center space-x-4">
-              <div class="text-center text-sm font-semibold space-y-20">
-                  <div>↑<br/>ප්‍රවේශ වේගය<br/>සහ පිරිවැය<br/>වැඩි වේ</div>
-                  <div>↓<br/>ධාරිතාව<br/>වැඩි වේ</div>
-              </div>
-              <div class="relative w-48 h-64">
-                  <div class="absolute inset-x-0 top-0 h-8 bg-primary/20 flex items-center justify-center text-xs font-bold" style="clip-path: polygon(25% 0, 75% 0, 100% 100%, 0% 100%);">රෙජිස්තර</div>
-                  <div class="absolute inset-x-0 top-8 h-10 bg-primary/30 flex items-center justify-center text-xs font-bold" style="clip-path: polygon(15% 0, 85% 0, 100% 100%, 0% 100%); margin-top: -1px;">නිහිත මතකය (Cache)</div>
-                  <div class="absolute inset-x-0 top-[76px] h-16 bg-primary/40 flex items-center justify-center text-sm font-bold" style="clip-path: polygon(5% 0, 95% 0, 100% 100%, 0% 100%); margin-top:-2px;">ප්‍රධාන මතකය (RAM)</div>
-                  <div class="absolute inset-x-0 top-[140px] h-24 bg-primary/50 flex items-center justify-center text-sm font-bold" style="clip-path: polygon(0% 0, 100% 0, 100% 100%, 0% 100%); margin-top:-3px;">ද්විතියික ආචයනය</div>
-              </div>
+      <div class="my-8 p-4 not-prose flex justify-center items-start gap-4 bg-muted/50 rounded-lg">
+          <div class="text-center text-sm font-semibold space-y-20 pt-4">
+              <div>↑<br/>ප්‍රවේශ වේගය<br/>සහ පිරිවැය<br/>වැඩි වේ</div>
+              <div class="mt-4">↓<br/>ධාරිතාව<br/>වැඩි වේ</div>
+          </div>
+          <div class="w-48 flex flex-col text-center font-bold text-sm">
+              <div class="bg-primary/20 p-2 border-b-2 border-primary/30">Registers</div>
+              <div class="bg-primary/30 p-3 border-b-2 border-primary/40">Cache (L1, L2, L3)</div>
+              <div class="bg-primary/40 p-5 border-b-2 border-primary/50">Main Memory (RAM)</div>
+              <div class="bg-primary/50 p-8">Secondary Storage<br/><span class="text-xs font-normal">(HDD, SSD)</span></div>
           </div>
       </div>
        <div class="p-4 my-4 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded-md text-sm">
           <h4 class="font-bold">සරල උදාහරණයක්:</h4>
-          <p>මෙය, කාර්මිකයෙකුගේ වැඩ බංකුවක් (workbench) මෙන් සිතන්න. නිතරම අවශ්‍ය වන ඉස්කුරුප්පු නියන වැනි මෙවලම් ඔහු අතේම (රෙජිස්තර) තබා ගනී. නිතර දෙවේලේ අවශ්‍ය නමුත් හැමවිටම අතේ තබාගත නොහැකි මෙවලම් (ස්පැනර් සෙට් එක) වැඩ බංකුව මත (නිහිත මතකය) තබා ගනී. අනෙක් මෙවලම්, වැඩ බංකුව අසල ඇති කබඩ් එකක (ප්‍රධාන මතකය) තබා ගන්නා අතර, ඉතා කලාතුරකින් අවශ්‍ය වන විශාල මෙවලම්, වෙනම කාමරයක ඇති ස්ටෝරුවක (ද්විතියික ආචයනය) තබා ගනී.</p>
+          <p>මෙය, කාර්මිකයෙකුගේ වැඩ බංකුවක් (workbench) මෙන් සිතන්න. නිතරම අවශ්‍ය වන ඉස්කුරුප්පු නියන වැනි මෙවලම් ඔහු අතේම (රෙජිස්තර) තබා ගනී. නිතර දෙවේලේ අවශ්‍ය නමුත් හැමවිටම අතේ තබාගත නොහැකි මෙවලම් (ස්පැනර් සෙට් එක) වැඩ බංකුව මත (නිහිත මතකය) තබා ගනී. අනෙක් මෙවලම්, වැඩ බංකුව අසල ඇති කබඩ් එකක (ප්‍රධාන මතකය) තබා ගන්නා අතර, ඉතා කලාතුරකින් අවශ්‍ය වන විශාල මෙවලම්, වෙනම කාමරයක ඇති ස්ටෝරුවක (ද්විතීයික ආචයනය) තබා ගනී.</p>
       </div>
 
       <h3>ධූරාවලියේ එක් එක් මට්ටම</h3>
@@ -81,5 +79,6 @@ export const note_2_4_0: Note = {
     tags: ["memory system", "hierarchy", "cache", "registers", "storage"],
     relatedQuestions: ["pq-2022-p1-3", "pq-2020-p1-1", "pq-2020-p1-2", "pq-2018-p1-12", "pq-2018-p1-13", "pq-2019-p1-1"],
 };
+    
 
     
