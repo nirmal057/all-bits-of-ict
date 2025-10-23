@@ -20,21 +20,32 @@ interface FlowchartProps {
 const FlowchartRenderer: React.FC<FlowchartProps> = ({ mermaidCode }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [svg, setSvg] = React.useState<string | null>(null);
+  const [error, setError] = React.useState<string | null>(null);
 
   useEffect(() => {
-    if (ref.current && mermaidCode) {
-      mermaid.render('flowchart-svg', mermaidCode).then(({ svg }) => {
-        setSvg(svg);
-      }).catch(e => console.error(e));
+    if (mermaidCode) {
+      try {
+        mermaid.render('flowchart-svg', mermaidCode).then(({ svg }) => {
+            setSvg(svg);
+            setError(null);
+        }).catch(e => {
+            console.error(e);
+            setError("Failed to render diagram. Check Mermaid syntax.");
+        });
+      } catch (e) {
+        console.error(e);
+        setError("Diagram rendering failed.");
+      }
     }
   }, [mermaidCode]);
 
   return (
     <div className="flex justify-center my-4">
-      {svg ? (
+      {error && <div className="text-destructive text-sm p-4 bg-destructive/10 rounded-md">{error}</div>}
+      {svg && !error ? (
         <div ref={ref} dangerouslySetInnerHTML={{ __html: svg }} />
       ) : (
-        <p>Loading diagram...</p>
+        !error && <p>Loading diagram...</p>
       )}
     </div>
   );
@@ -647,3 +658,5 @@ export const PastPaperDiagram = ({ id }: { id: string }) => {
     }
     return <div className="flex justify-center my-4"><DiagramComponent /></div>;
 };
+
+    
