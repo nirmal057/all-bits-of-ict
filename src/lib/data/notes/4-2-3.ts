@@ -10,7 +10,7 @@ export const note_4_2_3: Note = {
       <p>විචල්‍ය දෙකක් (උදා: A සහ B) ඇති බූලීය ශ්‍රිතයක් සඳහා 2x2 කොටු ජාලයක් භාවිතා කරයි. මෙහි කොටු 4 (2²) ක් ඇත.</p>
       
       <h3>සිතියමේ ව්‍යුහය</h3>
-      <p>එක් විචල්‍යයක් (A) පේළි සඳහාත්, අනෙක් විචල්‍යය (B) තීරු සඳහාත් යොදා ගනී.</p>
+      <p>එක් විචල්‍යයක් (A) පේළි සඳහාත්, අනෙක් විචල්‍යය (B) තීරු සඳහාත් යොදා ගනී. එක් එක් කොටුව, සත්‍යතා වගුවේ එක් එක් ආදාන සංයෝජනයට අනුරූප වේ.</p>
       <div class="flex justify-center my-4">
         <svg viewBox="0 0 150 150" class="w-48 h-auto">
           <rect x="50" y="50" width="100" height="100" class="fill-none stroke-foreground" stroke-width="1.5" />
@@ -53,7 +53,7 @@ export const note_4_2_3: Note = {
               <text x="125" y="125" text-anchor="middle" class="text-lg font-bold">1</text>
               <!-- Groupings -->
               <rect x="55" y="105" width="90" height="40" rx="5" class="fill-blue-500/20 stroke-blue-500" stroke-width="2" />
-              <rect x="105" y="55" width="40" height="90" rx="5" class="fill-green-500/20 stroke-green-500" stroke-width="2" />
+              <rect x="105" y="55" width="40" height="90" rx="5" class="fill-green-500/20" stroke-green-500" stroke-width="2" />
             </svg>
         </div>
         <p><b>පියවර 2:</b> යාබද '1' කොටු කාණ්ඩ කරන්න.</p>
