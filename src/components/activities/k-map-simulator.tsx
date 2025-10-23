@@ -46,7 +46,7 @@ const getKMapPosition = (index: number, numVars: number): { row: number; col: nu
 
 const positionToIndex = (row: number, col: number, numVars: number, rows: number, cols: number): number => {
   if (numVars <= 3) {
-    const realCol = GRAY_CODE_MAP.indexOf(col);
+    const realCol = cols === 2 ? col : GRAY_CODE_MAP.indexOf(col);
     return row * cols + realCol;
   } else {
     const realRow = GRAY_CODE_MAP.indexOf(row);
@@ -86,7 +86,7 @@ const findAllPrimeImplicants = (
   const primeImplicants: PrimeImplicant[] = [];
   const coveredByLargerGroup = new Set<string>();
 
-  const groupSizes = [16, 8, 4, 2, 1].filter(s => s <= allTerms.length);
+  const groupSizes = [16, 8, 4, 2, 1].filter(s => s <= Math.pow(2, numVars));
   const rows = numVars > 2 ? 4 : 2;
   const cols = numVars >= 3 ? 4 : 2;
 
@@ -121,8 +121,6 @@ const findAllPrimeImplicants = (
           
           if (isValid) {
             const key = cells.sort((a, b) => a - b).join(',');
-            // If any smaller group that makes up this larger group has already been found,
-            // mark it as covered by a larger group.
             if(size > 1) {
               for (const cell of cells) {
                   coveredByLargerGroup.add(cell.toString());
@@ -142,12 +140,10 @@ const findAllPrimeImplicants = (
   // Filter out duplicates and groups that are fully contained within larger groups
   const uniquePIs = new Map<string, PrimeImplicant>();
   primeImplicants.forEach(pi => {
-      // Only add groups that cover at least one minterm (not just don't cares)
       if (pi.covers.length > 0) {
         const key = pi.cells.sort((a,b)=>a-b).join(',');
         if (!uniquePIs.has(key)) {
-             // For size 1, only add if it's not part of any larger group
-            if(size === 1 && coveredByLargerGroup.has(key)) return;
+             if(pi.cells.length === 1 && coveredByLargerGroup.has(key)) return;
             uniquePIs.set(key, pi);
         }
       }
@@ -193,7 +189,8 @@ const selectMinimalCover = (
   // 2. Cover remaining minterms
   while (uncoveredMinterms.size > 0) {
     const remainingPIs = primeImplicants.filter(p => !finalGroups.includes(p));
-    // Find PI that covers the most uncovered minterms
+    if (remainingPIs.length === 0) break;
+    
     let bestPI = remainingPIs[0];
     let maxCovered = 0;
 
@@ -205,7 +202,7 @@ const selectMinimalCover = (
         }
     }
     
-    if(!bestPI) break; // Should not happen if logic is correct
+    if(!bestPI || maxCovered === 0) break; 
 
     steps.push(`To cover remaining minterms, selected group '${bestPI.term}' which covers ${maxCovered} uncovered minterm(s).`);
     finalGroups.push(bestPI);
