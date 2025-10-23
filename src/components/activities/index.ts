@@ -22,3 +22,4 @@ export { BinaryCalculator } from './binary-calculator';
 export { PythonSandbox } from './python-sandbox';
 export { SQLSandbox } from './sql-sandbox';
 export { KMapSimulator } from './k-map-simulator';
+export { MemoryHierarchyAnimation } from './memory-hierarchy-animation';

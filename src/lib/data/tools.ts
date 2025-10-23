@@ -57,6 +57,14 @@ export const tools: Note[] = [
     content: `<Activity id="k-map-simulator" defaultVars="3" />`,
     tags: ["tool", "k-map", "boolean", "logic"],
     relatedNoteId: "note-4-2-2",
+  },
+  {
+    id: "tool-memory-hierarchy-animation",
+    title: "Memory Hierarchy Animation",
+    type: "html",
+    content: `<Activity id="memory-hierarchy-animation" />`,
+    tags: ["tool", "memory", "hierarchy", "animation"],
+    relatedNoteId: "note-2-4-0",
   }
 ];
 
