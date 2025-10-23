@@ -75,5 +75,5 @@ for i in range(1, 11):  # Numbers from 1 to 10
 \`} />
     `,
     tags: ["nested loops", "loop control", "break", "continue", "python"],
-    relatedQuestions: [{ id: "pq-2022-p2-3b", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2022-p2-8a-i", content: "", questionNumber: "", totalMarks: 0}, { id: "pq-2023-p1-43", content: "", questionNumber: 0, correctAnswer: 0, options: []}, { id: "pq-2023-p1-45", content: "", questionNumber: 0, correctAnswer: 0, options: []}],
+    relatedQuestions: ["pq-2022-p2-3b", "pq-2022-p2-8a-i", "pq-2023-p1-43", "pq-2023-p1-45", "pq-2024-p1-39", "pq-2024-p1-41"],
 };

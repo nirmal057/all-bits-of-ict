@@ -328,7 +328,7 @@ export const paper2024_p1: Paper = {
         {
           id: "pq-2024-p1-39",
           questionNumber: 39,
-          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p><pre><code>qns = [\"a\", \"b\"]\\nfor x in range (1,3):\\n  for y in qns:\\n    print(x,y, end=' ')</code></pre>",
+          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p><pre><code>qns = [\"a\", \"b\"]\nfor x in range (1,3):\n  for y in qns:\n    print(x,y, end=' ')</code></pre>",
           options: ["0a2b", "1a3b", "1a1b2a2b", "1a1b3a3b", "1a3a1b3b"],
           correctAnswer: 3,
           relatedNoteId: "note-9-8-7"
@@ -336,7 +336,7 @@ export const paper2024_p1: Paper = {
         {
           id: "pq-2024-p1-40",
           questionNumber: 40,
-          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]def list_operation(nlist):\\n  for i in range(len(nlist)):\\n    if i % 2 == 0:\\n      nlist[i] = nlist[i] ** 2\\n    else:\\n      nlist[i] = nlist[i] + 3\\n  return nlist\\nnumbers = [1, 2, 3, 4, 5]\\noutput = list_operation(numbers)\\nprint(output)[/CODE]",
+          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]def list_operation(nlist):\n  for i in range(len(nlist)):\n    if i % 2 == 0:\n      nlist[i] = nlist[i] ** 2\n    else:\n      nlist[i] = nlist[i] + 3\n  return nlist\nnumbers = [1, 2, 3, 4, 5]\noutput = list_operation(numbers)\nprint(output)[/CODE]",
           options: ["[1, 5, 9, 7, 25]", "[1, 5, 9, 7, 5]", "[1, 2, 3, 4, 5]", "[1, 4, 9, 16, 25]", "[2, 5, 4, 7, 6]"],
           correctAnswer: 1,
           relatedNoteId: "note-9-9-0"
@@ -344,7 +344,7 @@ export const paper2024_p1: Paper = {
         {
           id: "pq-2024-p1-41",
           questionNumber: 41,
-          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]marks = [(1, \"amara\", 96), (2, \"rajah\", 34),\\n(3, \"rani\", 49), (4, \"fahim\", 68)]\\ni = -1\\nwhile i < (len(marks) - 1):\\n  i += 1\\n  if marks[i][2] < 50:\\n    continue\\n  print(marks[i][1], end=\" \")[/CODE]",
+          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]marks = [(1, \"amara\", 96), (2, \"rajah\", 34),\n(3, \"rani\", 49), (4, \"fahim\", 68)]\ni = -1\nwhile i < (len(marks) - 1):\n  i += 1\n  if marks[i][2] < 50:\n    continue\n  print(marks[i][1], end=\" \")[/CODE]",
           options: ["14", "1 amara 4 fahim", "amara fahim", "rajah", "rajah rani"],
           correctAnswer: 3,
           relatedNoteId: "note-9-8-7"
