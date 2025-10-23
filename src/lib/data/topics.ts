@@ -159,8 +159,12 @@ export const topics_structure: Topic[] = [
       },
       {
         id: "topic-4-2",
-        title: "බූලීය වීජ ගණිතය",
-        notes: [{ id: "note-4-2-0" }],
+        title: "බූලීය වීජ ගණිතය සහ ප්‍රකාශන සුළු කිරීම",
+        notes: [
+          { id: "note-4-2-0" },
+          { id: "note-4-2-1" },
+          { id: "note-4-2-2" },
+        ],
       },
       {
         id: "topic-4-3",
