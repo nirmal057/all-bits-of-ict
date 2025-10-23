@@ -1,15 +1,14 @@
-
 import type { Paper } from "../../types";
 
 export const paper2024: Paper = {
     id: "past-paper-2024",
-    title: "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය, 2024/க.பொ.த (உயர் தர)ப் பரீட்சை, 2024/General Certificate of Education (Adv. Level) Examination, 2024",
-    year: 2024,
-    issuer: {
-      sinhala: "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
-      tamil: "இலங்கைப் பரீட்சைத் திணைக்களம்",
-      english: "Department of Examinations, Sri Lanka"
+    title: "2024 A/L ICT Paper I",
+    examName: {
+      sinhala: "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය",
+      tamil: "கல்விப் பொதுத் தராதரப் பத்திர (உயர் தர)ப் பரீட்சை",
+      english: "General Certificate of Education (Adv. Level) Examination",
     },
+    year: 2024,
     subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය",
     subjectCode: 20,
     time: {
@@ -17,7 +16,6 @@ export const paper2024: Paper = {
         tamil: "இரண்டு மணித்தியாலம்",
         english: "Two hours"
     },
-    confidentiality: "රහස්‍යයි",
     content: {
       title: "Paper I",
       instructions: "* මෙම ප්‍රශ්න පත්‍රයේ සියලුම ප්‍රශ්නවලට පිළිතුරු සපයන්න.\\n* පිළිතුරු පත්‍රයෙහි නියමිත ස්ථානයේ ඔබගේ විභාග අංකය ලියන්න.\\n* පිළිතුරු පත්‍රයේ පිටුපස ඇති උපදෙස් ද කියවා බලන්න. එම උපදෙස් ප්‍රවේශමෙන් පිළිපදින්න.\\n* 1 සිට 50 දක්වා එක් එක් ප්‍රශ්නය සඳහා, (1), (2), (3), (4), (5) යන විකල්ප අතුරින් නිවැරදි හෝ වඩාත් සුදුසු පිළිතුර තෝරා පිළිතුරු පත්‍රයේ පිටුපස ඇති උපදෙස් අනුව, ඔබේ පිළිතුර (x) ලකුණකින් සලකුණු කරන්න.\\n* ගණක යන්ත්‍ර භාවිතය තහනම්.",
@@ -108,8 +106,8 @@ export const paper2024: Paper = {
             id: "pq-2024-p1-10",
             questionNumber: 10,
             content: "<p>අමර, තනි සකසනයක් (single-processor) සහිත පරිගණකයකට පුරන වී (login), ඔහුගේ සමර්පණයේ (presentation) වැඩ කටයුතු කිරීම සඳහා ක්‍රමලේඛයක් අරඹයි. ඊට අමතරව, තොරතුරු ලබාගැනීම සඳහා ඔහු වෙබ් අතරික්සුවක් ද විවෘත කරයි.</p><p>අමරගේ සමර්පණ ක්‍රමලේඛයට අදාළ ක්‍රියාවලියේ (process) අවස්ථා සංක්‍රාන්ති රූපසටහන පහත දැක්වේ.</p>[DIAGRAM:process-state-transition-2024-10]<p>ඉහත අවස්ථා සංක්‍රාන්ති සඳහා හේතු කිහිපයක් පහත දැක්වේ.</p><div class='overflow-x-auto my-2'><table class='border w-full text-sm'><thead><tr class='bg-muted'><th class='p-2 border text-left'>හේතුව</th><th class='p-2 border text-left'>විස්තරය</th></tr></thead><tbody><tr><td class='p-2 border'>1</td><td class='p-2 border'>අමර තම සමර්පණය දෘඪ ඩිස්කයේ සුරැකීම.</td></tr><tr><td class='p-2 border'>2</td><td class='p-2 border'>මෙහෙයුම් පද්ධතිය මගින් සමර්පණ ක්‍රියාවලිය මධ්‍ය සැකසුම් ඒකකයේ ධාවනය කිරීමට නියමකරණය කිරීම.</td></tr><tr><td class='p-2 border'>3</td><td class='p-2 border'>මෙහෙයුම් පද්ධතිය මගින් වෙබ් අතරික්සු ක්‍රියාවලිය මධ්‍ය සැකසුම් ඒකකයේ ධාවනය වීමට ඉඩ ලබාදීම සඳහා සමර්පණ ක්‍රියාවලිය අත් සිටුවීම.</td></tr><tr><td class='p-2 border'>4</td><td class='p-2 border'>සමර්පණය දෘඪ ඩිස්කයේ සුරැකීම නිමවීම.</td></tr></tbody></table></div><p>ඉහත A සිට D තෙක් සංක්‍රාන්ති සඳහා පහත කුමන හේතු එකතුව ගැලපේ ද?</p>",
-            options: ["A – 1, B – 2, C – 3, D – 4", "A – 2, B – 3, C – 4, D – 1", "A – 3, B – 4, C – 1, D – 2", "A – 4, B – 1, C – 2, D – 3", "A – 4, B – 1, C – 3, D – 2"],
-            correctAnswer: 2,
+            options: ["A – 1, B – 2, C – 3, D – 4", "A – 2, B – 3, C – 1, D – 4", "A – 3, B – 4, C – 1, D – 2", "A – 4, B – 1, C – 2, D – 3", "A – 4, B – 1, C – 3, D – 2"],
+            correctAnswer: 3,
             relatedNoteId: "note-5-3-0"
         },
         {
@@ -300,7 +298,7 @@ export const paper2024: Paper = {
             id: "pq-2024-p1-34",
             questionNumber: 34,
             content: "<p>පහත 0 සිට 3 තෙක් ලේබල කර ඇති ප්‍රමත අවස්ථා A සිට D තෙක් ලේබල කර ඇති විස්තර සමග ගලපන්න.</p>[DIAGRAM:2024-p1-q34]",
-            options: ["0–A, 1–B, 2–C, 3–D", "0–A, 1–C, 2–B, 3–D", "0–B, 1–C, 2–A, 3–D", "0–C, 1–A, 2–D, 3–B", "0–D, 1–B, 2–C, 3–A"],
+            options: ["0–A, 1–B, 2–C, 3–D", "0–A, 1–C, 2–B, 3–D", "0–B, 1–C, 2–A, 3–D", "0–C, 1–A, 2–B, 3–D", "0–D, 1–B, 2–C, 3–A"],
             correctAnswer: 4,
             relatedNoteId: "note-8-7-0"
         },
@@ -339,7 +337,7 @@ export const paper2024: Paper = {
         {
           id: "pq-2024-p1-39",
           questionNumber: 39,
-          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]qns = [\"a\", \"b\"]\nfor x in range (1,3):\n  for y in qns:\n    print(x,y, end=' ')[/CODE]",
+          content: "<p>පහත පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]qns = [\\\"a\\\", \\\"b\\\"]\nfor x in range (1,3):\n  for y in qns:\n    print(x,y, end=' ')[/CODE]",
           options: ["0a 2b", "1a 3b", "1a 1b 2a 2b", "1a 1b 3a 3b", "1a 3a 1b 3b"],
           correctAnswer: 3,
           relatedNoteId: "note-9-8-7"
@@ -355,7 +353,7 @@ export const paper2024: Paper = {
         {
           id: "pq-2024-p1-41",
           questionNumber: 41,
-          content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]marks = [(1, \"amara\", 96), (2, \"rajah\", 34), (3, \"rani\", 49), (4, \"fahim\", 68)]\ni = -1\nwhile i < (len(marks) - 1):\n  i += 1\n  if marks[i][2] < 50:\n    continue\n  print(marks[i][1], end=\" \")[/CODE]",
+          content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ක්‍රියාත්මක ප්‍රතිදානය කුමක් වේ ද?</p>[CODE:python]marks = [(1, \\\"amara\\\", 96), (2, \\\"rajah\\\", 34), (3, \\\"rani\\\", 49), (4, \\\"fahim\\\", 68)]\ni = -1\nwhile i < (len(marks) - 1):\n  i += 1\n  if marks[i][2] < 50:\n    continue\n  print(marks[i][1], end=\\\" \\\")[/CODE]",
           options: ["14", "1 amara 4 fahim", "amara fahim", "rajah", "rajah rani"],
           correctAnswer: 3,
           relatedNoteId: "note-9-8-7"
@@ -363,7 +361,7 @@ export const paper2024: Paper = {
         {
           id: "pq-2024-p1-42",
           questionNumber: 42,
-          content: `<p>පහත කේතයේ P – U ලේබලවලින් දැක්වෙන හිස්තැන් සඳහා සුදුසු ආදේශක යොදා එය ක්‍රියාත්මක කිරීමෙන්, exports_imports.txt ගොනුව භාවිත කොට පහත ප්‍රතිදානය ලබාගත හැක.</p><p><b>exports_imports.txt:</b></p><pre><code>Garments E 45%\nFuel I 20%\nMachinery I 15%\nTea E 20%\nChemicals I 10%\nRubber E 15%</code></pre><p><b>ප්‍රතිදානය:</b></p><pre><code>Garments : 45%\nTea : 20%\nRubber : 15%</code></pre><p><b>Python කේතය:</b></p>[CODE:python]P = open('exports_imports.txt','r')
+          content: `<p>පහත කේතයේ P – U ලේබලවලින් දැක්වෙන හිස්තැන් සඳහා සුදුසු ආදේශක යොදා එය ක්‍රියාත්මක කිරීමෙන්, exports_imports.txt ගොනුව භාවිත කොට පහත ප්‍රතිදානය ලබාගත හැක.</p><p><b>exports_imports.txt:</b></p><pre><code>Garments E 45%\\nFuel I 20%\\nMachinery I 15%\\nTea E 20%\\nChemicals I 10%\\nRubber E 15%</code></pre><p><b>ප්‍රතිදානය:</b></p><pre><code>Garments : 45%\\nTea : 20%\\nRubber : 15%</code></pre><p><b>Python කේතය:</b></p>[CODE:python]P = open('exports_imports.txt','r')
 while True:
   Q = P.readline()
   if not Q:

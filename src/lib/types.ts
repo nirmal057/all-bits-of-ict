@@ -88,7 +88,12 @@ export interface PaperII {
 
 export interface Paper {
   id: string;
-  title: string;
+  title: string; // This will act as the short name for the sidebar
+  examName?: {
+    sinhala: string;
+    tamil: string;
+    english: string;
+  };
   year: number;
   subject: string;
   subjectCode?: number;

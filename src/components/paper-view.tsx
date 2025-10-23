@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import React, { useState } from 'react';
@@ -27,7 +26,7 @@ import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from './ui/t
 
 
 const parseQuestionContent = (content: string) => {
-    const regex = /\[(DIAGRAM):([^\]]+)\]|\[(CODE:python|CODE:php)\]([\s\S]*?)\[\/\3\]/g;
+    const regex = /\[(DIAGRAM):([^\]]+)\]|\[(CODE:python|CODE:php|CODE:html)\]([\s\S]*?)\[\/\3\]/g;
     const parts = [];
     let lastIndex = 0;
     let match;
@@ -296,6 +295,7 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
     const isFullPaper = (p: Paper | Note): p is Paper => 'year' in p && 'content' in p && typeof p.content === 'object';
     
     if (!isFullPaper(paper)) {
+        // Handle model papers that might be structured as a simple note
         return <NoteView note={paper as Note} onQuestionLinkClick={onNoteLinkClick} />;
     }
 
@@ -317,14 +317,16 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         if (p.issuer && typeof p.issuer === 'object') {
             return p.issuer;
         }
-        if (!isModelPaper && p.issuer && typeof p.issuer === 'string') { // handle old string format
+        // This handles old string format for model papers if needed
+        if (isModelPaper && p.issuer && typeof p.issuer === 'string') { 
             return { sinhala: p.issuer, tamil: p.issuer, english: p.issuer };
         }
         return defaultIssuer;
     };
 
     const issuer = getIssuer(paper);
-    
+    const examName = paper.examName;
+
     const subjectCode = paper.subjectCode?.toString() || 'S';
     
     const time = typeof paper.time === 'string' 
@@ -349,11 +351,15 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                     </div>
 
                      <div className="paper-title-section text-center justify-center">
-                        <div className="text-center leading-tight">
-                            <p className="font-bold">{paper.title.split('/')[0]}</p>
-                            {paper.title.split('/')[1] && <p className="font-bold">{paper.title.split('/')[1]}</p>}
-                            {paper.title.split('/[2]')}
-                        </div>
+                        {examName ? (
+                            <div className="text-center leading-tight">
+                                <p className="font-bold">{examName.sinhala}, {paper.year}</p>
+                                <p className="font-bold">{examName.tamil}, {paper.year}</p>
+                                <p className="font-bold">{examName.english}, {paper.year}</p>
+                            </div>
+                        ) : (
+                             <p className="font-bold">{paper.title}</p>
+                        )}
                     </div>
 
 
@@ -397,6 +403,3 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         </div>
     );
 }
-
-
-
