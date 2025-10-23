@@ -63,7 +63,8 @@ export const paper2024_p1: Paper = {
           questionNumber: 6,
           content: "<p>අලුත්වැඩියා කිරීමකින් පසුව මේස පරිගණකයක් දෘඪ ඩිස්කයෙන් ඉතා වේගයෙන් ආරම්භ (boot) වන බව පුද්ගලයෙක් නිරීක්ෂණය කරයි. අලුත්වැඩියාවේ දී පහත කවරක් සිදු කරන්නට ඇති ද?</p>",
           options: ["RAM අඩු කර මෙහෙයුම් පද්ධතිය නැවත ස්ථාපනය කිරීම", "දෘඪ ඩිස්කය ආකෘතිකරණය (format) කිරීම පමණක්", "අලුත් CD ධාවකයක් පිහිටුවීම (install) පමණක්", "පරිගණකය තුළ ඇති කුඩා පංකාව (fan) ආදේශ කිරීම පමණක්", "දෘඪ ඩිස්කය වෙනුවට ඝන තත්ත්ව ධාවකයක් (Solid State Drive) ආදේශ කර මෙහෙයුම් පද්ධතිය නැවත ස්ථාපනය කිරීම"],
-          correctAnswer: 5
+          correctAnswer: 5,
+          relatedNoteId: "note-3-1-3"
         },
         {
           id: "pq-2024-p1-7",
@@ -86,14 +87,16 @@ export const paper2024_p1: Paper = {
           questionNumber: 9,
           content: "<p>පහත කවරක් නිවැරදි වේ ද?</p><p>I : EB7₁₆ = 1110 1011 0111₂</p><p>II : 84₁₀ = 1010100₂</p><p>III : 753₈ = 1001011₂</p>",
           options: ["I පමණි", "I සහ II පමණි", "I සහ III පමණි", "II සහ III පමණි", "I, II සහ III යන සියල්ල ම"],
-          correctAnswer: 2
+          correctAnswer: 2,
+          relatedNoteId: "note-4-2-0"
         },
         {
           id: "pq-2024-p1-10",
           questionNumber: 10,
           content: "<p>පහත වගුවේ දෙවැනි සහ තුන්වැනි පේළිවල ඉංග්‍රීසි වචන දෙකක් සහ ASCII කේතයට අනුව ඒවායේ ද්විමය නිරූපණයන් ඇත. No! හි ද්විමය නිරූපණය හිස්ව තබා ඇත.</p>[DIAGRAM:2024-p1-q10]<p>හිස්තැනට සුදුසු ආදේශකය කුමක් ද?</p>",
           options: ["0100001 1001110 1101111", "1001110 0100001 1101111", "1001110 1101111 0100001", "1101110 0100001 1101111", "1101110 1101111 0100001"],
-          correctAnswer: 3
+          correctAnswer: 3,
+          relatedNoteId: "note-3-2-0"
         },
         {
           id: "pq-2024-p1-11",
@@ -346,22 +349,7 @@ export const paper2024_p1: Paper = {
         {
           id: "pq-2024-p1-42",
           questionNumber: 42,
-          content: `<p>රූපය 42.3 හි ඇති පයිතන් කේතයේ P – U ලේබලවලින් දැක්වෙන හිස්තැන් සඳහා සුදුසු ආදේශක යොදා එය ක්‍රියාත්මක කිරීමෙන්, රූපය 42.1 හි ඇති exports_imports.txt ගොනුව භාවිත කොට රූපය 42.2 න් දැක්වෙන ප්‍රතිදානය ලබාගත හැක.</p><p><b>රූපය 42.1: exports_imports.txt ගොනුව</b></p>[CODE:text]Garments E 45%
-Fuel I 20%
-Machinery I 15%
-Tea E 20%
-Chemicals I 10%
-Rubber E 15%[/CODE]<p><b>රූපය 42.2: ප්‍රතිදානය</b></p>[CODE:text]Garments : 45%
-Tea : 20%
-Rubber : 15%[/CODE]<p><b>රූපය 42.3: පයිතන් කේතය</b></p>[CODE:python]P = open('exports_imports.txt','r')
-while True:
-  Q = P.readline()
-  if not Q:
-    R
-  item = Q.split()
-  if item[S] == "E":
-    print(item[T],":",item[U])
-P.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආදේශක දැක්වෙන වරණය කුමක් ද?</p>`,
+          content: `<p>රූපය 42.3 හි ඇති පයිතන් කේතයේ P – U ලේබලවලින් දැක්වෙන හිස්තැන් සඳහා සුදුසු ආදේශක යොදා එය ක්‍රියාත්මක කිරීමෙන්, රූපය 42.1 හි ඇති exports_imports.txt ගොනුව භාවිත කොට රූපය 42.2 න් දැක්වෙන ප්‍රතිදානය ලබාගත හැක.</p><p><b>රූපය 42.1: exports_imports.txt ගොනුව</b></p>[CODE:text]Garments E 45%\nFuel I 20%\nMachinery I 15%\nTea E 20%\nChemicals I 10%\nRubber E 15%[/CODE]<p><b>රූපය 42.2: ප්‍රතිදානය</b></p>[CODE:text]Garments : 45%\nTea : 20%\nRubber : 15%[/CODE]<p><b>රූපය 42.3: පයිතන් කේතය</b></p>[CODE:python]P = open('exports_imports.txt','r')\nwhile True:\n  Q = P.readline()\n  if not Q:\n    R\n  item = Q.split()\n  if item[S] == "E":\n    print(item[T],":",item[U])\nP.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආදේශක දැක්වෙන වරණය කුමක් ද?</p>`,
           options: ["P-file, Q-line, R-break, S-1, T-0, U-2", "P-file, Q-line, R-continue, S-2, T-1, U-3", "P-file, Q-line, R-continue, S-1, T-0, U-2", "P-line, Q-file, R-continue, S-1, T-0, U-2", "P-line, Q-file, R-break, S-1, T-0, U-2"],
           correctAnswer: 1,
           relatedNoteId: "note-9-11-0"
@@ -385,7 +373,7 @@ P.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආ�
         {
             id: "pq-2024-p1-45",
             questionNumber: 45,
-            content: "<p>එක ගොනුවක් පමණක් වෙනස් කර, සම්පූර්ණ වෙබ් අඩවියකම පෙනුම වෙනස් කිරීමට පහත කවරක් භාවිත කළ හැකි ද?</p><p>A - බාහිර (external) CSS</p><p>B – පේළිගත (inline) CSS</p><p>C – අභ්‍යන්තරික (internal) CSS</p>",
+            content: "<p>එක ගොනුවක් පමණක් වෙනස් කර, සම්පූර්ණ වෙබ් අඩවියකම පෙනුම වෙනස් කිරීමට පහත කවරක් භාවිත කළ හැකි ද?</p><p>A – බාහිර (external) CSS</p><p>B – පේළිගත (inline) CSS</p><p>C – අභ්‍යන්තරික (internal) CSS</p>",
             options: ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C යන සියල්ල ම"],
             correctAnswer: 1,
             relatedNoteId: "note-10-5-0"
@@ -394,7 +382,7 @@ P.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආ�
             id: "pq-2024-p1-46",
             questionNumber: 46,
             content: "<p>HTML පෝරමයක POST භාවිත කිරීමේ අරමුණ කුමක් ද?</p>",
-            options: ["පෝරමය ඉදිරිපත් (submit) කළ පසු තහවුරු කිරීමේ (confirmation) පණිවිඩයක් සංදර්ශනය කිරීමට", "පෝරමයේ දත්ත තිරයේ සංදර්ශනය කිරීමට", "වෙබ් පිටුව පුබුදු කිරීමට (refresh)", "සේවාදායකයෙන් (server) දත්ත ලබාගැනීමට", "පෝරමයේ දත්ත සේවාදායකයට යැවීමට"],
+            options: ["පෝරමය ඉදිරිපත් (submit) කළ පසු තහවුරු කිරීමේ (confirmation) පණිවුඩයක් සංදර්ශනය කිරීමට", "පෝරමයේ දත්ත තිරයේ සංදර්ශනය කිරීමට", "වෙබ් පිටුව පුබුදු කිරීමට (refresh)", "සේවාදායකයෙන් (server) දත්ත ලබාගැනීමට", "පෝරමයේ දත්ත සේවාදායකයට යැවීමට"],
             correctAnswer: 5,
             relatedNoteId: "note-10-7-0"
         },
@@ -433,4 +421,4 @@ P.close()[/CODE]<p>හිස්තැන් සඳහා සුදුසු ආ�
       ]
     }
   };
-    
+  
