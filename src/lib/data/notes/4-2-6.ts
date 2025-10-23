@@ -12,7 +12,9 @@ export const note_4_2_6: Note = {
       <h3>'Don't Care' කොන්දේසි භාවිතයේ වාසිය</h3>
       <p>'X' කොටුවක්, කාණ්ඩයක් සෑදීමේදී '1' කොටුවක් ලෙස සැලකිය හැක, නමුත් එය කාණ්ඩයකට ඇතුළත් කිරීම අනිවාර්ය නොවේ. මෙහි ප්‍රධාන වාසිය නම්, 'X' කොටු උපායශීලීව භාවිතා කර, <b>හැකි විශාලතම කාණ්ඩ</b> සෑදීමට හැකි වීමයි. විශාල කාණ්ඩ වලින් ලැබෙන පද වල විචල්‍යයන් අඩු බැවින්, අවසාන බූලීය ප්‍රකාශනය වඩාත් සරල වේ.</p>
 
-       <hr class="my-6"/>
+      <p class="mt-4">පහත දැක්වෙන K-Map Simulator එක භාවිතයෙන් 'X' අගයන් යොදා සිතියම් ගවේෂණය කරන්න.</p>
+      <Activity id="k-map-simulator" />
+      <hr class="my-6"/>
       <h2>උදාහරණ</h2>
 
       <div class="my-6 p-4 border rounded-lg bg-background">
@@ -61,29 +63,20 @@ export const note_4_2_6: Note = {
               <text x="75" y="225" class="font-bold text-lg">1</text><text x="125" y="225" class="font-bold text-lg">1</text>
               <text x="175" y="225" class="font-bold text-red-500">X</text><text x="225" y="225" class="font-bold text-red-500">X</text>
               <text x="75" y="175" class="font-bold text-red-500">X</text><text x="125" y="175" class="font-bold text-red-500">X</text><text x="175" y="175" class="font-bold text-red-500">X</text><text x="225" y="175" class="font-bold text-red-500">X</text>
-              <!-- Groupings -->
-              <rect x="55" y="105" width="140" height="40" rx="5" class="fill-blue-500/20 stroke-blue-500" stroke-width="2" /><rect x="55" y="205" width="190" height="40" rx="5" class="fill-green-500/20 stroke-green-500" stroke-width="2" /><rect x="155" y="55" width="90" height="40" rx="5" class="fill-purple-500/20 stroke-purple-500" stroke-width="2" /><path d="M 245 75 A 20 20 0 0 1 225 95 L 225 245 A 20 20 0 0 1 205 225 L 205 125 A 20 20 0 0 1 225 105 L 225 75" class="fill-red-500/20 stroke-red-500" stroke-width="2" />
+              <rect x="55" y="105" width="190" height="40" rx="5" class="fill-blue-500/20 stroke-blue-500" stroke-width="2" />
+              <rect x="155" y="55" width="40" height="90" rx="5" class="fill-green-500/20 stroke-green-500" stroke-width="2" />
+               <rect x="55" y="205" width="90" height="40" rx="5" class="fill-purple-500/20 stroke-purple-500" stroke-width="2" />
+                <rect x="205" y="55" width="40" height="90" rx="5" class="fill-yellow-500/20 stroke-yellow-500" stroke-width="2" />
             </svg>
         </div>
         <p><b>පැහැදිලි කිරීම:</b></p>
         <ul class="text-sm list-disc pl-5">
-            <li><b>නිල් කාණ්ඩය (කොටු 4):</b> A=0, B=1 පේළිය (m(4),m(5)) සහ X කොටු දෙකක්. මෙහි A'B නියතයි. පදය: <b>A'B</b>.</li>
-            <li><b>කොළ කාණ්ඩය (කොටු 4):</b> A=1, B=0 පේළිය (m(8),m(9)) සහ X කොටු දෙකක්. මෙහි AB' නියතයි. පදය: <b>AB'</b>.</li>
-            <li><b>දම් කාණ්ඩය (කොටු 2):</b> A=0, B=0, C=1 පේළිය (m(2),m(3)). මෙහි A'C නියතයි. පදය: <b>A'C</b>. (මෙය A'B'C නොවේ) A'C නියත නොවේ. A=0, B=0 පේළිය, C=1 තීරුව සහ C=1, D=1, B=1 තීරුව. No. The group is A'BC' (010) and A'BC (011). m(2)=0010, m(3)=0011, m(4)=0100, m(5)=0101, m(6)=0110, m(8)=1000, m(9)=1001.
-            Let's recheck. g segment is lit for 2,3,4,5,6,8,9. Correct. 
-            Group 1 (Red): m(2), m(3), m(6), m(7)=X. Group of 4. A=0 is constant. C=1 is constant. B changes, D changes. Term is A'C.
-            Group 2 (Blue): m(4), m(5), m(6), m(7)=X. Group of 4. A=0, B=1 constant. C, D change. Term is A'B.
-            Group 3 (Green): m(8), m(9), m(12)=X, m(13)=X. Group of 4. A=1, C=0 constant. B,D change. Term is AC'.
-            Group 4 (Purple): m(5), m(7)=X, m(13)=X, m(15)=X. Group of 4. B=1, D=1 constant. A,C change. Term is BD.
-            So, g = A'C + A'B + AC' + BD. This is a possible solution. Let's find a simpler one.
-            Group (Blue) m(2),m(3),m(6),m(7)=X: A'C.
-            Group (Green) m(4),m(5),m(6),m(7)=X: A'B.
-            Let's try to cover the rest. m(8), m(9) remain.
-            Group (Purple) m(8),m(9),m(10)=X,m(11)=X: A, D' constant. Term is AD'.
-            Final: Z = A'C + A'B + AD'. This seems more minimal. Let me use this for the explanation.
-            </li>
+            <li><b>නිල් කාණ්ඩය:</b> m(4), m(5), m(6) සහ m(7)=X. මෙම 1x4 කාණ්ඩයෙන් ලැබෙන පදය <b>A'B</b> වේ.</li>
+            <li><b>කොළ කාණ්ඩය:</b> m(2), m(3), m(6) සහ m(7)=X. මෙම 2x2 කාණ්ඩයෙන් ලැබෙන පදය <b>A'C</b> වේ.</li>
+            <li><b>දම් කාණ්ඩය:</b> m(8), m(9) සහ m(10)=X, m(11)=X. මෙම 1x4 කාණ්ඩයෙන් ලැබෙන පදය <b>AD'</b> වේ.</li>
         </ul>
-        <p class="font-bold text-center mt-2 text-lg">Z = A'C + A'B + AD'</p>
+        <p>මෙහිදී, සියලුම '1' කොටු ආවරණය වී ඇති නිසා, අපට සරලම ප්‍රකාශනය ලැබේ.</p>
+        <p class="font-bold text-center mt-2 text-lg">Z = A'B + A'C + AD'</p>
       </div>
 
        <div class="my-6 p-4 border rounded-lg bg-background">
@@ -96,7 +89,6 @@ export const note_4_2_6: Note = {
               <text x="75" y="75" class="font-bold text-red-500">X</text><text x="125" y="75" class="font-bold">1</text><text x="175" y="75" class="font-bold">1</text><text x="225" y="75" class="font-bold text-red-500">X</text>
               <text x="125" y="125" class="font-bold text-red-500">X</text><text x="175" y="125" class="font-bold">1</text>
               <text x="175" y="175" class="font-bold">1</text><text x="175" y="225" class="font-bold">1</text>
-              <rect x="55" y="55" width="40" height="40" rx="5" class="fill-blue-500/20 stroke-blue-500" stroke-width="2" />
               <rect x="155" y="55" width="40" height="190" rx="5" class="fill-green-500/20 stroke-green-500" stroke-width="2" />
             </svg>
         </div>

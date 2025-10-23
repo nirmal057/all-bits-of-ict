@@ -26,15 +26,8 @@ export const note_4_2_3: Note = {
           <text x="125" y="125" text-anchor="middle" class="fill-muted-foreground">AB</text>
         </svg>
       </div>
-
-      <h3>කාණ්ඩ කිරීමේ නීති (Grouping Rules)</h3>
-      <ol class="list-decimal list-inside space-y-2">
-        <li><b>කාණ්ඩයේ ප්‍රමාණය:</b> යාබද '1' කොටු, දෙකේ බලයන්හි (1, 2, 4, 8...) ප්‍රමාණයේ කාණ්ඩ වලට එකතු කරන්න. 2-විචල්‍ය සිතියමක, උපරිම කාණ්ඩ ප්‍රමාණය 4කි.</li>
-        <li><b>කාණ්ඩයේ හැඩය:</b> කාණ්ඩ, සෘජුකෝණාස්‍ර හෝ හතරැස් විය යුතුය. විකර්ණ (diagonal) කාණ්ඩ සෑදිය නොහැක.</li>
-        <li><b>විශාලතම කාණ්ඩ:</b> හැකි සෑම විටම විශාලතම කාණ්ඩ සෑදීමට උත්සාහ කරන්න.</li>
-        <li><b>අතිච්ඡාදනය (Overlapping):</b> විශාලම හැකි කාණ්ඩ සෑදීම සඳහා, කාණ්ඩ එකිනෙක මතින් යාමට (overlap) අවසර ඇත.</li>
-        <li><b>අවම කාණ්ඩ ගණන:</b> සිතියමේ ඇති සෑම '1' කොටුවක්ම අවම වශයෙන් එක් කාණ්ඩයකට හෝ ඇතුළත් වන පරිදි, හැකි අවම කාණ්ඩ සංඛ්‍යාවක් සාදන්න.</li>
-      </ol>
+      <p>පහත දැක්වෙන K-Map Simulator එක භාවිතයෙන් විවිධ ප්‍රකාශන ඇතුළත් කර, ඒවායේ සිතියම් සහ සරල කළ ප්‍රතිඵල නිරීක්ෂණය කරන්න.</p>
+      <Activity id="k-map-simulator" defaultVars="2" />
       <hr class="my-6"/>
       <h2>උදාහරණ</h2>
       
@@ -118,4 +111,3 @@ export const note_4_2_3: Note = {
     tags: ["k-map", "boolean algebra", "2-variable", "simplification"],
     relatedQuestions: [],
 };
-    

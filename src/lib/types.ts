@@ -19,7 +19,8 @@ export type Activity =
   | 'tool-sql-sandbox'
   | 'activity-memory-access-simulator'
   | 'activity-character-encoder'
-  | 'activity-binary-calculator';
+  | 'activity-binary-calculator'
+  | 'k-map-simulator';
 
 
 export interface Note {

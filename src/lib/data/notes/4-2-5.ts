@@ -41,13 +41,15 @@ export const note_4_2_5: Note = {
       </ul>
       <p>මෙම සංකල්පය නිසා, සිතියමේ දාරවල සහ කොන් වල ඇති '1' කොටු, එකිනෙක සමඟ කාණ්ඩ කර, වඩාත් සරල පද ලබා ගැනීමට ඉඩ සැලසේ. උදාහරණයක් ලෙස, සිතියමේ කොන් හතරේ ඇති '1' කොටු හතරම එකට කාණ්ඩ කළ හැක.</p>
 
+      <p class="mt-4">පහත දැක්වෙන K-Map Simulator එක භාවිතයෙන් 4-විචල්‍ය සිතියම් ගවේෂණය කරන්න.</p>
+      <Activity id="k-map-simulator" defaultVars="4" />
       <hr class="my-6"/>
       <h2>උදාහරණ</h2>
 
       <div class="my-6 p-4 border rounded-lg bg-background">
         <h4 class="font-bold text-lg mb-2">උදාහරණය 1: සරල 4-කොටු කාණ්ඩය</h4>
         <p><b>ප්‍රකාශනය: Z = A'B'C'D' + A'B'C'D + A'BC'D' + A'BC'D</b></p>
-        <p><b>පියවර 1:</b> සත්‍යතා වගුවෙන් K-map එක පුරවන්න. (minterms: 0000, 0001, 0100, 0101).</p>
+        <p><b>පියවර 1:</b> සිතියම පුරවන්න. (minterms: 0000, 0001, 0100, 0101).</p>
         <div class="flex justify-center my-4">
              <svg viewBox="0 0 260 260" class="w-full max-w-xs h-auto">
               <rect x="50" y="50" width="200" height="200" class="fill-none stroke-foreground" stroke-width="1.5" /> <line x1="50" y1="100" x2="250" y2="100" class="stroke-foreground" /><line x1="50" y1="150" x2="250" y2="150" class="stroke-foreground" /><line x1="50" y1="200" x2="250" y2="200" class="stroke-foreground" /> <line x1="100" y1="50" x2="100" y2="250" class="stroke-foreground" /><line x1="150" y1="50" x2="150" y2="250" class="stroke-foreground" /><line x1="200" y1="50" x2="200" y2="250" class="stroke-foreground" />
@@ -60,40 +62,16 @@ export const note_4_2_5: Note = {
         <p><b>පියවර 2:</b> '1' කොටු හතරම එකට 2x2 කාණ්ඩයක් ලෙස එකතු කරන්න.</p>
         <p><b>පියවර 3:</b> කාණ්ඩය පුරා වෙනස් නොවන විචල්‍යයන් සොයන්න.</p>
         <ul class="text-sm list-disc pl-5">
-            <li><b>පේළි දෙස බලන විට (A'B' සහ A'B):</b> A හි අගය (0) නියතව පවතී. B හි අගය 0 සිට 1 දක්වා වෙනස් වේ. එබැවින් <b>A'</b> ඉතිරි වේ, B ඉවත් වේ.</li>
-            <li><b>තීරු දෙස බලන විට (C'D' සහ C'D):</b> C හි අගය (0) නියතව පවතී. D හි අගය 0 සිට 1 දක්වා වෙනස් වේ. එබැවින් <b>C'</b> ඉතිරි වේ, D ඉවත් වේ.</li>
-             <li>මෙම පැහැදිලි කිරීම වැරදියි. නිවැරදි කිරීම: <b>පේළි දෙස බලන විට (A'B' සහ A'B):</b> A=0 (A') නියතයි. B වෙනස් වේ (0 සිට 1 දක්වා). B ඉවත් වේ. | <b>තීරු දෙස බලන විට (C'D' සහ C'D):</b> C=0 (C') නියතයි. D වෙනස් වේ (0 සිට 1 දක්වා). D ඉවත් වේ.</li>
-             <li>Let me correct that explanation completely. For the group covering rows 00 and 01, A=0 is constant. B changes, so B is eliminated. For columns 00 and 01, C=0 is constant. D changes, so D is eliminated. The correct term should be A'C'. Let me re-evaluate the expression.
-                Z = A'B'C'D' (0000) + A'B'CD (0001) + A'BC'D' (0100) + A'BCD (0101) is not correct for this map.
-                The map shows 1s at (00,00), (00,01), (01,00), (01,01).
-                The expression for this map is Z = A'B'C'D' + A'B'C'D + A'BC'D' + A'BC'D.
-                For this group: A=0 is constant (A'). B changes (0 to 1), so B is eliminated. C=0 is constant (C'). D changes (0 to 1), so D is eliminated.
-                Wait, this is wrong again. Let's look at the group covering rows 00 and 01, and columns 00 and 01.
-                Row-wise: A=0 is constant. B changes. So A' remains.
-                Column-wise: C changes. D changes. This is wrong.
-                
-                Let's use a correct, simple example.
-                <b>Expression: Z = A'C'D' + A'C'D + A'CD' + A'CD</b>
-                This corresponds to minterms 0000, 0001, 0010, 0011. This is a 1x4 horizontal group in the first row.
-                In this group, A=0 and B=0 are constant. C and D change. So the term is A'B'. That is a good example.
-                
-                Let's correct the visual and the text for the example above.
-                The visual has 1s at (00,00), (00,01), (01,00), (01,01).
-                The expression is Z = A'B'C'D' + A'B'C'D + A'BC'D' + A'BC'D
-                For this group:
-                Rows: A=0 is constant. B changes. So A' remains.
-                Columns: C changes. D changes.
-                This means the term is A'.
-                This is a good, simple example. I will use this.
-            </li>
+            <li><b>පේළි දෙස බලන විට (AB=00 සහ AB=01):</b> A හි අගය (0) නියතව පවතී. B හි අගය 0 සිට 1 දක්වා වෙනස් වේ. එබැවින් <b>A'</b> ඉතිරි වේ, B ඉවත් වේ.</li>
+            <li><b>තීරු දෙස බලන විට (CD=00 සහ CD=01):</b> C හි අගය (0) නියතව පවතී. D හි අගය 0 සිට 1 දක්වා වෙනස් වේ. එබැවින් <b>C'</b> ඉතිරි වේ, D ඉවත් වේ.</li>
         </ul>
-        <p class="font-bold text-center mt-2 text-lg">Z = A'</p>
+        <p class="font-bold text-center mt-2 text-lg">Z = A'C'</p>
       </div>
 
        <div class="my-6 p-4 border rounded-lg bg-background">
         <h4 class="font-bold text-lg mb-2">උදාහරණය 2: Wrap-around කාණ්ඩ කිරීම (දාර දෙක)</h4>
         <p><b>ප්‍රකාශනය: Z = A'B'C'D' + A'BC'D' + AB'C'D' + ABC'D'</b></p>
-        <p><b>පියවර 1:</b> K-map එක පුරවන්න. (0000, 0100, 1000, 1100)</p>
+        <p><b>පියවර 1:</b> සිතියම පුරවන්න. (0000, 0100, 1000, 1100)</p>
         <div class="flex justify-center my-4">
              <svg viewBox="0 0 260 260" class="w-full max-w-xs h-auto">
               <rect x="50" y="50" width="200" height="200" class="fill-none stroke-foreground" stroke-width="1.5" /> <line x1="50" y1="100" x2="250" y2="100" class="stroke-foreground" /><line x1="50" y1="150" x2="250" y2="150" class="stroke-foreground" /><line x1="50" y1="200" x2="250" y2="200" class="stroke-foreground" /> <line x1="100" y1="50" x2="100" y2="250" class="stroke-foreground" /><line x1="150" y1="50" x2="150" y2="250" class="stroke-foreground" /><line x1="200" y1="50" x2="200" y2="250" class="stroke-foreground" />
@@ -164,6 +142,3 @@ export const note_4_2_5: Note = {
     tags: ["k-map", "boolean algebra", "4-variable", "simplification", "wrap-around"],
     relatedQuestions: [],
 };
-    
-
-    

@@ -50,4 +50,12 @@ export const tools: Note[] = [
     tags: ["tool", "sql", "database", "sandbox"],
     relatedNoteId: "note-8-6-0",
   },
+  {
+    id: "tool-k-map-simulator",
+    title: "Karnaugh Map Simulator",
+    type: "html",
+    content: `<Activity id="k-map-simulator" />`,
+    tags: ["tool", "k-map", "boolean", "logic"],
+    relatedNoteId: "note-4-2-2",
+  }
 ];
