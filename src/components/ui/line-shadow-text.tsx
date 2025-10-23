@@ -18,14 +18,15 @@ export function LineShadowText({
   as: Component = "span",
   ...props
 }: LineShadowTextProps) {
-  const MotionComponent = motion(Component as React.ElementType);
-  const content = typeof children === "string" ? children : null
+  const content = typeof children === "string" ? children : null;
 
   if (!content) {
     // Or handle non-string children differently
     // For now, let's just render children without the effect if they are not a string
     return <Component className={className}>{children}</Component>;
   }
+
+  const MotionComponent = motion[Component as keyof typeof motion];
 
 
   return (
