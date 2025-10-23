@@ -11,45 +11,40 @@ export const note_1_1_3: Note = {
 
       <div class="my-6 p-4 border rounded-lg bg-muted/30 text-center not-prose flex flex-col items-center">
         <h3 class="font-bold text-lg mb-4">දත්ත වර්ගීකරණ ධූරාවලිය</h3>
-        <div class="p-2 border rounded-md bg-background shadow-sm font-semibold inline-block">දත්ත (Data)</div>
-        <div class="w-px h-6 bg-foreground"></div>
-        <div class="w-full max-w-sm h-px bg-foreground"></div>
-        <div class="w-full max-w-sm flex justify-around">
-            <div class="w-1/2 h-6 border-r border-foreground"></div>
-            <div class="w-1/2 h-6"></div>
-        </div>
-        <div class="w-full max-w-sm flex justify-around">
-            <div class="relative w-1/2">
-                <div class="absolute top-0 left-1/2 w-px h-6 bg-foreground -translate-x-1/2"></div>
-                <div class="p-2 border rounded-md bg-background shadow-sm inline-block">ගුණාත්මක (Qualitative)</div>
-            </div>
-            <div class="relative w-1/2">
-                <div class="absolute top-0 left-1/2 w-px h-6 bg-foreground -translate-x-1/2"></div>
-                 <div class="p-2 border rounded-md bg-background shadow-sm inline-block">ප්‍රමාණාත්මක (Quantitative)</div>
-            </div>
-        </div>
-        <div class="w-full max-w-sm flex justify-end">
-            <div class="relative w-1/2">
-                <div class="absolute top-0 left-1/2 w-px h-6 bg-foreground -translate-x-1/2"></div>
-                <div class="absolute top-6 left-1/4 w-1/2 h-px bg-foreground"></div>
-                 <div class="absolute top-6 left-1/4 w-px h-6 bg-foreground"></div>
-                 <div class="absolute top-6 right-1/4 w-px h-6 bg-foreground"></div>
-            </div>
-        </div>
-         <div class="w-full max-w-sm flex justify-end mt-12">
-             <div class="relative w-1/2 flex justify-around">
-                 <div class="relative">
-                     <div class="absolute -top-6 left-1/2 w-px h-6 bg-foreground -translate-x-1/2"></div>
-                     <div class="p-2 border rounded-md bg-background shadow-sm inline-block text-sm">විවික්ත (Discrete)</div>
-                 </div>
-                <div class="relative">
-                    <div class="absolute -top-6 left-1/2 w-px h-6 bg-foreground -translate-x-1/2"></div>
-                    <div class="p-2 border rounded-md bg-background shadow-sm inline-block text-sm">සන්තතික (Continuous)</div>
-                </div>
-            </div>
-        </div>
-    </div>
+        <svg viewBox="0 0 400 220" class="w-full max-w-lg h-auto">
+            <!-- Main Box -->
+            <rect x="125" y="10" width="150" height="40" rx="5" class="fill-card stroke-foreground" />
+            <text x="200" y="35" text-anchor="middle" class="font-semibold">දත්ත (Data)</text>
 
+            <!-- Lines to main branches -->
+            <line x1="200" y1="50" x2="200" y2="70" class="stroke-foreground" />
+            <line x1="100" y1="70" x2="300" y2="70" class="stroke-foreground" />
+            
+            <!-- Qualitative Branch -->
+            <line x1="100" y1="70" x2="100" y2="90" class="stroke-foreground" />
+            <rect x="25" y="90" width="150" height="40" rx="5" class="fill-card stroke-foreground" />
+            <text x="100" y="115" text-anchor="middle">ගුණාත්මක (Qualitative)</text>
+
+            <!-- Quantitative Branch -->
+            <line x1="300" y1="70" x2="300" y2="90" class="stroke-foreground" />
+            <rect x="225" y="90" width="150" height="40" rx="5" class="fill-card stroke-foreground" />
+            <text x="300" y="115" text-anchor="middle">ප්‍රමාණාත්මක (Quantitative)</text>
+
+            <!-- Lines to sub-branches -->
+            <line x1="300" y1="130" x2="300" y2="150" class="stroke-foreground" />
+            <line x1="250" y1="150" x2="350" y2="150" class="stroke-foreground" />
+
+            <!-- Discrete Branch -->
+            <line x1="250" y1="150" x2="250" y2="170" class="stroke-foreground" />
+            <rect x="190" y="170" width="120" height="40" rx="5" class="fill-card stroke-foreground" />
+            <text x="250" y="195" text-anchor="middle" class="text-sm">විවික්ත (Discrete)</text>
+
+            <!-- Continuous Branch -->
+            <line x1="350" y1="150" x2="350" y2="170" class="stroke-foreground" />
+            <rect x="290" y="170" width="120" height="40" rx="5" class="fill-card stroke-foreground" />
+            <text x="350" y="195" text-anchor="middle" class="text-sm">සන්තතික (Continuous)</text>
+        </svg>
+    </div>
 
       <h3>1. ගුණාත්මක දත්ත (Qualitative Data)</h3>
       <p>සංඛ්‍යාත්මකව මැනිය නොහැකි, නමුත් ඒවායේ ගුණාංග, ලක්ෂණ, හෝ වර්ගය අනුව විස්තර කළ හැකි දත්ත වේ. මේවා බොහෝ විට නිරීක්ෂණ, විස්තර, සහ මත පදනම් වේ. "ඇයි?" සහ "කෙසේද?" යන ප්‍රශ්න වලට පිළිතුරු සපයයි.</p>
