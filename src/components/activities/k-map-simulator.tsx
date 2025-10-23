@@ -32,32 +32,10 @@ const getVarNames = (numVars: number) =>
 const indexToBinary = (index: number, numVars: number) => 
   index.toString(2).padStart(numVars, '0');
 
-const getKMapPosition = (index: number, numVars: number): { row: number; col: number } => {
-  if (numVars <= 3) {
-    const row = index >> (numVars === 2 ? 1 : 2);
-    const col = index & (numVars === 2 ? 1 : 3);
-    return { row, col: numVars === 2 ? col : GRAY_CODE_MAP[col] };
-  } else {
-    const row = index >> 2;
-    const col = index & 3;
-    return { row: GRAY_CODE_MAP[row], col: GRAY_CODE_MAP[col] };
-  }
-};
-
-const positionToIndex = (row: number, col: number, numVars: number, rows: number, cols: number): number => {
-    // This function had a bug in 3-var mapping, it's corrected now.
-    if (numVars === 2) {
-      const realRow = GRAY_CODE_MAP.indexOf(row);
-      const realCol = GRAY_CODE_MAP.indexOf(col);
-      return realRow * 2 + realCol;
-    } else if (numVars === 3) {
-      const realCol = GRAY_CODE_MAP.indexOf(col);
-      return row * 4 + realCol;
-    } else { // numVars === 4
-      const realRow = GRAY_CODE_MAP.indexOf(row);
-      const realCol = GRAY_CODE_MAP.indexOf(col);
-      return realRow * 4 + realCol;
-    }
+const positionToIndex = (row: number, col: number, numVars: number): number => {
+    if (numVars === 2) return row * 2 + col;
+    if (numVars === 3) return row * 4 + GRAY_CODE_MAP.indexOf(col);
+    return GRAY_CODE_MAP.indexOf(row) * 4 + GRAY_CODE_MAP.indexOf(col);
 };
 
 const getTermForGroup = (cells: number[], numVars: number): string => {
@@ -77,181 +55,6 @@ const getTermForGroup = (cells: number[], numVars: number): string => {
   return term;
 };
 
-// --- CORE QUINE-MCCLUSKEY BASED SOLVER ---
-
-/**
- * Finds all possible groups (prime implicants) in the K-Map.
- */
-const findAllPrimeImplicants = (
-  minterms: number[],
-  dontCares: number[],
-  numVars: number
-): PrimeImplicant[] => {
-  const allTerms = [...minterms, ...dontCares];
-  const primeImplicants: PrimeImplicant[] = [];
-  const coveredByLargerGroup = new Set<string>();
-
-  const groupSizes = [16, 8, 4, 2, 1].filter(s => s <= allTerms.length);
-  const rows = numVars > 2 ? 4 : 2;
-  const cols = numVars >= 3 ? 4 : 2;
-
-  for (const size of groupSizes) {
-    const dimensions = [];
-    if (size === 1) dimensions.push([1, 1]);
-    if (size === 2) dimensions.push([1, 2], [2, 1]);
-    if (size === 4) dimensions.push([2, 2], [1, 4], [4, 1]);
-    if (size === 8) dimensions.push([2, 4], [4, 2]);
-    if (size === 16) dimensions.push([4, 4]);
-
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        for (const [h, w] of dimensions) {
-          if (h > rows || w > cols) continue;
-
-          const cells: number[] = [];
-          let isValid = true;
-          for (let dr = 0; dr < h; dr++) {
-            for (let dc = 0; dc < w; dc++) {
-              const row = (r + dr) % rows;
-              const col = (c + dc) % cols;
-              const idx = positionToIndex(row, col, numVars, rows, cols);
-              if (!allTerms.includes(idx)) {
-                isValid = false;
-                break;
-              }
-              cells.push(idx);
-            }
-            if (!isValid) break;
-          }
-          
-          if (isValid) {
-            const key = cells.sort((a, b) => a - b).join(',');
-            if(size > 1) {
-              for (const cell of cells) {
-                  coveredByLargerGroup.add(cell.toString());
-              }
-            }
-            primeImplicants.push({
-              term: getTermForGroup(cells, numVars),
-              cells,
-              covers: cells.filter(cell => minterms.includes(cell)),
-            });
-          }
-        }
-      }
-    }
-  }
-
-  const uniquePIs = new Map<string, PrimeImplicant>();
-  primeImplicants.forEach(pi => {
-      if (pi.covers.length > 0) {
-        const key = pi.cells.sort((a,b)=>a-b).join(',');
-        if (!uniquePIs.has(key)) {
-            if(pi.cells.length === 1 && coveredByLargerGroup.has(key)) return;
-            uniquePIs.set(key, pi);
-        }
-      }
-  });
-
-  return Array.from(uniquePIs.values());
-};
-
-/**
- * Selects the minimal set of prime implicants to cover all minterms.
- */
-const selectMinimalCover = (
-  primeImplicants: PrimeImplicant[],
-  minterms: number[]
-): { finalGroups: PrimeImplicant[]; steps: string[] } => {
-  const steps: string[] = [];
-  let uncoveredMinterms = new Set(minterms);
-  const finalGroups: PrimeImplicant[] = [];
-
-  // 1. Find Essential Prime Implicants
-  const essentialPIs: PrimeImplicant[] = [];
-  for (const minterm of uncoveredMinterms) {
-    const coveringPIs = primeImplicants.filter(pi => pi.covers.includes(minterm));
-    if (coveringPIs.length === 1) {
-      const essentialPI = coveringPIs[0];
-      if (!essentialPIs.some(pi => pi.term === essentialPI.term)) {
-        essentialPIs.push(essentialPI);
-      }
-    }
-  }
-
-  if(essentialPIs.length > 0){
-    steps.push(`Found ${essentialPIs.length} essential prime implicant(s): ${essentialPIs.map(p => p.term).join(', ')}. These must be in the solution.`);
-    essentialPIs.forEach(pi => {
-        finalGroups.push(pi);
-        pi.covers.forEach(m => uncoveredMinterms.delete(m));
-    });
-  } else {
-    steps.push("No essential prime implicants found. Proceeding to select a minimal cover.");
-  }
-
-
-  // 2. Cover remaining minterms using a greedy approach
-  while (uncoveredMinterms.size > 0) {
-    const remainingPIs = primeImplicants.filter(p => !finalGroups.some(fg => fg.term === p.term));
-    if (remainingPIs.length === 0) break;
-    
-    let bestPI: PrimeImplicant | undefined;
-    let maxCovered = 0;
-
-    for(const pi of remainingPIs) {
-        const coveredCount = pi.covers.filter(m => uncoveredMinterms.has(m)).length;
-        if(coveredCount > maxCovered) {
-            maxCovered = coveredCount;
-            bestPI = pi;
-        }
-    }
-    
-    if(!bestPI || maxCovered === 0) break; 
-
-    steps.push(`To cover remaining minterms, selected group '${bestPI.term}' which covers ${maxCovered} new uncovered minterm(s).`);
-    finalGroups.push(bestPI);
-    bestPI.covers.forEach(m => uncoveredMinterms.delete(m));
-  }
-
-  return { finalGroups, steps };
-};
-
-
-const solveKMap = (values: KMapValue[], numVars: number): { simplified: string; groups: Group[]; steps: string[] } => {
-  const minterms = values.map((v, i) => v === '1' ? i : -1).filter(i => i !== -1);
-  const dontCares = values.map((v, i) => v === 'X' ? i : -1).filter(i => i !== -1);
-  
-  if (minterms.length === 0) {
-    return { simplified: '0', groups: [], steps: ['No minterms (1s) found. Result is 0.'] };
-  }
-  
-  if (minterms.length + dontCares.length === Math.pow(2, numVars)) {
-      return { simplified: '1', groups: [], steps: ["All cells are 1s or X's. Result is 1."]}
-  }
-
-  let steps: string[] = [`Minterms: ${minterms.join(', ')}`, `Don't Cares: ${dontCares.join(', ')}`];
-
-  // Stage 1: Find all prime implicants
-  const primeImplicants = findAllPrimeImplicants(minterms, dontCares, numVars);
-  steps.push(`Found ${primeImplicants.length} prime implicant(s): ${primeImplicants.map(p => p.term).join(', ')}`);
-  
-  // Stage 2: Select the minimal cover
-  const { finalGroups, steps: coverSteps } = selectMinimalCover(primeImplicants, minterms);
-  steps = [...steps, ...coverSteps];
-  
-  const finalTerms = finalGroups.map(g => g.term).filter(Boolean);
-  const simplified = finalTerms.length > 0 ? [...new Set(finalTerms)].join(' + ') : '1';
-
-  const coloredGroups: Group[] = finalGroups.map((g, i) => ({
-    ...g,
-    color: COLORS[i % COLORS.length],
-  }));
-
-  steps.push(`Final simplified expression: ${simplified}`);
-
-  return { simplified, groups: coloredGroups, steps };
-};
-
 const mapToSOP = (map: KMapValue[], numVars: number): string => {
     const varNames = getVarNames(numVars);
     const terms: string[] = [];
@@ -267,6 +70,180 @@ const mapToSOP = (map: KMapValue[], numVars: number): string => {
     });
     return terms.join(' + ');
 };
+
+// --- CORE QUINE-MCCLUSKEY BASED SOLVER ---
+
+/**
+ * FIX IMPLEMENTED HERE: Finds ONLY true prime implicants.
+ * This function was rewritten to generate all possible rectangular groups and then
+ * explicitly filter out any group that is a subset of a larger one. This ensures
+ * the list passed to the next stage is correct, fixing the primary bug.
+ */
+const findAllPrimeImplicants = (
+  minterms: number[],
+  dontCares: number[],
+  numVars: number
+): PrimeImplicant[] => {
+  const allTerms = new Set([...minterms, ...dontCares]);
+  const allPossibleGroups: { cells: number[] }[] = [];
+
+  const rows = numVars > 2 ? 4 : 2;
+  const cols = numVars >= 3 ? 4 : 2;
+
+  // 1. Generate all valid rectangular groups of every possible size
+  for (let h = 1; h <= rows; h *= 2) {
+    for (let w = 1; w <= cols; w *= 2) {
+      if (h * w === 1 && minterms.length === 0) continue;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const cells: number[] = [];
+          let isValid = true;
+          for (let dr = 0; dr < h; dr++) {
+            for (let dc = 0; dc < w; dc++) {
+              const row = (r + dr) % rows;
+              const col = (c + dc) % cols;
+              const idx = positionToIndex(row, col, numVars);
+              if (!allTerms.has(idx)) {
+                isValid = false;
+                break;
+              }
+              cells.push(idx);
+            }
+            if (!isValid) break;
+          }
+          if (isValid) {
+            allPossibleGroups.push({ cells: [...new Set(cells)].sort((a, b) => a - b) });
+          }
+        }
+      }
+    }
+  }
+
+  // 2. Filter out groups that are subsets of larger groups to find true PIs
+  const primeImplicants: PrimeImplicant[] = [];
+  const uniqueKeys = new Set<string>();
+
+  allPossibleGroups.sort((a, b) => b.cells.length - a.cells.length); // Process largest groups first
+
+  for (const group of allPossibleGroups) {
+    const isSubset = allPossibleGroups.some(otherGroup => 
+      group.cells.length < otherGroup.cells.length && 
+      group.cells.every(cell => otherGroup.cells.includes(cell))
+    );
+
+    if (!isSubset) {
+      const key = group.cells.join(',');
+      if (!uniqueKeys.has(key)) {
+        const covers = group.cells.filter(cell => minterms.includes(cell));
+        if (covers.length > 0) { // Must cover at least one '1'
+          primeImplicants.push({
+            term: getTermForGroup(group.cells, numVars),
+            cells: group.cells,
+            covers,
+          });
+          uniqueKeys.add(key);
+        }
+      }
+    }
+  }
+
+  return primeImplicants;
+};
+
+
+/**
+ * FIX IMPLEMENTED HERE: Selects the minimal cover.
+ * Because it now receives a correct list of prime implicants, the logic to find
+ * essential PIs works correctly. The fallback for non-essential cases is also
+ * more robust, prioritizing larger groups.
+ */
+const selectMinimalCover = (
+  primeImplicants: PrimeImplicant[],
+  minterms: number[]
+): { finalGroups: PrimeImplicant[]; steps: string[] } => {
+  const steps: string[] = [];
+  let uncoveredMinterms = new Set(minterms);
+  const finalGroups: PrimeImplicant[] = [];
+
+  // 1. Find and select Essential Prime Implicants
+  const mintermCoverageCount: { [key: number]: PrimeImplicant[] } = {};
+  minterms.forEach(m => { mintermCoverageCount[m] = []; });
+  primeImplicants.forEach(pi => {
+      pi.covers.forEach(m => {
+          mintermCoverageCount[m].push(pi);
+      });
+  });
+
+  const essentialPIs = new Map<string, PrimeImplicant>();
+  Object.values(mintermCoverageCount).forEach(coveringPIs => {
+    if (coveringPIs.length === 1) {
+      essentialPIs.set(coveringPIs[0].term, coveringPIs[0]);
+    }
+  });
+
+  if(essentialPIs.size > 0){
+    const essentialTerms = Array.from(essentialPIs.keys());
+    steps.push(`Found ${essentialTerms.length} essential prime implicant(s): ${essentialTerms.join(', ')}. These must be in the solution.`);
+    essentialPIs.forEach(pi => {
+        finalGroups.push(pi);
+        pi.covers.forEach(m => uncoveredMinterms.delete(m));
+    });
+  } else {
+    steps.push("No essential prime implicants found. Proceeding to select a minimal cover.");
+  }
+
+  // 2. Cover remaining minterms using a greedy approach (Petrick's method is too complex for this scope)
+  // Prioritize PIs that cover the most remaining minterms.
+  let remainingPIs = primeImplicants
+    .filter(p => !finalGroups.some(fg => fg.term === p.term))
+    .sort((a,b) => b.cells.length - a.cells.length); // Prioritize larger groups
+
+  while (uncoveredMinterms.size > 0 && remainingPIs.length > 0) {
+    let bestPI = remainingPIs[0];
+    let maxCovered = 0;
+
+    for(const pi of remainingPIs) {
+        const coveredCount = pi.covers.filter(m => uncoveredMinterms.has(m)).length;
+        if(coveredCount > maxCovered) {
+            maxCovered = coveredCount;
+            bestPI = pi;
+        }
+    }
+    
+    if(!bestPI || maxCovered === 0) break; 
+
+    steps.push(`To cover remaining minterms, selected group '${bestPI.term}' which covers ${maxCovered} new uncovered minterm(s).`);
+    finalGroups.push(bestPI);
+    bestPI.covers.forEach(m => uncoveredMinterms.delete(m));
+    remainingPIs = remainingPIs.filter(p => p.term !== bestPI.term);
+  }
+
+  return { finalGroups, steps };
+};
+
+
+const solveKMap = (values: KMapValue[], numVars: number): { simplified: string; groups: Group[]; steps: string[] } => {
+  const minterms = values.map((v, i) => v === '1' ? i : -1).filter(i => i !== -1);
+  const dontCares = values.map((v, i) => v === 'X' ? i : -1).filter(i => i !== -1);
+  
+  if (minterms.length === 0) return { simplified: '0', groups: [], steps: ['No minterms (1s) found. Result is 0.'] };
+  if (minterms.length + dontCares.length === Math.pow(2, numVars)) return { simplified: '1', groups: [], steps: ["All cells are 1s or X's. Result is 1."]}
+
+  let steps: string[] = [`Minterms: ${minterms.join(', ')}`, `Don't Cares: ${dontCares.join(', ')}`];
+  const primeImplicants = findAllPrimeImplicants(minterms, dontCares, numVars);
+  steps.push(`Found ${primeImplicants.length} prime implicant(s): ${primeImplicants.map(p => p.term).join(', ')}`);
+  
+  const { finalGroups, steps: coverSteps } = selectMinimalCover(primeImplicants, minterms);
+  steps.push(...coverSteps);
+  
+  const finalTerms = finalGroups.map(g => g.term).filter(Boolean);
+  const simplified = finalTerms.length > 0 ? [...new Set(finalTerms)].join(' + ') : '1';
+
+  const coloredGroups: Group[] = finalGroups.map((g, i) => ({ ...g, color: COLORS[i % COLORS.length] }));
+  steps.push(`Final simplified expression: ${simplified}`);
+  return { simplified, groups: coloredGroups, steps };
+};
+
 
 // --- REACT COMPONENT ---
 export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPrintView?: boolean, defaultVars?: KMapSize }) => {
@@ -294,8 +271,9 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
 
   const handleCellClick = (index: number) => {
     setSolution(null);
-    const nextVal: KMapValue = map[index] === '0' ? '1' : map[index] === '1' ? 'X' : '0';
-    const newMap = map.map((v, i) => (i === index ? nextVal : v));
+    const newMap = [...map];
+    const currentVal = newMap[index];
+    newMap[index] = currentVal === '0' ? '1' : currentVal === '1' ? 'X' : '0';
     setMap(newMap);
     setExpression(mapToSOP(newMap, parseInt(numVars)));
   };
@@ -347,7 +325,7 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
    }
 
   const renderCell = (rowIndex: number, colIndex: number) => {
-    const index = positionToIndex(rowIndex, colIndex, parseInt(numVars), mapSize.rows, mapSize.cols);
+    const index = positionToIndex(rowIndex, colIndex, parseInt(numVars));
     const cellGroups = getCellGroups(index);
     const isHovered = hoveredGroupTerm !== null && cellGroups.some(g => g.term === hoveredGroupTerm);
 
@@ -358,7 +336,6 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
         onClick={() => handleCellClick(index)}
       >
         <span className={cn(map[index] === 'X' && 'text-muted-foreground', isHovered && 'text-black scale-125 font-extrabold')}>{map[index]}</span>
-         {/* Visualizer for overlapping groups */}
         <div className="absolute inset-0 pointer-events-none">
           {cellGroups.map((group, i) => (
              <div 
@@ -369,7 +346,7 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
                   (isHovered && group.term === hoveredGroupTerm) ? 'opacity-100 scale-110' : 'opacity-70',
                   !isHovered && "scale-100"
                 )}
-                style={{ clipPath: `inset(-2px ${i*4}px ${i*4}px -2px)` }} // Creates stacked border effect
+                style={{ clipPath: `inset(-2px ${i*4}px ${i*4}px -2px)` }}
              />
           ))}
         </div>
@@ -440,6 +417,7 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
                 </tbody>
               </table>
             </div>
+            
             <div className="flex gap-2 text-xs text-muted-foreground items-start">
               <Info className="h-4 w-4 mt-0.5 flex-shrink-0" />
               <p>Click cells to cycle: 0 → 1 → X (don't care) → 0. Use apostrophe (') for NOT in expressions.</p>
