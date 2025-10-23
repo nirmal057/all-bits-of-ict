@@ -27,18 +27,16 @@ import { CodeBlock } from './ui/code-block';
 
 
 const parseQuestionContent = (content: string) => {
-    // Regex to split by our custom tags, but keep the tags as part of the result array
-    const regex = /(\[CODE:[a-z]+\][\s\S]*?\[\/CODE\]|\[DIAGRAM:[^\]]+\])/g;
-    const parts = content.split(regex).filter(part => part); // filter out empty strings
+    // Regex to find [CODE:lang]...[/CODE] or [DIAGRAM:id] tags
+    const regex = /(\[CODE:([a-z]+)\]([\s\S]*?)\[\/CODE\]|\[DIAGRAM:([^\]]+)\])/g;
+    const parts = content.split(regex).filter(part => part);
 
     return parts.map((part, index) => {
         const codeMatch = part.match(/\[CODE:([a-z]+)\]([\s\S]*?)\[\/CODE\]/);
         const diagramMatch = part.match(/\[DIAGRAM:([^\]]+)\]/);
 
         if (codeMatch) {
-            const lang = codeMatch[1];
             const code = codeMatch[2];
-            // Using a simple pre/code for now, can be replaced with a proper syntax highlighter component
             return <CodeBlock key={index} code={code} />;
         } else if (diagramMatch) {
             const diagramId = diagramMatch[1];
