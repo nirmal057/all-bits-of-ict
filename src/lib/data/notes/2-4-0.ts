@@ -9,59 +9,58 @@ export const note_2_4_0: Note = {
       <h2>පරිගණක මතක ධූරාවලිය (Computer Memory Hierarchy)</h2>
       <p>පරිගණක පද්ධතියක් කාර්යක්ෂමව ක්‍රියා කිරීමට දත්ත ගබඩා කිරීම අත්‍යවශ්‍ය වේ. නමුත්, සියලුම මතක වර්ග එක සමාන නොවේ. සමහර මතක වර්ග ඉතා වේගවත් නමුත් මිල අධික වන අතර, අනෙක්වා මන්දගාමී නමුත් විශාල දත්ත ප්‍රමාණයක් අඩු වියදමකින් ගබඩා කළ හැක. මෙම වේගය, ධාරිතාව, සහ පිරිවැය අතර ඇති සම්මුතිය (trade-off) කළමනාකරණය කිරීම සඳහා, පරිගණක මතකය ධූරාවලියක් හෙවත් පිරමීඩයක ආකාරයට සකසා ඇත.</p>
 
-      <div class="my-6 flex justify-center p-4">
-        <svg viewBox="0 0 400 280" class="w-full max-w-2xl h-auto">
+      <div class="my-8 flex justify-center p-4">
+        <svg viewBox="0 0 400 280" class="w-full max-w-lg h-auto">
             <defs>
                 <marker id="arrow-up" viewBox="0 0 10 10" refX="5" refY="0" markerWidth="6" markerHeight="6" orient="auto">
                     <path d="M 5 0 L 0 10 L 10 10 z" class="fill-foreground" />
                 </marker>
-                <marker id="arrow-down" viewBox="0 0 10 10" refX="5" refY="10" markerWidth="6" markerHeight="6" orient="auto">
+                 <marker id="arrow-down" viewBox="0 0 10 10" refX="5" refY="10" markerWidth="6" markerHeight="6" orient="auto">
                     <path d="M 0 0 L 10 0 L 5 10 z" class="fill-foreground" />
                 </marker>
             </defs>
-            
-            <!-- Location indicators -->
-            <rect x="0" y="20" width="85" height="100" rx="5" class="fill-muted/50 stroke-border stroke-dashed" stroke-width="1.5" />
-            <text x="42.5" y="10" text-anchor="middle" font-size="12" class="font-semibold fill-foreground">CPU</text>
-            
-            <rect x="0" y="125" width="85" height="55" rx="5" class="fill-muted/50 stroke-border stroke-dashed" stroke-width="1.5" />
-             <text x="42.5" y="120" text-anchor="middle" font-size="10" class="fill-muted-foreground">Motherboard</text>
+
+            <!-- Location Indicators -->
+            <g>
+                <path d="M 85 30 L 95 30 L 95 110 L 85 110" class="stroke-foreground fill-none" />
+                <text x="75" y="70" text-anchor="end" font-size="10" class="font-semibold fill-foreground">CPU</text>
+            </g>
+             <g>
+                <path d="M 85 115 L 95 115 L 95 175 L 85 175" class="stroke-foreground fill-none" />
+                <text x="75" y="145" text-anchor="end" font-size="10" class="font-semibold fill-foreground">Motherboard</text>
+            </g>
 
             <!-- Pyramid structure -->
-            <g transform="translate(90, 0)">
-              <polygon points="125,20 240,220 10,220" class="fill-muted/30 stroke-foreground/50" stroke-width="1"/>
+            <g transform="translate(100, 0)">
+              <polygon points="125,20 250,220 0,220" class="fill-muted/20 stroke-foreground/50" stroke-width="1"/>
 
               <!-- Level 1: Registers -->
-              <polygon points="125,20 140,50 110,50" class="fill-primary/20"/>
-              <text x="125" y="40" text-anchor="middle" font-size="10" font-weight="bold" class="fill-foreground">Registers</text>
-              <line x1="90" y1="50" x2="160" y2="50" class="stroke-border" stroke-dasharray="2,2"/>
+              <polygon points="125,20 145,60 105,60" class="fill-primary/20"/>
+              <text x="125" y="45" text-anchor="middle" font-size="12" font-weight="bold" class="fill-primary-foreground">Registers</text>
+              <line x1="50" y1="60" x2="200" y2="60" class="stroke-border" stroke-dasharray="3,3"/>
 
               <!-- Level 2: Cache -->
-              <polygon points="140,50 160,90 90,90 110,50" class="fill-primary/30"/>
-              <text x="125" y="75" text-anchor="middle" font-size="10" font-weight="bold" class="fill-foreground">Cache (L1, L2, L3)</text>
-              <line x1="75" y1="90" x2="175" y2="90" class="stroke-border" stroke-dasharray="2,2"/>
+              <polygon points="145,60 165,100 85,100 105,60" class="fill-primary/30"/>
+              <text x="125" y="85" text-anchor="middle" font-size="12" font-weight="bold" class="fill-primary-foreground">Cache</text>
+              <line x1="40" y1="100" x2="210" y2="100" class="stroke-border" stroke-dasharray="3,3"/>
               
               <!-- Level 3: Main Memory -->
-              <polygon points="160,90 195,150 55,150 90,90" class="fill-primary/40"/>
-              <text x="125" y="125" text-anchor="middle" font-size="10" font-weight="bold" class="fill-foreground">Main Memory (RAM)</text>
-              <line x1="40" y1="150" x2="210" y2="150" class="stroke-border" stroke-dasharray="2,2"/>
+              <polygon points="165,100 205,160 45,160 85,100" class="fill-primary/40"/>
+              <text x="125" y="135" text-anchor="middle" font-size="12" font-weight="bold" class="fill-primary-foreground">Main Memory (RAM)</text>
+              <line x1="20" y1="160" x2="230" y2="160" class="stroke-border" stroke-dasharray="3,3"/>
 
               <!-- Level 4: Secondary Storage -->
-              <polygon points="195,150 240,220 10,220 55,150" class="fill-primary/50"/>
-              <text x="125" y="185" text-anchor="middle" font-size="10" font-weight="bold" class="fill-foreground">Secondary Storage</text>
-              <text x="125" y="200" text-anchor="middle" font-size="9" class="fill-foreground/80">(HDD, SSD)</text>
+              <polygon points="205,160 250,220 0,220 45,160" class="fill-primary/50"/>
+              <text x="125" y="195" text-anchor="middle" font-size="12" font-weight="bold" class="fill-primary-foreground">Secondary Storage</text>
             </g>
             
             <!-- Left Arrow and Text -->
-            <g transform="translate(320, 0)">
-                <line x="40" y1="180" x2="40" y2="60" class="stroke-foreground" stroke-width="1.5" marker-end="url(#arrow-up)"/>
-                <text x="30" y="120" writing-mode="vertical-rl" text-anchor="middle" font-size="10" class="fill-muted-foreground">ප්‍රවේශ වේගය සහ පිරිවැය වැඩි වේ</text>
-            </g>
+            <line x1="20" y1="180" x2="20" y2="60" class="stroke-foreground" stroke-width="1.5" marker-end="url(#arrow-up)"/>
+            <text x="10" y="120" writing-mode="vertical-rl" text-anchor="middle" font-size="10" class="fill-muted-foreground">වේගය සහ පිරිවැය ↑</text>
+            
              <!-- Right Arrow and Text -->
-            <g transform="translate(320, 0)">
-                <line x="70" y1="60" x2="70" y2="180" class="stroke-foreground" stroke-width="1.5" marker-end="url(#arrow-down)"/>
-                <text x="80" y="120" writing-mode="vertical-rl" text-anchor="middle" font-size="10" class="fill-muted-foreground">ධාරිතාව වැඩි වේ</text>
-            </g>
+            <line x1="330" y1="60" x2="330" y2="180" class="stroke-foreground" stroke-width="1.5" marker-end="url(#arrow-down)"/>
+            <text x="340" y="120" writing-mode="vertical-rl" text-anchor="middle" font-size="10" class="fill-muted-foreground">ධාරිතාව ↑</text>
         </svg>
       </div>
 
@@ -123,5 +122,3 @@ export const note_2_4_0: Note = {
     tags: ["memory system", "hierarchy", "cache", "registers", "storage"],
     relatedQuestions: ["pq-2022-p1-3", "pq-2020-p1-1", "pq-2020-p1-2", "pq-2018-p1-12", "pq-2018-p1-13", "pq-2019-p1-1"],
 };
-
-    
