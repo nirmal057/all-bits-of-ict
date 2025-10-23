@@ -2,52 +2,70 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import React, { useEffect, useRef } from "react";
-import mermaid from 'mermaid';
+import React from "react";
 
-mermaid.initialize({
-  startOnLoad: false,
-  theme: 'default',
-  securityLevel: 'loose',
-  fontFamily: 'inherit'
-});
+const FlowchartNode = ({ label, x, y, type = "process" }: { label: string, x: number, y: number, type?: "process" | "decision" | "terminal" | "io" }) => {
+    const commonProps = {
+        className: "fill-card stroke-foreground",
+        strokeWidth: "1.5"
+    };
 
-interface FlowchartProps {
-  mermaidCode: string;
-}
+    const textProps = {
+        x,
+        y,
+        textAnchor: "middle",
+        alignmentBaseline: "middle",
+        className: "text-[10px] font-semibold"
+    };
 
-const FlowchartRenderer: React.FC<FlowchartProps> = ({ mermaidCode }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [svg, setSvg] = React.useState<string | null>(null);
-  const [error, setError] = React.useState<string | null>(null);
-
-  useEffect(() => {
-    if (mermaidCode && ref.current) {
-      try {
-        mermaid.render('flowchart-svg' + Date.now(), mermaidCode).then(({ svg }) => {
-            setSvg(svg);
-            setError(null);
-        }).catch(e => {
-            console.error(e);
-            setError("Failed to render diagram. Check Mermaid syntax.");
-        });
-      } catch (e) {
-        console.error(e);
-        setError("Diagram rendering failed.");
-      }
+    if (type === "terminal") {
+        return (
+            <g>
+                <rect x={x - 50} y={y - 15} width="100" height="30" rx="15" {...commonProps} />
+                <text {...textProps}>{label}</text>
+            </g>
+        );
     }
-  }, [mermaidCode]);
 
-  return (
-    <div className="flex justify-center my-4">
-      {error && <div className="text-destructive text-sm p-4 bg-destructive/10 rounded-md">{error}</div>}
-      {svg && !error ? (
-        <div ref={ref} dangerouslySetInnerHTML={{ __html: svg }} />
-      ) : (
-        !error && <p>Loading diagram...</p>
-      )}
-    </div>
-  );
+    if (type === "decision") {
+        return (
+            <g>
+                <path d={`M ${x} ${y - 25} L ${x + 70} ${y} L ${x} ${y + 25} L ${x - 70} ${y} Z`} {...commonProps} />
+                <text {...textProps} style={{ whiteSpace: "pre-wrap" }}>{label}</text>
+            </g>
+        );
+    }
+    
+     if (type === "io") {
+        return (
+            <g>
+                <path d={`M ${x - 55} ${y - 15} L ${x + 45} ${y - 15} L ${x + 55} ${y + 15} L ${x - 45} ${y + 15} Z`} {...commonProps} />
+                <text {...textProps}>{label}</text>
+            </g>
+        );
+    }
+
+    // Process (default)
+    return (
+        <g>
+            <rect x={x - 60} y={y - 20} width="120" height="40" rx="5" {...commonProps} />
+            <text {...textProps} style={{ whiteSpace: "pre-wrap" }}>{label}</text>
+        </g>
+    );
+};
+
+const Arrow = ({ from, to, label }: { from: {x: number, y: number}, to: {x: number, y: number}, label?: string }) => {
+    return (
+        <g>
+            <defs>
+                <marker id="arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" className="fill-foreground" />
+                </marker>
+            </defs>
+            <line x1={from.x} y1={from.y} x2={to.x} y2={to.y} markerEnd="url(#arrow-flow)" className="stroke-foreground" />
+            {label && <text x={(from.x + to.x) / 2 - 10} y={(from.y + to.y) / 2 - 5} className="text-[10px] bg-background px-1">{label}</text>}
+        </g>
+    )
 };
 
 
@@ -109,38 +127,41 @@ export const LogicGate2024Q12 = () => (
 );
 
 export const MotherboardDiagram2024Q5 = () => (
-  <FlowchartRenderer mermaidCode={`
-    graph TD
-      subgraph Motherboard
-        direction TB
-        subgraph CPU_Area [X - CPU Socket]
-          CPU[CPU]
-        end
-        subgraph RAM_Area [Y - RAM Slots]
-          RAM1[Slot] & RAM2[Slot]
-        end
-        subgraph PCIe_Area [Z - PCIe Slot]
-          PCIe[Slot for Video Card]
-        end
-        subgraph IO_Ports [I/O Ports]
-          C[C: Audio]
-          E[E: USB]
-          D[D: Network]
-        end
-        subgraph Storage_Connector [A - Storage Connector]
-          SATA[SATA]
-        end
-        subgraph BIOS_Chip [B - ROM BIOS]
-          BIOS[BIOS]
-        end
-
-        CPU_Area --> PCIe_Area
-        CPU_Area --> RAM_Area
-        Storage_Connector --> CPU_Area
-        IO_Ports --> CPU_Area
-        BIOS_Chip --> CPU_Area
-      end
-  `} />
+  <svg viewBox="0 0 500 400" className="w-full max-w-lg h-auto">
+    <g transform="translate(10, 10)">
+        <rect width="480" height="380" rx="10" className="fill-muted/50 stroke-foreground" strokeWidth="1.5" />
+        <text x="240" y="25" textAnchor="middle" className="font-bold">Motherboard</text>
+        
+        {/* X - CPU */}
+        <rect x="190" y="50" width="100" height="60" rx="5" className="fill-card stroke-foreground" />
+        <text x="240" y="80" textAnchor="middle">CPU</text>
+        <text x="240" y="40" textAnchor="middle" className="text-sm font-bold">X</text>
+        
+        {/* Y - RAM */}
+        <rect x="320" y="50" width="140" height="20" rx="3" className="fill-card stroke-foreground" />
+        <rect x="320" y="80" width="140" height="20" rx="3" className="fill-card stroke-foreground" />
+        <text x="390" y="40" textAnchor="middle" className="text-sm font-bold">Y</text>
+        
+        {/* Z - PCIe */}
+        <rect x="150" y="150" width="180" height="30" rx="3" className="fill-card stroke-foreground" />
+        <text x="240" y="140" textAnchor="middle" className="text-sm font-bold">Z</text>
+        
+        {/* IO */}
+        <rect x="20" y="50" width="100" height="150" rx="5" className="fill-card stroke-foreground" />
+        <text x="70" y="65" textAnchor="middle" className="text-sm">I/O Ports</text>
+        <text x="70" y="90" textAnchor="middle" className="text-xs">C: Audio</text>
+        <text x="70" y="110" textAnchor="middle" className="text-xs">E: USB</text>
+        <text x="70" y="130" textAnchor="middle" className="text-xs">D: Network</text>
+        
+        {/* Storage */}
+        <rect x="150" y="220" width="80" height="30" rx="3" className="fill-card stroke-foreground" />
+        <text x="190" y="210" textAnchor="middle" className="text-sm font-bold">A</text>
+        
+        {/* BIOS */}
+        <rect x="250" y="220" width="80" height="30" rx="3" className="fill-card stroke-foreground" />
+        <text x="290" y="210" textAnchor="middle" className="text-sm font-bold">B</text>
+    </g>
+  </svg>
 );
 
 
@@ -405,37 +426,68 @@ export const NANDGateCircuit2019Q11 = () => (
 )
 
 export const Flowchart2019Q32 = () => (
-    <FlowchartRenderer mermaidCode={`
-        flowchart TD
-            Start((Start)) --> Read[Read L, K]
-            Read --> InitN[n ← len(L)]
-            InitN --> InitCount[count ← 0]
-            InitCount --> Condition{Q}
-            Condition -- True --> ProcessP[P]
-            ProcessP --> LoopBack
-            subgraph Loop
-              direction LR
-              LoopBack( ) -.-> Condition
-            end
-            Condition -- False --> Print[Print count]
-    `} />
+    <svg viewBox="0 0 300 450" className="w-full max-w-xs h-auto">
+        <FlowchartNode label="Start" x={150} y={30} type="terminal" />
+        <Arrow from={{x:150, y:45}} to={{x:150, y:80}} />
+
+        <FlowchartNode label="Read L, K" x={150} y={100} type="io" />
+        <Arrow from={{x:150, y:120}} to={{x:150, y:150}} />
+
+        <FlowchartNode label="n ← len(L)" x={150} y={170} type="process" />
+        <Arrow from={{x:150, y:190}} to={{x:150, y:220}} />
+
+        <FlowchartNode label="count ← 0" x={150} y={240} type="process" />
+        <Arrow from={{x:150, y:260}} to={{x:150, y:290}} />
+        
+        <FlowchartNode label="Q" x={150} y={315} type="decision" />
+        <Arrow from={{x:150, y:340}} to={{x:150, y:370}} label="True" />
+
+        <FlowchartNode label="P" x={150} y={390} type="process" />
+        <line x1="150" y1="410" x2="50" y2="410" className="stroke-foreground" />
+        <line x1="50" y1="410" x2="50" y2="315" className="stroke-foreground" />
+        <Arrow from={{x:50, y:315}} to={{x:80, y:315}} />
+        
+        <Arrow from={{x:220, y:315}} to={{x:270, y:315}} label="False" />
+        <FlowchartNode label="Print count" x={320} y={315} type="io" />
+    </svg>
 );
 
 
 export const Flowchart2024Q29 = () => (
-    <FlowchartRenderer mermaidCode={`
-      flowchart TD
-        Start[ආරම්භය] --> A[A]
-        A --> Decision1{පරිශීලකයාට වෙන් කිරීමක් සිදු කිරීමට අවශ්‍ය නම්}
-        Decision1 -- Yes --> B[B]
-        Decision1 -- No --> End[අවසානය]
-        B --> C[C]
-        C --> Decision2{පරිශීලකයා සිසුවකු නොවේ නම්}
-        Decision2 -- Yes --> D[D]
-        Decision2 -- No --> Confirm[වෙන් කිරීම ස්ථිර කර...]
-        D --> Confirm
-        Confirm --> End
-    `} />
+    <svg viewBox="0 0 450 500" className="w-full max-w-sm h-auto">
+        <FlowchartNode label="ආරම්භය" x={225} y={30} type="terminal" />
+        <Arrow from={{ x: 225, y: 45 }} to={{ x: 225, y: 80 }} />
+        
+        <FlowchartNode label="A" x={225} y={100} />
+        <Arrow from={{ x: 225, y: 120 }} to={{ x: 225, y: 155 }} />
+
+        <FlowchartNode label={"පරිශීලකයාට වෙන් කිරීමක්\nසිදු කිරීමට අවශ්‍ය නම්"} x={225} y={180} type="decision" />
+        <Arrow from={{ x: 225, y: 205 }} to={{ x: 225, y: 240 }} label="Yes" />
+        <Arrow from={{ x: 295, y: 180 }} to={{ x: 370, y: 180 }} label="No" />
+        <line x1="370" y1="180" x2="370" y2="455" className="stroke-foreground" />
+        <Arrow from={{ x: 370, y: 455 }} to={{ x: 275, y: 455 }} />
+
+        <FlowchartNode label="B" x={225} y={260} />
+        <Arrow from={{ x: 225, y: 280 }} to={{ x: 225, y: 310 }} />
+
+        <FlowchartNode label="C" x={225} y={330} />
+        <Arrow from={{ x: 225, y: 350 }} to={{ x: 225, y: 385 }} />
+
+        <FlowchartNode label={"පරිශීලකයා සිසුවකු\nනොවේ නම්"} x={225} y={410} type="decision" />
+        <Arrow from={{ x: 155, y: 410 }} to={{ x: 80, y: 410 }} label="No" />
+        <line x1="80" y1="410" x2="80" y2="455" className="stroke-foreground" />
+        <Arrow from={{ x: 80, y: 455 }} to={{ x: 150, y: 455 }} />
+
+        <Arrow from={{ x: 225, y: 435 }} to={{ x: 225, y: 470 }} label="Yes" />
+        <FlowchartNode label="D" x={225} y={490} />
+        <Arrow from={{ x: 225, y: 510 }} to={{ x: 180, y: 510 }} />
+        <line x1="180" y1="510" x2="180" y2="465" className="stroke-foreground" />
+
+        <FlowchartNode label={"වෙන් කිරීම ස්ථිර කර\nවෙන් කිරීමේ දත්ත සමුදාය\nයාවත්කාලීන කරන්න."} x={225} y={455} />
+        <Arrow from={{ x: 225, y: 475 }} to={{ x: 225, y: 510 }} />
+
+        <FlowchartNode label="අවසානය" x={225} y={530} type="terminal" />
+    </svg>
 );
 
 export const NormalizationTable2024Q34 = () => (
@@ -574,90 +626,15 @@ export const KMapAndCircuit2024Q9 = () => (
 );
 
 export const ProcessStateTransition2024Q10 = () => (
-    <FlowchartRenderer mermaidCode={`
-        graph TD
-            New(නව) --> Ready(සූදානම්)
-            Ready -- B --> Running(ධාවනය වන)
-            Running -- A --> Ready
-            Running -- C --> Blocked(අවහිර කළ)
-            Blocked -- D --> Ready
-            Running --> Terminated(අවසන්)
-    `} />
-);
-
-export const FATTable2024Q12 = () => (
-    <div className="overflow-x-auto">
-        <table className="border-collapse border border-foreground text-center">
-            <caption className="caption-bottom text-sm text-muted-foreground mt-2">ගොනු විභජන වගුව (FAT)</caption>
-            <thead className="bg-muted">
-                <tr><th className="p-2 border">කාණ්ඩ අංකය</th><th className="p-2 border">ඊළඟ කාණ්ඩය</th></tr>
-            </thead>
-            <tbody>
-                <tr><td className="p-2 border">100</td><td className="p-2 border">101</td></tr>
-                <tr><td className="p-2 border">101</td><td className="p-2 border">-1</td></tr>
-                <tr><td className="p-2 border">102</td><td className="p-2 border"></td></tr>
-                <tr><td className="p-2 border">103</td><td className="p-2 border">100</td></tr>
-                <tr><td className="p-2 border">104</td><td className="p-2 border"></td></tr>
-            </tbody>
-        </table>
-    </div>
-);
-
-export const SystemTypesMatch2024Q21 = () => (
-    <div className="overflow-x-auto text-sm">
-        <table className="border-collapse border border-foreground">
-            <thead className="bg-muted">
-                <tr><th className="border p-2" colSpan={2}>A ලැයිස්තුව</th><th className="border p-2" colSpan={2}>B ලැයිස්තුව</th></tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td className="border p-2">A1</td><td className="border p-2">ව්‍යවසාය සම්පත් සැලසුම් (ERP) පද්ධතිය</td>
-                    <td className="border p-2">B1</td><td className="border p-2">බැංකුවක පවතින පාරිභෝගික ගිණුම් පද්ධතියක්</td>
-                </tr>
-                 <tr>
-                    <td className="border p-2">A2</td><td className="border p-2">විශේෂඥ (expert) පද්ධතිය</td>
-                    <td className="border p-2">B2</td><td className="border p-2">නිමි ඇඳුම් ව්‍යාපාරයක නිෂ්පාදනය, අලෙවිකරණය හා වෙළෙඳාම පහසු කෙරෙන පද්ධතියක්</td>
-                </tr>
-                 <tr>
-                    <td className="border p-2">A3</td><td className="border p-2">ගනුදෙනු (transaction) සැකසුම් පද්ධතිය</td>
-                    <td className="border p-2">B3</td><td className="border p-2">දැනුම් ගබඩාවක් (knowledge base) භාවිත කර ආයුර්වේද ඖෂධ නියම කෙරෙන පද්ධතියක්</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-);
-
-
-const diagrams: Record<string, React.FC<any>> = {
-    "computer-architecture-block": ComputerArchitectureBlockDiagram,
-    "2024-p1-q5": MotherboardDiagram2024Q5,
-    "2024-p1-q12": LogicGate2024Q12,
-    "2024-p1-q14": KMap2024Q14,
-    "2024-p1-q18": AnalogDigitalSignal2024Q18,
-    "2024-p1-q29": Flowchart2024Q29,
-    "2024-p1-q34": NormalizationTable2024Q34,
-    "2023-p1-q28": DFD2023P1Q28,
-    "2023-p1-q34": ERDiagram2023P1Q34,
-    "2023-p1-q35": ERDiagram2023P1Q35,
-    "2023-p2-q4a": DFD2023P2Q4,
-    "2019-p1-q10": SequentialLogicCircuit2019Q10,
-    "2019-p1-q11": NANDGateCircuit2019Q11,
-    "2019-p1-q32": Flowchart2019Q32,
-    "memory-hierarchy-pyramid": MemoryHierarchyPyramid,
-    "k-map-and-circuit-2024-9": KMapAndCircuit2024Q9,
-    "process-state-transition-2024-10": ProcessStateTransition2024Q10,
-    "fat-table-2024-12": FATTable2024Q12,
-    "system-types-match-2024-21": SystemTypesMatch2024Q21,
-};
-
-export const PastPaperDiagram = ({ id }: { id: string }) => {
-    const DiagramComponent = diagrams[id];
-    if (!DiagramComponent) {
-        return <div className="p-4 bg-destructive/10 text-destructive-foreground border border-destructive rounded-md">Error: Diagram '{id}' not found.</div>;
-    }
-    return <div className="flex justify-center my-4"><DiagramComponent /></div>;
-};
-
-    
-
-    
+    <svg viewBox="0 0 500 250" className="w-full max-w-lg h-auto">
+        {/* Nodes */}
+        <FlowchartNode label="නව (New)" x={75} y={125} />
+        <FlowchartNode label="සූදානම් (Ready)" x={250} y={50} />
+        <FlowchartNode label="ධාවනය වන (Running)" x={250} y={200} />
+        <FlowchartNode label="අවහිර කළ (Blocked)" x={425} y={200} />
+        <FlowchartNode label="අවසන් (Terminated)" x={425} y={50} />
+        
+        {/* Arrows */}
+        <Arrow from={{ x: 125, y: 125 }} to={{ x: 190, y: 65 }} />
+        <Arrow from={{ x: 250, y: 80 }} to={{ x: 250, y: 170 }} label="B" />
+        <Arrow from={{ x: 250, y

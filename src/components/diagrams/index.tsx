@@ -12,11 +12,6 @@ export const componentMap: Record<string, React.ComponentType<any>> = {
     'diagram-von-neumann-architecture': VonNeumannArchitectureDiagram,
     'diagram-control-flow-structures': ControlFlowStructuresDiagram,
     'diagram-big-data-visualization': BigDataVisualization,
-
-    // This component dynamically renders diagrams based on their ID from past papers
-    'diagram-past-paper': PastPaperDiagram, 
-    // It seems more efficient to map past paper diagrams directly
-    // This can be refactored if needed
 };
 
 // Add specific past paper diagrams to the map
@@ -32,9 +27,4 @@ pastPaperDiagramIds.forEach(id => {
     // This is a bit of a trick. The PastPaperDiagram component itself
     // looks up the correct SVG to render based on the 'id' prop.
     // So we map each ID to the same generic component.
-    componentMap[id] = (props: any) => <PastPaperDiagram id={id} {...props} />;
-});
-
-    
-
-    
+    componentMap[id] = (props: any)
