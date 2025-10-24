@@ -155,6 +155,7 @@ import { note_12_1_0 } from "./12-1-0";
 import { note_13_1_0 } from "./13-1-0";
 import { note_13_2_0 } from "./13-2-0";
 import { note_13_3_0 } from "./13-3-0";
+import { tool_mindmap_1_1 } from './tool-mindmap-1-1';
 
 export const notes: Note[] = [
     note_1_1_0,
@@ -311,6 +312,7 @@ export const notes: Note[] = [
     note_13_1_0,
     note_13_2_0,
     note_13_3_0,
+    tool_mindmap_1_1,
 ];
 
     

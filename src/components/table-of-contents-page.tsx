@@ -4,7 +4,7 @@
 import React from "react";
 import type { DataStructure, Note, Topic } from "@/lib/types";
 import { data, allNotes } from "@/lib/data";
-import { FileText, Book, Construction, BookText, Check } from "lucide-react";
+import { FileText, Book, Construction, BookText, Check, Share2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useProgressStore } from "@/hooks/use-progress-store";
 
@@ -66,6 +66,9 @@ export const TableOfContentsPage = ({ onItemSelect }: TableOfContentsPageProps) 
     const { activeTrack } = useProgressStore();
     const completedTopics = activeTrack?.completedTopics || [];
 
+    const mindmaps = data.tools.filter(tool => tool.tags.includes('mindmap'));
+    const otherTools = data.tools.filter(tool => !tool.tags.includes('mindmap'));
+
     return (
         <div className="a4-page">
             <h1 className="font-headline text-4xl font-bold tracking-tight text-center mb-8">Table of Contents</h1>
@@ -95,8 +98,24 @@ export const TableOfContentsPage = ({ onItemSelect }: TableOfContentsPageProps) 
                     
                     <section>
                         <h2 className="font-headline text-2xl font-bold mb-4 border-b-2 border-primary pb-2">Interactive Tools</h2>
+                        
+                        <h3 className="font-semibold font-headline text-lg mt-4 mb-2">Mindmaps</h3>
                         <div className="space-y-2">
-                            {data.tools.map(tool => (
+                            {mindmaps.map(tool => (
+                                <button 
+                                  key={tool.id} 
+                                  onClick={() => onItemSelect(tool.id, 'tool')} 
+                                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-1 rounded hover:bg-muted"
+                                >
+                                    <Share2 className="h-4 w-4 flex-shrink-0" />
+                                    <span className="flex-grow">{tool.title}</span>
+                                </button>
+                            ))}
+                        </div>
+
+                        <h3 className="font-semibold font-headline text-lg mt-6 mb-2">Simulators & Calculators</h3>
+                        <div className="space-y-2">
+                            {otherTools.map(tool => (
                                 <button 
                                   key={tool.id} 
                                   onClick={() => onItemSelect(tool.id, 'tool')} 

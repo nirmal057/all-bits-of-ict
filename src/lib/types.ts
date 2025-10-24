@@ -20,7 +20,9 @@ export type Activity =
   | 'activity-memory-access-simulator'
   | 'activity-character-encoder'
   | 'activity-binary-calculator'
-  | 'k-map-simulator';
+  | 'k-map-simulator'
+  | 'memory-hierarchy-animation'
+  | 'mindmap-1-1';
 
 
 export interface Note {

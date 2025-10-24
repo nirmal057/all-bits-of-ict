@@ -7,7 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import type { DataStructure, Topic, Note, Paper } from "@/lib/types";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { FileText, Book, Construction, Home, BookOpen, BookText, Check } from "lucide-react";
+import { FileText, Book, Construction, Home, BookOpen, BookText, Check, Share2 } from "lucide-react";
 import { cn } from '@/lib/utils';
 import { allNotes } from '@/lib/data';
 import { TrackManager } from './track-manager';
@@ -200,22 +200,49 @@ const PapersMenu = ({ pastPapers, modelPapers, onItemSelect, selectedItemId }: {
     )
 };
 
-const ToolsMenu = ({ tools, onItemSelect, selectedItemId }: { tools: Note[], onItemSelect: (id: string, type: 'tool') => void, selectedItemId: string | null }) => (
-    <div className="space-y-1">
-        {tools.map(tool => (
-            <button 
-              key={tool.id} 
-              onClick={() => onItemSelect(tool.id, 'tool')} 
-              className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-2 rounded hover:bg-muted",
-                 selectedItemId === tool.id && "bg-primary/10 text-primary font-semibold"
-              )}
-            >
-                <Construction className="h-4 w-4 flex-shrink-0" />
-                <span className="flex-grow">{tool.title}</span>
-            </button>
-        ))}
-    </div>
-);
+const ToolsMenu = ({ tools, onItemSelect, selectedItemId }: { tools: Note[], onItemSelect: (id: string, type: 'tool') => void, selectedItemId: string | null }) => {
+    const mindmaps = tools.filter(tool => tool.tags.includes('mindmap'));
+    const otherTools = tools.filter(tool => !tool.tags.includes('mindmap'));
+
+    return (
+        <div className="space-y-4">
+             <div>
+                <h3 className="text-sm font-headline font-semibold mb-2 pl-2">Mindmaps</h3>
+                <div className="space-y-1">
+                    {mindmaps.map(tool => (
+                        <button 
+                          key={tool.id} 
+                          onClick={() => onItemSelect(tool.id, 'tool')} 
+                          className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-2 rounded hover:bg-muted",
+                             selectedItemId === tool.id && "bg-primary/10 text-primary font-semibold"
+                          )}
+                        >
+                            <Share2 className="h-4 w-4 flex-shrink-0" />
+                            <span className="flex-grow">{tool.title}</span>
+                        </button>
+                    ))}
+                </div>
+            </div>
+             <div>
+                <h3 className="text-sm font-headline font-semibold mb-2 pl-2">Simulators & Calculators</h3>
+                <div className="space-y-1">
+                    {otherTools.map(tool => (
+                        <button 
+                          key={tool.id} 
+                          onClick={() => onItemSelect(tool.id, 'tool')} 
+                          className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-2 rounded hover:bg-muted",
+                             selectedItemId === tool.id && "bg-primary/10 text-primary font-semibold"
+                          )}
+                        >
+                            <Construction className="h-4 w-4 flex-shrink-0" />
+                            <span className="flex-grow">{tool.title}</span>
+                        </button>
+                    ))}
+                </div>
+            </div>
+        </div>
+    );
+};
 
 
 export const TableOfContents = ({ data, onItemSelect, selectedItemId }: TableOfContentsProps) => {

@@ -3,6 +3,14 @@ import type { Note } from "../types";
 
 export const tools: Note[] = [
   {
+    id: "tool-mindmap-1-1",
+    title: "Mindmap: දත්ත සහ තොරතුරු",
+    type: "html",
+    content: `<Activity id="mindmap-1-1" />`,
+    tags: ["tool", "mindmap", "data", "information"],
+    relatedNoteId: "topic-1-1",
+  },
+  {
     id: "tool-fetch-decode-execute-simulator",
     title: "Fetch Decode Execute Cycle Simulator",
     type: "html",
@@ -67,6 +75,3 @@ export const tools: Note[] = [
     relatedNoteId: "note-2-4-0",
   }
 ];
-
-
-    
