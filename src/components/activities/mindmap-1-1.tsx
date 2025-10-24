@@ -1,57 +1,78 @@
+
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { LucideIcon, Share2, Database, GitBranch, HeartHandshake, Package, BrainCircuit, Zap } from "lucide-react";
+import { LucideIcon, Share2, Database, GitBranch, HeartHandshake, Package, BrainCircuit, Zap, Workflow, Search, CheckCircle, SlidersHorizontal, Cpu, DatabaseZap, Trash2 } from "lucide-react";
 
-interface MindMapNodeProps {
+interface NodeProps {
   title: string;
-  Icon: LucideIcon;
+  Icon?: LucideIcon;
   children?: React.ReactNode;
   className?: string;
   isCentral?: boolean;
+  isSubTopic?: boolean;
+  isLeaf?: boolean;
+  level?: number;
 }
 
-const Node = ({ title, Icon, children, className, isCentral = false }: MindMapNodeProps) => (
-  <div className={cn("flex flex-col items-center", className)}>
+const Node = ({ title, Icon, children, className, isCentral = false, isSubTopic = false, isLeaf = false, level = 0 }: NodeProps) => (
+  <div className={cn("relative flex flex-col items-center", className)}>
+     {level > 1 && <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-full h-4 w-px bg-border"></div>}
     <div className={cn(
-        "flex items-center justify-center p-3 rounded-lg border-2 shadow-sm",
-        isCentral 
-            ? "bg-primary text-primary-foreground border-primary-foreground/50 w-32 h-24 flex-col" 
-            : "bg-card w-48"
+      "flex items-center justify-center rounded-lg border-2 shadow-sm text-center",
+      isCentral && "bg-primary text-primary-foreground border-primary-foreground/50 w-40 h-24 flex-col p-3",
+      isSubTopic && "bg-card w-48 p-3",
+      isLeaf && "bg-background text-sm p-2 px-3 w-40"
     )}>
-      <Icon className={cn("mb-1", isCentral ? "h-6 w-6" : "h-5 w-5 mr-2")} />
-      <span className={cn("text-center text-sm", isCentral ? "font-bold" : "font-semibold")}>{title}</span>
+      {Icon && <Icon className={cn(
+        isCentral ? "h-6 w-6 mb-1" : 
+        isSubTopic ? "h-5 w-5 mr-2" :
+        "h-4 w-4 mr-2 text-muted-foreground"
+      )} />}
+      <span className={cn(
+        isCentral ? "font-bold" :
+        isSubTopic ? "font-semibold" :
+        "font-normal"
+      , "text-sm")}>{title}</span>
     </div>
-    {children && <div className="mt-4 flex justify-center gap-4 relative">{children}</div>}
+    {children && <div className="mt-8 flex justify-center gap-6 relative">
+       <div className="absolute top-0 left-0 right-0 h-px bg-border -translate-y-4"></div>
+      {children}
+    </div>}
   </div>
-);
-
-const Connector = () => (
-    <div className="absolute top-[-20px] left-1/2 w-px h-5 bg-border -translate-x-1/2"></div>
 );
 
 export const Mindmap1_1 = () => {
   return (
-    <Card className="not-prose my-6 w-full overflow-x-auto">
+    <Card className="not-prose my-6 w-full">
         <CardHeader>
             <CardTitle>Mindmap: දත්ත සහ තොරතුරු මූලික සංකල්ප</CardTitle>
         </CardHeader>
         <CardContent className="p-6">
-            <div className="flex justify-center">
+            <div className="flex justify-center overflow-x-auto py-8">
                  <Node title="දත්ත සහ තොරතුරු" Icon={BrainCircuit} isCentral>
-                    <div className="absolute top-full w-full h-10 border-b-2 border-l-2 border-r-2 border-border rounded-b-lg"></div>
-                    <Node title="දත්ත ජීවන චක්‍රය" Icon={GitBranch} className="relative mt-16">
-                        <Connector />
+                    <Node title="දත්ත ජීවන චක්‍රය" Icon={GitBranch} isSubTopic level={2}>
+                        <Node title="දත්ත නිර්මාණය" Icon={DatabaseZap} isLeaf level={3} />
+                        <Node title="දත්ත කළමනාකරණය" Icon={SlidersHorizontal} isLeaf level={3} />
+                        <Node title="දත්ත ඉවත් කිරීම" Icon={Trash2} isLeaf level={3} />
                     </Node>
-                    <Node title="දත්ත vs තොරතුරු" Icon={HeartHandshake} className="relative mt-16">
-                         <Connector />
+                    <Node title="දත්ත vs තොරතුරු" Icon={HeartHandshake} isSubTopic level={2}>
+                        <Node title="දත්ත (අමු කරුණු)" Icon={Database} isLeaf level={3} />
+                        <Node title="ක්‍රියාවලිය (Process)" Icon={Cpu} isLeaf level={3} />
+                        <Node title="තොරතුරු (අර්ථවත්)" Icon={CheckCircle} isLeaf level={3} />
                     </Node>
-                    <Node title="වටිනා තොරතුරු" Icon={Package} className="relative mt-16">
-                         <Connector />
+                    <Node title="වටිනා තොරතුරු" Icon={Package} isSubTopic level={2}>
+                        <Node title="අදාලත්වය" isLeaf level={3} />
+                        <Node title="කාලීන බව" isLeaf level={3} />
+                        <Node title="නිරවද්‍යතාව" isLeaf level={3} />
+                         <Node title="පූර්ණත්වය" isLeaf level={3} />
                     </Node>
-                    <Node title="මහා දත්ත (Big Data)" Icon={Zap} className="relative mt-16">
-                         <Connector />
+                    <Node title="මහා දත්ත (Big Data)" Icon={Zap} isSubTopic level={2}>
+                        <Node title="පරිමාව (Volume)" isLeaf level={3} />
+                        <Node title="වේගය (Velocity)" isLeaf level={3} />
+                        <Node title="විවිධත්වය (Variety)" isLeaf level={3} />
+                        <Node title="සත්‍යතාව (Veracity)" isLeaf level={3} />
                     </Node>
                  </Node>
             </div>
