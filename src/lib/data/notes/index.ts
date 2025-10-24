@@ -1,6 +1,7 @@
 
 
 import type { Note } from "../../types";
+import { note_1_1_0 } from "./1-1-0";
 import { note_1_1_1 } from "./1-1-1";
 import { note_1_1_2 } from "./1-1-2";
 import { note_1_1_3 } from "./1-1-3";
@@ -156,6 +157,7 @@ import { note_13_2_0 } from "./13-2-0";
 import { note_13_3_0 } from "./13-3-0";
 
 export const notes: Note[] = [
+    note_1_1_0,
     note_1_1_1,
     note_1_1_2,
     note_1_1_3,

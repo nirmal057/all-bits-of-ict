@@ -1,5 +1,3 @@
-
-
 // CORRECT HIERARCHY - DO NOT FLATTEN OR CHANGE THIS STRUCTURE UNLESS EXPLICITLY TOLD TO.
 // This structure is intentional. Sub-topics should be nested under their main competency.
 import type { Topic } from "../types";
@@ -14,8 +12,17 @@ export const topics_structure: Topic[] = [
         title: "දත්ත සහ තොරතුරු වල මූලික තැනුම් ඒකක හා ඒවායේ ගතිලක්ෂණ පිළිබඳ විමර්ශනය කරයි",
         notes: [],
         subTopics: [
-          {
+           {
             id: "topic-1-1-1",
+            title: "දත්ත (Data)",
+            notes: [
+              { id: "note-1-1-0" },
+              { id: "note-1-1-1" }, 
+              { id: "note-1-1-3" },
+            ]
+          },
+          {
+            id: "topic-1-1-2",
             title: "දත්ත ජී වන චක්‍ර ය (Life Cycle of Data)",
             notes: [
               { id: "note-1-1-4" },
@@ -25,15 +32,7 @@ export const topics_structure: Topic[] = [
             ]
           },
           {
-            id: "topic-1-1-2",
-            title: "දත්ත සහ තොරතුරු (Data vs. Information)",
-            notes: [
-              { id: "note-1-1-1" }, // Repurposed for Data vs Info Comparison
-              { id: "note-1-1-3" }, // Repurposed for Data Types
-            ]
-          },
-          {
-            id: "topic-1-1-4", // Re-using old topic ID for new structure to avoid breaking links if any
+            id: "topic-1-1-4",
             title: "වටිනා තොරතුරුවල ගතිලක්ෂණ",
             notes: [{ id: "note-1-1-5" }],
           },
