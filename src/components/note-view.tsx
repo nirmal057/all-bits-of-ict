@@ -36,6 +36,9 @@ const BinaryCalculator = dynamic(() => import('./activities/binary-calculator').
 const PythonSandbox = dynamic(() => import('./activities/python-sandbox').then(mod => mod.PythonSandbox), { ssr: false, loading: () => <ActivitySkeleton /> });
 const SQLSandbox = dynamic(() => import('./activities/sql-sandbox').then(mod => mod.SQLSandbox), { ssr: false, loading: () => <ActivitySkeleton /> });
 const KMapSimulator = dynamic(() => import('./activities/k-map-simulator').then(mod => mod.KMapSimulator), { ssr: false, loading: () => <ActivitySkeleton /> });
+const Mindmap1_1 = dynamic(() => import('./activities/mindmap-1-1').then(mod => mod.Mindmap1_1), { ssr: false, loading: () => <ActivitySkeleton /> });
+const MemoryHierarchyAnimation = dynamic(() => import('./activities/memory-hierarchy-animation').then(mod => mod.MemoryHierarchyAnimation), { ssr: false, loading: () => <ActivitySkeleton /> });
+
 
 // --- Dynamic Imports for Diagrams ---
 import { componentMap } from './diagrams';
@@ -159,6 +162,10 @@ export const ActivityRenderer = ({ activity, code, isPrintView, defaultEncoding,
             return <BinaryCalculator isPrintView={isPrintView} />;
         case 'k-map-simulator':
             return <KMapSimulator isPrintView={isPrintView} defaultVars={defaultVars} />;
+        case 'mindmap-1-1':
+            return <Mindmap1_1 />;
+        case 'memory-hierarchy-animation':
+            return <MemoryHierarchyAnimation isPrintView={isPrintView} />;
         default:
             return null;
     }
@@ -277,9 +284,3 @@ export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewP
         </div>
     );
 }
-
-    
-
-    
-
-    
