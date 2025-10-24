@@ -1,4 +1,5 @@
 
+
 // CORRECT HIERARCHY - DO NOT FLATTEN OR CHANGE THIS STRUCTURE UNLESS EXPLICITLY TOLD TO.
 // This structure is intentional. Sub-topics should be nested under their main competency.
 import type { Topic } from "../types";
@@ -46,12 +47,56 @@ export const topics_structure: Topic[] = [
        {
         id: "topic-1-5",
         title: "දත්ත සැකසීමේ ක්‍රියාකාරකම්",
-        notes: [
-            {id: "note-1-5-1"},
-            {id: "note-1-5-2"},
-            {id: "note-1-5-3"},
-            {id: "note-1-5-4"},
-            {id: "note-1-5-5"}
+        notes: [{id: "note-1-5-0"}],
+        subTopics: [
+            {
+                id: "topic-1-5-steps",
+                title: "දත්ත සැකසීමේ පියවර",
+                notes: [
+                    {id: "note-1-5-1"},
+                    {id: "note-1-5-2"},
+                    {id: "note-1-5-3"},
+                    {id: "note-1-5-4"},
+                    {id: "note-1-5-5"}
+                ]
+            },
+            {
+                id: "topic-1-5-gathering",
+                title: "දත්ත රැස් කිරීමේ ක්‍රම",
+                notes: [
+                    {id: "note-1-5-1-1"},
+                    {id: "note-1-5-1-2"}
+                ]
+            },
+            {
+                id: "topic-1-5-validation",
+                title: "දත්ත වලංගු කිරීමේ ක්‍රම",
+                notes: [
+                    {id: "note-1-5-2-1"},
+                ]
+            },
+            {
+                id: "topic-1-5-processing",
+                title: "දත්ත සැකසුම් ක්‍රම",
+                notes: [
+                    {id: "note-1-5-3-1"},
+                    {id: "note-1-5-3-2"}
+                ]
+            },
+            {
+                id: "topic-1-5-output",
+                title: "දත්ත ප්‍රතිදාන ක්‍රම",
+                notes: [
+                    {id: "note-1-5-4-1"}
+                ]
+            },
+             {
+                id: "topic-1-5-storage",
+                title: "දත්ත ගබඩා කිරීමේ ක්‍රම",
+                notes: [
+                    {id: "note-1-5-5-1"}
+                ]
+            }
         ]
       },
       {

@@ -18,11 +18,19 @@ import { note_1_3_1 } from "./1-3-1";
 import { note_1_3_2 } from "./1-3-2";
 import { note_1_3_3 } from "./1-3-3";
 import { note_1_3_4 } from "./1-3-4";
+import { note_1_5_0 } from "./1-5-0";
 import { note_1_5_1 } from "./1-5-1";
+import { note_1_5_1_1 } from "./1-5-1-1";
+import { note_1_5_1_2 } from "./1-5-1-2";
 import { note_1_5_2 } from "./1-5-2";
+import { note_1_5_2_1 } from "./1-5-2-1";
 import { note_1_5_3 } from "./1-5-3";
+import { note_1_5_3_1 } from "./1-5-3-1";
+import { note_1_5_3_2 } from "./1-5-3-2";
 import { note_1_5_4 } from "./1-5-4";
+import { note_1_5_4_1 } from "./1-5-4-1";
 import { note_1_5_5 } from "./1-5-5";
+import { note_1_5_5_1 } from "./1-5-5-1";
 import { note_1_6_0 } from "./1-6-0";
 import { note_1_7_1 } from "./1-7-1";
 import { note_1_7_2 } from "./1-7-2";
@@ -161,11 +169,19 @@ export const notes: Note[] = [
     note_1_3_2,
     note_1_3_3,
     note_1_3_4,
+    note_1_5_0,
     note_1_5_1,
+    note_1_5_1_1,
+    note_1_5_1_2,
     note_1_5_2,
+    note_1_5_2_1,
     note_1_5_3,
+    note_1_5_3_1,
+    note_1_5_3_2,
     note_1_5_4,
+    note_1_5_4_1,
     note_1_5_5,
+    note_1_5_5_1,
     note_1_6_0,
     note_1_7_1,
     note_1_7_2,
