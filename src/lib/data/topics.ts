@@ -11,15 +11,26 @@ export const topics_structure: Topic[] = [
     subTopics: [
       {
         id: "topic-1-1",
-        title: "දත්ත, තොරතුරු සහ පද්ධති",
+        title: "දත්ත සහ තොරතුරු වල මූලික තැනුම් ඒකක හා ඒවායේ ගතිලක්ෂණ පිළිබඳ විමර්ශනය කරයි",
         notes: [
           { id: "note-1-1-1" },
           { id: "note-1-1-2" },
           { id: "note-1-1-3" },
-          { id: "note-1-1-4" },
           { id: "note-1-1-5" },
           { id: "note-1-1-6" },
         ],
+        subTopics: [
+          {
+            id: "topic-1-1-4",
+            title: "දත්ත ජී වන චක්‍ර ය",
+            notes: [
+              { id: "note-1-1-4" },
+              { id: "note-1-1-4-1" },
+              { id: "note-1-1-4-2" },
+              { id: "note-1-1-4-3" },
+            ]
+          }
+        ]
       },
       {
         id: "topic-1-2",
@@ -433,3 +444,5 @@ export const topics_structure: Topic[] = [
     ]
   }
 ];
+
+    
