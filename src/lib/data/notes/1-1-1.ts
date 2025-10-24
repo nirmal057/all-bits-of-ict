@@ -6,26 +6,44 @@ export const note_1_1_1: Note = {
     title: "දත්ත සහ තොරතුරු අතර වෙනස (Data vs. Information)",
     type: "html",
     content: `
-      <h2>දත්ත (Data)</h2>
-        <p>දත්ත යනු කිසිදු සැකසීමකට ලක් නොකළ, සංවිධානය නොවූ අමු කරුණු, සංඛ්‍යා, හෝ සංකේත වේ. දත්ත වලට තනිවම පැහැදිලි අර්ථයක් හෝ සන්දර්භයක් නොමැත.</p>
-        <p><b>උදාහරණ:</b></p>
-        <ul class="list-disc pl-5">
-            <li>78, 90, 65 (සංඛ්‍යා සමූහයක්)</li>
-            <li>"නිමල්", "කොළඹ" (වචන කිහිපයක්)</li>
-            <li>2025/10/17 (දිනයක්)</li>
-            <li>රතු (වර්ණයක්)</li>
-        </ul>
-        <p>මෙම උදාහරණ දෙස බැලූ විට, '78' යනු කුමක්ද? එය ලකුණු ද, බස් රථ අංකයක් ද, නැතහොත් වයස ද යන්න අපට කිව නොහැක. එබැවින් එය හුදෙක් දත්තයකි.</p>
+        <h2>දත්ත (Data) vs. තොරතුරු (Information)</h2>
+        <p>දත්ත සහ තොරතුරු යනු එකිනෙකට සම්බන්ධ නමුත් වෙනස් සංකල්ප දෙකකි. දත්ත යනු අමු, සකස් නොකළ කරුණු වන අතර, තොරතුරු යනු එම දත්ත අර්ථවත් ලෙස සැකසීමෙන් ලැබෙන ප්‍රතිඵලයයි.</p>
+        
+        <h3>සැසඳීම</h3>
+        <div class="overflow-x-auto my-4">
+            <table class="w-full border">
+                <thead class="bg-muted">
+                    <tr>
+                        <th class="p-2 border">ලක්ෂණය</th>
+                        <th class="p-2 border">දත්ත (Data)</th>
+                        <th class="p-2 border">තොරතුරු (Information)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="p-2 border font-semibold">අර්ථ දැක්වීම</td>
+                        <td class="p-2 border">සකස් නොකළ, සංවිධානය නොවූ අමු කරුණු සහ සංඛ්‍යා.</td>
+                        <td class="p-2 border">අර්ථයක් ලබා දීම සඳහා සකස් කරන ලද සහ සංවිධානය කරන ලද දත්ත.</td>
+                    </tr>
+                    <tr>
+                        <td class="p-2 border font-semibold">ස්වභාවය</td>
+                        <td class="p-2 border">අසංවිධානාත්මක, තනිවම අර්ථයක් නැත.</td>
+                        <td class="p-2 border">සංවිධානාත්මක, සන්දර්භයක් තුළ අර්ථවත් වේ.</td>
+                    </tr>
+                     <tr>
+                        <td class="p-2 border font-semibold">උදාහරණය</td>
+                        <td class="p-2 border">78, "නිමල්", "කොළඹ"</td>
+                        <td class="p-2 border">"කොළඹ සිට පැමිණි නිමල්, විභාගයෙන් ලකුණු 78ක් ලබා ගත්තේය."</td>
+                    </tr>
+                    <tr>
+                        <td class="p-2 border font-semibold">භාවිතය</td>
+                        <td class="p-2 border">තොරතුරු නිර්මාණය කිරීමේ අමුද්‍රව්‍ය.</td>
+                        <td class="p-2 border">තීරණ ගැනීම, විශ්ලේෂණය, සහ අවබෝධය සඳහා.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
-        <h2 class="mt-6">තොරතුරු (Information)</h2>
-        <p>තොරතුරු යනු අර්ථයක් ලබා දීම සඳහා සකස් කරන ලද, සංවිධානය කරන ලද සහ ව්‍යුහගත කරන ලද දත්ත වේ. තොරතුරු, තීරණ ගැනීම සඳහා ප්‍රයෝජනවත් වන අතර යම් සන්දර්භයක් තුළ අර්ථවත් වේ.</p>
-        <p><b>උදාහරණ:</b></p>
-        <ul class="list-disc pl-5">
-            <li>"නිමල්ගේ තොරතුරු තාක්ෂණ විෂය සඳහා ලකුණු 78කි." (මෙහි '78' යන දත්තයට අර්ථයක් ලැබී ඇත)</li>
-            <li>"2025 ඔක්තෝබර් 17 වන දින, නිමල් කොළඹ සිට පැමිණියේය."</li>
-        </ul>
-
-      <h2>දත්ත සහ තොරතුරු සැසඳීම</h2>
        <div class="my-6 p-4 border rounded-lg bg-muted/30 flex justify-center">
             <svg viewBox="0 0 400 100" class="w-full max-w-md h-auto">
                 <defs>
@@ -47,5 +65,3 @@ export const note_1_1_1: Note = {
     tags: ["data", "information", "knowledge", "DIKW pyramid"],
     relatedQuestions: []
 };
-
-    

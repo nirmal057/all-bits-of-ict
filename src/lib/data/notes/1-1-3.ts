@@ -3,7 +3,7 @@ import type { Note } from "../../types";
 
 export const note_1_1_3: Note = {
     id: "note-1-1-3",
-    title: "දත්ත වර්ග",
+    title: "දත්ත වර්ග (Qualitative vs. Quantitative)",
     type: "html",
     content: `
       <h2>දත්ත වර්ග (Types of Data)</h2>
@@ -14,11 +14,11 @@ export const note_1_1_3: Note = {
         <div class="text-center">
             <div class="p-2 bg-card border-2 border-primary rounded-lg shadow-md inline-block">දත්ත (Data)</div>
             <div class="flex justify-around mt-4">
-                <div class="w-1/2 border-b-2 border-foreground"></div>
+                <div class="w-full h-px bg-foreground -translate-y-2"></div>
             </div>
              <div class="flex justify-around">
-                <div class="w-px h-6 bg-foreground -translate-x-1/4"></div>
-                <div class="w-px h-6 bg-foreground translate-x-1/4"></div>
+                <div class="w-px h-6 bg-foreground"></div>
+                <div class="w-px h-6 bg-foreground"></div>
             </div>
             <div class="grid grid-cols-2 gap-4 text-center text-sm">
                 <!-- Branch 1: Qualitative -->
@@ -53,7 +53,6 @@ export const note_1_1_3: Note = {
               <li>පුද්ගලයෙකුගේ ඇස් වල වර්ණය (උදා: නිල්, දුඹුරු, කළු)</li>
               <li>යම් සේවාවක් පිළිබඳව පාරිභෝගිකයාගේ අදහස (උදා: හොඳයි, නරකයි, මධ්‍යස්ථ)</li>
               <li>මෝටර් රථයක වෙළඳ නාමය (උදා: Toyota, Honda)</li>
-              <li>සංවිධානයක යහගුණය (Integrity of an organization)</li>
             </ul>
           </li>
       </ul>

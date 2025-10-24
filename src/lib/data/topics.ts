@@ -1,3 +1,4 @@
+
 // CORRECT HIERARCHY - DO NOT FLATTEN OR CHANGE THIS STRUCTURE UNLESS EXPLICITLY TOLD TO.
 // This structure is intentional. Sub-topics should be nested under their main competency.
 import type { Topic } from "../types";
@@ -12,24 +13,29 @@ export const topics_structure: Topic[] = [
         title: "දත්ත සහ තොරතුරු වල මූලික තැනුම් ඒකක හා ඒවායේ ගතිලක්ෂණ පිළිබඳ විමර්ශනය කරයි",
         notes: [],
         subTopics: [
-           {
-            id: "topic-1-1-1",
-            title: "දත්ත (Data)",
-            notes: [
-              { id: "note-1-1-0" },
-              { id: "note-1-1-1" }, 
-              { id: "note-1-1-3" },
-            ]
-          },
           {
-            id: "topic-1-1-2",
+            id: "topic-1-1-1",
             title: "දත්ත ජී වන චක්‍ර ය (Life Cycle of Data)",
             notes: [
+              { id: "note-1-1-0" },
               { id: "note-1-1-4" },
               { id: "note-1-1-4-1" },
               { id: "note-1-1-4-2" },
               { id: "note-1-1-4-3" },
             ]
+          },
+          {
+            id: "topic-1-1-2",
+            title: "දත්ත සහ තොරතුරු (Data vs. Information)",
+            notes: [
+              { id: "note-1-1-1" }, 
+              { id: "note-1-1-3" },
+            ]
+          },
+          {
+            id: "topic-1-1-3",
+            title: "තොරතුරු පිළිබඳ අර්ථ දැක්වීම",
+            notes: [{ id: "note-1-1-2" }]
           },
           {
             id: "topic-1-1-4",
@@ -84,7 +90,6 @@ export const topics_structure: Topic[] = [
                 id: "topic-1-5-2",
                 title: "දත්ත වලංගු කිරීම (Data Validation)",
                 notes: [
-                    {id: "note-1-5-2"},
                     {id: "note-1-5-2-1"},
                     {id: "note-1-5-2-2"},
                 ]
@@ -93,7 +98,6 @@ export const topics_structure: Topic[] = [
                 id: "topic-1-5-3",
                 title: "දත්ත සැකසීම (Data Processing)",
                 notes: [
-                    {id: "note-1-5-3"},
                     {id: "note-1-5-3-1"},
                     {id: "note-1-5-3-2"}
                 ]
@@ -102,7 +106,6 @@ export const topics_structure: Topic[] = [
                 id: "topic-1-5-4",
                 title: "දත්ත ප්‍රතිදානය (Data Output)",
                 notes: [
-                    {id: "note-1-5-4"},
                     {id: "note-1-5-4-1"}
                 ]
             },
@@ -110,7 +113,6 @@ export const topics_structure: Topic[] = [
                 id: "topic-1-5-5",
                 title: "දත්ත ගබඩා කිරීම (Data Storage)",
                 notes: [
-                    {id: "note-1-5-5"},
                     {id: "note-1-5-5-1"}
                 ]
             }
@@ -449,7 +451,3 @@ export const topics_structure: Topic[] = [
     ]
   }
 ];
-
-    
-
-    

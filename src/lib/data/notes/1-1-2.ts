@@ -3,48 +3,28 @@ import type { Note } from "../../types";
 
 export const note_1_1_2: Note = {
     id: "note-1-1-2",
-    title: "දත්ත සැකසීමේ චක්‍රය හැඳින්වීම",
+    title: "තොරතුරු පිළිබඳ අර්ථ දැක්වීම",
     type: "html",
     content: `
-      <h2>දත්ත සැකසීමේ චක්‍රය (Data Processing Cycle)</h2>
-      <p>දත්ත, තොරතුරු බවට පත්වන්නේ සැකසීමේ ක්‍රියාවලියක් හරහාය. මෙය <b>ආදානය → සැකසීම → ප්‍රතිදානය (Input → Process → Output)</b> යන මූලික චක්‍රය මගින් පැහැදිලි කළ හැකිය. සමහර විට මෙම චක්‍රයට ගබඩා කිරීම (Storage) සහ ප්‍රතිපෝෂණය (Feedback) යන අදියරයන් ද ඇතුළත් වේ.</p>
+      <h2>තොරතුරු පිළිබඳ අර්ථ දැක්වීම (Definition of Information)</h2>
+      <p>තොරතුරු යනු සරලවම, අර්ථයක් ලබා දීම සඳහා සකස් කරන ලද, සංවිධානය කරන ලද සහ ව්‍යුහගත කරන ලද දත්ත වේ. තොරතුරු, දත්ත මෙන් නොව, තීරණ ගැනීම සඳහා ප්‍රයෝජනවත් වන අතර යම් සන්දර්භයක් තුළ අර්ථවත් වේ.</p>
       
-      <Activity id="activity-data-processing-animation" />
+      <h3>දත්ත, තොරතුරු බවට පත්වීම</h3>
+      <p>මෙම පරිවර්තනය "සැකසීම" (Processing) ලෙස හැඳින්වේ. සැකසීමේදී පහත ක්‍රියාකාරකම් සිදුවිය හැක:</p>
+      <ul>
+        <li><b>සංවිධානය කිරීම (Organizing):</b> දත්ත කාණ්ඩ කිරීම හෝ වර්ග කිරීම (උදා: ශිෂ්‍යයන්ගේ නම් අකාරාදී පිළිවෙලට සැකසීම).</li>
+        <li><b>ගණනය කිරීම (Calculating):</b> දත්ත මත ගණිතමය මෙහෙයුම් සිදු කිරීම (උදා: ලකුණුවල සාමාන්‍යය ගැනීම).</li>
+        <li><b>සන්දර්භගත කිරීම (Contextualizing):</b> දත්ත කාට, කුමකට, කොතැනට, සහ කවදාට අදාළද යන්න පැහැදිලි කිරීම.</li>
+      </ul>
 
-      <table class="w-full my-4 border">
-        <thead>
-          <tr class="bg-muted">
-            <th class="p-2 border">අදියර</th>
-            <th class="p-2 border">විස්තරය</th>
-            <th class="p-2 border">උදාහරණය: ශිෂ්‍යයකුගේ ලකුණු</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="p-2 border font-semibold">ආදානය (දත්ත)</td>
-            <td class="p-2 border">අමු දත්ත පද්ධතියට ඇතුළත් කිරීම.</td>
-            <td class="p-2 border">ශිෂ්‍යයාගේ නම: "සමන්", ලකුණු: 85, 72, 91</td>
-          </tr>
-          <tr>
-            <td class="p-2 border font-semibold">සැකසීම (ක්‍රියාවලිය)</td>
-            <td class="p-2 border">දත්ත සංවිධානය කිරීම, ගණනය කිරීම, වර්ග කිරීම.</td>
-            <td class="p-2 border">ලකුණුවල සාමාන්‍යය ගණනය කිරීම: (85+72+91)/3 = 82.67</td>
-          </tr>
-          <tr>
-            <td class="p-2 border font-semibold">ප්‍රතිදානය (තොරතුරු)</td>
-            <td class="p-2 border">අර්ථවත් ප්‍රතිඵලය ඉදිරිපත් කිරීම.</td>
-            <td class="p-2 border">"සමන්ගේ සාමාන්‍ය ලකුණු 82.67ක් වන අතර ඔහු විභාගය විශිෂ්ට ලෙස සමත් වී ඇත."</td>
-          </tr>
-           <tr>
-            <td class="p-2 border font-semibold">ගබඩා කිරීම</td>
-            <td class="p-2 border">ප්‍රතිඵලය පසුව බැලීම සඳහා ගබඩා කිරීම.</td>
-            <td class="p-2 border">සමන්ගේ වාර්තාව දත්ත සමුදායේ ශිෂ්‍ය වාර්තා වගුවේ සුරැකීම.</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="my-6 p-4 border-l-4 border-primary bg-muted/50">
+        <h4 class="font-bold">උදාහරණය:</h4>
+        <p><b>අමු දත්ත:</b> <code>78</code></p>
+        <p><b>සන්දර්භය එක් කළ විට (තොරතුරු):</b> "නිමල්ගේ ICT විෂය සඳහා වාර විභාග ලකුණු 78කි."</p>
+        <p>මෙහිදී, '78' යන අමු දත්තයට, එය කාගේද (නිමල්), කුමන විෂයටද (ICT), සහ කුමන අවස්ථාවටද (වාර විභාගය) යන සන්දර්භය එක් කිරීමෙන් එය වටිනා තොරතුරක් බවට පත්ව ඇත.</p>
+      </div>
+
     `,
-    tags: ["data processing", "input", "output", "storage", "GIGO"],
-    relatedQuestions: [{ id: "pq-2012-p2-4a", content: "", questionNumber: "", totalMarks: 0}],
+    tags: ["information", "definition", "processing", "context"],
+    relatedQuestions: []
 };
-
-    
