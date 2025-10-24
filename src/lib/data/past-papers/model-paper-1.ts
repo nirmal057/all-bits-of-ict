@@ -4,18 +4,27 @@ import type { Paper } from "../../types";
 
 export const modelPaper1: Paper = {
     id: "model-paper-1",
-    title: "ආදර්ශ ප්‍රශ්න පත්‍රය 1/மாதிரி வினாத்தாள் 1/Model Paper 1",
+    title: "ආදර්ශ ප්‍රශ්න පත්‍රය 1",
+    examName: {
+      sinhala: "ආදර්ශ ප්‍රශ්න පත්‍රය",
+      tamil: "மாதிரி வினாத்தாள்",
+      english: "Model Paper",
+    },
     year: 2024,
     issuer: {
-      sinhala: "ආදර්ශ ප්‍රශ්න පත්‍ර දෙපාර්තමේන්තුව",
-      tamil: "மாதிரி வினாத்தாள் திணைக்களம்",
-      english: "Model Paper Department",
+      sinhala: "All Bits of ICT",
+      tamil: "All Bits of ICT",
+      english: "All Bits of ICT",
     },
     subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය",
     subjectCode: 24,
-    time: "පැය දෙකයි/இரண்டு மணித்தியாலம்/Two hours",
+    time: {
+        sinhala: "පැය දෙකයි",
+        tamil: "இரண்டு மணித்தியாலம்",
+        english: "Two hours"
+    },
     content: {
-      title: "ඒකකය 1: තොරතුරු හා සන්නිවේදන තාක්ෂණයේ මූලික සංකල්ප/அலகு 1: தகவல் மற்றும் தொடர்பாடல் தொழில்நுட்பத்தின் அடிப்படைக் கருத்துக்கள்/Unit 1: Fundamental Concepts of Information and Communication Technology",
+      title: "Unit 1: තොරතුරු හා සන්නිවේදන තාක්ෂණයේ මූලික සංකල්ප",
       partA: {
         title: "Part 1",
         instructions: "A - පහත ප්‍රශ්න සඳහා වඩාත් ගැලපෙන පිළිතුර තෝරන්න",

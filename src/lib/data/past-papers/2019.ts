@@ -3,7 +3,12 @@ import type { Paper } from "../../types";
 
 export const paper2019: Paper = {
     id: "past-paper-2019",
-    title: "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය, 2019/க.பொ.த (உயர் தர)ப் பரீட்சை, 2019/General Certificate of Education (Adv. Level) Examination, 2019",
+    title: "A/L ICT Paper - 2019",
+    examName: {
+      sinhala: "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය",
+      tamil: "கல்விப் பொதுத் தராதரப் பத்திர (உயர் தர)ப் பரீட்சை",
+      english: "General Certificate of Education (Adv. Level) Examination",
+    },
     year: 2019,
     issuer: {
       sinhala: "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
@@ -17,7 +22,6 @@ export const paper2019: Paper = {
         tamil: "இரண்டு மணித்தியாலம்",
         english: "Two hours"
     },
-    confidentiality: "රහස්‍යයි",
     content: {
       title: "Paper I",
       instructions: "* මෙම ප්‍රශ්න පත්‍රයේ සියලුම ප්‍රශ්නවලට පිළිතුරු සපයන්න.\n* පිළිතුරු පත්‍රයෙහි නියමිත ස්ථානයේ ඔබගේ විභාග අංකය ලියන්න.\n* පිළිතුරු පත්‍රයේ පිටුපස ඇති උපදෙස් ද කියවා බලන්න. එම උපදෙස් ප්‍රවේශමෙන් පිළිපදින්න.\n* 1 සිට 50 දක්වා එක් එක් ප්‍රශ්නය සඳහා, (1), (2), (3), (4), (5) යන විකල්ප අතුරින් නිවැරදි හෝ වඩාත් සුදුසු පිළිතුර තෝරා පිළිතුරු පත්‍රයේ පිටුපස ඇති උපදෙස් අනුව, ඔබේ පිළිතුර (x) ලකුණකින් සලකුණු කරන්න.\n* ගණක යන්ත්‍ර භාවිතය තහනම්.",

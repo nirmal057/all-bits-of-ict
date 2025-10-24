@@ -3,21 +3,25 @@ import type { Paper } from "../../types";
 
 export const paper2012: Paper = {
     id: "past-paper-2012",
-    title: "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය, 2012/க.பொ.த (உயர் தர)ப் பரீட்சை, 2012/General Certificate of Education (Adv. Level) Examination, 2012",
+    title: "A/L ICT Paper - 2012",
+    examName: {
+      sinhala: "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය",
+      tamil: "கல்விப் பொதுத் தராதரப் பத்திர (உயர் தர)ப் பரீட்சை",
+      english: "General Certificate of Education (Adv. Level) Examination",
+    },
     year: 2012,
     issuer: {
       sinhala: "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
       tamil: "இலங்கைப் பரீட்சைத் திணைக்களம்",
       english: "Department of Examinations, Sri Lanka"
     },
-    subject: "Information and Communication Technology",
+    subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය",
     subjectCode: 20,
     time: {
       sinhala: "පැය තුනයි",
       tamil: "மூன்று மணித்தியாலம்",
       english: "Three hours"
     },
-    confidentiality: "Confidential",
     content: {
       title: "Paper II",
        partA: {

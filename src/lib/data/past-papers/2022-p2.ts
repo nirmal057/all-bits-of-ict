@@ -1,36 +1,14 @@
 
-import type { Paper } from "../../types";
+import type { Paper, StructuredQuestion } from "../../types";
 
-export const paper2022_p2: Paper = {
-    id: "past-paper-2022-p2",
-    title: "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය, 2022/க.பொ.த (உயர் தர)ப் பரீட்சை, 2022/General Certificate of Education (Adv. Level) Examination, 2022",
-    year: 2022,
-    issuer: {
-      sinhala: "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
-      tamil: "இலங்கைப் பரீட்சைத் திணைக்களம்",
-      english: "Department of Examinations, Sri Lanka"
-    },
-    subject: "Information and Communication Technology",
-    subjectCode: 20,
-    time: {
-      sinhala: "පැය තුනයි",
-      tamil: "மூன்று மணித்தியாலம்",
-      english: "Three hours"
-    },
-    confidentiality: "Confidential",
-    content: {
-      title: "Paper II",
-      partA: {
-        title: "Part A - Structured Essay",
-        instructions: "Answer all questions on this paper itself.",
-        questions: [
-           {
-            id: "pq-2022-p2-1a",
-            questionNumber: "1(a)",
-            content: `<p>පහත සඳහන් HTML කේත ඛණ්ඩය වෙබ් අතරික්සුවක් (web browser) මගින් විදැහු (render) විට අපේක්ෂිත ප්‍රතිදානය අඳින්න.</p><pre><code>&lt;html&gt;\n&lt;body&gt;\n&lt;table border=1&gt;\n&lt;tr&gt; &lt;th&gt;Designation&lt;/th&gt; &lt;th&gt; Contact Telephone Numbers &lt;/th&gt; &lt;/tr&gt;\n&lt;tr&gt; &lt;td rowspan=2&gt; Principal&lt;/td&gt; &lt;td&gt; 061-2223211 &lt;/td&gt; &lt;/tr&gt;\n&lt;tr&gt; &lt;td&gt; 067-5557772&lt;/td&gt; &lt;/tr&gt;\n&lt;tr&gt; &lt;td&gt; Vice Principal&lt;/td&gt; &lt;td&gt; 061-5557771 &lt;/td&gt; &lt;/tr&gt;\n&lt;tr&gt; &lt;td colspan=2&gt; Common Phone Number: 019-2233445&lt;/td&gt; &lt;/tr&gt;\n&lt;/table&gt;\n&lt;/body&gt;\n&lt;/html&gt;</code></pre>`,
-            totalMarks: 2,
-            relatedNoteId: "note-10-3-0",
-            markingScheme: [
+const partA: StructuredQuestion[] = [
+    {
+        id: "pq-2022-p2-1a",
+        questionNumber: "1(a)",
+        content: `<p>(i) වෙබ් අතරික්සුවක (browser) පෙන්වන, දී ඇති HTML කේතයේ ප්‍රතිදානය පහත කොටුවේ අඳින්න.</p><pre><code>&lt;html&gt;\n&lt;body&gt;\n&lt;table border=1&gt;\n&lt;tr&gt; &lt;th&gt;Designation&lt;/th&gt; &lt;th&gt; Contact Telephone Numbers &lt;/th&gt; &lt;/tr&gt;\n&lt;tr&gt; &lt;td rowspan=2&gt; Principal&lt;/td&gt; &lt;td&gt; 061-2223211 &lt;/td&gt; &lt;/tr&gt;\n&lt;tr&gt; &lt;td&gt; 067-5557772&lt;/td&gt; &lt;/tr&gt;\n&lt;tr&gt; &lt;td&gt; Vice Principal&lt;/td&gt; &lt;td&gt; 061-5557771 &lt;/td&gt; &lt;/tr&gt;\n&lt;tr&gt; &lt;td colspan=2&gt; Common Phone Number: 019-2233445&lt;/td&gt; &lt;/tr&gt;\n&lt;/table&gt;\n&lt;/body&gt;\n&lt;/html&gt;</code></pre>`,
+        totalMarks: 2,
+        relatedNoteId: "note-10-3-0",
+        markingScheme: [
               {id: "m-2022-p2-1a-r1", description: "Correct Row 1 (Header with bold text)", marks: 0.5},
               {id: "m-2022-p2-1a-r2", description: "Correct Row 2 (Principal with rowspan)", marks: 0.5},
               {id: "m-2022-p2-1a-r3", description: "Correct Row 3 (Vice Principal)", marks: 0.5},
