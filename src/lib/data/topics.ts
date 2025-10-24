@@ -12,23 +12,35 @@ export const topics_structure: Topic[] = [
       {
         id: "topic-1-1",
         title: "දත්ත සහ තොරතුරු වල මූලික තැනුම් ඒකක හා ඒවායේ ගතිලක්ෂණ පිළිබඳ විමර්ශනය කරයි",
-        notes: [
-          { id: "note-1-1-1" },
-          { id: "note-1-1-2" },
-          { id: "note-1-1-3" },
-          { id: "note-1-1-5" },
-          { id: "note-1-1-6" },
-        ],
+        notes: [],
         subTopics: [
           {
-            id: "topic-1-1-4",
-            title: "දත්ත ජී වන චක්‍ර ය",
+            id: "topic-1-1-1",
+            title: "දත්ත ජී වන චක්‍ර ය (Life Cycle of Data)",
             notes: [
               { id: "note-1-1-4" },
               { id: "note-1-1-4-1" },
               { id: "note-1-1-4-2" },
               { id: "note-1-1-4-3" },
             ]
+          },
+          {
+            id: "topic-1-1-2",
+            title: "දත්ත සහ තොරතුරු (Data vs. Information)",
+            notes: [
+              { id: "note-1-1-1" }, // Repurposed for Data vs Info Comparison
+              { id: "note-1-1-3" }, // Repurposed for Data Types
+            ]
+          },
+          {
+            id: "topic-1-1-4", // Re-using old topic ID for new structure to avoid breaking links if any
+            title: "වටිනා තොරතුරුවල ගතිලක්ෂණ",
+            notes: [{ id: "note-1-1-5" }],
+          },
+          {
+            id: "topic-1-1-5",
+            title: "මහා දත්ත (Big Data)",
+            notes: [{ id: "note-1-1-6" }],
           }
         ]
       },
@@ -61,51 +73,45 @@ export const topics_structure: Topic[] = [
         notes: [{id: "note-1-5-0"}],
         subTopics: [
             {
-                id: "topic-1-5-steps",
-                title: "දත්ත සැකසීමේ පියවර",
+                id: "topic-1-5-1",
+                title: "දත්ත රැස් කිරීම (Data Gathering)",
                 notes: [
                     {id: "note-1-5-1"},
-                    {id: "note-1-5-2"},
-                    {id: "note-1-5-3"},
-                    {id: "note-1-5-4"},
-                    {id: "note-1-5-5"}
-                ]
-            },
-            {
-                id: "topic-1-5-gathering",
-                title: "දත්ත රැස් කිරීමේ ක්‍රම",
-                notes: [
                     {id: "note-1-5-1-1"},
                     {id: "note-1-5-1-2"}
                 ]
             },
             {
-                id: "topic-1-5-validation",
-                title: "දත්ත වලංගු කිරීමේ ක්‍රම",
+                id: "topic-1-5-2",
+                title: "දත්ත වලංගු කිරීම (Data Validation)",
                 notes: [
+                    {id: "note-1-5-2"},
                     {id: "note-1-5-2-1"},
                     {id: "note-1-5-2-2"},
                 ]
             },
             {
-                id: "topic-1-5-processing",
-                title: "දත්ත සැකසුම් ක්‍රම",
+                id: "topic-1-5-3",
+                title: "දත්ත සැකසීම (Data Processing)",
                 notes: [
+                    {id: "note-1-5-3"},
                     {id: "note-1-5-3-1"},
                     {id: "note-1-5-3-2"}
                 ]
             },
             {
-                id: "topic-1-5-output",
-                title: "දත්ත ප්‍රතිදාන ක්‍රම",
+                id: "topic-1-5-4",
+                title: "දත්ත ප්‍රතිදානය (Data Output)",
                 notes: [
+                    {id: "note-1-5-4"},
                     {id: "note-1-5-4-1"}
                 ]
             },
              {
-                id: "topic-1-5-storage",
-                title: "දත්ත ගබඩා කිරීමේ ක්‍රම",
+                id: "topic-1-5-5",
+                title: "දත්ත ගබඩා කිරීම (Data Storage)",
                 notes: [
+                    {id: "note-1-5-5"},
                     {id: "note-1-5-5-1"}
                 ]
             }
@@ -444,5 +450,7 @@ export const topics_structure: Topic[] = [
     ]
   }
 ];
+
+    
 
     
