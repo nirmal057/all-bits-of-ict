@@ -73,6 +73,7 @@ export const topics_structure: Topic[] = [
                 title: "දත්ත වලංගු කිරීමේ ක්‍රම",
                 notes: [
                     {id: "note-1-5-2-1"},
+                    {id: "note-1-5-2-2"},
                 ]
             },
             {
