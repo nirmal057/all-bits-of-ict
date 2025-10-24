@@ -20,7 +20,6 @@ export const note_1_1_4_1: Note = {
       <p class="mt-4">මෙම අදියරේදී දත්තවල නිරවද්‍යතාව (accuracy) සහ අදාලත්වය (relevance) සහතික කිරීම ඉතා වැදගත් වේ. මන්ද, වැරදි දත්ත ("Garbage In") පද්ධතියට ඇතුළු කළහොත්, අවසාන ප්‍රතිඵලය ද වැරදි වනු ඇත ("Garbage Out").</p>
     `,
     tags: ["data lifecycle", "data creation", "data collection", "gigo"],
-    relatedQuestions: [],
+    relatedQuestions: [{ id: "model-paper-1-2-2", content: "", questionNumber: 2, totalMarks: 3 }]
 };
-
     

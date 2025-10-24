@@ -64,5 +64,5 @@ export const note_1_1_1: Note = {
       <Activity id="activity-data-vs-info-quiz" />
     `,
     tags: ["data", "information", "knowledge", "DIKW pyramid"],
-    relatedQuestions: []
+    relatedQuestions: [{ id: "model-paper-1-1a-1", content: "", questionNumber: 1, correctAnswer: 3 }]
 };

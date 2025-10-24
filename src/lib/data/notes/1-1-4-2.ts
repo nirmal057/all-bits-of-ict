@@ -30,7 +30,6 @@ export const note_1_1_4_2: Note = {
       </ol>
     `,
     tags: ["data lifecycle", "data management", "storage", "processing", "archiving"],
-    relatedQuestions: [],
+    relatedQuestions: [{ id: "model-paper-1-2-2", content: "", questionNumber: 2, totalMarks: 3 }]
 };
-
     
