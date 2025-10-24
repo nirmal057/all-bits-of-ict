@@ -7,12 +7,6 @@ import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
 import { Skeleton } from './skeleton';
 
-mermaid.initialize({
-    startOnLoad: false,
-    theme: 'default',
-    securityLevel: 'loose',
-});
-
 interface MermaidDiagramProps {
   chart: string;
   className?: string;
