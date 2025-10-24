@@ -20,7 +20,7 @@ export const note_1_1_4: Note = {
         <h4 class="font-bold">Real-world Example: An E-commerce Website (like Daraz or Amazon)</h4>
         <ol class="list-decimal list-inside mt-2 space-y-2 text-sm">
           <li>
-            <b>දත්ත නිර්මාණය (Creation):</b>
+            <b>Data Creation:</b>
             <ul class="list-disc pl-5">
               <li>A new user signs up, creating data (name, email, password).</li>
               <li>The user searches for a product, generating search query data.</li>
@@ -28,7 +28,7 @@ export const note_1_1_4: Note = {
             </ul>
           </li>
           <li>
-            <b>දත්ත කළමනාකරණය (Management):</b>
+            <b>Data Management:</b>
             <ul class="list-disc pl-5">
               <li>The order data is stored in a database and used to process the shipment.</li>
               <li>Sales data is analyzed to identify popular products (generating business intelligence reports).</li>
@@ -36,7 +36,7 @@ export const note_1_1_4: Note = {
             </ul>
           </li>
           <li>
-            <b>දත්ත ඉවත් කිරීම (Disposal):</b>
+            <b>Data Disposal:</b>
             <ul class="list-disc pl-5">
               <li>A user deletes their account, and their personal data is permanently erased from the system to comply with privacy laws.</li>
               <li>Old, irrelevant browsing history data is periodically deleted to save storage space.</li>
