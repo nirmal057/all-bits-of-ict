@@ -17,29 +17,29 @@ export const note_1_1_4: Note = {
       </ol>
       
       <div class="my-6 p-4 border-l-4 border-primary bg-muted/50">
-        <h4 class="font-bold">Real-world Example: An E-commerce Website (like Daraz or Amazon)</h4>
+        <h4 class="font-bold">සැබෑ ලෝකයේ උදාහරණයක්: ඊ-වාණිජ්‍ය වෙබ් අඩවියක් (Daraz හෝ Amazon වැනි)</h4>
         <ol class="list-decimal list-inside mt-2 space-y-2 text-sm">
           <li>
-            <b>Data Creation:</b>
+            <b>දත්ත නිර්මාණය (Data Creation):</b>
             <ul class="list-disc pl-5">
-              <li>A new user signs up, creating data (name, email, password).</li>
-              <li>The user searches for a product, generating search query data.</li>
-              <li>The user places an order, creating transactional data (product ID, price, date, shipping address).</li>
+              <li>නව පරිශීලකයෙකු ලියාපදිංචි වී, දත්ත (නම, ඊමේල්, මුරපදය) නිර්මාණය කරයි.</li>
+              <li>පරිශීලකයා නිෂ්පාදනයක් සෙවීමෙන්, සෙවුම් විමසුම් දත්ත (search query data) ජනනය කරයි.</li>
+              <li>පරිශීලකයා ඇණවුමක් ලබා දීමෙන්, ගනුදෙනු දත්ත (නිෂ්පාදන ID, මිල, දිනය, නැව්ගත කිරීමේ ලිපිනය) නිර්මාණය කරයි.</li>
             </ul>
           </li>
           <li>
-            <b>Data Management:</b>
+            <b>දත්ත කළමනාකරණය (Data Management):</b>
             <ul class="list-disc pl-5">
-              <li>The order data is stored in a database and used to process the shipment.</li>
-              <li>Sales data is analyzed to identify popular products (generating business intelligence reports).</li>
-              <li>Completed orders older than a few years are moved to a separate archive database for long-term storage, but removed from the main, active system.</li>
+              <li>ඇණවුම් දත්ත දත්ත සමුදායක ගබඩා කර නැව්ගත කිරීම සැකසීමට භාවිතා කරයි.</li>
+              <li>ජනප්‍රිය නිෂ්පාදන හඳුනාගැනීම සඳහා විකුණුම් දත්ත විශ්ලේෂණය කරයි (ව්‍යාපාරික බුද්ධි වාර්තා ජනනය කිරීම).</li>
+              <li>වසර කිහිපයකට වඩා පැරණි, සම්පූර්ණ කරන ලද ඇණවුම්, ප්‍රධාන, ක්‍රියාකාරී පද්ධතියෙන් ඉවත් කර, වෙනම ලේඛනාගාර දත්ත සමුදායක (archive database) දිගු කාලීනව ගබඩා කරයි.</li>
             </ul>
           </li>
           <li>
-            <b>Data Disposal:</b>
+            <b>දත්ත ඉවත් කිරීම (Data Disposal):</b>
             <ul class="list-disc pl-5">
-              <li>A user deletes their account, and their personal data is permanently erased from the system to comply with privacy laws.</li>
-              <li>Old, irrelevant browsing history data is periodically deleted to save storage space.</li>
+              <li>පරිශීලකයෙකු තම ගිණුම මකා දැමූ විට, පෞද්ගලිකත්ව නීතිවලට අනුකූල වීම සඳහා ඔහුගේ පුද්ගලික දත්ත පද්ධතියෙන් ස්ථිරවම මකා දමනු ලැබේ.</li>
+              <li>ගබඩා ඉඩ ඉතිරි කර ගැනීම සඳහා පැරණි, අදාළ නොවන ගවේෂණ ඉතිහාස දත්ත (browsing history) වරින් වර මකා දමනු ලැබේ.</li>
             </ul>
           </li>
         </ol>
