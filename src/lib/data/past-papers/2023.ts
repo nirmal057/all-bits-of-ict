@@ -3,7 +3,7 @@ import type { Paper } from "../../types";
 
 export const paper2023: Paper = {
     id: "past-paper-2023",
-    title: "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය, 2023/க.பொ.த (உயர் தர)ப் பரீட்சை, 2023/General Certificate of Education (Adv. Level) Examination, 2023",
+    title: "A/L ICT Paper - 2023",
     year: 2023,
     issuer: {
       sinhala: "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
@@ -20,7 +20,7 @@ export const paper2023: Paper = {
     confidentiality: "රහස්‍යයි",
     content: {
       title: "Paper I",
-      instructions: "* මෙම ප්‍රශ්න පත්‍රයේ සියලුම ප්‍රශ්නවලට පිළිතුරු සපයන්න.\n* පිළිතුරු පත්‍රයෙහි නියමිත ස්ථානයේ ඔබගේ විභාග අංකය ලියන්න.\n* පිළිතුරු පත්‍රයේ පිටුපස ඇති උපදෙස් ද කියවා බලන්න. එම උපදෙස් ප්‍රවේශමෙන් පිළිපදින්න.\n* 1 සිට 50 දක්වා එක් එක් ප්‍රශ්නය සඳහා, (1), (2), (3), (4), (5) යන විකල්ප අතුරින් නිවැරදි හෝ වඩාත් සුදුසු පිළිතුර තෝරා පිළිතුරු පත්‍රයේ පිටුපස ඇති උපදෙස් අනුව, ඔබේ පිළිතුර (x) ලකුණකින් සලකුණු කරන්න.\n* ගණක යන්ත්‍ර භාවිතය තහනම්.",
+      instructions: "* මෙම ප්‍රශ්න පත්‍රයේ සියලුම ප්‍රශ්නවලට පිළිතුරු සපයන්න.\\n* පිළිතුරු පත්‍රයෙහි නියමිත ස්ථානයේ ඔබගේ විභාග අංකය ලියන්න.\\n* පිළිතුරු පත්‍රයේ පිටුපස ඇති උපදෙස් ද කියවා බලන්න. එම උපදෙස් ප්‍රවේශමෙන් පිළිපදින්න.\\n* 1 සිට 50 දක්වා එක් එක් ප්‍රශ්නය සඳහා, (1), (2), (3), (4), (5) යන විකල්ප අතුරින් නිවැරදි හෝ වඩාත් සුදුසු පිළිතුර තෝරා පිළිතුරු පත්‍රයේ පිටුපස ඇති උපදෙස් අනුව, ඔබේ පිළිතුර (x) ලකුණකින් සලකුණු කරන්න.\\n* ගණක යන්ත්‍ර භාවිතය තහනම්.",
       questions: [
         {
           id: "pq-2023-p1-1",
@@ -145,7 +145,7 @@ export const paper2023: Paper = {
         {
             id: "pq-2023-p1-39",
             questionNumber: 39,
-            content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ප්‍රතිදානය කුමක් ද?</p><pre><code>x = ['P', 'Q']\ny = x\ny.append('R')\nprint(str(x[-1]) + str(y[1]))</code></pre>",
+            content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ප්‍රතිදානය කුමක් ද?</p><pre><code>x = ['P', 'Q']\\ny = x\\ny.append('R')\\nprint(str(x[-1]) + str(y[1]))</code></pre>",
             options: ["PR", "QQ", "QR", "RQ", "RR"],
             correctAnswer: 5,
             relatedNoteId: "note-9-7-0",
@@ -153,7 +153,7 @@ export const paper2023: Paper = {
         {
             id: "pq-2023-p1-40",
             questionNumber: 40,
-            content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ප්‍රතිදානය කුමක් ද?</p><pre><code>def func(a, b):\n  a = a + 2\n  b = b * 2\n  return a, b\nx = 1\ny = 2\nx, y = func(y, x)\nprint(x, y)</code></pre>",
+            content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ප්‍රතිදානය කුමක් ද?</p><pre><code>def func(a, b):\\n  a = a + 2\\n  b = b * 2\\n  return a, b\\nx = 1\\ny = 2\\nx, y = func(y, x)\\nprint(x, y)</code></pre>",
             options: ["1 2", "3 4", "4 2", "4 3", "2 4"],
             correctAnswer: 3,
             relatedNoteId: "note-9-9-0",
@@ -270,4 +270,5 @@ print(count)[/CODE]`,
 
 
     
+
 
