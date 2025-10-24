@@ -7,7 +7,7 @@ export const note_1_1_1: Note = {
     type: "html",
     content: `
         <h2>දත්ත (Data) vs. තොරතුරු (Information)</h2>
-        <p>දත්ත සහ තොරතුරු යනු එකිනෙකට සම්බන්ධ නමුත් වෙනස් සංකල්ප දෙකකි. දත්ත යනු අමු, සකස් නොකළ කරුණු වන අතර, තොරතුරු යනු එම දත්ත අර්ථවත් ලෙස සැකසීමෙන් ලැබෙන ප්‍රතිඵලයයි.</p>
+        <p>දත්ත සහ තොරතුරු යනු එකිනෙකට සම්බන්ධ නමුත් වෙනස් සංකල්ප දෙකකි. දත්ත යනු අමු, සකස් නොකළ කරුණු වන අතර, තොරතුරු යනු එම දත්ත අර්ථවත් ලෙස සැකසීමෙන් (processing) ලැබෙන ප්‍රතිඵලයයි.</p>
         
         <h3>සැසඳීම</h3>
         <div class="overflow-x-auto my-4">
@@ -27,7 +27,7 @@ export const note_1_1_1: Note = {
                     </tr>
                     <tr>
                         <td class="p-2 border font-semibold">ස්වභාවය</td>
-                        <td class="p-2 border">අසංවිධානාත්මක, තනිවම අර්ථයක් නැත.</td>
+                        <td class="p-2 border">අසංවිධානාත්මක, තනිවම පැහැදිලි අර්ථයක් නැත.</td>
                         <td class="p-2 border">සංවිධානාත්මක, සන්දර්භයක් තුළ අර්ථවත් වේ.</td>
                     </tr>
                      <tr>
@@ -54,11 +54,12 @@ export const note_1_1_1: Note = {
                 <rect x="10" y="30" width="120" height="40" rx="5" class="fill-card stroke-foreground" stroke-width="1.5" />
                 <text x="70" y="55" text-anchor="middle" class="font-semibold fill-foreground">දත්ත (Data)</text>
                 <line x1="135" y1="50" x2="245" y2="50" stroke="currentColor" stroke-width="2" marker-end="url(#arrow)" />
-                <text x="190" y="45" text-anchor="middle" font-size="12" class="fill-muted-foreground">සැකසීම (Process)</text>
+                <text x="190" y="45" text-anchor="middle" font-size="12" class="fill-muted-foreground">ක්‍රියාවලිය (Process)</text>
                 <rect x="270" y="30" width="120" height="40" rx="5" class="fill-primary/20 stroke-primary" stroke-width="1.5" />
                 <text x="330" y="55" text-anchor="middle" class="font-semibold fill-primary-foreground">තොරතුරු (Info)</text>
             </svg>
         </div>
+        <p>මෙම රූපසටහනෙන් පෙන්වන පරිදි, දත්ත, ක්‍රියාවලිය, සහ තොරතුරු අතර ප්‍රබල අන්තර් සම්බන්ධතාවක් පවතී. දත්ත, ක්‍රියාවලියක් හරහා ගොස් තොරතුරු බවට පත්වේ.
         
       <Activity id="activity-data-vs-info-quiz" />
     `,

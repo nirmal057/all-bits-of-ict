@@ -10,7 +10,7 @@ export const topics_structure: Topic[] = [
     subTopics: [
       {
         id: "topic-1-1",
-        title: "දත්ත සහ තොරතුරු වල මූලික තැනුම් ඒකක හා ඒවායේ ගතිලක්ෂණ පිළිබඳ විමර්ශනය කරයි",
+        title: "දත්ත සහ තොරතුරුවල මූලික තැනුම් ඒකක හා ඒවායේ ගතිලක්ෂණ පිළිබඳ විමර්ශනය කරයි",
         notes: [],
         subTopics: [
           {
@@ -44,7 +44,7 @@ export const topics_structure: Topic[] = [
           },
           {
             id: "topic-1-1-5",
-            title: "මහා දත්ත (Big Data)",
+            title: "මහා දත්ත (Big Data) හැසිරවීමේ අවශ්‍යතාව",
             notes: [{ id: "note-1-1-6" }],
           }
         ]
@@ -90,6 +90,7 @@ export const topics_structure: Topic[] = [
                 id: "topic-1-5-2",
                 title: "දත්ත වලංගු කිරීම (Data Validation)",
                 notes: [
+                    {id: "note-1-5-2"},
                     {id: "note-1-5-2-1"},
                     {id: "note-1-5-2-2"},
                 ]
@@ -98,6 +99,7 @@ export const topics_structure: Topic[] = [
                 id: "topic-1-5-3",
                 title: "දත්ත සැකසීම (Data Processing)",
                 notes: [
+                    {id: "note-1-5-3"},
                     {id: "note-1-5-3-1"},
                     {id: "note-1-5-3-2"}
                 ]
@@ -106,6 +108,7 @@ export const topics_structure: Topic[] = [
                 id: "topic-1-5-4",
                 title: "දත්ත ප්‍රතිදානය (Data Output)",
                 notes: [
+                    {id: "note-1-5-4"},
                     {id: "note-1-5-4-1"}
                 ]
             },
@@ -113,6 +116,7 @@ export const topics_structure: Topic[] = [
                 id: "topic-1-5-5",
                 title: "දත්ත ගබඩා කිරීම (Data Storage)",
                 notes: [
+                    {id: "note-1-5-5"},
                     {id: "note-1-5-5-1"}
                 ]
             }
@@ -269,7 +273,7 @@ export const topics_structure: Topic[] = [
         title: "මෙහෙයුම් පද්ධති හැඳින්වීම",
         notes: [{ id: "note-5-1-0" }],
       },
-      {
+      { 
         id: "topic-5-2", 
         title: "ගොනු කළමනාකරණය", 
         notes: [{ id: "note-5-2-0" }],
