@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { LucideIcon, Share2, Database, GitBranch, HeartHandshake, Package, BrainCircuit, Zap, Workflow, Search, CheckCircle, SlidersHorizontal, Cpu, DatabaseZap, Trash2 } from "lucide-react";
+import { LucideIcon, Share2, Database, GitBranch, HeartHandshake, Package, BrainCircuit, Zap, Workflow, Search, CheckCircle, SlidersHorizontal, Cpu, DatabaseZap, Trash2, Milestone, ShieldCheck, Gem, Clock } from "lucide-react";
 
 interface NodeProps {
   title: string;
@@ -61,18 +61,21 @@ export const Mindmap1_1 = () => {
                         <Node title="දත්ත (අමු කරුණු)" Icon={Database} isLeaf level={3} />
                         <Node title="ක්‍රියාවලිය (Process)" Icon={Cpu} isLeaf level={3} />
                         <Node title="තොරතුරු (අර්ථවත්)" Icon={CheckCircle} isLeaf level={3} />
+                        <Node title="ගුණාත්මක vs ප්‍රමාණාත්මක" Icon={Milestone} isLeaf level={3} />
                     </Node>
                     <Node title="වටිනා තොරතුරු" Icon={Package} isSubTopic level={2}>
-                        <Node title="අදාලත්වය" isLeaf level={3} />
-                        <Node title="කාලීන බව" isLeaf level={3} />
-                        <Node title="නිරවද්‍යතාව" isLeaf level={3} />
-                         <Node title="පූර්ණත්වය" isLeaf level={3} />
+                        <Node title="අදාලත්වය (Relevance)" isLeaf level={3} />
+                        <Node title="කාලීන බව (Timeliness)" Icon={Clock} isLeaf level={3} />
+                        <Node title="නිරවද්‍යතාව (Accuracy)" isLeaf level={3} />
+                         <Node title="පූර්ණත්වය (Completeness)" isLeaf level={3} />
+                         <Node title="තේරුම් ගැනීමේ හැකියාව" isLeaf level={3} />
                     </Node>
                     <Node title="මහා දත්ත (Big Data)" Icon={Zap} isSubTopic level={2}>
                         <Node title="පරිමාව (Volume)" isLeaf level={3} />
                         <Node title="වේගය (Velocity)" isLeaf level={3} />
                         <Node title="විවිධත්වය (Variety)" isLeaf level={3} />
-                        <Node title="සත්‍යතාව (Veracity)" isLeaf level={3} />
+                        <Node title="සත්‍යතාව (Veracity)" Icon={ShieldCheck} isLeaf level={3} />
+                        <Node title="වටිනාකම (Value)" Icon={Gem} isLeaf level={3} />
                     </Node>
                  </Node>
             </div>
