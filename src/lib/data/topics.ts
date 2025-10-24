@@ -15,7 +15,7 @@ export const topics_structure: Topic[] = [
         subTopics: [
           {
             id: "topic-1-1-1",
-            title: "දත්ත ජී වන චක්‍ර ය (Life Cycle of Data)",
+            title: "දත්ත ජීවන චක්‍රය (Life Cycle of Data)",
             notes: [
               { id: "note-1-1-0" },
               { id: "note-1-1-4" },
