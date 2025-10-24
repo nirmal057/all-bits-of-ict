@@ -47,10 +47,11 @@ export const topics_structure: Topic[] = [
         id: "topic-1-5",
         title: "දත්ත සැකසීමේ ක්‍රියාකාරකම්",
         notes: [
-            {id: "note-1-5-0"},
             {id: "note-1-5-1"},
             {id: "note-1-5-2"},
-            {id: "note-1-5-3"}
+            {id: "note-1-5-3"},
+            {id: "note-1-5-4"},
+            {id: "note-1-5-5"}
         ]
       },
       {
