@@ -108,7 +108,7 @@ END</code></pre>
                     <tr><td class="p-1 border">50</td><td class="p-1 border">60</td><td class="p-1 border">70</td><td class="p-1 border">?</td><td class="p-1 border">?</td><td class="p-1 border"></td></tr>
                     <tr><td class="p-1 border">50</td><td class="p-1 border">60</td><td class="p-1 border">70</td><td class="p-1 border">180</td><td class="p-1 border">?</td><td class="p-1 border"></td></tr>
                     <tr><td class="p-1 border">50</td><td class="p-1 border">60</td><td class="p-1 border">70</td><td class="p-1 border">180</td><td class="p-1 border">60</td><td class="p-1 border"></td></tr>
-                    <tr><td class="p-1 border">50</td><td class="p-1 border">60</td><td class="p-1 border">70</td><td class="p-1 border">180</td><td class="p-1 border">60</td><td class="p-1 border">Total marks: 180<br>Average mark is: 60</td></tr>
+                    <tr><td class="p-1 border">50</td><td class="p-1 border">60</td><td class="p-1 border">70</td><td class="p-1 border">180</td><td class="p-1 border">60</td><td class="p-1 border">Total marks: 180<br/>Average mark is: 60</td></tr>
                 </tbody>
             </table></div>
             <p class="text-sm mt-1"><b>පැහැදිලි කිරීම:</b> විෂයයන් තුනක ලකුණු ආදානය ලෙස ලබාගෙන, ඒවායේ එකතුව \`total\` ලෙස ගණනය කරයි. ඉන්පසු එම එකතුව 3න් බෙදා \`average\` (සාමාන්‍යය) සොයා ගනී. අවසානයේදී එකතුව සහ සාමාන්‍යය යන දෙකම ප්‍රතිදානය කරයි.</p>
@@ -143,5 +143,6 @@ END</code></pre>
         <p>ඇල්ගොරිතමයක් හෝ ව්‍යාජ කේතයක් ලියා අවසන් වූ පසු, එය නිවැරදිව ක්‍රියා කරන්නේ දැයි පරීක්ෂා කිරීමට අත් අනුරේඛනයක් භාවිතා කරයි. මෙහිදී, විවිධ ආදාන අගයන් සඳහා, වැඩසටහන පේළියෙන් පේළිය ක්‍රියාත්මක වන විට විචල්‍යයන්ගේ අගයන් වෙනස් වන ආකාරය වගුවක සටහන් කරනු ලැබේ. මෙමගින් ක්‍රමලේඛනය කිරීමට පෙරම ඇල්ගොරිතමයේ ඇති තාර්කික දෝෂ හඳුනාගත හැක.</p>
         <p>මෙය ගැටළු විසඳීමේ ක්‍රියාවලියේ "පරීක්ෂා කිරීමේ සහ නිදොස් කිරීමේ" අදියරේදී භාවිතා වන වැදගත් තාක්ෂණයකි.</p>
     `,
+    relatedQuestions: [{id: "pq-2019-p1-32"}],
 };
     

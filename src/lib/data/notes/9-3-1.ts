@@ -126,5 +126,4 @@ export const note_9_3_1: Note = {
     tags: ["algorithms", "flowcharts", "symbols", "problem solving"],
     relatedQuestions: [{id: "pq-2020-p1-32"}, {id: "pq-2020-p1-33"}, {id: "pq-2020-p1-34"}],
 };
-
     
