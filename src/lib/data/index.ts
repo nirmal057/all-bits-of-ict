@@ -1,6 +1,6 @@
 
 
-import type { DataStructure, Note, Topic, Paper, MCQQuestion, StructuredQuestion, PaperII } from "../types";
+import type { DataStructure, Note, Topic, Paper, MCQQuestion, StructuredQuestion, PaperPart, PaperI, PaperII } from "../types";
 import { topics_structure } from "./topics";
 import { notes as allNotesData } from "./notes";
 import { pastPapers as allPastPapers } from "./past-papers";

@@ -1,4 +1,5 @@
 
+
 export type Activity =
   | 'activity-data-vs-info-quiz'
   | 'activity-data-processing-animation'
@@ -119,6 +120,7 @@ export interface GlossaryTerm {
     english: string;
     sinhala: string;
     tamil: string;
+    tags: string[];
 }
 
 
