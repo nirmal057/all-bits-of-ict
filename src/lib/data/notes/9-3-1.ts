@@ -31,7 +31,20 @@ export const note_9_3_1: Note = {
             <h4 class="font-bold">උදාහරණය 1: සංඛ්‍යා දෙකක් එකතු කිරීම</h4>
             <div class="grid md:grid-cols-2 gap-4">
                 <div class="flex justify-center my-2 p-2 border rounded-md">
-                    <img src="https://firebasestorage.googleapis.com/v0/b/firebase-studio-app-pro-p2.appspot.com/o/asset-mirror%2F4a0d9b4b-324e-4b77-8c31-7b003a273b06?alt=media&token=c198f7e2-45e0-40e9-b5cd-c2a3e1452445" alt="Flowchart to add two numbers" class="max-w-xs md:max-w-sm" />
+                     <svg viewBox="0 0 200 400" class="w-full max-w-xs h-auto">
+                        <defs><marker id="arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="fill-foreground"></path></marker></defs>
+                        <g class="font-sans text-sm">
+                            <ellipse cx="100" cy="40" rx="50" ry="20" class="fill-card stroke-foreground" stroke-width="1.5"></ellipse><text x="100" y="42" text-anchor="middle">Start</text>
+                            <line x1="100" y1="60" x2="100" y2="90" marker-end="url(#arrow-flow)" class="stroke-foreground"></line>
+                            <path d="M 30 110 l 140 0 l -20 30 l -140 0 l 20 -30 z" class="fill-card stroke-foreground" stroke-width="1.5"></path><text x="100" y="127" text-anchor="middle">Input N1, N2</text>
+                            <line x1="100" y1="140" x2="100" y2="170" marker-end="url(#arrow-flow)" class="stroke-foreground"></line>
+                            <rect x="30" y="190" width="140" height="40" class="fill-card stroke-foreground" stroke-width="1.5" transform="translate(-0,-20)"></rect><text x="100" y="197" text-anchor="middle">Total = N1 + N2</text>
+                            <line x1="100" y1="210" x2="100" y2="240" marker-end="url(#arrow-flow)" class="stroke-foreground"></line>
+                            <path d="M 30 260 l 140 0 l -20 30 l -140 0 l 20 -30 z" class="fill-card stroke-foreground" stroke-width="1.5"></path><text x="100" y="277" text-anchor="middle">Print Total</text>
+                            <line x1="100" y1="290" x2="100" y2="320" marker-end="url(#arrow-flow)" class="stroke-foreground"></line>
+                            <ellipse cx="100" cy="340" rx="50" ry="20" class="fill-card stroke-foreground" stroke-width="1.5"></ellipse><text x="100" y="342" text-anchor="middle">Stop</text>
+                        </g>
+                    </svg>
                 </div>
                 <div>
                     <h5 class="font-semibold">Hand Trace</h5>
@@ -54,7 +67,20 @@ export const note_9_3_1: Note = {
             <h4 class="font-bold">උදාහරණය 2: සෘජුකෝණාස්‍රයක වර්ගඵලය සෙවීම</h4>
             <div class="grid md:grid-cols-2 gap-4">
                  <div class="flex justify-center my-2 p-2 border rounded-md">
-                    <img src="https://firebasestorage.googleapis.com/v0/b/firebase-studio-app-pro-p2.appspot.com/o/asset-mirror%2Fc640e796-03c0-4fd1-a88a-36070a7b538e?alt=media&token=8d277a08-410a-4299-9069-42b7119e2e50" alt="Flowchart to find area of a rectangle" class="max-w-xs md:max-w-sm" />
+                    <svg viewBox="0 0 200 400" class="w-full max-w-xs h-auto">
+                        <defs><marker id="arrow-flow-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="fill-foreground"></path></marker></defs>
+                        <g class="font-sans text-sm">
+                            <ellipse cx="100" cy="40" rx="50" ry="20" class="fill-card stroke-foreground" stroke-width="1.5"></ellipse><text x="100" y="42" text-anchor="middle">Start</text>
+                            <line x1="100" y1="60" x2="100" y2="90" marker-end="url(#arrow-flow-2)" class="stroke-foreground"></line>
+                            <path d="M 10 110 l 180 0 l -20 30 l -180 0 l 20 -30 z" class="fill-card stroke-foreground" stroke-width="1.5"></path><text x="100" y="127" text-anchor="middle">Input Length, Breadth</text>
+                            <line x1="100" y1="140" x2="100" y2="170" marker-end="url(#arrow-flow-2)" class="stroke-foreground"></line>
+                            <rect x="10" y="190" width="180" height="40" class="fill-card stroke-foreground" stroke-width="1.5" transform="translate(0,-20)"></rect><text x="100" y="197" text-anchor="middle">Area = Length * Breadth</text>
+                            <line x1="100" y1="210" x2="100" y2="240" marker-end="url(#arrow-flow-2)" class="stroke-foreground"></line>
+                            <path d="M 10 260 l 180 0 l -20 30 l -180 0 l 20 -30 z" class="fill-card stroke-foreground" stroke-width="1.5"></path><text x="100" y="277" text-anchor="middle">Print Area</text>
+                            <line x1="100" y1="290" x2="100" y2="320" marker-end="url(#arrow-flow-2)" class="stroke-foreground"></line>
+                            <ellipse cx="100" cy="340" rx="50" ry="20" class="fill-card stroke-foreground" stroke-width="1.5"></ellipse><text x="100" y="342" text-anchor="middle">Stop</text>
+                        </g>
+                    </svg>
                 </div>
                  <div>
                     <h5 class="font-semibold">Hand Trace</h5>
@@ -77,7 +103,25 @@ export const note_9_3_1: Note = {
             <h4 class="font-bold">උදාහරණය 3: සංඛ්‍යා දෙකකින් විශාලතම සංඛ්‍යාව සෙවීම</h4>
             <div class="grid md:grid-cols-2 gap-4">
                  <div class="flex justify-center my-2 p-2 border rounded-md">
-                    <img src="https://firebasestorage.googleapis.com/v0/b/firebase-studio-app-pro-p2.appspot.com/o/asset-mirror%2Fe58b3879-1d4b-4f81-a590-0f2c496a7d2e?alt=media&token=c41ac00e-6c0b-4861-a832-6c3f1de9a92a" alt="Flowchart to find the largest of two numbers" class="max-w-xs md:max-w-sm" />
+                     <svg viewBox="0 0 300 400" class="w-full max-w-xs h-auto">
+                        <defs><marker id="arrow-flow-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="fill-foreground"></path></marker></defs>
+                        <g class="font-sans text-sm">
+                            <ellipse cx="150" cy="40" rx="50" ry="20" class="fill-card stroke-foreground" stroke-width="1.5"></ellipse><text x="150" y="42" text-anchor="middle">Start</text>
+                            <line x1="150" y1="60" x2="150" y2="90" marker-end="url(#arrow-flow-3)" class="stroke-foreground"></line>
+                            <path d="M 80 110 l 140 0 l -20 30 l -140 0 l 20 -30 z" class="fill-card stroke-foreground" stroke-width="1.5"></path><text x="150" y="127" text-anchor="middle">Input n1, n2</text>
+                            <line x1="150" y1="140" x2="150" y2="170" marker-end="url(#arrow-flow-3)" class="stroke-foreground"></line>
+                            <path d="M 150 170 l 60 25 l -60 25 l -60 -25 z" class="fill-card stroke-foreground" stroke-width="1.5"></path><text x="150" y="197" text-anchor="middle">n1 > n2?</text>
+                            <line x1="150" y1="220" x2="150" y2="250" marker-end="url(#arrow-flow-3)" class="stroke-foreground"></line><text x="160" y="240" text-anchor="middle">Yes</text>
+                            <rect x="100" y="250" width="100" height="30" class="fill-card stroke-foreground" stroke-width="1.5"></rect><text x="150" y="270" text-anchor="middle">Max = n1</text>
+                            <line x1="210" y1="195" x2="260" y2="195" marker-end="url(#arrow-flow-3)" class="stroke-foreground"></line><text x="230" y="190" text-anchor="middle">No</text>
+                            <rect x="230" y="210" width="100" height="30" class="fill-card stroke-foreground" stroke-width="1.5" transform="translate(-30,-55)"></rect><text x="250" y="175" text-anchor="middle">Max = n2</text>
+                            <line x1="150" y1="280" x2="150" y2="300" class="stroke-foreground"></line><line x1="250" y1="185" x2="250" y2="300" class="stroke-foreground"></line><line x1="150" y1="300" x2="250" y2="300" class="stroke-foreground"></line>
+                            <line x1="200" y1="300" x2="200" y2="320" marker-end="url(#arrow-flow-3)" class="stroke-foreground"></line>
+                            <path d="M 130 340 l 140 0 l -20 30 l -140 0 l 20 -30 z" class="fill-card stroke-foreground" stroke-width="1.5"></path><text x="200" y="357" text-anchor="middle">Print max</text>
+                            <line x1="200" y1="370" x2="200" y2="390" marker-end="url(#arrow-flow-3)" class="stroke-foreground"></line>
+                            <ellipse cx="200" cy="410" rx="50" ry="20" class="fill-card stroke-foreground" stroke-width="1.5"></ellipse><text x="200" y="412" text-anchor="middle">Stop</text>
+                        </g>
+                    </svg>
                 </div>
                  <div>
                     <h5 class="font-semibold">Hand Trace (n1=15, n2=8)</h5>
@@ -101,8 +145,24 @@ export const note_9_3_1: Note = {
             <h4 class="font-bold">උදාහරණය 4: 1 සිට 5 දක්වා සංඛ්‍යා මුද්‍රණය කිරීම (Looping)</h4>
              <div class="grid md:grid-cols-2 gap-4">
                  <div class="flex justify-center my-2 p-2 border rounded-md">
-                    <img src="https://firebasestorage.googleapis.com/v0/b/firebase-studio-app-pro-p2.appspot.com/o/asset-mirror%2F16ab135a-939e-473d-9d7a-1153d1000676?alt=media&token=487d605c-3a6d-4950-be95-60c704f05615" alt="Flowchart to print numbers 1 to 5" class="max-w-xs md:max-w-sm" />
-                </div>
+                    <svg viewBox="0 0 250 450" class="w-full max-w-xs h-auto">
+                        <defs><marker id="arrow-flow-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="fill-foreground"></path></marker></defs>
+                        <g class="font-sans text-sm">
+                            <ellipse cx="125" cy="40" rx="50" ry="20" class="fill-card stroke-foreground" stroke-width="1.5"></ellipse><text x="125" y="42" text-anchor="middle">Start</text>
+                            <line x1="125" y1="60" x2="125" y2="90" marker-end="url(#arrow-flow-4)" class="stroke-foreground"></line>
+                            <rect x="75" y="90" width="100" height="30" class="fill-card stroke-foreground" stroke-width="1.5"></rect><text x="125" y="110" text-anchor="middle">X = 1</text>
+                            <line x1="125" y1="120" x2="125" y2="150" marker-end="url(#arrow-flow-4)" class="stroke-foreground"></line>
+                            <path d="M 125 150 l 60 25 l -60 25 l -60 -25 z" class="fill-card stroke-foreground" stroke-width="1.5"></path><text x="125" y="177" text-anchor="middle">X <= 5?</text>
+                            <line x1="185" y1="175" x2="230" y2="175" marker-end="url(#arrow-flow-4)" class="stroke-foreground"></line><text x="200" y="170" text-anchor="middle">No</text>
+                            <ellipse cx="230" cy="215" rx="50" ry="20" class="fill-card stroke-foreground" transform="translate(-10,-40)" stroke-width="1.5"></ellipse><text x="220" y="177" text-anchor="middle">Stop</text>
+                            <line x1="125" y1="200" x2="125" y2="230" marker-end="url(#arrow-flow-4)" class="stroke-foreground"></line><text x="135" y="220" text-anchor="middle">Yes</text>
+                            <path d="M 55 250 l 140 0 l -20 30 l -140 0 l 20 -30 z" class="fill-card stroke-foreground" stroke-width="1.5"></path><text x="125" y="267" text-anchor="middle">Print X</text>
+                            <line x1="125" y1="280" x2="125" y2="310" marker-end="url(#arrow-flow-4)" class="stroke-foreground"></line>
+                            <rect x="75" y="310" width="100" height="30" class="fill-card stroke-foreground" stroke-width="1.5"></rect><text x="125" y="330" text-anchor="middle">X = X + 1</text>
+                            <line x1="125" y1="340" x2="50" y2="340" class="stroke-foreground"></line><line x1="50" y1="340" x2="50" y2="175" class="stroke-foreground"></line><line x1="50" y1="175" x2="65" y2="175" marker-end="url(#arrow-flow-4)" class="stroke-foreground"></line>
+                        </g>
+                    </svg>
+                 </div>
                  <div>
                     <h5 class="font-semibold">Hand Trace</h5>
                     <div class="overflow-x-auto">
