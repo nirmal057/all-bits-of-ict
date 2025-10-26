@@ -379,7 +379,15 @@ export const topics_structure: Topic[] = [
             { id: "note-9-2-3" },
         ]
       },
-      { id: "topic-9-3", title: "ඇල්ගොරිතමික ප්‍රවේශය", notes: [{ id: "note-9-3-0" }] },
+      { 
+        id: "topic-9-3", 
+        title: "ඇල්ගොරිතමික ප්‍රවේශය", 
+        notes: [
+          { id: "note-9-3-0" },
+          { id: "note-9-3-1" },
+          { id: "note-9-3-2" }
+        ] 
+      },
       { id: "topic-9-4", title: "ක්‍රමලේඛන සුසමාදර්ශ", notes: [{ id: "note-9-4-0" }] },
       { id: "topic-9-5", title: "ක්‍රමලේඛන පරිවර්තනය", notes: [{ id: "note-9-5-0" }] },
       { id: "topic-9-6", title: "සමෝධානික සංවර්ධන පරිසරය (IDE)", notes: [{ id: "note-9-6-0" }] },
