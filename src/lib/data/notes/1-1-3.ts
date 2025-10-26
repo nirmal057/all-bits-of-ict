@@ -89,3 +89,4 @@ export const note_1_1_3: Note = {
     tags: ["data types", "quantitative", "qualitative", "discrete", "continuous"],
     relatedQuestions: [{ id: "model-paper-1-2-1", content: "", questionNumber: 2, totalMarks: 3 }]
 };
+
