@@ -314,5 +314,3 @@ export const notes: Note[] = [
     note_13_3_0,
     tool_mindmap_1_1,
 ];
-
-    

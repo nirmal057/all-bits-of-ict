@@ -36,6 +36,7 @@ export const note_9_5_0: Note = {
             <tr><td class="p-2 border font-semibold">ක්‍රියාවලිය</td><td class="p-2 border">පේළියෙන් පේළිය පරිවර්තනය කර ක්‍රියාත්මක කරයි.</td><td class="p-2 border">සම්පූර්ණ කේතයම එකවර පරිවර්තනය කර වස්තු ගොනුවක් සාදයි.</td></tr>
             <tr><td class="p-2 border font-semibold">ක්‍රියාත්මක වීමේ වේගය</td><td class="p-2 border">මන්දගාමී (සෑම වාරයකදීම පරිවර්තනය අවශ්‍ය නිසා).</td><td class="p-2 border">ඉතා වේගවත් (දැනටමත් පරිවර්තනය කර ඇති නිසා).</td></tr>
             <tr><td class="p-2 border font-semibold">දෝෂ වාර්තාකරණය</td><td class="p-2 border">දෝෂයක් හමු වූ පේළියේදීම වැඩසටහන නතර කරයි. නිදොස් කිරීමට පහසුය.</td><td class="p-2 border">සියලුම වාක්‍ය වින්‍යාස දෝෂ පරිවර්තනය අවසානයේ එකවර වාර්තා කරයි.</td></tr>
+             <tr><td class="p-2 border font-semibold">ස්වාධීනත්වය</td><td class="p-2 border">ක්‍රියාත්මක කිරීමට සෑම විටම අර්ථ වින්‍යාසකය අවශ්‍ය වේ.</td><td class="p-2 border">නිර්මාණය කළ ක්‍රියාත්මක කළ හැකි ගොනුව, සම්පාදකය නොමැතිව වුවද ක්‍රියාත්මක කළ හැක.</td></tr>
             <tr><td class="p-2 border font-semibold">උදාහරණ භාෂා</td><td class="p-2 border">Python, JavaScript, BASIC</td><td class="p-2 border">C, C++, Pascal</td></tr>
         </tbody>
       </table></div>

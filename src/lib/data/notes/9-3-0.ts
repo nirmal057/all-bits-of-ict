@@ -27,11 +27,18 @@ export const note_9_3_0: Note = {
           <tr><td class="border p-2 text-center"><div class="w-32 h-16 border-2 border-foreground mx-auto flex items-center justify-center">සෘජුකෝණාස්‍රය</div></td><td class="p-2 border font-semibold">Process</td><td class="p-2 border">ගණනය කිරීමක් හෝ දත්ත පැවරීමක් වැනි ක්‍රියාවලියක් නිරූපණය කරයි.</td></tr>
           <tr><td class="border p-2 text-center"><div class="text-4xl font-bold">→</div></td><td class="p-2 border font-semibold">Flow Lines</td><td class="p-2 border">පාලනයේ ගැලීම, එනම් පියවර අනුගමනය කළ යුතු දිශාව පෙන්වයි.</td></tr>
           <tr><td class="border p-2 text-center"><div class="w-16 h-16 border-2 border-foreground rounded-full mx-auto flex items-center justify-center">වෘත්තය</div></td><td class="p-2 border font-semibold">Connector</td><td class="p-2 border">විශාල ගැලීම් සටහනක, එකම පිටුව තුළ එක් කොටසක් තවත් කොටසක් සමඟ සම්බන්ධ කිරීමට යොදා ගනී.</td></tr>
+          <tr><td class="border p-2 text-center"><div class="p-2 border-2 border-foreground"><div class="w-24 h-12 border-l-2 border-r-2 border-foreground mx-auto flex items-center justify-center"></div></div></td><td class="p-2 border font-semibold">Pre-defined Process / Sub-routine</td><td class="p-2 border">වෙනත් තැනක නිර්වචනය කරන ලද උප-ක්‍රියාවලියක් හෝ ශ්‍රිතයක් කැඳවීම නිරූපණය කරයි.</td></tr>
         </tbody>
       </table></div>
 
       <h3 class="mt-4">ව්‍යාජ කේතය (Pseudocode)</h3>
       <p>ව්‍යාජ කේතය යනු ඉංග්‍රීසි භාෂාවට සමාන, නමුත් ක්‍රමලේඛන භාෂාවක ව්‍යුහයට අනුකූලව ලියන ලද, ඇල්ගොරිතමයක් විස්තර කරන ක්‍රමයකි. එයට නිශ්චිත වාක්‍ය වින්‍යාසයක් (syntax) නොමැති අතර, අදහස පැහැදිලිව සන්නිවේදනය කිරීම එහි මූලික අරමුණයි.</p>
+       <p><b>පොදු මූල පද:</b></p>
+      <ul>
+        <li><b>ආදානය:</b> <code>GET</code>, <code>READ</code>, <code>INPUT</code></li>
+        <li><b>ප්‍රතිදානය:</b> <code>PRINT</code>, <code>DISPLAY</code>, <code>OUTPUT</code></li>
+        <li><b>සැකසීම:</b> <code>SET</code>, <code>CALCULATE</code>, <code>PROCESS</code>, <code>COMPUTE</code></li>
+      </ul>
       <pre><code>Begin
   Read age
   If age < 18 then
@@ -50,6 +57,7 @@ End
 };
 
   
+
 
 
 

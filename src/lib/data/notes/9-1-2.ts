@@ -12,6 +12,7 @@ export const note_9_1_2: Note = {
         <ul>
             <li><b>ආදාන (Inputs):</b> විසඳුම සඳහා අවශ්‍ය වන දත්ත මොනවාද?</li>
             <li><b>ප්‍රතිදාන (Outputs):</b> විසඳුම මගින් ලබා දිය යුතු ප්‍රතිඵල මොනවාද?</li>
+            <li><b>ක්‍රියාවලිය (Process):</b> ආදාන, ප්‍රතිදාන බවට පත්කිරීමට අවශ්‍ය මූලික ක්‍රියාවලිය කුමක්ද?</li>
             <li><b>සීමාවන් (Constraints):</b> විසඳුම සෑදීමේදී අප විසින් පිළිපැදිය යුතු නීති හෝ සීමාවන් මොනවාද?</li>
         </ul>
 
@@ -48,4 +49,3 @@ export const note_9_1_2: Note = {
     tags: ["problem solving", "defining", "input", "output", "constraints"],
     relatedQuestions: [],
 };
-

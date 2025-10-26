@@ -17,7 +17,7 @@ export const note_9_4_0: Note = {
         <ul class="list-disc pl-5 mt-2 text-sm">
           <li><b>1 වන පරම්පරාව (1GL):</b> යන්ත්‍ර භාෂාව (ද්විමය කේත)</li>
           <li><b>2 වන පරම්පරාව (2GL):</b> එක්රැස්වීම් භාෂාව (Assembly Language)</li>
-          <li><b>3 වන පරම්පරාව (3GL):</b> ඉහළ මට්ටමේ භාෂා (උදා: C, COBOL, Fortran, Python)</li>
+          <li><b>3 වන පරම්පරාව (3GL):</b> ඉහළ මට්ටමේ භාෂා (උදා: C, COBOL, Fortran, Python, Java, C#)</li>
           <li><b>4 වන පරම්පරාව (4GL):</b> වසම්-විශේෂිත භාෂා (උදා: SQL)</li>
           <li><b>5 වන පරම්පරාව (5GL):</b> තර්කනය සහ බාධක-පදනම් කරගත් භාෂා (උදා: Prolog)</li>
         </ul>
@@ -42,7 +42,9 @@ export const note_9_4_0: Note = {
       </ul>
     `,
     tags: ["programming paradigms", "imperative", "declarative", "object-oriented", "procedural"],
+    relatedQuestions: [{id: "pq-2021-p1-23"}]
 };
 
   
+
 
