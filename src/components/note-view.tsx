@@ -226,7 +226,7 @@ export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewP
     const { fontSize } = useViewSettingsStore();
     
     // Handle tools which are also passed as 'note' prop
-    const isTool = note.tags.includes("tool");
+    const isTool = note.tags?.includes("tool") ?? false;
     if(isTool) {
          const activityId = note.content.match(/id="([^"]+)"/)?.[1] as Activity | undefined;
          const defaultVars = note.content.match(/defaultVars="([^"]+)"/)?.[1];

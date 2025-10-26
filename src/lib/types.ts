@@ -42,6 +42,7 @@ export interface Topic {
   title: string;
   subTopics?: Topic[];
   notes?: { id: string }[];
+  tags?: string[];
 }
 
 // --- Paper Mode Types ---
