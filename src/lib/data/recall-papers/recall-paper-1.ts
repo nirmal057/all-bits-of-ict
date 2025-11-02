@@ -169,31 +169,37 @@ export const recallPaper1: Paper = {
                 ],
                 correctAnswer: 4,
                 relatedNoteId: "note-1-1-3"
-            },
+            }
+        ]
+      },
+      partB: {
+        title: "II කොටස",
+        instructions: "පහත ප්‍රශ්න සඳහා පැහැදිලි සහ සංක්ෂිප්ත පිළිතුරු සපයන්න.",
+        questions: [
             {
                 id: "rp1-12",
-                questionNumber: 12,
+                questionNumber: "12",
                 content: "<p>(a) දත්ත (Data) සහ තොරතුරු (Information) යනු කුමක්දැයි උදාහරණයක් බැගින් දෙමින් පැහැදිලි කරන්න.<br/>(b) දත්ත, තොරතුරු බවට පරිවර්තනය වන ක්‍රියාවලිය සරල රූප සටහනකින් දක්වන්න.</p>",
                 totalMarks: 0,
                 relatedNoteId: "note-1-1-1"
             },
             {
                 id: "rp1-13",
-                questionNumber: 13,
+                questionNumber: "13",
                 content: "<p>දත්ත ජීවන චක්‍රයෙහි \"දත්ත කළමනාකරණය සහ භාවිතය\" යන දෙවන අදියරේදී සිදුවන ප්‍රධාන අනු-අදියර හතර (4) නම් කරන්න.</p>",
                 totalMarks: 0,
                 relatedNoteId: "note-1-1-4-2"
             },
             {
                 id: "rp1-14",
-                questionNumber: 14,
+                questionNumber: "14",
                 content: "<p>(a) ප්‍රමාණාත්මක දත්ත (Quantitative Data) සහ ගුණාත්මක දත්ත (Qualitative Data) අතර ඇති ප්‍රධාන වෙනස කුමක්ද?<br/>(b) පහත දත්ත, ප්‍රමාණාත්මක හෝ ගුණාත්මක ලෙස වර්ග කරන්න:<br/>(i) විභාග ලකුණු (75)<br/>(ii) වාහනයක වර්ණය (රතු)<br/>(iii) පුද්ගලයෙකුගේ බර (65.5 kg)</p>",
                 totalMarks: 0,
                 relatedNoteId: "note-1-1-3"
             },
             {
                 id: "rp1-15",
-                questionNumber: 15,
+                questionNumber: "15",
                 content: "<p>ඔබ කළමනාකරණය කරන සමාගමක, තවදුරටත් භාවිතයට නොගන්නා පාරිභෝගික දත්ත අඩංගු දෘඪ තැටි (Hard Disks) කිහිපයක් ඇත. මෙම දත්ත නැවත ලබාගත නොහැකි වන පරිදි ආරක්ෂිතව ඉවත් කිරීම සඳහා ඔබට යොදාගත හැකි ක්‍රම දෙකක් (2) නම් කර, ඒවායින් එකක් සරලව විස්තර කරන්න.</p>",
                 totalMarks: 0,
                 relatedNoteId: "note-1-1-4-3"
@@ -201,5 +207,6 @@ export const recallPaper1: Paper = {
         ]
       }
     }
-  
-  
+  };
+
+    
