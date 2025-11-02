@@ -48,5 +48,5 @@ export const note_1_1_4: Note = {
       <p class="mt-4">ඊළඟ සටහන් වලදී අපි මෙම එක් එක් අදියර පිළිබඳව විස්තරාත්මකව ඉගෙන ගනිමු.</p>
     `,
     tags: ["data", "lifecycle", "creation", "storage", "archiving", "destruction"],
-    relatedQuestions: ["pq-2023-p2-2a", { id: "mp1-2-2", content: "", questionNumber: 2, totalMarks: 3 }]
+    relatedQuestions: [{ id: "model-paper-1-1a-4" }]
 };

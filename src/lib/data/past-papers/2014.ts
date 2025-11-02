@@ -18,9 +18,9 @@ export const paper2014: Paper = {
     subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය",
     subjectCode: 20,
     time: {
-        sinhala: "පැය දෙකයි",
-        tamil: "இரண்டு மணித்தியாலம்",
-        english: "Two hours"
+      sinhala: "පැය දෙකයි",
+      tamil: "இரண்டு மணித்தியாலம்",
+      english: "Two hours"
     },
     content: {
       title: "Paper I",

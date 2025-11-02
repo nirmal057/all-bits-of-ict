@@ -213,7 +213,7 @@ piracy.</p>
                     "බහු-කාර්ය සැකසුම (Multi-tasking)"
                 ],
                 correctAnswer: 3,
-                relatedNoteId: "note-1-5-1"
+                relatedNoteId: "note-1-5-3-1"
             },
             {
                 id: "mp1-1a-16",
@@ -289,62 +289,37 @@ which cloud computing was based.”</p>
           {
             id: "mp1-2-1",
             questionNumber: "1",
-            content: `<p>පරිගණක භාවිතයෙන් දත්ත සැකසීමේ ප්‍රධාන වාසි තුනක්, අතින් කරන ක්‍රමයට සාපේක්ෂව දක්වන්න.</p>`,
-            totalMarks: 3,
-            relatedNoteId: "note-1-2-1",
-            markingScheme: [
-                {id: "ms-mp1-2-1-a", description: "වේගය / කාර්යක්ෂමතාව", marks: 1},
-                {id: "ms-mp1-2-1-b", description: "නිරවද්‍යතාව / දෝෂ අවම වීම", marks: 1},
-                {id: "ms-mp1-2-1-c", description: "විශාල දත්ත ප්‍රමාණයක් හැසිරවීමේ හැකියාව / ගබඩා කිරීමේ පහසුව", marks: 1}
-            ]
+            content: `<p>(a) දත්ත (Data) සහ තොරතුරු (Information) යනු කුමක්දැයි උදාහරණයක් බැගින් දෙමින් පැහැදිලි කරන්න.<br/>(b) දත්ත, තොරතුරු බවට පරිවර්තනය වන ක්‍රියාවලිය සරල රූප සටහනකින් දක්වන්න.</p>`,
+            totalMarks: 0,
+            relatedNoteId: "note-1-1-2"
           },
           {
             id: "mp1-2-2",
             questionNumber: "2",
             content: "<p>තොරතුරුවල ස්වර්ණමය රීතිය (Golden Rule of Information) යනු කුමක්දැයි එදිනෙදා ජීවිතයෙන් උදාහරණ දෙකක් සමඟ කෙටියෙන් විස්තර කරන්න.</p>",
-            totalMarks: 3,
+            totalMarks: 0,
             relatedNoteId: "note-1-1-5",
-             markingScheme: [
-                {id: "ms-mp1-2-2-a", description: "අර්ථ දැක්වීම: කාලයත් සමඟ තොරතුරුවල වටිනාකම අඩු වේ.", marks: 1},
-                {id: "ms-mp1-2-2-b", description: "උදාහරණ 1 (උදා: කාලගුණ අනාවැකි, කොටස් වෙළෙඳපොළ මිල)", marks: 1},
-                {id: "ms-mp1-2-2-c", description: "උදාහරණ 2 (උදා: විභාග කාලසටහන, ප්‍රවෘත්ති වාර්තාවක්)", marks: 1}
-            ]
           },
           {
             id: "mp1-2-3",
             questionNumber: "3",
             content: "<p>තොරතුරු පිළිබඳ වියුක්ත ආකෘතිය නිදර්ශනය කරන්න.</p>",
-            totalMarks: 2,
+            totalMarks: 0,
             relatedNoteId: "note-1-1-1",
-            markingScheme: [
-                {id: "ms-mp1-2-3-a", description: "දත්ත, සැකසීම, තොරතුරු සංරචක නිවැරදිව හඳුනාගැනීම.", marks: 1.5},
-                {id: "ms-mp1-2-3-b", description: "ප්‍රවාහය නිවැරදිව පෙන්වීම (ඊතල).", marks: 0.5}
-            ]
           },
           {
             id: "mp1-2-4",
             questionNumber: "4",
             content: "<p>පරිගණකයක ප්‍රධාන සංරචක හතර නම් කරන්න.</p>",
-            totalMarks: 2,
+            totalMarks: 0,
             relatedNoteId: "note-1-3-0",
-             markingScheme: [
-                {id: "ms-mp1-2-4-a", description: "දෘඪාංග (Hardware)", marks: 0.5},
-                {id: "ms-mp1-2-4-b", description: "මෘදුකාංග (Software)", marks: 0.5},
-                {id: "ms-mp1-2-4-c", description: "දත්ත (Data)", marks: 0.5},
-                {id: "ms-mp1-2-4-d", description: "ජීවාංග (Liveware)", marks: 0.5}
-            ]
           },
            {
             id: "mp1-2-5",
             questionNumber: "5",
             content: "<p>මතක වර්ගීකරණ තුන නම් කර ඒවා කෙටියෙන් පැහැදිලි කරන්න.</p>",
-            totalMarks: 3,
+            totalMarks: 0,
             relatedNoteId: "note-2-4-0",
-             markingScheme: [
-                {id: "ms-mp1-2-5-a", description: "රෙජිස්තර: වේගවත්ම, කුඩාම, CPU තුළ.", marks: 1},
-                {id: "ms-mp1-2-5-b", description: "නිහිත මතකය: RAM එකට වඩා වේගවත්, CPU සහ RAM අතර පාලමක්.", marks: 1},
-                {id: "ms-mp1-2-5-c", description: "ප්‍රධාන මතකය (RAM): නශ්‍ය මතකයකි, ක්‍රියාත්මක වන වැඩසටහන් සඳහා ක්‍රියාකාරී මතකය.", marks: 1}
-            ]
           }
         ]
       }
