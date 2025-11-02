@@ -129,6 +129,7 @@ export interface DataStructure {
   topics: Topic[];
   notes: Note[];
   pastPapers: Paper[];
+  recallPapers: Paper[];
   modelPapers: Paper[];
   tools: Note[];
   glossary: GlossaryTerm[];

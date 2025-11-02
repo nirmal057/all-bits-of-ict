@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import React, { useMemo, useState, useEffect } from 'react';
@@ -116,7 +117,7 @@ const TopicMenu = ({ topics, onItemSelect, selectedItemId, autoExpandedTopics, o
 };
 
 
-const PapersMenu = ({ pastPapers, modelPapers, onItemSelect, selectedItemId }: { pastPapers: Paper[], modelPapers: Paper[], onItemSelect: (id: string, type: 'paper') => void, selectedItemId: string | null }) => {
+const PapersMenu = ({ pastPapers, recallPapers, modelPapers, onItemSelect, selectedItemId }: { pastPapers: Paper[], recallPapers: Paper[], modelPapers: Paper[], onItemSelect: (id: string, type: 'paper') => void, selectedItemId: string | null }) => {
     const groupedPastPapers = useMemo(() => {
         return pastPapers.reduce((acc, paper) => {
             const year = paper.year;
@@ -137,6 +138,11 @@ const PapersMenu = ({ pastPapers, modelPapers, onItemSelect, selectedItemId }: {
       const paper = pastPapers.find(p => p.id === selectedItemId);
       return paper ? paper.year.toString() : null;
     }, [selectedItemId, pastPapers]);
+    
+    const isRecallPaperSelected = useMemo(() => {
+      if (!selectedItemId) return false;
+      return recallPapers.some(p => p.id === selectedItemId);
+    }, [selectedItemId, recallPapers]);
 
     const isModelPaperSelected = useMemo(() => {
         if(!selectedItemId) return false;
@@ -145,7 +151,7 @@ const PapersMenu = ({ pastPapers, modelPapers, onItemSelect, selectedItemId }: {
 
 
     return (
-        <Accordion type="multiple" defaultValue={['past-papers', selectedPaperYear, isModelPaperSelected ? 'model-papers' : ''].filter(Boolean) as string[]}>
+        <Accordion type="multiple" defaultValue={['past-papers', selectedPaperYear, isModelPaperSelected ? 'model-papers' : '', isRecallPaperSelected ? 'recall-papers' : ''].filter(Boolean) as string[]}>
              <AccordionItem value="past-papers">
                 <AccordionTrigger className="text-base font-headline font-semibold">
                     Past Papers
@@ -174,6 +180,26 @@ const PapersMenu = ({ pastPapers, modelPapers, onItemSelect, selectedItemId }: {
                             </AccordionItem>
                         ))}
                     </Accordion>
+                </AccordionContent>
+            </AccordionItem>
+            
+            <AccordionItem value="recall-papers">
+                <AccordionTrigger className="text-base font-headline font-semibold">
+                    Recall Papers
+                </AccordionTrigger>
+                 <AccordionContent className="pl-4">
+                    {recallPapers.map(paper => (
+                         <button 
+                            key={paper.id} 
+                            onClick={() => onItemSelect(paper.id, 'paper')} 
+                            className={cn("flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground w-full text-left p-2 rounded hover:bg-muted",
+                                selectedItemId === paper.id && "bg-primary/10 text-primary font-semibold"
+                            )}
+                            >
+                            <Book className="h-4 w-4 flex-shrink-0" />
+                            <span className="flex-grow">{paper.title}</span>
+                        </button>
+                    ))}
                 </AccordionContent>
             </AccordionItem>
             
@@ -267,6 +293,7 @@ export const TableOfContents = ({ data, onItemSelect, selectedItemId }: TableOfC
   const selectedTabValue = useMemo(() => {
     if (!selectedItemId || ['cover-page', 'toc-page', 'glossary-page'].includes(selectedItemId)) return 'notes';
     if (data.pastPapers.some(p => p.id === selectedItemId)) return 'papers';
+    if (data.recallPapers.some(p => p.id === selectedItemId)) return 'papers';
     if (data.modelPapers.some(p => p.id === selectedItemId)) return 'papers';
     if (data.tools.some(t => t.id === selectedItemId)) return 'tools';
     if(autoExpandedTopics.length > 0) return 'notes';
@@ -338,7 +365,7 @@ export const TableOfContents = ({ data, onItemSelect, selectedItemId }: TableOfC
               />
             </TabsContent>
             <TabsContent value="papers" className="pr-2">
-              <PapersMenu pastPapers={data.pastPapers} modelPapers={data.modelPapers} onItemSelect={handleAndClose as any} selectedItemId={selectedItemId} />
+              <PapersMenu pastPapers={data.pastPapers} recallPapers={data.recallPapers} modelPapers={data.modelPapers} onItemSelect={handleAndClose as any} selectedItemId={selectedItemId} />
             </TabsContent>
             <TabsContent value="tools" className="pr-2">
                <ToolsMenu tools={data.tools} onItemSelect={handleAndClose as any} selectedItemId={selectedItemId} />

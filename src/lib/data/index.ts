@@ -5,6 +5,7 @@ import { topics_structure } from "./topics";
 import { notes as allNotesData } from "./notes";
 import { pastPapers as allPastPapers } from "./past-papers";
 import { modelPapers } from "./model-papers";
+import { recallPapers } from "./recall-papers";
 import { tools } from "./tools";
 import { glossary } from "./glossary";
 
@@ -14,6 +15,7 @@ const rawData: DataStructure = {
   topics: topics_structure,
   notes: allNotesData,
   pastPapers: allPastPapers,
+  recallPapers: recallPapers,
   modelPapers,
   tools,
   glossary,
@@ -22,7 +24,7 @@ const rawData: DataStructure = {
 // --- Relationship Building ---
 
 // 1. Extract all questions from all papers into a single array
-const allQuestions: (MCQQuestion | StructuredQuestion)[] = [...rawData.pastPapers, ...rawData.modelPapers].flatMap(paper => {
+const allQuestions: (MCQQuestion | StructuredQuestion)[] = [...rawData.pastPapers, ...rawData.modelPapers, ...rawData.recallPapers].flatMap(paper => {
     if ('questions' in paper.content) { // PaperI or partA of PaperII
       const content = paper.content as PaperI | PaperPart;
       return content.questions;
@@ -84,6 +86,7 @@ const flattenTopicsForContent = (topics: Topic[]): (Topic | Note)[] => {
 export const allContent: (Note | Paper | Topic)[] = [
   ...flattenTopicsForContent(data.topics),
   ...data.pastPapers,
+  ...data.recallPapers,
   ...data.modelPapers,
   ...data.tools,
   ...data.glossary.map(g => ({ ...g, type: 'glossary' as const, content: '', tags: [], relatedQuestions: [] }))
