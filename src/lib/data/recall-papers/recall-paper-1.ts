@@ -5,13 +5,13 @@ export const recallPaper1: Paper = {
     id: "recall-paper-1",
     title: "Recall Paper 1.1",
     examName: {
-      sinhala: "නැවත කැඳවීමේ ප්‍රශ්න පත්‍ර විභාගය 1",
+      sinhala: "මතක් කිරීමේ ප්‍රශ්න පත්‍ර විභාගය 1",
       tamil: "மீட்டல் வினாத்தாள் பரீட்சை 1",
       english: "Recall Paper Examination 1",
     },
     year: 2026,
     issuer: {
-      sinhala: "නැවත කැඳවීමේ ප්‍රශ්න පත්‍ර දෙපාර්තමේන්තුව",
+      sinhala: "මතක් කිරීමේ ප්‍රශ්න පත්‍ර දෙපාර්තමේන්තුව",
       tamil: "மீட்டல் வினாத்தாள் திணைக்களம்",
       english: "Recall Paper Department",
     },
@@ -169,7 +169,7 @@ export const recallPaper1: Paper = {
                 ],
                 correctAnswer: 4,
                 relatedNoteId: "note-1-1-3"
-            }
+            },
         ]
       },
       partB: {
