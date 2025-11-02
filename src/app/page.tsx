@@ -227,15 +227,15 @@ export default function AppHomePage() {
     let parent: Topic | null = null;
 
     if (item) {
-        if (isPaper(item) || data.modelPapers.some(p => p.id === item?.id)) {
+        if (isPaper(item) || data.modelPapers.some(p => p.id === item?.id) || data.recallPapers.some(p => p.id === item?.id)) {
             type = 'paper';
         } else if (isTopic(item)) {
             type = 'topic';
             parent = findParentTopic(data.topics, item.id);
-        } else if (item.tags?.includes('tool')) {
-            type = 'tool';
-        } else if (data.glossary.some(g => g.id.toString() === item?.id)) {
+        } else if ('type' in item && item.type === 'glossary') {
             type = 'glossary';
+        } else if ('tags' in item && item.tags?.includes('tool')) {
+            type = 'tool';
         } else {
             type = 'note';
             parent = findParentTopic(data.topics, item.id);
@@ -243,7 +243,7 @@ export default function AppHomePage() {
     }
     
     return { currentSelectedItem: item, parentTopic: parent, itemType: type };
-  }, [selectedItemId, allContent, data.modelPapers, data.topics, data.glossary, findParentTopic]);
+  }, [selectedItemId, allContent, data]);
 
  const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question' | 'tool' | 'cover-page' | 'toc-page' | 'topic' | 'glossary', shouldScroll = true, isNewHistoryEntry = true) => {
     let contentToShow: (Note | Paper | Topic)[] = [];
@@ -275,7 +275,7 @@ export default function AppHomePage() {
             }
             break;
         case 'paper':
-            const paper = [...allPapers, ...data.modelPapers].find(p => p.id === id);
+            const paper = [...allPapers, ...data.modelPapers, ...data.recallPapers].find(p => p.id === id);
             if (paper) contentToShow = [paper];
             finalSelectedId = id;
             break;
@@ -419,7 +419,7 @@ export default function AppHomePage() {
             );
         }
 
-        const isTool = item.tags?.includes('tool');
+        const isTool = 'tags' in item && item.tags?.includes('tool');
 
         const component = isPaper(item)
           ? <PaperView paper={item as Paper} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
