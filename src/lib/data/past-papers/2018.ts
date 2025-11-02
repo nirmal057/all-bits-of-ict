@@ -43,6 +43,20 @@ export const paper2018: Paper = {
             relatedNoteId: "note-2-4-1"
           },
           {
+            id: "pq-2018-p1-18",
+            questionNumber: 18,
+            content: "<p>වර්ෂ 1969 දී ප්‍රථමවරට මිනිසකු සඳ මත පා තැබීම සඳහා වූ අභ්‍යාවකාශ චාරිකාව සලකන්න. මෙම සම්පූර්ණ ක්‍රියාදාමය නිවේදකයින් කිහිප දෙනෙකු විසින් ශ්‍රී ලංකාව සහ ඇමෙරිකා එක්සත් ජනපදය තුළ සිටිමින් ශ්‍රී ලංකා ගුවන් විදුලියෙන් විකාශනය කරන ලදී. පහත සිදුවීම් අතුරෙන් කුමකින් ඉහළම තොරතුරු අගය දැක්වෙයි ද?</p>",
+            options: [
+                "අභ්‍යාවකාශ ෂටලය රැගත් රොකටට්ටුව පෘථිවියෙන් පිටත් වීම සඳහා පහළට ගැණීම (counting down)",
+                "අභ්‍යාවකාශ ෂටලය පෘථිවි ගුරුත්වාකර්ෂණ ක්ෂේත්‍රයෙන් මිදෙන මොහොත",
+                "අභ්‍යාවකාශ ෂටලය චන්ද්‍ර ගුරුත්වාකර්ෂණ ක්ෂේත්‍රයට ඇතුළුවන මොහොත",
+                "ගගනගාමී නිල් ආම්ස්ට්‍රෝන් තම පළමු පියවර සඳ මත තැබූ මොහොත",
+                "ආපසු පෘථිවිය කරා පැමිණීමේදී ගගනගාමීන් සාගරයට පතිත වූ මොහොත"
+            ],
+            correctAnswer: 4,
+            relatedNoteId: "note-1-1-5"
+          },
+          {
             id: "pq-2018-p1-39",
             questionNumber: 39,
             content: "<p>Consider the following data input devices:</p><p>A - On screen keyboard (virtual keyboard)</p><p>B - Bar code reader</p><p>C - Magnetic card reader</p><p>Which of the above devices can be used to input data more efficiently?</p>",

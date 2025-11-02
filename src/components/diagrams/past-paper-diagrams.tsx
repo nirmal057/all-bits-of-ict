@@ -74,6 +74,34 @@ const KMapCell = ({ val, x, y, className }: { val: string, x: number, y: number,
     <text x={x} y={y} textAnchor="middle" alignmentBaseline="middle" className={cn("text-lg font-bold", className)}>{val}</text>
 );
 
+export const InformationValueDecayDiagram = () => (
+    <svg viewBox="0 0 400 250" className="w-full max-w-md h-auto">
+        <title>Information Value Decay Over Time</title>
+        {/* Axes */}
+        <line x1="40" y1="220" x2="380" y2="220" className="stroke-foreground" strokeWidth="1.5" />
+        <line x1="40" y1="220" x2="40" y2="20" className="stroke-foreground" strokeWidth="1.5" />
+        <text x="385" y="225" className="text-xs fill-muted-foreground">Time</text>
+        <text x="35" y="15" textAnchor="end" className="text-xs fill-muted-foreground">Value</text>
+
+        {/* Curves */}
+        <path d="M 50 50 Q 80 150, 150 210" stroke="hsl(var(--chart-1))" fill="none" strokeWidth="2" />
+        <text x="70" y="70" fill="hsl(var(--chart-1))" className="text-sm font-bold">P</text>
+
+        <path d="M 60 60 Q 95 160, 170 215" stroke="hsl(var(--chart-2))" fill="none" strokeWidth="2" />
+        <text x="85" y="80" fill="hsl(var(--chart-2))" className="text-sm font-bold">Q</text>
+
+        <path d="M 70 40 Q 110 140, 200 210" stroke="hsl(var(--chart-3))" fill="none" strokeWidth="2" />
+        <text x="100" y="60" fill="hsl(var(--chart-3))" className="text-sm font-bold">R</text>
+
+        <path d="M 80 80 Q 200 180, 350 215" stroke="hsl(var(--chart-4))" fill="none" strokeWidth="2" />
+        <text x="150" y="120" fill="hsl(var(--chart-4))" className="text-sm font-bold">S</text>
+
+        <path d="M 90 90 Q 220 190, 360 218" stroke="hsl(var(--chart-5))" fill="none" strokeWidth="2" />
+        <text x="180" y="140" fill="hsl(var(--chart-5))" className="text-sm font-bold">T</text>
+    </svg>
+);
+
+
 export const KMap2024Q14 = () => (
     <svg viewBox="0 0 250 150" className="w-full max-w-xs h-auto">
         {/* Grid lines */}
@@ -905,6 +933,8 @@ export const PastPaperDiagram = ({ id }: DiagramProps) => {
         return <SequentialLogicCircuit2019Q10 />;
     case "2019-p1-q11":
         return <NANDGateCircuit2019Q11 />;
+    case "pq-2019-p1-32":
+        return <InformationValueDecayDiagram />;
     case "2019-p1-q32":
         return <Flowchart2019Q32 />;
     case "memory-hierarchy-pyramid":

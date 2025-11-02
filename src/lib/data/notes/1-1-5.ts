@@ -27,5 +27,12 @@ export const note_1_1_5: Note = {
       <Activity id="activity-valuable-info-quiz" />
     `,
     tags: ["information", "value", "quality", "relevance", "timeliness", "accuracy"],
-    relatedQuestions: ["pq-2015-p1-35", { id: "mp1-1a-2", content: "", questionNumber: 2, correctAnswer: 1 }, { id: "mp1-1a-3", content: "", questionNumber: 3, correctAnswer: 4 }]
+    relatedQuestions: [
+        { id: "pq-2015-p1-35", content: "", questionNumber: 35, correctAnswer: 1 },
+        { id: "mp1-1a-2", content: "", questionNumber: 2, correctAnswer: 1 },
+        { id: "mp1-1a-3", content: "", questionNumber: 3, correctAnswer: 4 },
+        { id: "pq-2018-p1-18" },
+        { id: "pq-2019-p1-32" },
+        { id: "pq-2014-p1-9" }
+    ]
 };

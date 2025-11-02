@@ -23,23 +23,33 @@ export const paper2012: Paper = {
       english: "Three hours"
     },
     content: {
-      title: "Paper II",
+      title: "Paper I & II",
        partA: {
         title: "Part A - Structured Essay",
         instructions: "Answer all questions on this paper itself.",
-        questions: []
+        questions: [
+            {
+                id: "pq-2012-p2-1a-i",
+                questionNumber: "1(a)(i)",
+                content: "<p>දත්ත සහ තොරතුරු අතර ඇති ප්‍රධාන වෙනස සුදුසු නිදසුනක් යොදා ගනිමින් පැහැදිලි කරන්න.</p>",
+                totalMarks: 0,
+                relatedNoteId: "note-1-1-1"
+            }
+        ]
       },
       partB: {
         title: "Part B - Essay",
         instructions: "Answer any four questions only.",
         questions: [
-          {
-            id: "pq-2012-p2-4a",
-            questionNumber: "4(a)",
-            content: "<p>List the Inputs and the Output for the problem: Inputs: i) Input to indicate end of iteration ii) Food Type/Price of the food type iii) Number of items of the food type Output: Payment due for the tray</p>",
-            totalMarks: 2,
-            relatedNoteId: "note-1-1-2"
-          }
+            {
+                id: "pq-2012-p1-3",
+                questionNumber: 3,
+                content: "<p>“………… යනු කිසියම් අර්ථයක් ලබා දීම සඳහා සකස් කරනු ලැබූ දත්ත වේ.” ඉහත ප්‍රකාශයේ හිස්තැන පිරවීම සඳහා වඩාත් යෝග්‍ය වන්නේ කුමක් ද?</p>",
+                options: ["ගොනු (Files)", "ක්‍රමලේඛ (Programs)", "තොරතුරු (Information)", "වස්තු (Objects)", "වාර්තා (Records)"],
+                correctAnswer: 3,
+                totalMarks: 0,
+                relatedNoteId: "note-1-1-1"
+            }
         ]
       }
     }

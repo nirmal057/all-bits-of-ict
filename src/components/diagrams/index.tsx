@@ -1,4 +1,5 @@
 
+
 import { VonNeumannArchitectureDiagram } from './von-neumann-architecture';
 import { ControlFlowStructuresDiagram } from './control-flow-structures';
 import { PastPaperDiagram } from './past-paper-diagrams';
@@ -19,7 +20,7 @@ const pastPaperDiagramIds = [
     "computer-architecture-block", "2024-p1-q5", "2024-p1-q10", "2024-p1-q12", 
     "2024-p1-q14", "2024-p1-q18", "2024-p1-q29", "2024-p1-q34",
     "2023-p1-q28", "2023-p1-q34", "2023-p1-q35", "2023-p1-q25", "2023-p2-q4a",
-    "2019-p1-q10", "2019-p1-q11", "2019-p1-q32",
+    "2019-p1-q10", "2019-p1-q11", "2019-p1-q32", "pq-2019-p1-32",
     "memory-hierarchy-pyramid", "k-map-and-circuit-2024-9", "process-state-transition-2024-10", "fat-table-2024-12", "system-types-match-2024-21",
     "2024-p2-q5a", "2024-p2-q5c-ii",
     "2024-p2-q7a", "2024-p2-q9b-table", "2024-p2-q10d-table"

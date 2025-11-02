@@ -39,4 +39,3 @@ export const note_1_1_6: Note = {
     tags: ["data", "big data", "volume", "velocity", "variety", "veracity", "value", "metadata"],
     relatedQuestions: [{id: "pq-2024-p1-1", questionNumber: 1, content: "දත්ත වර්ගීකරණය", totalMarks: 0, correctAnswer: 3}]
 };
-

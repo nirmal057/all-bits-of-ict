@@ -34,5 +34,5 @@ export const note_12_1_0: Note = {
       </ul>
     `,
     tags: ["ecommerce", "ebusiness", "b2b", "b2c", "payment gateway", "reverse auction"],
-    relatedQuestions: ["pq-2022-p1-50", "pq-2020-p1-48", "pq-2023-p2-2c"],
+    relatedQuestions: ["pq-2022-p1-50", "pq-2020-p1-48", "pq-2023-p2-2c", { id: "pq-2011-p1-31" }],
 };
