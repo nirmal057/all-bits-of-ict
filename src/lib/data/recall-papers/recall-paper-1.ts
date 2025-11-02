@@ -1,17 +1,18 @@
+
 import type { Paper } from "../../types";
 
 export const recallPaper1: Paper = {
     id: "recall-paper-1",
     title: "Recall Paper 1.1",
     examName: {
-      sinhala: "Recall Paper Examination 1",
-      tamil: "Recall Paper Examination 1",
+      sinhala: "නැවත කැඳවීමේ ප්‍රශ්න පත්‍ර විභාගය 1",
+      tamil: "மீட்டல் வினாத்தாள் பரீட்சை 1",
       english: "Recall Paper Examination 1",
     },
-    year: 2024,
+    year: 2026,
     issuer: {
-      sinhala: "Recall Paper Department",
-      tamil: "Recall Paper Department",
+      sinhala: "නැවත කැඳවීමේ ප්‍රශ්න පත්‍ර දෙපාර්තමේන්තුව",
+      tamil: "மீட்டல் வினாத்தாள் திணைக்களம்",
       english: "Recall Paper Department",
     },
     subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය",
@@ -23,7 +24,7 @@ export const recallPaper1: Paper = {
     },
     content: {
       title: "I කොටස",
-      instructions: "සියලුම ප්‍රශ්නවලට පිළිතුරු සපයන්න.\nඑක් එක් ප්‍රශ්නයට (1), (2), (3), (4), (5) යන පිළිතුරුවලින් නිවැරදි හෝ ඉතාමත් ගැළපෙන පිළිතුර තෝරන්න.",
+      instructions: "සියලුම ප්‍රශ්නවලට පිළිතුරු සපයන්න.\\nඑක් එක් ප්‍රශ්නයට (1), (2), (3), (4), (5) යන පිළිතුරුවලින් නිවැරදි හෝ ඉතාමත් ගැළපෙන පිළිතුර තෝරන්න.",
       questions: [
         {
           id: "rp1-1",
@@ -204,3 +205,5 @@ export const recallPaper1: Paper = {
       }
     }
   };
+
+    
