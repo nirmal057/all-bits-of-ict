@@ -72,22 +72,6 @@ const getTermForGroup = (cells: number[], numVars: number, mode: SolveMode): str
   }
 };
 
-const mapToSOP = (map: KMapValue[], numVars: number): string => {
-    const varNames = getVarNames(numVars);
-    const terms: string[] = [];
-    map.forEach((val, index) => {
-        if (val === '1') {
-            const binary = indexToBinary(index, numVars);
-            const term = binary.split('').map((bit, i) => {
-                if (bit === '1') return varNames[i];
-                return varNames[i] + "'";
-            }).join('');
-            terms.push(term);
-        }
-    });
-    return terms.join(' + ');
-};
-
 // --- CORE QUINE-MCCLUSKEY BASED SOLVER ---
 const findAllPrimeImplicants = (
   termsToCover: number[],
@@ -285,7 +269,6 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
     const currentVal = newMap[index];
     newMap[index] = currentVal === '0' ? '1' : currentVal === '1' ? 'X' : '0';
     setMap(newMap);
-    if(mode === 'SOP') setExpression(mapToSOP(newMap, parseInt(numVars)));
   };
   
   const handleSolve = () => setSolution(solveKMap(map, parseInt(numVars), mode));
@@ -296,12 +279,13 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
     setExpression('');
   };
   
-  const handleFillFromExpression = () => {
-    const newMap = Array(Math.pow(2, parseInt(numVars))).fill('0') as KMapValue[];
+  const handleFillFromSopExpression = () => {
+    const n = parseInt(numVars);
+    const newMap = Array(Math.pow(2, n)).fill('0') as KMapValue[];
     const terms = expression.split('+').map(t => t.trim().toUpperCase());
     
     for (let idx = 0; idx < newMap.length; idx++) {
-      const binary = indexToBinary(idx, parseInt(numVars));
+      const binary = indexToBinary(idx, n);
       for (const term of terms) {
         if (!term) continue;
         let match = true;
@@ -322,6 +306,54 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
     setMap(newMap);
     setSolution(null);
   };
+  
+  const handleFillFromPosExpression = () => {
+    const n = parseInt(numVars);
+    const totalCells = Math.pow(2, n);
+    const allCells = new Set(Array.from({ length: totalCells }, (_, i) => i));
+
+    const terms = expression.split('*').map(t => t.replace(/[()]/g, '').trim().toUpperCase());
+
+    for (const term of terms) {
+        if (!term) continue;
+        const sumLiterals = term.split('+');
+        
+        for (let idx = 0; idx < totalCells; idx++) {
+            const binary = indexToBinary(idx, n);
+            let termIsZero = false;
+            for (const literal of sumLiterals) {
+                const varName = literal.replace("'", "");
+                const varIndex = varNames.indexOf(varName);
+                if (varIndex === -1) continue;
+
+                const isNegated = literal.includes("'");
+                const bitValue = binary[varIndex];
+
+                if ((!isNegated && bitValue === '0') || (isNegated && bitValue === '1')) {
+                    termIsZero = true;
+                    break;
+                }
+            }
+            if (termIsZero) {
+                 allCells.delete(idx);
+            }
+        }
+    }
+    
+    const newMap = Array(totalCells).fill('1') as KMapValue[];
+    allCells.forEach(idx => { newMap[idx] = '0' });
+
+    setMap(newMap);
+    setSolution(null);
+  };
+  
+  const handleFillFromExpression = () => {
+      if(mode === 'SOP') {
+          handleFillFromSopExpression();
+      } else {
+          handleFillFromPosExpression();
+      }
+  }
 
   const getCellGroups = (index: number) => solution?.groups.filter(g => g.cells.includes(index)) ?? [];
 
@@ -421,7 +453,7 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
       <CardContent>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="space-y-4">
-             {mode === 'SOP' && (
+             {mode === 'SOP' ? (
                 <div>
                   <Label htmlFor="expression">SOP Expression (e.g., A'BC + ABC')</Label>
                   <div className='flex gap-2 mt-1'>
@@ -429,7 +461,21 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
                       id="expression" 
                       value={expression} 
                       onChange={e => setExpression(e.target.value)} 
-                      placeholder="Enter boolean expression"
+                      placeholder="Enter Sum of Products expression"
+                      onKeyDown={e => e.key === 'Enter' && handleFillFromExpression()}
+                    />
+                    <Button variant="outline" size="sm" onClick={handleFillFromExpression}>Fill</Button>
+                  </div>
+                </div>
+            ) : (
+                <div>
+                  <Label htmlFor="expression">POS Expression (e.g., (A+B')*(A'+C))</Label>
+                  <div className='flex gap-2 mt-1'>
+                    <Input 
+                      id="expression" 
+                      value={expression} 
+                      onChange={e => setExpression(e.target.value)} 
+                      placeholder="Enter Product of Sums expression"
                       onKeyDown={e => e.key === 'Enter' && handleFillFromExpression()}
                     />
                     <Button variant="outline" size="sm" onClick={handleFillFromExpression}>Fill</Button>
@@ -464,7 +510,7 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
             
             <div className="flex gap-2 text-xs text-muted-foreground items-start">
               <Info className="h-4 w-4 mt-0.5 flex-shrink-0" />
-              <p>Click cells to cycle: 0 → 1 → X (don't care) → 0. For SOP mode, you can enter a Sum of Products expression and click 'Fill'.</p>
+              <p>Click cells to cycle: 0 → 1 → X (don't care) → 0. You can also enter a boolean expression and click 'Fill'.</p>
             </div>
           </div>
           
