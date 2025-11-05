@@ -229,7 +229,7 @@ const solveKMap = (values: KMapValue[], numVars: number, mode: SolveMode): { sim
   if(mode === 'SOP') {
       simplified = finalTerms.length > 0 ? [...new Set(finalTerms)].join(' + ') : '1';
   } else {
-      simplified = finalTerms.length > 0 ? [...new Set(finalTerms)].join(' • ') : '0';
+      simplified = finalTerms.length > 0 ? [...new Set(finalTerms)].join(' * ') : '0';
   }
 
   const coloredGroups: Group[] = finalGroups.map((g, i) => ({ ...g, color: COLORS[i % COLORS.length] }));
@@ -264,11 +264,15 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
   }, [numVars, mode]);
 
   const handleCellClick = (index: number) => {
-    setSolution(null);
     const newMap = [...map];
     const currentVal = newMap[index];
     newMap[index] = currentVal === '0' ? '1' : currentVal === '1' ? 'X' : '0';
     setMap(newMap);
+    
+    // Automatically solve and update the expression
+    const solved = solveKMap(newMap, parseInt(numVars), mode);
+    setSolution(solved);
+    setExpression(solved.simplified);
   };
   
   const handleSolve = () => setSolution(solveKMap(map, parseInt(numVars), mode));
