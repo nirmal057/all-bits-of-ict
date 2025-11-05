@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState, useMemo, useEffect } from 'react';
@@ -11,11 +12,13 @@ import { BrainCircuit, RotateCcw, Lightbulb, Check, Info } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { motion, AnimatePresence } from 'framer-motion';
+import { RadioGroup, RadioGroupItem } from '../ui/radio-group';
 
 
 // --- TYPE DEFINITIONS ---
 type KMapValue = '0' | '1' | 'X';
 type KMapSize = '2' | '3' | '4';
+type SolveMode = 'SOP' | 'POS';
 type Group = { term: string; cells: number[]; color: string };
 type PrimeImplicant = { term: string; cells: number[]; covers: number[] };
 
@@ -45,21 +48,30 @@ const positionToIndex = (row: number, col: number, numVars: number): number => {
     return GRAY_CODE_MAP.indexOf(row) * 4 + GRAY_CODE_MAP.indexOf(col);
 };
 
-const getTermForGroup = (cells: number[], numVars: number): string => {
+const getTermForGroup = (cells: number[], numVars: number, mode: SolveMode): string => {
   const varNames = getVarNames(numVars);
   if (cells.length === 0) return '';
-  if (cells.length === Math.pow(2, numVars)) return '1';
+  if (cells.length === Math.pow(2, numVars)) return mode === 'SOP' ? '1' : '0';
 
-  let term = '';
+  let termParts: string[] = [];
   const firstBin = indexToBinary(cells[0], numVars);
 
   for (let i = 0; i < numVars; i++) {
     const firstBit = firstBin[i];
     if (cells.every(cell => indexToBinary(cell, numVars)[i] === firstBit)) {
-      term += varNames[i] + (firstBit === '0' ? "'" : "");
+      if (mode === 'SOP') {
+        termParts.push(varNames[i] + (firstBit === '0' ? "'" : ""));
+      } else { // POS
+        termParts.push(varNames[i] + (firstBit === '1' ? "'" : ""));
+      }
     }
   }
-  return term;
+
+  if (mode === 'SOP') {
+    return termParts.join('');
+  } else {
+    return `(${termParts.join(' + ')})`;
+  }
 };
 
 const mapToSOP = (map: KMapValue[], numVars: number): string => {
@@ -79,19 +91,13 @@ const mapToSOP = (map: KMapValue[], numVars: number): string => {
 };
 
 // --- CORE QUINE-MCCLUSKEY BASED SOLVER ---
-
-/**
- * FIX IMPLEMENTED HERE: Finds ONLY true prime implicants.
- * This function was rewritten to generate all possible rectangular groups and then
- * explicitly filter out any group that is a subset of a larger one. This ensures
- * the list passed to the next stage is correct, fixing the primary bug.
- */
 const findAllPrimeImplicants = (
-  minterms: number[],
+  termsToCover: number[],
   dontCares: number[],
-  numVars: number
+  numVars: number,
+  mode: SolveMode,
 ): PrimeImplicant[] => {
-  const allTerms = new Set([...minterms, ...dontCares]);
+  const allTerms = new Set([...termsToCover, ...dontCares]);
   const allPossibleGroups: { cells: number[] }[] = [];
 
   const rows = numVars > 2 ? 4 : 2;
@@ -100,7 +106,7 @@ const findAllPrimeImplicants = (
   // 1. Generate all valid rectangular groups of every possible size
   for (let h = 1; h <= rows; h *= 2) {
     for (let w = 1; w <= cols; w *= 2) {
-      if (h * w === 1 && minterms.length === 0) continue;
+      if (h * w === 1 && termsToCover.length === 0) continue;
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const cells: number[] = [];
@@ -141,10 +147,10 @@ const findAllPrimeImplicants = (
     if (!isSubset) {
       const key = group.cells.join(',');
       if (!uniqueKeys.has(key)) {
-        const covers = group.cells.filter(cell => minterms.includes(cell));
-        if (covers.length > 0) { // Must cover at least one '1'
+        const covers = group.cells.filter(cell => termsToCover.includes(cell));
+        if (covers.length > 0) { // Must cover at least one target term
           primeImplicants.push({
-            term: getTermForGroup(group.cells, numVars),
+            term: getTermForGroup(group.cells, numVars, mode),
             cells: group.cells,
             covers,
           });
@@ -153,36 +159,29 @@ const findAllPrimeImplicants = (
       }
     }
   }
-
   return primeImplicants;
 };
 
 
-/**
- * FIX IMPLEMENTED HERE: Selects the minimal cover.
- * Because it now receives a correct list of prime implicants, the logic to find
- * essential PIs works correctly. The fallback for non-essential cases is also
- * more robust, prioritizing larger groups.
- */
 const selectMinimalCover = (
   primeImplicants: PrimeImplicant[],
-  minterms: number[]
+  termsToCover: number[]
 ): { finalGroups: PrimeImplicant[]; steps: string[] } => {
   const steps: string[] = [];
-  let uncoveredMinterms = new Set(minterms);
+  let uncoveredTerms = new Set(termsToCover);
   const finalGroups: PrimeImplicant[] = [];
 
   // 1. Find and select Essential Prime Implicants
-  const mintermCoverageCount: { [key: number]: PrimeImplicant[] } = {};
-  minterms.forEach(m => { mintermCoverageCount[m] = []; });
+  const termCoverageCount: { [key: number]: PrimeImplicant[] } = {};
+  termsToCover.forEach(m => { termCoverageCount[m] = []; });
   primeImplicants.forEach(pi => {
       pi.covers.forEach(m => {
-          mintermCoverageCount[m].push(pi);
+          if(termCoverageCount[m]) termCoverageCount[m].push(pi);
       });
   });
 
   const essentialPIs = new Map<string, PrimeImplicant>();
-  Object.values(mintermCoverageCount).forEach(coveringPIs => {
+  Object.values(termCoverageCount).forEach(coveringPIs => {
     if (coveringPIs.length === 1) {
       essentialPIs.set(coveringPIs[0].term, coveringPIs[0]);
     }
@@ -193,24 +192,23 @@ const selectMinimalCover = (
     steps.push(`Found ${essentialTerms.length} essential prime implicant(s): ${essentialTerms.join(', ')}. These must be in the solution.`);
     essentialPIs.forEach(pi => {
         finalGroups.push(pi);
-        pi.covers.forEach(m => uncoveredMinterms.delete(m));
+        pi.covers.forEach(m => uncoveredTerms.delete(m));
     });
   } else {
     steps.push("No essential prime implicants found. Proceeding to select a minimal cover.");
   }
 
-  // 2. Cover remaining minterms using a greedy approach (Petrick's method is too complex for this scope)
-  // Prioritize PIs that cover the most remaining minterms.
+  // 2. Cover remaining terms using a greedy approach
   let remainingPIs = primeImplicants
     .filter(p => !finalGroups.some(fg => fg.term === p.term))
-    .sort((a,b) => b.cells.length - a.cells.length); // Prioritize larger groups
+    .sort((a,b) => b.cells.length - a.cells.length); 
 
-  while (uncoveredMinterms.size > 0 && remainingPIs.length > 0) {
+  while (uncoveredTerms.size > 0 && remainingPIs.length > 0) {
     let bestPI = remainingPIs[0];
     let maxCovered = 0;
 
     for(const pi of remainingPIs) {
-        const coveredCount = pi.covers.filter(m => uncoveredMinterms.has(m)).length;
+        const coveredCount = pi.covers.filter(m => uncoveredTerms.has(m)).length;
         if(coveredCount > maxCovered) {
             maxCovered = coveredCount;
             bestPI = pi;
@@ -219,9 +217,9 @@ const selectMinimalCover = (
     
     if(!bestPI || maxCovered === 0) break; 
 
-    steps.push(`To cover remaining minterms, selected group '${bestPI.term}' which covers ${maxCovered} new uncovered minterm(s).`);
+    steps.push(`To cover remaining terms, selected group '${bestPI.term}' which covers ${maxCovered} new uncovered term(s).`);
     finalGroups.push(bestPI);
-    bestPI.covers.forEach(m => uncoveredMinterms.delete(m));
+    bestPI.covers.forEach(m => uncoveredTerms.delete(m));
     remainingPIs = remainingPIs.filter(p => p.term !== bestPI.term);
   }
 
@@ -229,22 +227,28 @@ const selectMinimalCover = (
 };
 
 
-const solveKMap = (values: KMapValue[], numVars: number): { simplified: string; groups: Group[]; steps: string[] } => {
-  const minterms = values.map((v, i) => v === '1' ? i : -1).filter(i => i !== -1);
+const solveKMap = (values: KMapValue[], numVars: number, mode: SolveMode): { simplified: string; groups: Group[]; steps: string[] } => {
+  const termsToCover = values.map((v, i) => v === (mode === 'SOP' ? '1' : '0') ? i : -1).filter(i => i !== -1);
   const dontCares = values.map((v, i) => v === 'X' ? i : -1).filter(i => i !== -1);
   
-  if (minterms.length === 0) return { simplified: '0', groups: [], steps: ['No minterms (1s) found. Result is 0.'] };
-  if (minterms.length + dontCares.length === Math.pow(2, numVars)) return { simplified: '1', groups: [], steps: ["All cells are 1s or X's. Result is 1."]}
+  const termName = mode === 'SOP' ? 'minterms (1s)' : 'maxterms (0s)';
+  if (termsToCover.length === 0) return { simplified: mode === 'SOP' ? '0' : '1', groups: [], steps: [`No ${termName} found. Result is ${mode === 'SOP' ? '0' : '1'}.`] };
+  if (termsToCover.length + dontCares.length === Math.pow(2, numVars)) return { simplified: mode === 'SOP' ? '1' : '0', groups: [], steps: [`All cells are ${mode === 'SOP' ? '1s' : '0s'} or X's. Result is ${mode === 'SOP' ? '1' : '0'}.`]}
 
-  let steps: string[] = [`Minterms: ${minterms.join(', ')}`, `Don't Cares: ${dontCares.join(', ')}`];
-  const primeImplicants = findAllPrimeImplicants(minterms, dontCares, numVars);
+  let steps: string[] = [`Terms to cover: ${termsToCover.join(', ')}`, `Don't Cares: ${dontCares.join(', ')}`];
+  const primeImplicants = findAllPrimeImplicants(termsToCover, dontCares, numVars, mode);
   steps.push(`Found ${primeImplicants.length} prime implicant(s): ${primeImplicants.map(p => p.term).join(', ')}`);
   
-  const { finalGroups, steps: coverSteps } = selectMinimalCover(primeImplicants, minterms);
+  const { finalGroups, steps: coverSteps } = selectMinimalCover(primeImplicants, termsToCover);
   steps.push(...coverSteps);
   
   const finalTerms = finalGroups.map(g => g.term).filter(Boolean);
-  const simplified = finalTerms.length > 0 ? [...new Set(finalTerms)].join(' + ') : '1';
+  let simplified: string;
+  if(mode === 'SOP') {
+      simplified = finalTerms.length > 0 ? [...new Set(finalTerms)].join(' + ') : '1';
+  } else {
+      simplified = finalTerms.length > 0 ? [...new Set(finalTerms)].join(' • ') : '0';
+  }
 
   const coloredGroups: Group[] = finalGroups.map((g, i) => ({ ...g, color: COLORS[i % COLORS.length] }));
   steps.push(`Final simplified expression: ${simplified}`);
@@ -259,6 +263,7 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
   const [map, setMap] = useState<KMapValue[]>(Array(Math.pow(2, parseInt(numVars))).fill('0'));
   const [solution, setSolution] = useState<{ simplified: string; groups: Group[]; steps: string[] } | null>(null);
   const [hoveredGroupTerm, setHoveredGroupTerm] = useState<string | null>(null);
+  const [mode, setMode] = useState<SolveMode>('SOP');
 
   const { mapSize, varNames, mapVarNames } = useMemo(() => {
     const n = parseInt(numVars);
@@ -274,7 +279,7 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
 
   useEffect(() => {
     handleReset();
-  }, [numVars]);
+  }, [numVars, mode]);
 
   const handleCellClick = (index: number) => {
     setSolution(null);
@@ -282,10 +287,10 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
     const currentVal = newMap[index];
     newMap[index] = currentVal === '0' ? '1' : currentVal === '1' ? 'X' : '0';
     setMap(newMap);
-    setExpression(mapToSOP(newMap, parseInt(numVars)));
+    if(mode === 'SOP') setExpression(mapToSOP(newMap, parseInt(numVars)));
   };
   
-  const handleSolve = () => setSolution(solveKMap(map, parseInt(numVars)));
+  const handleSolve = () => setSolution(solveKMap(map, parseInt(numVars), mode));
   
   const handleReset = () => {
     setMap(Array(Math.pow(2, parseInt(numVars))).fill('0'));
@@ -360,7 +365,7 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
         <div className="absolute inset-0 pointer-events-none">
           {cellGroups.map((group, i) => (
              <motion.div 
-                key={group.term} 
+                key={group.term + i} 
                 className={cn(
                   "absolute inset-0 border-4",
                   group.color,
@@ -387,36 +392,50 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
         <CardTitle className="flex items-center gap-2">
           <BrainCircuit /> K-Map Simulator
         </CardTitle>
-        <div className="flex items-center gap-2">
-          <Label htmlFor="vars">Variables:</Label>
-          <Select value={numVars} onValueChange={(v) => setNumVars(v as KMapSize)}>
-            <SelectTrigger id="vars" className="w-[80px]">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="2">2</SelectItem>
-              <SelectItem value="3">3</SelectItem>
-              <SelectItem value="4">4</SelectItem>
-            </SelectContent>
-          </Select>
+        <div className="flex flex-wrap items-center gap-4">
+          <div className="flex items-center gap-2">
+            <Label htmlFor="vars">Variables:</Label>
+            <Select value={numVars} onValueChange={(v) => setNumVars(v as KMapSize)}>
+              <SelectTrigger id="vars" className="w-[80px]">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="2">2</SelectItem>
+                <SelectItem value="3">3</SelectItem>
+                <SelectItem value="4">4</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+           <RadioGroup value={mode} onValueChange={(v) => setMode(v as SolveMode)} className="flex items-center gap-4">
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="SOP" id="sop" />
+                <Label htmlFor="sop">SOP (group 1s)</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem value="POS" id="pos" />
+                <Label htmlFor="pos">POS (group 0s)</Label>
+              </div>
+            </RadioGroup>
         </div>
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="space-y-4">
-            <div>
-              <Label htmlFor="expression">SOP Expression (e.g., A'BC + ABC')</Label>
-              <div className='flex gap-2 mt-1'>
-                <Input 
-                  id="expression" 
-                  value={expression} 
-                  onChange={e => setExpression(e.target.value)} 
-                  placeholder="Enter boolean expression"
-                  onKeyDown={e => e.key === 'Enter' && handleFillFromExpression()}
-                />
-                <Button variant="outline" size="sm" onClick={handleFillFromExpression}>Fill</Button>
-              </div>
-            </div>
+             {mode === 'SOP' && (
+                <div>
+                  <Label htmlFor="expression">SOP Expression (e.g., A'BC + ABC')</Label>
+                  <div className='flex gap-2 mt-1'>
+                    <Input 
+                      id="expression" 
+                      value={expression} 
+                      onChange={e => setExpression(e.target.value)} 
+                      placeholder="Enter boolean expression"
+                      onKeyDown={e => e.key === 'Enter' && handleFillFromExpression()}
+                    />
+                    <Button variant="outline" size="sm" onClick={handleFillFromExpression}>Fill</Button>
+                  </div>
+                </div>
+            )}
             
             <div className="overflow-x-auto">
               <table className="border-collapse mx-auto">
@@ -445,7 +464,7 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
             
             <div className="flex gap-2 text-xs text-muted-foreground items-start">
               <Info className="h-4 w-4 mt-0.5 flex-shrink-0" />
-              <p>Click cells to cycle: 0 → 1 → X (don't care) → 0. Use apostrophe (') for NOT in expressions.</p>
+              <p>Click cells to cycle: 0 → 1 → X (don't care) → 0. For SOP mode, you can enter a Sum of Products expression and click 'Fill'.</p>
             </div>
           </div>
           
@@ -480,11 +499,11 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
                       transition={{ duration: 0.2 }}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-mono font-bold text-lg">{group.term || '1'}</span>
+                        <span className="font-mono font-bold text-lg">{group.term || (mode === 'SOP' ? '1' : '0')}</span>
                         <Badge variant="secondary">{group.cells.length} cells</Badge>
                       </div>
                       <p className="text-xs text-muted-foreground mt-1">
-                        Covers minterms: {group.cells.filter(c => map[c] === '1').sort((a, b) => a - b).join(', ')}
+                        Covers terms: {group.covers.sort((a, b) => a - b).join(', ')}
                       </p>
                     </motion.div>
                   ))}
