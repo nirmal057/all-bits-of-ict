@@ -407,12 +407,12 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
           <div className="flex items-center gap-2">
             <Label htmlFor="mode">Mode:</Label>
             <Select value={mode} onValueChange={(v) => setMode(v as SolveMode)}>
-              <SelectTrigger id="mode" className="w-[150px]">
+              <SelectTrigger id="mode" className="w-[120px]">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="SOP">SOP (group 1s)</SelectItem>
-                <SelectItem value="POS">POS (group 0s)</SelectItem>
+                <SelectItem value="SOP">SOP</SelectItem>
+                <SelectItem value="POS">POS</SelectItem>
               </SelectContent>
             </Select>
           </div>
