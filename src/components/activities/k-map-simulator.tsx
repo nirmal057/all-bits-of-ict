@@ -12,8 +12,6 @@ import { BrainCircuit, RotateCcw, Lightbulb, Check, Info } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { motion, AnimatePresence } from 'framer-motion';
-import { RadioGroup, RadioGroupItem } from '../ui/radio-group';
-
 
 // --- TYPE DEFINITIONS ---
 type KMapValue = '0' | '1' | 'X';
@@ -406,16 +404,18 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
               </SelectContent>
             </Select>
           </div>
-           <RadioGroup value={mode} onValueChange={(v) => setMode(v as SolveMode)} className="flex items-center gap-4">
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="SOP" id="sop" />
-                <Label htmlFor="sop">SOP (group 1s)</Label>
-              </div>
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="POS" id="pos" />
-                <Label htmlFor="pos">POS (group 0s)</Label>
-              </div>
-            </RadioGroup>
+          <div className="flex items-center gap-2">
+            <Label htmlFor="mode">Mode:</Label>
+            <Select value={mode} onValueChange={(v) => setMode(v as SolveMode)}>
+              <SelectTrigger id="mode" className="w-[150px]">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="SOP">SOP (group 1s)</SelectItem>
+                <SelectItem value="POS">POS (group 0s)</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
         </div>
       </CardHeader>
       <CardContent>
