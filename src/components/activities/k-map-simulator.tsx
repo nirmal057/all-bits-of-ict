@@ -268,14 +268,15 @@ export const KMapSimulator = ({ isPrintView = false, defaultVars = '3' }: { isPr
     const currentVal = newMap[index];
     newMap[index] = currentVal === '0' ? '1' : currentVal === '1' ? 'X' : '0';
     setMap(newMap);
-    
-    // Automatically solve and update the expression
-    const solved = solveKMap(newMap, parseInt(numVars), mode);
-    setSolution(solved);
-    setExpression(solved.simplified);
+    setSolution(null);
+    setExpression('');
   };
   
-  const handleSolve = () => setSolution(solveKMap(map, parseInt(numVars), mode));
+  const handleSolve = () => {
+      const solved = solveKMap(map, parseInt(numVars), mode);
+      setSolution(solved);
+      setExpression(solved.simplified);
+  }
   
   const handleReset = () => {
     setMap(Array(Math.pow(2, parseInt(numVars))).fill('0'));
