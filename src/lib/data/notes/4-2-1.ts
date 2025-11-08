@@ -56,7 +56,7 @@ export const note_4_2_1: Note = {
       </div>
     `,
     tags: ["boolean algebra", "simplification", "de morgan", "laws"],
-    relatedQuestions: [{ id: "pq-2024-p1-13" }, {id: "pq-2011-p1-27"}]
+    relatedQuestions: [{ id: "pq-2024-p1-13" }, {id: "pq-2011-p1-27"}, {id:"pq-2013-p1-1"}, {id:"pq-2013-p1-26"}],
 };
 
     

@@ -61,5 +61,5 @@ export const note_3_1_3: Note = {
       
     `,
     tags: ["signed numbers", "two's complement", "one's complement", "sign-magnitude"],
-    relatedQuestions: ["pq-2022-p1-6", "pq-2020-p1-6", "pq-2020-p1-7", "pq-2024-p1-6"],
+    relatedQuestions: ["pq-2022-p1-6", "pq-2020-p1-6", "pq-2020-p1-7", "pq-2024-p1-6", {id:"pq-2013-p1-49"}],
 };

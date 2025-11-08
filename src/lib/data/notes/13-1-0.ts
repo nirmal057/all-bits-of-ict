@@ -25,6 +25,7 @@ export const note_13_1_0: Note = {
       </ul>
     `,
     tags: ["new trends", "ai", "affective computing", "man-machine coexistence"],
-    relatedQuestions: [],
+    relatedQuestions: [{id:"pq-2013-p1-34"},{id:"pq-2013-p1-48"}],
 };
     
+

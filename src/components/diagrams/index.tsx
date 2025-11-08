@@ -8,6 +8,7 @@ import { LogicGate2011P1Q28 } from './logic-gate-2011-p1-q28';
 import { ListRendering2011P1Q38 } from './list-rendering-2011-p1-q38';
 import { XmlSnippets2011P1Q41 } from './xml-snippets-2011-p1-q41';
 import { Flowchart2012P1Q43 } from './flowchart-2012-p1-q43';
+import { KMapLayout2013P1Q9 } from './k-map-layout-2013-p1-q9';
 
 // This is a mapping from string identifiers to React components.
 // It's used in NoteView.tsx to dynamically render components
@@ -21,6 +22,7 @@ export const componentMap: Record<string, React.ComponentType<any>> = {
     '2011-p1-q38-options': ListRendering2011P1Q38,
     '2011-p1-q41-xml-snippets': XmlSnippets2011P1Q41,
     '2012-p1-q43-1': Flowchart2012P1Q43,
+    '2013-p1-q9': KMapLayout2013P1Q9,
 };
 
 // Add specific past paper diagrams to the map
@@ -32,7 +34,7 @@ const pastPaperDiagramIds = [
     "memory-hierarchy-pyramid", "k-map-and-circuit-2024-9", "process-state-transition-2024-10", "fat-table-2024-12", "system-types-match-2024-21",
     "2024-p2-q5a", "2024-p2-q5c-ii",
     "2024-p2-q7a", "2024-p2-q9b-table", "2024-p2-q10d-table",
-    "2011-p1-q21-flowchart", "2011-p2-b-5d-truthtable", "2011-p2-b-5d-logic-circuit"
+    "2011-p1-q21-flowchart", "2011-p2-b-5d-truthtable", "2011-p2-b-5d-logic-circuit", "2012-p2-B1b-1", "2012-p2-B2c", "2012-p2-B4", "2013-p1-q23", "2013-p1-q28", "2013-p2-q1", "2013-p2-q3b", "2013-p2-q4b"
 ];
 
 pastPaperDiagramIds.forEach(id => {
@@ -41,5 +43,3 @@ pastPaperDiagramIds.forEach(id => {
     // So we map each ID to the same generic component.
     componentMap[id] = (props: any) => <PastPaperDiagram id={id} {...props} />;
 });
-
-    

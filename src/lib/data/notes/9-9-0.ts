@@ -74,5 +74,5 @@ my_func()
 # print(local_var)\`} />
     `,
     tags: ["functions", "procedures", "subprograms", "python", "scope"],
-    relatedQuestions: ["pq-2022-p1-38", "pq-2022-p1-39", "pq-2022-p1-42", "pq-2022-p2-8b", "pq-2023-p1-40", "pq-2023-p1-41", "pq-2020-p1-38", "pq-2020-p1-40"],
+    relatedQuestions: ["pq-2022-p1-38", "pq-2022-p1-39", "pq-2022-p1-42", "pq-2022-p2-8b", "pq-2023-p1-40", "pq-2023-p1-41", "pq-2020-p1-38", "pq-2020-p1-40", {id:"pq-2013-p1-17"}],
 };

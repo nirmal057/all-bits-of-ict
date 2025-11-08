@@ -33,4 +33,5 @@ export const note_2_2_2: Note = {
       </ul>
     `,
     tags: ["von neumann", "cpu", "alu", "cu", "registers", "main memory", "io devices"],
+    relatedQuestions: [{id: "pq-2013-p1-3"}, {id: "pq-2013-p1-8"}],
 };

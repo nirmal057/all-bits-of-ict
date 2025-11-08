@@ -61,5 +61,5 @@ export const note_10_7_0: Note = {
       </ol>
     `,
     tags: ["php", "mysql", "dynamic web", "server-side", "web hosting", "domain name"],
-    relatedQuestions: ["pq-2022-p1-47", "pq-2022-p1-48", "pq-2022-p2-1c", "pq-2022-p2-1d", "pq-2023-p1-48", "pq-2020-p1-44", "pq-2020-p1-45", "pq-2024-p1-47", "pq-2024-p1-46"],
+    relatedQuestions: ["pq-2022-p1-47", "pq-2022-p1-48", "pq-2022-p2-1c", "pq-2022-p2-1d", "pq-2023-p1-48", "pq-2020-p1-44", "pq-2020-p1-45", "pq-2024-p1-47", "pq-2024-p1-46", {id:"pq-2013-p1-35"}],
 };
