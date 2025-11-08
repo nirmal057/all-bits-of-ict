@@ -368,7 +368,357 @@ export const paper2014_p1: Paper = {
             "telnet."
           ],
           "correctAnswer": 1
-        }
-      ]
-    }
+        },
+      {
+        "id": "pq-2014-p1-26",
+        "questionNumber": 26,
+        "content": "<p>OSI සප්ත ස්ථර සමුද්දේශ ආකෘතිය තුළ දී IP නියමාවලිය අනුරූපණය වන්නේ .......................................... ස්ථරයට ය. ඉහත හිස්තැන පිරවීමට වඩාත් ම යෝග්‍ය පිළිතුර වන්නේ,</p>",
+        "options": [
+          "යෙදුම් (application)",
+          "වාර (sessions)",
+          "ප්‍රවාහන (transport)",
+          "ජාල (network)",
+          "භෞතික (physical)"
+        ],
+        "correctAnswer": 4,
+        "relatedNoteId": "note-6-10-0"
+      },
+      {
+        "id": "pq-2014-p1-27",
+        "questionNumber": 27,
+        "content": "<p>IP ජාලයක් තුළ DHCP සේවාදායකයේ (server) කාර්යය වනුයේ</p>",
+        "options": [
+          "වසම් නාම IP ලිපිනවලට පරිවර්තනය කිරීම ය.",
+          "වෙබ් පිටු නිහිත (cache) කිරීම ය.",
+          "IP ලිපින ගතිකව පැවරීම ය.",
+          "IP පැකට්ටු පෙරීම ය.",
+          "ආරක්ෂාව ලබාදීම ය."
+        ],
+        "correctAnswer": 3,
+        "relatedNoteId": "note-6-9-0"
+      },
+      {
+        "id": "pq-2014-p1-28",
+        "questionNumber": 28,
+        "content": "<p>පහත සඳහන් දෑ අතුරෙන් වලංගු උපජාල ආවරණයක් (subnet mask) වන්නේ කවරක් ද?</p>",
+        "options": [
+          "255.255.255.192",
+          "255.0.255.0",
+          "256.255.255.64",
+          "255.256.255.96",
+          "0.0.0.255"
+        ],
+        "correctAnswer": 1,
+        "relatedNoteId": "note-6-7-1"
+      },
+      {
+        "id": "pq-2014-p1-29",
+        "questionNumber": 29,
+        "content": "<p>X හා Y පරිගණක අතර 5% ක පැකට්ටු හානියක් සිදුව ඇති බව ping විධානය මගින් පෙන්වයි. Y පරිගණකයේ FTP සේවාදායකයක් ක්‍රියාත්මක වෙමින් පවතී. FTP නියමාවලිය භාවිත කර ගොනුවක් Y පරිගණකයේ සිට X පරිගණකය වෙත බාගනු ලැබේ. පහත සඳහන් වගන්ති අතුරෙන් මෙම ගොනු බාගත කිරීම පිළිබඳ ව වඩාත් ම සුදුසු වගන්තිය කුමක් ද?</p>",
+        "options": [
+          "බාගත් ගොනුවේ හරියට ම 5% ක් දත්ත ගිලිහී ගොස් ඇත.",
+          "බාගත් ගොනුවේ 5% කට වඩා දත්ත ගිලිහී ගොස් ඇත.",
+          "බාගත් ගොනුවේ හරියට ම 5% ක ප්‍රමාණයේ දත්ත මුල් ගොනුවට වඩා වෙනස් වූ අනුපිළිවෙළකට පවතී.",
+          "බාගත් ගොනුවේ දත්ත මුල් ගොනුවේ දත්ත සමඟ හරියට ම එකම අනුපිළිවෙළකට පවතී.",
+          "දෝෂ සහිත ජාල සම්බන්ධනයක FTP නියමාවලිය ධාවනය කළ නොහැකි ය."
+        ],
+        "correctAnswer": 4,
+        "relatedNoteId": "note-6-9-0"
+      },
+      {
+        "id": "pq-2014-p1-30",
+        "questionNumber": 30,
+        "content": "<p>පහත සඳහන් කුමන සම්බන්ධතාව (Relation) 3 වන ප්‍රමත ආකාරයේ (3<sup>rd</sup> normal form) පවතී ද?</p>",
+        "options": [
+          "student(studentIndexNo, name, parentName)",
+          "sport(sportId, sportName, teacherName, teacherId)",
+          "teacher(teacherId, teacherName, telephoneNumber, subjectName, subjectId)",
+          "book(ISBN, title)",
+          "patient(patientId, patientName, ward, wardId)"
+        ],
+        "correctAnswer": 4,
+        "relatedNoteId": "note-8-7-0"
+      },
+      {
+        "id": "pq-2014-p1-31",
+        "questionNumber": 31,
+        "content": "<p>ප්‍රශ්න අංක 31 සිට 34 දක්වා පිළිතුරු සැපයීමට සම්බන්ධතා දත්ත සමුදායක පවතින පහත පෙන්වා ඇති වගු තුන සලකා බලන්න. එක් විභාගයක දී එක් විෂයයක් සඳහා එක් ප්‍රශ්න පත්‍රයක් පමණක් ඇති බව උපකල්පනය කරන්න.</p>[TABLE:2014-p1-q31-34]<p>ඉහත දක්වා ඇති සම්බන්ධතා දත්ත සමුදායේ වගු නිරූපණය කිරීම සඳහා වඩාත් ම යෝග්‍ය භූතාර්ථ සම්බන්ධතා රූපය වන්නේ පහත රූපසටහන්වලින් කුමක් ද?</p>[DIAGRAM:2014-p1-q31-options]",
+        "options": [
+          "Option 1",
+          "Option 2",
+          "Option 3",
+          "Option 4",
+          "Option 5"
+        ],
+        "correctAnswer": 3,
+        "relatedNoteId": "note-8-2-0"
+      },
+      {
+        "id": "pq-2014-p1-32",
+        "questionNumber": 32,
+        "content": "<p>පහත සඳහන් දෑ අතුරෙන් examSubject වගුව සඳහා නිවැරදි ප්‍රාථමික යතුර වන්නේ කුමක් ද?</p>",
+        "options": [
+          "examId",
+          "examId, subjectId",
+          "examId, examDate",
+          "subjectId, examDate",
+          "examId, subjectId, name"
+        ],
+        "correctAnswer": 2,
+        "relatedNoteId": "note-8-2-0"
+      },
+      {
+        "id": "pq-2014-p1-33",
+        "questionNumber": 33,
+        "content": "<p>සියලු ම විභාගවල examId, name සහ examDate සමුද්ධරණය කිරීම සඳහා නිවැරදි SQL වගන්තිය පහත සඳහන් දෑ අතුරෙන් කුමක් ද?</p>",
+        "options": [
+          "select examSubject.examId, name, examDate from exam, examSubject where exam.examId=examSubject.examId",
+          "select examId, name, examDate from exam and examSubject where exam.examId=examSubject.examId",
+          "select examId and name and examDate from exam and examSubject where exam.examId=examSubject.examId",
+          "select * from exam and examSubject: where exam.examId=examSubject.examId",
+          "select * from exam, examSubject where exam.examId=examSubject.examId"
+        ],
+        "correctAnswer": 1,
+        "relatedNoteId": "note-8-6-0"
+      },
+      {
+        "id": "pq-2014-p1-34",
+        "questionNumber": 34,
+        "content": "<p>අ.පො.ස. (උ.පෙළ) (GCE AL) භෞතික විද්‍යාව (Physics) ප්‍රශ්න පත්‍රයේ පමණක් විභාග දිනය 2014.08.25 ලෙස වෙනස් කළ හැක්කේ පහත දැක්වෙන කුමන SQL වගන්තිය මගින් ද?</p>",
+        "options": [
+          "update examSubject set examDate='2014.08.25' where subjectId='SUB003' or 'sub003'",
+          "update examSubject set examDate='2014.08.25' where examId='EXAM002' or subjectId='SUB003'",
+          "update examSubject set examDate='2014.08.25' where examId='EXAM002' and subjectId='SUB003'",
+          "update examSubject set exam Date='2014.08.25' where examDate='2014.08.21'",
+          "update examSubject set exam Date='2014.08.25' where examId='EXAM002' or subjectId='SUB003' or exam Date='2014.08.23'"
+        ],
+        "correctAnswer": 3,
+        "relatedNoteId": "note-8-6-0"
+      },
+      {
+        "id": "pq-2014-p1-35",
+        "questionNumber": 35,
+        "content": "<p>නියමු (Pilot), අදියර (Phase), සෘජු (Direct) හා සමාන්තර (Parallel) යනු පද්ධති .............................. එකිනෙකට වෙනස් වූ උපක්‍රම (strategies) හතරකි. ඉහත හිස්තැන පිරවීමට වඩාත් ම යෝග්‍ය පිළිතුර කුමක් ද?</p>",
+        "options": [
+          "විශ්ලේෂණය කිරීමේ (analysis)",
+          "සැලසුම් කිරීමේ (design)",
+          "පරීක්ෂා කිරීමේ (testing)",
+          "ක්‍රියාත්මක කිරීමේ (implementation)",
+          "නඩත්තු කිරීමේ (maintenance)"
+        ],
+        "correctAnswer": 4,
+        "relatedNoteId": "note-7-9-0"
+      },
+      {
+        "id": "pq-2014-p1-36",
+        "questionNumber": 36,
+        "content": "<p>ජංගම දුරකථනයක ඇති නාමාවලිය ලබාගැනීමේ ක්‍රියාවලිය හොඳින් ම නිරූපණය කරනු ලබන්නේ පහත දක්වා ඇති කුමන දත්ත ගැලීම් සටහන් ඛණ්ඩයෙන් ද?</p>[DIAGRAM:2014-p1-q36-options]",
+        "options": [
+          "Option 1",
+          "Option 2",
+          "Option 3",
+          "Option 4",
+          "Option 5"
+        ],
+        "correctAnswer": 1,
+        "relatedNoteId": "note-7-6-0"
+      },
+      {
+        "id": "pq-2014-p1-37",
+        "questionNumber": 37,
+        "content": "<p>කාරක රීතිවලට අනුකූලව නිවැරදි පයිතන් ශ්‍රිතය (function) වන්නේ පහත සඳහන් කුමක් ද?</p>",
+        "options": [
+          "def isLarger(a,b): return a > b",
+          "def isLarger(a,b):\n    return a > b",
+          "def isLarger(a,b)\n    return a > b",
+          "function isLarger(a,b):\n    return a > b",
+          "function isLarger(a,b)\nif(a > b)\n    return a\nelse\n    return b"
+        ],
+        "correctAnswer": 2,
+        "relatedNoteId": "note-9-9-0"
+      },
+      {
+        "id": "pq-2014-p1-38",
+        "questionNumber": 38,
+        "content": "<p>ප්‍රශ්න අංක 38 සහ 39 සඳහා පිළිතුරු සැපයීමට පහත දක්වා ඇති ගැලීම් සටහන භාවිත කරන්න.</p>[DIAGRAM:2014-p1-q38-39]<p>පරිශීලකයකු විසින් A, B සහ C විචල්‍ය සඳහා පිළිවෙළින් 20, 27 හා 18 ආදානය (input) කළහොත් ප්‍රතිදානය (output) විය හැක්කේ,</p>",
+        "options": [
+          "18",
+          "20",
+          "27",
+          "20, 27",
+          "27, 18"
+        ],
+        "correctAnswer": 3,
+        "relatedNoteId": "note-9-3-1"
+      },
+      {
+        "id": "pq-2014-p1-39",
+        "questionNumber": 39,
+        "content": "<p>ඉහත ගැලීම් සටහන නිවැරදිව ස්ථාපිත කර ඇත්තේ පහත දක්වා ඇති කවර පයිතන් ක්‍රමලේඛය මගින් ද?</p>",
+        "options": [
+          "A = int(input(\"Enter a value for A:\"))\nB = int(input(\"Enter a value for B:\"))\nC = int(input(\"Enter a value for C:\"))\nif (A > B):\n  if(A > C):\n    print(A)\n  else:\n    print(C)\nelse:\n  if(B > C):\n    print(B)\n  else:\n    print(C)",
+          "A = int(input(\"Enter a value for A:\"))\nB = int(input(\"Enter a value for B:\"))\nC = int(input(\"Enter a value for C:\"))\nif (A > B):\n  if(A > C):\n    print(A)\n  else:\n    print(C)\nelse:\n  if(B > C):\n    print(B)",
+          "A = int(input(\"Enter a value for A:\"))\nB = int(input(\"Enter a value for B:\"))\nC = int(input(\"Enter a value for C:\"))\nif (A > B):\n  if(A > C):\n    print(C)\n  else:\n    print(A)\nelse:\n  if(B > C):\n    print(C)\n  else:\n    print(B)",
+          "A = int(input(\"Enter a value for A:\"))\nB = int(input(\"Enter a value for B:\"))\nC = int(input(\"Enter a value for C:\"))\nif (A > B):\n  if(A > C):\n    print(A)\n  else:\n    print(C)\nelse:\n  if(B > C):\n    print(C)\n  else:\n    print(B)",
+          "A = int(input(\"Enter a value for A:\"))\nB = int(input(\"Enter a value for B:\"))\nC = int(input(\"Enter a value for C:\"))\nif (A > B):\n  if(A > C):\n    print(A)\n  else:\n    print(C)\nelse:\n  if(B > C):\n    print(C)\n  else:\n    print(B)"
+        ],
+        "correctAnswer": 1,
+        "relatedNoteId": "note-9-3-1"
+      },
+      {
+        "id": "pq-2014-p1-40",
+        "questionNumber": 40,
+        "content": "<p>පහත දක්වා ඇති පයිතන් කේතය ක්‍රියාත්මක කළ විට ප්‍රතිදානය කුමක් ද?</p><code>a = ['a',2,[3,'b',4],[6,\"abc\",9],8]\nprint(a[2][2])</code>",
+        "options": [
+          "2",
+          "[3, 'b', 4]",
+          "'b'",
+          "4",
+          "22"
+        ],
+        "correctAnswer": 4,
+        "relatedNoteId": "note-9-10-0"
+      },
+      {
+        "id": "pq-2014-p1-41",
+        "questionNumber": 41,
+        "content": "<p>z = 1 == 2 යන පයිතන් වගන්තිය ක්‍රියාත්මක කළ පසු z විචල්‍යය සඳහා ලැඛෙන අගය කුමක් ද?</p>",
+        "options": [
+          "0",
+          "1",
+          "True",
+          "False",
+          "Null"
+        ],
+        "correctAnswer": 4,
+        "relatedNoteId": "note-9-7-0"
+      },
+      {
+        "id": "pq-2014-p1-42",
+        "questionNumber": 42,
+        "content": "<p>10 - 4 * 3 / 2 - 5 යන පයිතන් ප්‍රකාශනයේ ඇගයීමේ නිවැරදි පටිපාටිය පහත සඳහන් කුමකින් පෙන්නුම් කරයි ද?</p>",
+        "options": [
+          "(((10 - 4) * 3)/2) - 5",
+          "((10 - (4 * 3))/2) - 5",
+          "10 - (4* ((3/2) - 5))",
+          "10 - ((4* (3/2)) - 5)",
+          "(10 - ((4 * 3)/2)) - 5"
+        ],
+        "correctAnswer": 5,
+        "relatedNoteId": "note-9-7-0"
+      },
+      {
+        "id": "pq-2014-p1-43",
+        "questionNumber": 43,
+        "content": "<p>ස්ථිතික සසම්භාවී ප්‍රවේශ මතකය (SRAM) සම්බන්ධයෙන් පහත දක්වා ඇති ප්‍රකාශ සලකා බලන්න:</p><p>A - SRAM සඳහා කාලාවර්ත පුබුදු කිරීමක් (refreshing) අවශ්‍ය වේ.</p><p>B - එය නිහිත මතකය සඳහා භාවිත වේ.</p><p>C - රෙජිස්තර නිපදවා ඇත්තේ SRAM මගිනි.</p><p>ඉහත වගන්ති අතුරෙන් සත්‍ය වන්නේ කුමක් ද?</p>",
+        "options": [
+          "A පමණි",
+          "B පමණි",
+          "A හා B පමණි",
+          "A හා C පමණි",
+          "B හා C පමණි"
+        ],
+        "correctAnswer": 2,
+        "relatedNoteId": "note-2-4-1"
+      },
+      {
+        "id": "pq-2014-p1-44",
+        "questionNumber": 44,
+        "content": "<p>පහත දක්වා ඇති HTML ස්ටයිල් රීති සලකා බලන්න:</p><p>A - body {color: red;}</p><p>B - h1 {color: red;}</p><p>C - p {color: red;}</p><p>D - p, h1 {color: red;}</p><p>පහත දක්වා ඇති ලේඛනයේ h1 අවයව සහ සියලු පරිච්ඡේද රතු පැහැයෙන් සංදර්ශනය වන්නේ ඉහත දක්වා ඇති කුමන රීති මගින් ද?</p><code>&lt;body&gt;\n  &lt;h1&gt;Trees&lt;/h1&gt;\n  &lt;p&gt;Coconut tree&lt;/p&gt;\n  &lt;p&gt;Rubber tree&lt;/p&gt;\n  &lt;h1&gt;Flowers&lt;/h1&gt;\n  &lt;h2&gt;Rose&lt;/h2&gt;\n&lt;/body&gt;</code>",
+        "options": [
+          "A පමණි",
+          "C පමණි",
+          "A හා B පමණි",
+          "B හා D පමණි",
+          "C හා D පමණි"
+        ],
+        "correctAnswer": 4,
+        "relatedNoteId": "note-10-5-0"
+      },
+      {
+        "id": "pq-2014-p1-45",
+        "questionNumber": 45,
+        "content": "<p>පහත පද්ධති අතුරෙන් සැමවිට ම කෘත්‍රීම බුද්ධිය (Artificial Intelligence) මත පදනම් වන්නේ කවරක් ද?</p><p>A - විශේෂඥ පද්ධති (Expert Systems)</p><p>B - ව්‍යවසාය සම්පත් සැලසුම් (ERP) පද්ධති</p><p>C - බහු ඒජන්ත පද්ධති (Multi-Agent Systems)</p><p>D - භූගෝලීය තොරතුරු පද්ධති (GIS)</p>",
+        "options": [
+          "A හා B පමණි",
+          "A හා C පමණි",
+          "A හා D පමණි",
+          "B හා D පමණි",
+          "C හා D පමණි"
+        ],
+        "correctAnswer": 2,
+        "relatedNoteId": "note-13-1-0"
+      },
+      {
+        "id": "pq-2014-p1-46",
+        "questionNumber": 46,
+        "content": "<p>ස්වයංක්‍රීය පද්ධතියක් (automated system) සම්බන්ධයෙන් වූ පහත වගන්ති සලකා බලන්න:</p><p>A - මානව මැදිහත් වීම අවශ්‍ය නොවේ හෝ අවම වශයෙන් අවශ්‍ය වේ.</p><p>B - යන්ත්‍රය තුළ ස්ථාපිත ක්ෂුද්‍ර චිපය (micro chip) මගින් යන්ත්‍රයේ සියලු ක්‍රියාකාරකම් පාලනය කරනු ලැබේ.</p><p>C - දෛනික බැංකු ගනුදෙනු ක්‍රියාවලියක් සඳහා වූ පද්ධතියක් ස්වයංක්‍රීය පද්ධතියක් සේ සැලකිය හැකි ය.</p><p>ඉහත වගන්ති අතුරෙන් සත්‍ය වන්නේ කුමක් ද?</p>",
+        "options": [
+          "A පමණි",
+          "A හා B පමණි",
+          "A හා C පමණි",
+          "B හා C පමණි",
+          "A, B හා C යන සියල්ල ම"
+        ],
+        "correctAnswer": 3,
+        "relatedNoteId": "note-9-2-1"
+      },
+      {
+        "id": "pq-2014-p1-47",
+        "questionNumber": 47,
+        "content": "<p>බැංකු ස්වයංක්‍රීය ටෙලර් යන්ත්‍රයක (ATM) අවශ්‍යතා සම්බන්ධයෙන් පහත පෙන්වා ඇති වගන්ති සලකා බලන්න:</p><p>A - ගනුදෙනුකරුට ඔහුගේ/ඇයගේ බැංකු ශේෂය විමසා බැලිය හැකි විය යුතුම ය (shall).</p><p>B - ATM මගින් ගනුදෙනුකරුට මුදල් තැන්පත් කිරීමට හැකි විය යුතු ය (should).</p><p>C - දිනකට ආපසු ගත හැකි උපරිම මුදල රු. 20,000 කි.</p><p>ඉහත අවශ්‍යතා අතුරෙන් ATM හි කාර්යබද්ධ අවශ්‍යතාව/අවශ්‍යතා වන්නේ</p>",
+        "options": [
+          "A පමණි",
+          "B පමණි",
+          "C පමණි",
+          "A හා B පමණි",
+          "A හා C පමණි"
+        ],
+        "correctAnswer": 4,
+        "relatedNoteId": "note-7-6-0"
+      },
+      {
+        "id": "pq-2014-p1-48",
+        "questionNumber": 48,
+        "content": "<p>පහත සඳහන් පද්ධති සලකා බලන්න:</p><p>A - මානව රුධිර සංසරණ පද්ධතිය</p><p>B - මානව ආහාර ජීර්ණ පද්ධතිය</p><p>C - මානව ස්නායු පද්ධතිය</p><p>විවෘත පද්ධතියක්/පද්ධති ලෙස සලකා බැලිය හැකි වන්නේ,</p>",
+        "options": [
+          "A පමණි",
+          "B පමණි",
+          "C පමණි",
+          "A හා B පමණි",
+          "A හා C පමණි"
+        ],
+        "correctAnswer": 4,
+        "relatedNoteId": "note-7-1-0"
+      },
+      {
+        "id": "pq-2014-p1-49",
+        "questionNumber": 49,
+        "content": "<p>මෘදුකාංග නියෝජිතවරු සම්බන්ධයෙන් පහත සඳහන් වගන්ති සලකා බලන්න:</p><p>A - මෘදුකාංග නියෝජිතයෙකුට ඔහුගේ සැලසුම් අරමුණු සපුරා ගැනීම සඳහා ස්වායත්තව (autonomous) ක්‍රියා කිරීමට හැකියාවක් ඇත.</p><p>B - මෘදුකාංග නියෝජිතයෙකුට පරිශීලකයන්ගේ අරමුණු සපුරාලීම සඳහා පරිශීලක යොමුවලින් ක්‍රියා කිරීමට හැකියාවක් ඇත.</p><p>C - බහු-නියෝජිත පද්ධතියක් (multi-agents system) සමන්විත වන්නේ අන්තර්ක්‍රියාකාරිත්වයෙන් යුතු නියෝජිතවරු සමූහයකිනි.</p><p>ඉහත ප්‍රකාශ අතුරෙන් නිවැරදි වන්නේ කුමන ප්‍රකාශය/ප්‍රකාශ ද?</p>",
+        "options": [
+          "A පමණි",
+          "B පමණි",
+          "C පමණි",
+          "A හා B පමණි",
+          "A හා C පමණි"
+        ],
+        "correctAnswer": 5,
+        "relatedNoteId": "note-13-2-0"
+      },
+      {
+        "id": "pq-2014-p1-50",
+        "questionNumber": 50,
+        "content": "<p>පයිතන් භාෂාවේ කාරක රීති හෝ ශබ්දාර්ථ දෝෂ හෝ සම්බන්ධයෙන් පහත සඳහන් වගන්ති සලකා බලන්න:</p><p>A - කාරක රීති දෝෂ සහිත ක්‍රමලේඛයක් එහි අවසානය දක්වා ධාවනය නොවේ.</p><p>B - ශබ්දාර්ථ දෝෂ පමණක් ඇති ක්‍රමලේඛයක් එහි අවසානය දක්වා ධාවනය නොවේ.</p><p>C - ක්‍රමලේඛ කාරක රීතිවල ඇති දෝෂ තාර්කික දෝෂ ලෙස ද හැඳින්වේ.</p><p>D - ශබ්දාර්ථ දෝෂ සහිත ක්‍රමලේඛ සමහර ආදාන සඳහා නිවැරදි ප්‍රතිදාන ලබා නොදිය හැකි ය.</p><p>ඉහත සඳහන් කුමන වගන්ති සත්‍ය වන්නේ ද?</p>",
+        "options": [
+          "A හා B පමණි",
+          "A හා C පමණි",
+          "A හා D පමණි",
+          "B හා C පමණි",
+          "B හා D පමණි"
+        ],
+        "correctAnswer": 3,
+        "relatedNoteId": "note-9-5-0"
+      }
+    ]
+  }
 }
