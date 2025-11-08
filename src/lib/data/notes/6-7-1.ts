@@ -58,5 +58,7 @@ export const note_6_7_1: Note = {
 
     `,
     tags: ["subnetting", "ip address", "subnet mask", "network"],
-    relatedQuestions: ["pq-2021-p1-20", "pq-2019-p1-21", "pq-2024-p1-22"],
+    relatedQuestions: ["pq-2021-p1-20", "pq-2019-p1-21", "pq-2024-p1-22", { id: "pq-2011-p1-17" }],
 };
+
+    

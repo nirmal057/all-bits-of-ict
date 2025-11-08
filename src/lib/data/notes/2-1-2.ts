@@ -99,7 +99,9 @@ export const note_2_1_2: Note = {
       </div>
     `,
     tags: ["computer generations", "vacuum tubes", "transistors", "integrated circuits", "microprocessors", "ai"],
-    relatedQuestions: ["pq-2017-p1-1", "pq-2020-p1-3"]
+    relatedQuestions: ["pq-2017-p1-1", "pq-2020-p1-3", { id: "pq-2011-p1-2" }]
 };
+
+    
 
     

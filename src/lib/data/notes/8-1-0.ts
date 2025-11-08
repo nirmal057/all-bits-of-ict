@@ -75,5 +75,7 @@ export const note_8_1_0: Note = {
       </table></div>
     `,
     tags: ["database", "data", "information", "database models", "relational", "hierarchical"],
-    relatedQuestions: [],
+    relatedQuestions: [{ id: "pq-2011-p1-7" }, { id: "pq-2011-p1-23" }],
 };
+
+    

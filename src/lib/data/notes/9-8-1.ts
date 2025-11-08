@@ -50,7 +50,9 @@ print("This is outside the if block.")
       <p>මෙම ක්‍රමය, සියලුම Python කේත එකම ශෛලියකට අනුව පිරිසිදුව සහ කියවීමට පහසුව තබා ගැනීමට ක්‍රමලේඛකයින්ට බල කරයි.</p>
     `,
     tags: ["control structures", "sequence", "indentation", "python"],
-    relatedQuestions: [],
+    relatedQuestions: [{ id: "pq-2011-p1-20" }],
 };
+
+    
 
     

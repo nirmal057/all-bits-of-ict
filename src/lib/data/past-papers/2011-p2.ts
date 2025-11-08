@@ -219,6 +219,7 @@ export const paper2011_p2: Paper = {
             {
               "id": "al-2011-p2-b-5d",
               "label": "(d)",
+              "marks": 0,
               "content": `<p>අංකිත පරිපථයක (Digital circuit) ආදානය ලෙස ද්විමය සංඛ්‍යාංක හතරක් ගෙන, එම ද්විමය සංඛ්‍යාංක හතරෙන් නිරූපිත දශමය අගය ප්‍රථමක සංඛ්‍යාවක් (Prime number) නම් (1න් සහ එම සංඛ්‍යාවෙන් පමණක් බෙදෙන සංඛ්‍යා) ප්‍රතිදානය ලෙස 1 ලබා දෙන අතර, අන් සෑම විටම 0 ලබා දේ. සෑම ද්විමය සංඛ්‍යාංක හතරකින්ම ධන දශමය අගයක් නිරූපණය වන බව උපකල්පනය කරන්න. (ලකුණ සඳහා කිසිදු බිටුවක් වෙන්කර නොමැත.)</p><p>(i) ඉහත පරිපථය විස්තර කිරීම සඳහා පහත දක්වා ඇති සත්‍යතා වගුව (Truth table) නිර්මාණය කර ඇත; මෙහි A, B, C හා D මගින් ද්විමය ආදාන හතර වැඩිම වෙසෙසි බිටුවේ සිට අඩුම වෙසෙසි බිටුව තෙක් නිරූපණය වන අතර, F(A, B, C, D) මගින් පරිපථයේ ප්‍රතිදානය නිරූපණය කෙරෙයි. පහත දක්වා ඇති සත්‍යතා වගුව, එම ආකාරයටම පිටපත් කරගෙන ප්‍රතිදාන තීරුව සම්පූර්ණ කරන්න.</p><div class="my-4"><p class="text-center italic text-sm">[DIAGRAM: An empty truth table for 4 inputs A,B,C,D and one output F.]</p></div><p>(ii) ඉහත පරිපථයේ බූලීය ප්‍රකාශනය, ගුණිතවල එකතුවක් (Sum of products) ලෙස නිරූපණය කිරීමට බූලීය ප්‍රකාශනයක් ලියන්න.</p><p>(iii) ඉහත (ii) කොටස සඳහා ඔබ ලබා ගත් බූලීය ප්‍රකාශනය සඳහා තාර්කික පරිපථයක් (Logic gate) අඳින්න.</p>`
             }
           ]
@@ -233,16 +234,19 @@ export const paper2011_p2: Paper = {
             {
               "id": "al-2011-p2-b-6a",
               "label": "(a)",
+              "marks": 0,
               "content": "<p>HTML ලේඛනයක් සම්බන්ධයෙන් “මූලාංග” (Elements) සහ “උපලක්ෂණ” (Attributes) යන පද විස්තර කරන්න.</p>"
             },
             {
               "id": "al-2011-p2-b-6b",
               "label": "(b)",
+              "marks": 0,
               "content": "<p>පහත දක්වා ඇති එක එකක් මූලාංගයක් හෝ උපලක්ෂණයක් හෝ ලෙස හඳුනාගෙන ඒවායේ කාර්යයන් විස්තර කරන්න.</p><p>(i) br</p><p>(ii) href</p><p>(iii) src</p><p>(iv) html</p>"
             },
             {
               "id": "al-2011-p2-b-6c",
               "label": "(c)",
+              "marks": 0,
               "content": `<p>පහත දැක්වෙන රූප සටහනෙන් දැක්වෙන, ශ්‍රී ලංකාවේ ඇති සංචාර මෙහෙයුම් සමාගමක වෙබ් පිටුවක කොටස සලකන්න.</p><div class="my-4"><p class="text-xs italic text-center">[DEVNOTE: A web page snippet is shown. The main heading is 'Wildlife Tours to Sri Lanka' in a large, stylized font. Below it is a paragraph of text: 'Sri Lanka is famous for its wildlife. There are many National parks and Sanctuaries where one can see animals in their natural habit.' Below this, there is a smaller heading 'Highlights'. To the left of the highlights section is a thumbnail image of elephants. To the right of the image is the text 'Why visit Sri Lanka?' followed by three radio buttons labeled 'Blue Whale', 'Leopard', and 'Elephant'.]</p></div><p>ඉහත රූප සටහන භාවිත කරමින් පහත දක්වා ඇති ප්‍රශ්නවලට පිළිතුරු සපයන්න.</p><p>(i) ඉහත HTML ලේඛනයේ සියලුම ජේද ඒරියල් අකුරු වර්ගය (Arial font), අකුරු ප්‍රමාණය 14 සහ නිල් පැහැයෙන් හැඩහුරු (Format) ගැන්වීමට අවශ්‍යව තිබේ. ඡේදය සඳහා අවශ්‍ය CSS කේත ඛණ්ඩය ලියා දක්වන්න.</p><p>(ii) ඉහත දැක්වෙන HTML ලේඛනය තුළ පහත දැක්වෙන ලේබලය (Tag) මගින් ඇති කෙරෙන බලපෑම විස්තර කරන්න.<br><code>&lt;a href = "elephants.jpg"&gt;&lt;img src = "elephants_tnl.jpg" ALT = "Tour to Yala" width = "288cm" height = "156cm" style = "border:none" /&gt;&lt;/a&gt;</code></p><p>(iii) 'Blue Whale', 'Leopard' සහ 'Elephant' ලෙස ලේබල් කර ඇති රේඩියෝ බොත්තම් තුනෙහි එකතුව ඉහත HTML ලේඛනයේ නිර්මාණය කිරීම සඳහා අවශ්‍ය HTML කේත ඛණ්ඩය ලියන්න.</p><p>(iv) 'Wild Sri Lanka' යන ශීර්ෂය (Caption) සහිතව පහත පෙන්වා ඇති ආකාරයේ මිල ගණන් දැක්වෙන වගුවක් ඉහත HTML ලේඛනයට ඇතුළත් කිරීමට සමාගමට අවශ්‍ය ව ඇත.</p><div class="my-4"><p class="text-xs italic text-center">[DEVNOTE: A simple table is shown with a caption 'Wild Sri Lanka'. It has two columns, 'Days' and 'Price'. The first row has '7' and 'US$910'. The second row has '10' and 'US$1220'.]</p></div><p>මෙම වගුව නිර්මාණය කිරීමට අවශ්‍ය HTML කේත ඛණ්ඩය ලියන්න.</p>`
             }
           ]
@@ -257,11 +261,13 @@ export const paper2011_p2: Paper = {
             {
               "id": "al-2011-p2-b-7a",
               "label": "(a)",
+              "marks": 0,
               "content": "<p>A සහ B නමින් එකකට පරිගණක 10 බැගින් ඇතුළත් වන පරිදි භෞතික ව වෙන්වූ ජාල 2ක් නිර්මාණය කරන ලෙස ඔබට පවසනු ලැබේ. A හා B ජාල සඳහා IP ලිපින පිළිවෙළින් 10.32.5.0 සහ 10.32.6.0 වේ. ජාල 2 හි අන්තර්ගත පරිගණක එකක් අනෙක හා සන්නිවේදනය කර ගැනීම අවශ්‍යව පවතී.</p><p>(i) ඉහත ජාලය සඳහා යෝග්‍ය උපජාල වසනයක් (Subnet mask) යෝජනා කරන්න.</p><p>(ii) මෙම භෞතික ජාල දෙක එකිනෙක සන්නිවේදනය සඳහා සම්බන්ධ කිරීමට අවශ්‍ය ආම්පන්නය (Device) නම් කරන්න.</p><p>(iii) ඉහත ජාලය සඳහා ජාල රූප සටහනක් ඇඳ මෙම ජාල දෙකෙහි පවතින ආම්පන්න (Device) සඳහා පැවරීමට යෝග්‍ය IP ලිපින ලියා දක්වන්න.</p>"
             },
             {
               "id": "al-2011-p2-b-7b",
               "label": "(b)",
+              "marks": 0,
               "content": "<p>(i) විශ්වසනීයතාව (Reliability) පදනම් කරගෙන TCP හා UDP නියමාවලි (Protocols) සසඳන්න.</p><p>(ii) සම - සම [Peer-to-peer (P2P)] සහ අනුග්‍රහ - සේවා දායකය (Client-server) යන ආකෘති, විසිරුණු යෙදුම් නිර්මිත (Distributed application architectures) වේ. මේවා අතර වෙනස දක්වන්න.</p><p>(iii) ජාලයක පවතින නාභි (Hubs) සහ ස්විච (Switches) අතර වෙනස්කම් ලැයිස්තුගත කරන්න.</p>"
             }
           ]
@@ -276,21 +282,25 @@ export const paper2011_p2: Paper = {
             {
               "id": "al-2011-p2-b-8a",
               "label": "(a)",
+              "marks": 0,
               "content": "<p>දියඇලි (Waterfall) මෘදුකාංග ක්‍රියාවලි සංවර්ධන ආකෘතියෙහි අවස්ථා හඳුනාගෙන විස්තර කරන්න.</p>"
             },
             {
               "id": "al-2011-p2-b-8b",
               "label": "(b)",
+              "marks": 0,
               "content": "<p>පද්ධතියක කාර්යබද්ධ (Functional) සහ කාර්යබද්ධ නොවන (Non-functional) අවශ්‍යතා (Requirements) විස්තර කරන්න. ජංගම දුරකථනයක කාර්යබද්ධ අවශ්‍යතා දෙකක් සහ කාර්යබද්ධ නොවන අවශ්‍යතා තුනක් හඳුන්වන්න.</p>"
             },
             {
               "id": "al-2011-p2-b-8c",
               "label": "(c)",
+              "marks": 0,
               "content": "<p>ඒකක (Unit), අනුකලිත (Integrated) සහ පිළිගැනුම් (Acceptance) පිරික්සුම්වල අරමුණු විස්තර කරන්න. එක් එක් පිරික්සුම් ක්‍රියාවලියෙහි වගකීම දරන අය කවුරු ද?</p>"
             },
             {
               "id": "al-2011-p2-b-8d",
               "label": "(d)",
+              "marks": 0,
               "content": "<p>ඔබ නව ජංගම දුරකථනයක් මිලට ගැනීමට සැලසුම් කරන්නේ යැයි ද එහි ක්‍රියාකාරිත්වය පරීක්ෂා කිරීමට කැමැත්තෙන් සිටින්නේ යැයි ද සිතන්න. මෙම ක්‍රියාවලියේදී කਾਲ මංජුසා පිරික්සුම (Black Box testing) යොදාගත හැකිවන්නේ කෙසේදැයි විස්තර කරන්න.</p>"
             }
           ]
@@ -305,21 +315,25 @@ export const paper2011_p2: Paper = {
             {
               "id": "al-2011-p2-b-9a",
               "label": "(a)",
+              "marks": 0,
               "content": "<p>පරිගණක ක්‍රමලේඛයේදී ක්‍රමලේඛ පරිවර්තකවල (Translators) අවශ්‍යතාව පැහැදිලි කරන්න.</p>"
             },
             {
               "id": "al-2011-p2-b-9b",
               "label": "(b)",
+              "marks": 0,
               "content": "<p>පළමුවන පරම්පරාවේ (First-Generation) සහ දෙවන පරම්පරාවේ (Second-Generation) ක්‍රමලේඛ භාෂා එක එකක් සඳහා ප්‍රධාන ලක්ෂණ දෙකක් බැගින් දක්වන්න.</p>"
             },
             {
               "id": "al-2011-p2-b-9c",
               "label": "(c)",
+              "marks": 0,
               "content": "<p>ව්‍යූහගත ක්‍රමලේඛ භාෂාවක භාවිත වන ප්‍රධාන ගැලීම් පාලක ව්‍යුහ (Flow control structures) තුනක් දක්වන්න. මෙම ගැලීම් පාලක ව්‍යුහ, ගැලීම් සටහනක නිරූපණය කරනු ලබන්නේ කෙසේදැයි දක්වන්න.</p>"
             },
             {
               "id": "al-2011-p2-b-9d",
               "label": "(d)",
+              "marks": 0,
               "content": `<p>පහත දැක්වෙන පයිතන් ක්‍රමලේඛය (Python program) පරිශීලක විසින් දෙනු ලබන ධන නිඛිල, ඒවාට තුල්‍ය ද්විමය නියෝජනවලට හැරවීම සඳහා නිර්මාණය කර ඇත. පරිශීලක විසින් 0 අගය ඇතුළුකළ විට ක්‍රමලේඛය නැවතිය යුතුය. ක්‍රමලේඛයෙහි වාක්‍යරීති දෝෂ (Syntax errors) සහ තාර්කික දෝෂ (Logical errors) යන දෝෂවර්ග දෙකම ඇත. පේළි අංක, ක්‍රමලේඛයෙහි කොටසක් නොවන අතර ඒවා අදාළ පේළි යොමුව දක්වයි.</p><pre><code>1   x = int (input ("Enter an integer ->")) 
 2   while x!=0:
 3     bn = "" 
@@ -344,11 +358,13 @@ export const paper2011_p2: Paper = {
             {
               "id": "al-2011-p2-b-10a",
               "label": "(a)",
+              "marks": 0,
               "content": "<p>(i) එක් එක් වර්ගය සඳහා නිදසුන බැගින් යොදාගනිමින්, ඊ-වානිජ්‍යයෙහි (e-commerce) ඇති, ව්‍යාපාරයෙන් ව්‍යාපාරයට [Business to Business (B2B)] ව්‍යාපාරයෙන් පාරිභෝගිකයාට [Business to Consumer (B2C)] සහ පාරිභෝගිකයාගෙන් පාරිභෝගිකයාට [Consumer to Consumer (C2C)] යන ව්‍යාපාර වර්ග තුන පැහැදිලි කරන්න.</p><p>(ii) සමාගමක සභාපතිවරයකු ව්‍යාපාරයෙන් සේවකයාට [B2E (Business to Employee)] යෙදුමක් සඳහා සන්නිවේදන මෙවලම් ලෙස ෆැක්ස් (fax), විද්‍යුත් තැපැල (e-mail) සහ වෙබ් (web) සලකනු ලබයි. ඔබ ICT ශිෂ්‍යයකු ලෙස, වඩාත්ම ගැළපෙන මෙවලම හේතු සහිතව නිර්දේශ කරන්න.</p>"
             },
             {
               "id": "al-2011-p2-b-10b",
               "label": "(b)",
+              "marks": 0,
               "content": "<p>(i) කාරක තාක්ෂණවේද (Agent technology) වසම තුළ ‘කාරකය’ (Agent) යන පදය පැහැදිලි කරන්න.</p><p>(ii) කාරකයක ප්‍රධාන ලක්ෂණ දෙකක් දෙන්න.</p><p>(iii) කාරක තාක්ෂණවේදය ඵලදායි ලෙස යොදාගත හැකි අවස්ථාවක් සඳහා නිදසුනක් කෙටියෙන් පැහැදිලි කරන්න.</p>"
             }
           ]

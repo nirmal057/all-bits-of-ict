@@ -53,5 +53,7 @@ export const note_6_9_0: Note = {
       </table></div>
     `,
     tags: ["application layer", "http", "ftp", "smtp", "dns", "dhcp"],
-    relatedQuestions: ["pq-2022-p1-22"],
+    relatedQuestions: ["pq-2022-p1-22", { id: "pq-2011-p1-16" }],
 };
+
+    

@@ -25,35 +25,40 @@ export const paper2011_p1: Paper = {
         "questionNumber": 1,
         "content": "<p>විශ්ලේෂණාත්මක එන්ජිම (Analytical Engine) සොයා ගනු ලැබුවේ කවුරුන් විසින් ද?</p>",
         "options": ["බ්ලේස් පැස්කල් (Blaise Pascal)", "චාර්ල්ස් බැබේජ් (Charles Babbage)", "ජෝන් වොන් නියුමාන් (John Von Neumann)", "ජෝන් වී. අටානාසොෆ් (John V. Atanasoff)", "ජෝන් ප්‍රෙස්පර් එකර්ට් (John Presper Eckert)"],
-        "correctAnswer": 2
+        "correctAnswer": 2,
+        "relatedNoteId": "note-2-1-1"
       },
       {
           "id": "pq-2011-p1-2",
           "questionNumber": 2,
           "content": "<p>දෙවන පරම්පරාවේ (Second generation) පරිගණකවල භාවිත වන්නේ පහත සඳහන් කවර තාක්ෂණයද?</p>",
           "options": ["අනුකලිත පරිපථ [Intergrated Circuits (ICs)]", "මහා පරිමාණ අනුකල [Large Scale Intergration (LSI)]", "ක්ෂුද්‍ර සකසන (Microprocessors)", "ට්‍රාන්සිස්ටර (Transistors)", "රික්තක නළ (Vaccum Tubes)"],
-          "correctAnswer": 4
+          "correctAnswer": 4,
+          "relatedNoteId": "note-2-1-2"
       },
       {
         "id": "pq-2011-p1-3",
         "questionNumber": 3,
         "content": "<p>බහුවරණ ප්‍රශ්න පත්‍රයක පිළිතුරු පත්‍රයක් කියවිය හැක්කේ</p>",
         "options": ["සංඛ්‍යාංකකය (Digitizer) මගිනි.", "ආලෝකපෑන (Light pen) මගිනි.", "චුම්බක තීන්ත අනුලක්ෂණ කියවනය (Magnetic Ink Character Reader) මගිනි.", "පරිලෝකකය (Scanner) මගිනි.", "විකුණුම්පොළ (Point Of Sale) ටර්මිනලය මගිනි."],
-        "correctAnswer": 4
+        "correctAnswer": 4,
+        "relatedNoteId": "note-1-5-1-2"
       },
       {
         "id": "pq-2011-p1-4",
         "questionNumber": 4,
         "content": "<p>සම්ප්‍රේෂිත ස්ඵන්දනයෙහි ප්‍රතිධ්වනිය භාවිත කෙරෙන පරිගණකගත වෛද්‍ය අනුරුකරණ පද්ධති</p>",
         "options": ["CAT ස්කෑන් නම් වේ.", "CT ස්කෑන් නම් වේ.", "PETT ස්කෑන් නම් වේ.", "පාරධ්වනි (Ultrasound) ස්කෑන් නම් වේ.", "X-කිරණ අනුරුව නම් වේ."],
-        "correctAnswer": 4
+        "correctAnswer": 4,
+        "relatedNoteId": "note-1-6-0"
       },
       {
         "id": "pq-2011-p1-5",
         "questionNumber": 5,
         "content": "<p>27₁₀ ට තුල්‍ය ද්විමය (Binary) සංඛ්‍යාව වන්නේ,</p>",
         "options": ["000111  ය.", "111000 ය.", "011011 ය.", "101011 ය.", "111010 ය."],
-        "correctAnswer": 3
+        "correctAnswer": 3,
+        "relatedNoteId": "note-3-1-2"
       },
       {
         "id": "pq-2011-p1-6",
@@ -67,14 +72,16 @@ export const paper2011_p1: Paper = {
         "questionNumber": 7,
         "content": "<p>පරිගණක යෙදුම් සඳහා බහුලව භාවිත වන දත්ත සමුදා (Database) වර්ගය වනුයේ</p>",
         "options": ["පැතලිගොනු (Flat file)", "ධූරාවලි (Hierarchical)", "ජාල (Network)", "සම්බන්ධක (Relational)", "වස්තු නැඹුරු (Object oriented)"],
-        "correctAnswer": 4
+        "correctAnswer": 4,
+        "relatedNoteId": "note-8-1-0"
       },
       {
         "id": "pq-2011-p1-8",
         "questionNumber": 8,
         "content": "<p>පරිගණක ජාලයක රවුටරයක (Router) ප්‍රධාන කාර්යය වන්නේ</p>",
         "options": ["ජාලයේ සියලුම සත්කාරකයින්ට (Host) දත්ත මලු (Packets) විකාශය (Broadcast) කිරීමයි.", "අහිතකර ක්‍රියාකාරකම් පිළිබඳව ජාලය නියාමනය (Monitor) කිරීමයි.", "ලැබූ සංඥා ඉහළ බලයකින් (Power) ප්‍රතිසම්ප්‍රේෂණය කිරීමයි.", "ජාල දෙකක සත්කාරකයින්ට සන්නිවේදනය සඳහා ඉඩ ලබාදීමයි.", "වෙන් වූ විවිධ ජාල අතර භාරය සංතුලනය (Load balancing) කර ගැනීමට ඉඩ සැලසීමයි."],
-        "correctAnswer": 4
+        "correctAnswer": 4,
+        "relatedNoteId": "note-6-7-0"
       },
       {
         "id": "pq-2011-p1-9",
@@ -88,21 +95,24 @@ export const paper2011_p1: Paper = {
         "questionNumber": 10,
         "content": "<p>මෘදුකාංග සංවර්ධන ක්‍රියාවලියක (Software development process) පිරික්සුම් (Testing) පැවැත්වීමේ පටිපාටිය වඩාත් හොඳින් විස්තර කෙරෙන්නේ පහත දැක්වෙන කවරක් මගින් ද?</p>",
         "options": ["ප්‍රතිග්‍රහණ පිරික්සුම (Acceptance testing), අනුකලිත පිරික්සුම (Intergrated testing), ඒකක පිරික්සුම (Unit testing)", "අනුකලිත පිරික්සුම, ප්‍රතිග්‍රහණ පිරික්සුම, ඒකක පිරික්සුම", "අනුකලිත පිරික්සුම, ඒකක පිරික්සුම, පිළිගැනුම් පිරික්සුම", "ඒකක පිරික්සුම, ප්‍රතිග්‍රහණ පිරික්සුම, අනුකලිත පිරික්සුම", "ඒකක පිරික්සුම, අනුකලිත පිරික්සුම, ප්‍රතිග්‍රහණ පිරික්සුම"],
-        "correctAnswer": 5
+        "correctAnswer": 5,
+        "relatedNoteId": "note-7-8-0"
       },
       {
         "id": "pq-2011-p1-11",
         "questionNumber": 11,
         "content": "<p>පහත දැක්වෙන ඒවා අතුරෙන් පද්ධති වර්ගීකරණයක් වන්නේ කුමක් ද?</p>",
         "options": ["සංවෘත (Close) හා දෙමුහුම් (Hybrid)", "ස්වභාවික (Natural) හා ව්‍යුහගත (Structured)", "විවෘත (Open) හා සංවෘත", "විවෘත හා ව්‍යුහගත", "ව්‍යුහගත හා දෙමුහුම්"],
-        "correctAnswer": 3
+        "correctAnswer": 3,
+        "relatedNoteId": "note-7-1-0"
       },
       {
         "id": "pq-2011-p1-12",
         "questionNumber": 12,
         "content": "<p>බැංකු පද්ධතියක් වඩාත්ම හොඳින් සැලකිය හැක්කේ</p>",
         "options": ["කාවැද්දූ (Embeded) පද්ධතියක් ලෙස ය.", "ව්‍යවසායක සම්පත් සැලසුම් (Enterprise Resource planning) පද්ධතියක් ලෙස ය.", "විශේෂඥ (Expert) පද්ධතියක් ලෙස ය.", "දැනුම් කළමනාකරණ (Knowledge management) පද්ධතියක් ලෙස ය.", "ගනුදෙනු සැකසුම් (Transaction processing) පද්ධතියක් ලෙස ය."],
-        "correctAnswer": 5
+        "correctAnswer": 5,
+        "relatedNoteId": "note-7-2-0"
       },
       {
         "id": "pq-2011-p1-13",
@@ -116,7 +126,8 @@ export const paper2011_p1: Paper = {
         "questionNumber": 14,
         "content": "<p>ඉංජිනේරු නිෂ්පාදන සමාගමක කළමනාකරුවෙක් නුදුරු අනාගතයේ දී වැඩිපුර මිනිසුන් බඳවා ගැනීම පිළිබඳව සලකා බලමින් සිටියි. මේ සම්බන්ධයෙන් ඔහු විසින් අවධානය යොමුකළ යුතු වඩාත් වැදගත් තොරතුරු මොනවාද?</p>",
         "options": ["සියලුම සේවකයින්ගේ පෞද්ගලික වාර්තා", "බඳවා ගන්නා ලද සියලුම මිනිසුන්ගේ පූර්ව වාර්තා", "සියලුම සේවකයින්ගේ පෞද්ගලික පැමිණීමේ ලේඛන", "ඉංජිනේරු පිරිවිතරවල (Specification) හා නිෂ්පාදන ඇනවුම්වල විස්තරාත්මක වාර්තා", "වර්තමාන හා ප්‍රක්ෂේපිත පුද්ගල අවශ්‍යතාවල සාරාංශ වාර්තා"],
-        "correctAnswer": 5
+        "correctAnswer": 5,
+        "relatedNoteId": "note-1-1-5"
       },
       {
         "id": "pq-2011-p1-15",
@@ -130,70 +141,80 @@ export const paper2011_p1: Paper = {
         "questionNumber": 16,
         "content": "<p>DHCP සේවාදායක පරිගණකයක (Server) ප්‍රධාන කාර්යය කුමක් ද?</p>",
         "options": ["IP ලිපින ලබා දීම", "IP ලිපිනවලින් වසම් නාම (Domain name) ලබා දීම", "පරිශීලකයින්ට නාමාවලි සේවා (Directory services) සැපයීම", "පරිශීලකයින් අතර අන්තර්ජාල සම්බන්ධතාවක් හවුලට බුක්ති විඳීමට සැලැස්වීම", "වයිරස් ප්‍රහාරවලින් (Virus attacks) පරිගණක ජාලයක් ආරක්ෂා කිරීම"],
-        "correctAnswer": 1
+        "correctAnswer": 1,
+        "relatedNoteId": "note-6-9-0"
       },
       {
         "id": "pq-2011-p1-17",
         "questionNumber": 17,
         "content": "<p>192.248.87.3 යන IP ලිපිනය හා 255.255.255.224 අනුජාල වසනය (Subnet mask) සලකන්න. මෙම ජාලයට සත්කාරකයින් කී දෙනකු සෘජුවම සම්බන්ධ කළ හැකි ද?</p>",
         "options": ["16", "24", "30", "64", "128"],
-        "correctAnswer": 3
+        "correctAnswer": 3,
+        "relatedNoteId": "note-6-7-1"
       },
       {
         "id": "pq-2011-p1-18",
         "questionNumber": 18,
         "content": "<p>5km දුරක් ආවරණය වන පරිදි අධි විභේදන වීඩියෝවක් (High definition video) සම්ප්‍රේෂණය කිරීම සඳහා වඩාත් සුදුසු මාධ්‍යය කුමක් ද?</p>",
         "options": ["රේඩියෝ තරංග", "ඇඹරි යුගල (Twisted pair) තඹ කේබල", "ප්‍රකාශ තන්තු (Fibre optics) කේබල", "ඒකාක්ෂ (Coaxial) කේබල", "විවෘත (Open) වයර් කේබල"],
-        "correctAnswer": 3
+        "correctAnswer": 3,
+        "relatedNoteId": "note-6-2-0"
       },
       {
         "id": "pq-2011-p1-19",
         "questionNumber": 19,
         "content": "<p>OSI නිර්දේශ ආකෘතියෙහි (Reference model) ප්‍රවාහන තලය (Transport layer) මගින් සපයනු ලබන්නේ</p>",
         "options": ["දෝෂ නිවැරදි කිරිමයි.", "දත්ත මලු (Packet) මාර්ගගත (Routing) කිරීමයි.", "ගැලීම් පාලනයයි. (Flow control)", "ක්‍රියාවලි-සිට-ක්‍රියාවලි (Process-to-process) සන්නිවේදනයයි.", "දෝෂ අනාවරණයයි. (Error detection)"],
-        "correctAnswer": 4
+        "correctAnswer": 4,
+        "relatedNoteId": "note-6-8-0"
       },
       {
         "id": "pq-2011-p1-20",
         "questionNumber": 20,
         "content": "<p>පහත දැක්වෙන කුමන පයිතන් (Python) ක්‍රමලේඛ ඛණ්ඩය කාරක නීති අනුව නිවැරදි (syntactically correct) වේ ද?</p>",
         "options": ["[CODE:python]total = 0\nfor i in range(1, 12):\n    total = total + i[/CODE]", "[CODE:python]total\nfor i in range(1, 12):\n    total = total + i[/CODE]", "[CODE:python]total = 0\nfor i in range(1, 12):\n    total = total + i[/CODE]", "[CODE:python]total = 0\nfor i in range(1, 12)\n    total = total + i[/CODE]", "[CODE:python]total = 0\nfor i in range(1, 12):\n    total = total + i[/CODE]"],
-        "correctAnswer": 1
+        "correctAnswer": 1,
+        "relatedNoteId": "note-9-8-1"
       },
       {
         "id": "pq-2011-p1-21",
         "questionNumber": 21,
         "content": "<p>දී ඇති ගැලීම් සටහන සලකන්න. ගැලීම් සටහන මගින් නිරූපණය කෙරෙන ඇල්ගොරිතමය පිළිබඳව පහත දැක්වෙන කවර ප්‍රකාශය සාවද්‍ය වේද?</p>[DIAGRAM:2011-p1-q21-flowchart]\n<p><b>devnote:</b> A flowchart for a number guessing game. It starts. A variable X is set to 5. It displays a message 'I have a positive integer. Can you guess it?'. It gets a number Y from the user. It checks if Y < 0. If yes, it stops. If no, it checks if X = Y. If yes, it displays 'You are correct' and then stops. If no, it checks if the value of Y-X is less than 3. If yes, it displays 'You are very close' and loops back to get a new number Y from the user. If no, it loops back to get a new number Y from the user. </p>",
         "options": ["පරිශීලකයා –1 අගය ඇතුළු කළ විට එය නවතියි.", "පරිශීලකයා 5 අගය ඇතුළු කළ විට එය නවතියි.", "පරිශීලකයා 9 අගය ඇතුළු කළ විට එය, “ඔබ ඉතා සමීපයි.” යන පණිවිඩය දෙයි.", "පරිශීලකයා 6 අගය ඇතුළු කළ විට එය, “ඔබ ඉතා සමීපයි.” යන පණිවිඩය දෙයි.", "පරිශීලකයා ඇතුළු කළ අගය 8 නම්, ඔහුට වෙනත් අගයක් ඇතුළු කිරීමට එය ඉඩදෙයි."],
-        "correctAnswer": 3
+        "correctAnswer": 3,
+        "relatedNoteId": "note-9-3-1"
       },
       {
         "id": "pq-2011-p1-22",
         "questionNumber": 22,
         "content": "<p>දෘඪාංග තැටිය (Hard disk) “ඛණ්ඩනීකරණය” (Fragmentation) වීම නිසා ඇතිවන ප්‍රතිඵලය වඩාත් හොඳින් විස්තර කරන්නේ පහත සඳහන් කුමන ප්‍රකාශය ද?</p>",
         "options": ["දෘඪාංග තැටියේ දත්ත ප්‍රවේශ වේගය අඩු වේ.", "ජාල ප්‍රවේශ වේගය අඩු වේ.", "දෘඪාංග තැටියට ප්‍රවේශය මුළුමනින්ම නැති වේ.", "සමහර දත්ත දෘඪාංග තැටියෙන් මැකී යයි.", "භාවිතයට ගත නොහැකි අංශ (Bad sectors) සංඛ්‍යාව වැඩි වෙයි."],
-        "correctAnswer": 1
+        "correctAnswer": 1,
+        "relatedNoteId": "note-5-2-0"
       },
       {
         "id": "pq-2011-p1-23",
         "questionNumber": 23,
         "content": "<p>පරිගණක දත්ත සමුදා (Computerized databases) පිළිබඳව පහත දැක්වෙන ප්‍රකාශ සලකා බලන්න.</p><p>A - පරිගණක ගත දත්ත සමුදාය කළමනාකරණය සඳහා හස්තීය පද්ධතියකට (Manual system) වඩා වැඩියෙන් මානව සම්පත් අවශ්‍ය වේ.</p><p>B - දත්ත ආපසු ලබාගැනීම (Retrieval), හස්තීය පද්ධතියකට වඩා කාර්යක්ෂම වේ.</p><p>C - දත්ත ද්විත්වකරණ (Duplications) නොමැත.</p><p>D - දත්ත ගබඩාකිරීම සඳහා හස්තීය පද්ධතියකට වඩා ඉඩකඩ අවශ්‍ය වේ.</p><p>මනා ලෙස සැලසුම්කරන ලද දත්ත සමුදායක් සම්බන්ධයෙන් සත්‍ය වන්නේ ඉහත සඳහන් කවර ප්‍රකාශ ද?</p>",
         "options": ["A හා B පමණි", "A හා D පමණි", "B හා C පමණි", "B හා D පමණි", "C හා D පමණි"],
-        "correctAnswer": 3
+        "correctAnswer": 3,
+        "relatedNoteId": "note-8-1-0"
       },
       {
         "id": "pq-2011-p1-24",
         "questionNumber": 24,
         "content": "<p><i>අංක 24, 25, 26 ප්‍රශ්නවලට පිළිතුරු සැපයීම සඳහා පහත සඳහන් පද්ධති විස්තරය හා A, B, C, D සම්බන්ධ (Relation) සලකන්න.</i></p><p>ජාතික පාසලක විදුහල්පතිවරයෙකුට, උසස් පෙළ සිසුන්ගේ ඇතුළත්වීමේ අංකය, ශිෂ්‍ය නාමය, ලිපිනය, ජාතික හැදුනුම්පත් අංකය (NIC) සහ උපන් දිනය (DOB) පවත්වා ගැනීම සඳහා දත්ත සමුදායක් සකස් කර ගැනීමට අවශ්‍ය වේ. එක් එක් විෂයය සඳහා ශිෂ්‍යයා ලබා ගත් ලකුණු ද දැනගැනීමට විදුහල්පතිවරයාට අවශ්‍ය වෙයි. ඉහත අවශ්‍යතාවලට අමතරව ගුරුවරුන්ට පවරා ඇති විෂයයන් දැනගැනීමට ද විදුහල්පතිවරයාට අවශ්‍ය වෙයි.</p><p><u>සම්බන්ධ (Relation):</u></p><p>A - Student(admissionNo, studentName, address, DOB, NIC)</p><p>B - Subject(subjectCode, subjectName)</p><p>C - Mark(admissionNo, subjectCode, marksObtained)</p><p>D - Teacher(teacherNo, subjectCode, teacherName, subjectName, class)</p><hr/><p>ඉහත දැක්වෙන සම්බන්ධ අතුරෙන් 3 වන ප්‍රමත ආකෘතියෙහි (3<sup>rd</sup> Normal Form) ඇත්තේ කවරක් ද?</p>",
         "options": ["A හා C පමණි", "A හා D පමණි", "A, B හා C පමණි", "A, C හා D පමණි", "B, C හා D පමණි"],
-        "correctAnswer": 3
+        "correctAnswer": 3,
+        "relatedNoteId": "note-8-7-0"
       },
       {
         "id": "pq-2011-p1-25",
         "questionNumber": 25,
         "content": "<p><i>Question context is the same as Question 24.</i></p><hr/><p>පහත සඳහන් උපලක්ෂණ සංයෝජන අතුරෙන් පිළිවෙළින් ශිෂ්‍යයා (Student), විෂයය (Subject), හා ලකුණු (Mark) සම්බන්ධ පිළිබඳව අවම ප්‍රාථමික යතුරු (Primary key) කුලකය දෙනු ලබන්නේ කුමකින් ද?</p>",
         "options": ["admissionNo and NIC, subjectCode, admissionNo.", "NIC, subjectCode, subjectCode.", "admissionNo, subjectCode, subjectCode.", "admissionNo, subjectCode, admissionNo and subjectCode.", "admissionNo, subjectName, admissionNo and subjectCode."],
-        "correctAnswer": 4
+        "correctAnswer": 4,
+        "relatedNoteId": "note-8-2-0"
       },
       {
         "id": "pq-2011-p1-26",
@@ -218,7 +239,7 @@ export const paper2011_p1: Paper = {
       {
         "id": "pq-2011-p1-28",
         "questionNumber": 28,
-        "content": "<p>දී ඇති තාර්කික පරිපථය නිරූපනය කරනු ලබන්නේ පහත දැක්වෙන කවර බූලීය ප්‍රකාශනය මගින් ද?</p>[DIAGRAM:2011-p1-q28-logic-circuit]\n<p><b>devnote:</b> A logic circuit diagram. Inputs A and B go into a NOR gate. Inputs B and C go into an AND gate. The outputs of the NOR gate and the AND gate go into an OR gate. The final output is from this OR gate.</p>",
+        "content": "<p>දී ඇති තාර්කික පරිපථය නිරූපනය කරනු ලබන්නේ පහත දැක්වෙන කවර බූලීය ප්‍රකාශනය මගින් ද?</p>[DIAGRAM:2011-p1-q28-logic-circuit]\n<p><b>devnote:</b> A logic circuit diagram. There are three inputs: A, B, and C. The first gate is a NOR gate with inputs A and B. The second gate is an AND gate with inputs B and C. The outputs of the NOR gate and the AND gate go into an OR gate. The final output is from this OR gate.</p>",
         "options": ["(A + B)' + (B + C)", "(A + B)' + (B.C)", "(A' + B) + (B' + C)", "(A.B) + (B.C)", "(A' + B)' + (B.C)"],
         "correctAnswer": 2
       },
@@ -238,10 +259,11 @@ export const paper2011_p1: Paper = {
       },
       {
         "id": "pq-2011-p1-31",
-        "questionNumber": 31,
         "content": "<p>පහත දැක්වෙන ප්‍රකාශ සලකා බලන්න.</p><p>A - පාරිභෝගිකයාට ඔහු/ඇය තම නිවසේ හෝ කාර්යාලයේ සිටියදී ම සේවා ලබා ගත හැකි වීම</p><p>B - සංසරණ නෝට්ටු භාවිතයෙන් තොරව ගෙවීම් කළ හැකි වීම.</p><p>C - පාරිභෝගිකයා, විශාල ජාත්‍යන්තර සේවා සම්පාදක පාදකයකට විවෘත වීම</p><p>D - සේවා සම්පාදකයා විශාල ජාත්‍යන්තර පාරිභෝගික පාදකයකට විවෘත වීම</p><p>E - ගෙවීම්වල ආරක්ෂාව සැමවිටම සහතික කරනු ලැබීම</p><p>සාම්ප්‍රදායික වාණිජ්‍යය හා සැසඳූ විට ඊ-වාණිජ්‍යයෙහි ඇති ප්‍රතිලාභ වන්නේ ඉහත දැක්වෙන කවර ඒවා ද?</p>",
+        "questionNumber": 31,
         "options": ["A, B හා C පමණි", "A, B හා D පමණි", "A, C හා D පමණි", "A, B, C හා D පමණි", "B, C, D හා E පමණි"],
-        "correctAnswer": 4
+        "correctAnswer": 4,
+        "relatedNoteId": "note-12-1-0"
       },
       {
         "id": "pq-2011-p1-32",
@@ -274,7 +296,7 @@ export const paper2011_p1: Paper = {
       {
         "id": "pq-2011-p1-36",
         "questionNumber": 36,
-        "content": "<p>අන්තර්ජාලය පිළිබඳව පහත දැක්වෙන ප්‍රකාශ සලකන්න.</p><p>A - අන්තර්ජාලය යනු ජාලවල ගෝලීය ජාලයකි.</p><p>B - අන්තර්ජාලය හා සම්බන්ධ වන පුද්ගලයන්ට හා සංවිධානවලට අන්තර්ජාලයේ හවුලේ පරිහරණය කරනු ලබන විශාල තොරතුරු ගබඩාවට ප්‍රවේශ විය හැකිය.</p><p>C - W3C යනු අන්තර්ජාලයේ භාරකාරත්වයයි.</p><p>D - දත්ත බාගත හැක්කේ File Transfer Protocol (FTP) මගින් පමණි.</p><p>E - ඕනෑම අයකුට අන්තර්ජාලයෙහි තොරතුරු ප්‍රසිද්ධියට පත් කිරීමට හෝ නව සේවා නිර්මාණය කිරීමට හෝ හැකි</p><p>ඉහත ඒවා අතුරෙන් කවර ප්‍රකාශ නිවැරදි වේද?</p>",
+        "content": "<p>අන්තර්ජාලය පිළිබඳව පහත දැක්වෙන ප්‍රකාශ සලකා බලන්න.</p><p>A - අන්තර්ජාලය යනු ජාලවල ගෝලීය ජාලයකි.</p><p>B - අන්තර්ජාලය හා සම්බන්ධ වන පුද්ගලයන්ට හා සංවිධානවලට අන්තර්ජාලයේ හවුලේ පරිහරණය කරනු ලබන විශාල තොරතුරු ගබඩාවට ප්‍රවේශ විය හැකිය.</p><p>C - W3C යනු අන්තර්ජාලයේ භාරකාරත්වයයි.</p><p>D - දත්ත බාගත හැක්කේ File Transfer Protocol (FTP) මගින් පමණි.</p><p>E - ඕනෑම අයකුට අන්තර්ජාලයෙහි තොරතුරු ප්‍රසිද්ධියට පත් කිරීමට හෝ නව සේවා නිර්මාණය කිරීමට හෝ හැකි</p><p>ඉහත ඒවා අතුරෙන් කවර ප්‍රකාශ නිවැරදි වේද?</p>",
         "options": ["A, B හා D පමණි", "A, B හා E පමණි", "A, D හා E පමණි", "B, C හා D පමණි", "B, C හා E පමණි"],
         "correctAnswer": 2
       },
@@ -316,21 +338,21 @@ export const paper2011_p1: Paper = {
       {
         "id": "pq-2011-p1-42",
         "questionNumber": 42,
-        "content": "<p>මෙහෙයුම් පද්ධති පිළිබඳව පහත දැක්වෙන ප්‍රකාශ සලකන්න.</p><p>A - උබුන්ටු (Ubuntu) යනු විවෘත ප්‍රභව (Open Source) මෙහෙයුම් පද්ධතියකි.</p><p>B - වින්ඩෝස් XP (Windows XP) යනු හිමිකම් සහිත (Proprietary) මෙහෙයුම් පද්ධතියකි.</p><p>C - ලිනක්ස් (Linux) යනු හිමිකම් සහිත මෙහෙයුම් පද්ධතියකි.</p><p>ඉහත ප්‍රකාශ අතුරෙන් සත්‍ය වන්නේ</p>",
+        "content": "<p>මෙහෙයුම් පද්ධති පිළිබඳව පහත දැක්වෙන ප්‍රකාශ සලකා බලන්න.</p><p>A - උබුන්ටු (Ubuntu) යනු විවෘත ප්‍රභව (Open Source) මෙහෙයුම් පද්ධතියකි.</p><p>B - වින්ඩෝස් XP (Windows XP) යනු හිමිකම් සහිත (Proprietary) මෙහෙයුම් පද්ධතියකි.</p><p>C - ලිනක්ස් (Linux) යනු හිමිකම් සහිත මෙහෙයුම් පද්ධතියකි.</p><p>ඉහත ප්‍රකාශ අතුරෙන් සත්‍ය වන්නේ</p>",
         "options": ["A පමණි", "B පමණි", "C පමණි", "A හා B පමණි", "A හා C පමණි"],
         "correctAnswer": 4
       },
       {
         "id": "pq-2011-p1-43",
         "questionNumber": 43,
-        "content": "<p>ER සටහන් පිළිබඳව පහත දැක්වෙන ප්‍රකාශ සලකන්න.</p><p>A - ER සටහනක භූතාර්ථ (Entities) සහ සම්බන්ධතා (Relationships) ඇත.</p><p>B - සියලු සම්බන්ධතාවල ගණනීයතාව (Cardinality) සැමවිටම එකට එක (One-to-One) විය යුතුය.</p><p>C - භූතාර්ථවලට අනුලක්ෂණ (Attributes) තිබිය හැකිය.</p><p>D - ඒවායේ ද්විමය (Binary) සහ තෘතීය (Teritary) සම්බන්ධතා තිබිය හැකිය.</p><p>ඉහත ප්‍රකාශ අතුරෙන් නිවැරදි වන්නේ කවර ඒවා ද?</p>",
+        "content": "<p>ER සටහන් පිළිබඳව පහත දැක්වෙන ප්‍රකාශ සලකා බලන්න.</p><p>A - ER සටහනක භූතාර්ථ (Entities) සහ සම්බන්ධතා (Relationships) ඇත.</p><p>B - සියලු සම්බන්ධතාවල ගණනීයතාව (Cardinality) සැමවිටම එකට එක (One-to-One) විය යුතුය.</p><p>C - භූතාර්ථවලට අනුලක්ෂණ (Attributes) තිබිය හැකිය.</p><p>D - ඒවායේ ද්විමය (Binary) සහ තෘතීය (Teritary) සම්බන්ධතා තිබිය හැකිය.</p><p>ඉහත ප්‍රකාශ අතුරෙන් නිවැරදි වන්නේ කවර ඒවා ද?</p>",
         "options": ["A හා D පමණි", "B හා C පමණි", "B හා D පමණි", "A, C හා D පමණි", "B, C හා D පමණි"],
         "correctAnswer": 4
       },
       {
         "id": "pq-2011-p1-44",
         "questionNumber": 44,
-        "content": "<p>භාෂා පරිවර්තක පිළිබඳව පහත දැක්වෙන ප්‍රකාශ සලකන්න.</p><p>A - අර්ථ වින්‍යායකය (Interpreters) මගින් සමස්ත ප්‍රභව (Source) ක්‍රමලේඛයම වස්තු (Object) ක්‍රමලේඛයකට එකවර පරිවර්තනය කරනු ලැබේ.</p><p>B - සම්පාදක (Compilers) මගින් සමස්ත ප්‍රභව ක්‍රමලේඛයම වස්තු ක්‍රමලේඛයකට එකවර හරවනු ලැබේ.</p><p>C - ඉහළ මට්ටමේ භාෂාවලින් ලියන ලද ක්‍රමලේඛ ආකෘතික (Typical) පරිගණකයක් තුළ ක්‍රියාත්මක කිරීම සඳහා භාෂා පරිවර්තක අවශ්‍ය නොවේ.</p><p>ඉහත ප්‍රකාශ අතුරෙන් සත්‍ය වන්නේ</p>",
+        "content": "<p>භාෂා පරිවර්තක පිළිබඳව පහත දැක්වෙන ප්‍රකාශ සලකා බලන්න.</p><p>A - අර්ථ වින්‍යායකය (Interpreters) මගින් සමස්ත ප්‍රභව (Source) ක්‍රමලේඛයම වස්තු (Object) ක්‍රමලේඛයකට එකවර පරිවර්තනය කරනු ලැබේ.</p><p>B - සම්පාදක (Compilers) මගින් සමස්ත ප්‍රභව ක්‍රමලේඛයම වස්තු ක්‍රමලේඛයකට එකවර හරවනු ලැබේ.</p><p>C - ඉහළ මට්ටමේ භාෂාවලින් ලියන ලද ක්‍රමලේඛ ආකෘතික (Typical) පරිගණකයක් තුළ ක්‍රියාත්මක කිරීම සඳහා භාෂා පරිවර්තක අවශ්‍ය නොවේ.</p><p>ඉහත ප්‍රකාශ අතුරෙන් සත්‍ය වන්නේ</p>",
         "options": ["A පමණි", "B පමණි", "C පමණි", "A හා B පමණි", "B හා C පමණි"],
         "correctAnswer": 2
       },
@@ -351,7 +373,7 @@ export const paper2011_p1: Paper = {
       {
         "id": "pq-2011-p1-47",
         "questionNumber": 47,
-        "content": "<p>පහත දැක්වෙන පැවරුම් ප්‍රකාශ සලකන්න.</p><p>A - a = 'Nimal's address'</p><p>B - a = \"Nimal's address\"</p><p>C - a, b, c = 1</p><p>D - a, b, c = 1, 2, 'string'</p><p>E - a = b = c = 1</p><p>ඉහත දැක්වෙන ඒවා අතුරෙන් කාරක රීතිවලට අනුකූලව (Syntactically) නිවැරදි පයිතන් (Python) ප්‍රකාශ වන්නේ මොනවා ද?</p>",
+        "content": "<p>පහත දැක්වෙන පැවරුම් ප්‍රකාශ සලකා බලන්න.</p><p>A - a = 'Nimal's address'</p><p>B - a = \"Nimal's address\"</p><p>C - a, b, c = 1</p><p>D - a, b, c = 1, 2, 'string'</p><p>E - a = b = c = 1</p><p>ඉහත දැක්වෙන ඒවා අතුරෙන් කාරක රීතිවලට අනුකූලව (Syntactically) නිවැරදි පයිතන් (Python) ප්‍රකාශ වන්නේ මොනවා ද?</p>",
         "options": ["A හා C පමණි", "B හා D පමණි", "A, C හා E පමණි", "B, D හා E පමණි", "C, D හා E පමණි"],
         "correctAnswer": 4
       },
@@ -378,10 +400,12 @@ export const paper2011_p1: Paper = {
           "Nimal,30,60\nSaman,80,45\nUpali,100,80",
           "Nimal,30,60,90\nSaman,80,45,125\nUpali,100,80,180",
           "Nimal,30,60,90.0\nSaman,80,45,125.0\nUpali,100,80,180.0",
-          "Nimal,30,60,90.0 Saman,80,45,125.0 Upali,100,80,180.0"
+          "Nimal - 90 Saman - 125 Upali - 180"
         ],
         "correctAnswer": 4
       }
     ]
   }
 };
+
+    

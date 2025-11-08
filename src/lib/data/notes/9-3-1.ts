@@ -202,8 +202,10 @@ export const note_9_3_1: Note = {
         </div>
     `,
     tags: ["algorithms", "flowcharts", "symbols", "problem solving"],
-    relatedQuestions: [{id: "pq-2020-p1-32"}, {id: "pq-2020-p1-33"}, {id: "pq-2020-p1-34"}],
+    relatedQuestions: [{id: "pq-2020-p1-32"}, {id: "pq-2020-p1-33"}, {id: "pq-2020-p1-34"}, {id: "pq-2011-p1-21"}],
 };
+    
+
     
 
     
