@@ -6,8 +6,8 @@ const partA: StructuredQuestion[] = [
         id: "pq-2012-p2-1",
         questionNumber: "1",
         content: "",
-        questionType: "structured",
         totalMarks: 0,
+        questionType: "structured",
         subParts: [
              {
                 id: "pq-2012-p2-1a-i",
