@@ -81,7 +81,7 @@ export const paper2012_p1: Paper = {
         "id": "pq-2012-p1-8",
         "questionNumber": 8,
         "content": "<p>පරිගණක ජාලයක DNS හි කාර්යය කුමක් ද?</p>",
-        "options": ["IP ලිපින පවරා දෙයි.", "වසම් නාම, IP ලිපින බවට පරිවර්තනය කරයි.", "ජාලයක් වයිරසවලින් ආරක්ෂා කරයි.", "පරිශීලකයන්ට නාමාවලි (directory) සේවා සපයයි.", "පරිගණක ජාල කිහිපයක් එකිනෙකට සම්බන්ධ කරයි."],
+        "options": ["IP ලිපින පවරා දෙයි.", "වසම් නාම, IP ලිපින බවට පරිවර්තනය කරයි.", "ජාලයක් වයිරසවලින් ආරක්ෂා කරයි.", "පරිශීලකයින්ට නාමාවලි (directory) සේවා සපයයි.", "පරිගණක ජාල කිහිපයක් එකිනෙකට සම්බන්ධ කරයි."],
         "correctAnswer": 2,
         "relatedNoteId": "note-6-9-0"
       },
@@ -192,7 +192,7 @@ export const paper2012_p1: Paper = {
       {
         "id": "pq-2012-p1-22",
         "questionNumber": 22,
-        "content": "<p>සම්බන්ධක දත්ත සමුදා (Relational Databases) පිළිබඳව පහත දක්වෙන කවර ප්‍රකාශය නිවැරදි වේ ද?</p>",
+        "content": "<p>සම්බන්ධක දත්ත සමුදා (Relational Databases) පිළිබඳව පහත දැක්වෙන කවර ප්‍රකාශය නිවැරදි වේ ද?</p>",
         "options": ["වගුවක් (table), වස්තුවක් (object), ලෙස සැලකේ.", "වගුවක දත්ත තීරුවකට (column) එම වගුවෙහි ක්ෂේත්‍රයක් (field)/උපලක්ෂණයක් (attribute) යැයි කියනු ලැබේ.", "වගුවක දත්ත පේළියකට (row) රෙකෝඩයක් (record) යැයි කියනු ලැබේ.", "වගුවක අන්‍ය යතුරක (foreign key) අගයයන් යාවත්කාලීන කළ නොහැකි ය.", "නිර්මාණය කළ පසුව, වගුවක ව්‍යුහය වෙනස් කළ නොහැකි ය."],
         "correctAnswer": 5,
         "relatedNoteId": "note-8-1-0"
@@ -200,7 +200,7 @@ export const paper2012_p1: Paper = {
       {
         "id": "pq-2012-p1-23",
         "questionNumber": 23,
-        "content": "<p>ER රූපසටහන් පිළිබඳව පහත දක්වෙන ප්‍රකාශ සලකා බලන්න:</p><p>A - ER රූපසටහනක සම්බන්ධතාවක් (relationship), සම්බන්ධක සමුදායක (relational database) වගුවක් (table) ලෙස ස්ථාපිත කළ හැකිය.</p><p>B - සම්බන්ධතාවකට, එයට සම්බන්ධ වූ උපලක්ෂණ (attributes) තිබිය හැකිය.</p><p>C - සම්බන්ධතාවකට, භූතාර්ථ (entities) දෙකක් පමණක් සම්බන්ධ කළ හැකි ය.</p><p>ඉහත ප්‍රකාශ අතුරෙන් කුමන ප්‍රකාශය/ප්‍රකාශ සත්‍ය වේ ද?</p>",
+        "content": "<p>ER රූපසටහන් පිළිබඳව පහත දැක්වෙන ප්‍රකාශ සලකා බලන්න:</p><p>A - ER රූපසටහනක සම්බන්ධතාවක් (relationship), සම්බන්ධක සමුදායක (relational database) වගුවක් (table) ලෙස ස්ථාපිත කළ හැකිය.</p><p>B - සම්බන්ධතාවකට, එයට සම්බන්ධ වූ උපලක්ෂණ (attributes) තිබිය හැකිය.</p><p>C - සම්බන්ධතාවකට, භූතාර්ථ (entities) දෙකක් පමණක් සම්බන්ධ කළ හැකි ය.</p><p>ඉහත ප්‍රකාශ අතුරෙන් කුමන ප්‍රකාශය/ප්‍රකාශ සත්‍ය වේ ද?</p>",
         "options": ["A පමණි", "B පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි"],
         "correctAnswer": 3,
         "relatedNoteId": "note-8-2-0"
@@ -310,7 +310,7 @@ export const paper2012_p1: Paper = {
       {
         "id": "pq-2012-p1-37",
         "questionNumber": 37,
-        "content": "<p>පහත දැක්වෙන වගුව ගොඩනගනු ලබන්නේ කවර html කේතය මගින් ද?</p>[DIAGRAM:2012-p1-q37-1]<p>devnote: An HTML table with a caption 'Time Table'. It has one header row with columns 'Time', 'Monday', 'Tuesday'. It has one data row with values '8:00 - 9:00', 'Mathematics', 'Science'.</p>",
+        "content": "<p>පහත දැක්වෙන වගුව ගොඩනගනු ලබන්නේ කවර html කේතය මගින් ද?</p><div class='my-4 p-4 border rounded-lg'><h4 class='font-bold text-center'>A simple table is shown with a caption 'Time Table'. It has one header row with columns 'Time', 'Monday', 'Tuesday'. It has one data row with values '8:00 - 9:00', 'Mathematics', 'Science'.</h4></div>",
         "options": ["<caption>Time Table</caption>\n<table border = \"1\">\n  <thead>\n    <tr>\n      <th>Time</th>\n      <th>Monday</th>\n      <th>Tuesday</th>\n    </tr>\n  </thead>\n  <tr>\n    <td>8:00 - 9:00</td>\n    <td>Mathematics</td>\n    <td>Science</td>\n  </tr>\n</table>", "<table border = \"1\">\n  <caption>Time Table</caption>\n  <tr>\n    <td>Time</td>\n    <td>Monday</td>\n    <td>Tuesday</td>\n  </tr>\n  <tr>\n    <td>8:00 - 9:00</td>\n    <td>Mathematics</td>\n    <td>Science</td>\n  </tr>\n</table>", "<table border = \"1\">\nTime Table\n  <tr>\n    <th>Time</th>\n    <th>Monday</th>\n    <th>Tuesday</th>\n  </tr>\n  <tr>\n    <td>8:00 - 9:00</td>\n    <td>Mathematics</td>\n    <td>Science</td>\n  </tr>\n</table>", "<table border = \"1\">\n  <caption>Time Table</caption>\n  <tr>\n    <th>Time</th>\n    <th>Monday</th>\n    <th>Tuesday</th>\n  </tr>\n  <tr>\n    <td>8:00 - 9:00</td>\n    <td>Mathematics</td>\n    <td>Science</td>\n  </tr>\n</table>", "<caption>Time Table</caption>\n<table border = \"1\">\n  <tr>\n    <td>Time</td>\n    <td>Monday</td>\n    <td>Tuesday</td>\n  </tr>\n  <tr>\n    <td>8:00 - 9:00</td>\n    <td>Mathematics</td>\n    <td>Science</td>\n  </tr>\n</table>"],
         "correctAnswer": 1,
         "relatedNoteId": "note-10-3-0"
@@ -360,7 +360,7 @@ export const paper2012_p1: Paper = {
         "content": "<p>ප්‍රශ්න අංක 43 සහ 44 සඳහා පහත ගැලීම් සටහන සලකන්න.</p><Component id=\"2012-p1-q43-1\" /><p>ගැලීම් සටහනෙහි කවර ගැලීම් පාලන ව්‍යුහය/ව්‍යුහ භාවිත කර තිබේ ද?</p>",
         "options": ["අනුක්‍රමය (Sequence) පමණි.", "අනුක්‍රමය හා තේරීම (Selection) පමණි.", "අනුක්‍රමය සහ පුනර්කරණය (Iteration) පමණි.", "තේරීම හා පුනර්කරණය පමණි.", "අනුක්‍රමය, තේරීම සහ පුනර්කරණය පමණි."],
         "correctAnswer": 5,
-        "relatedNoteId": "note-9-3-1"
+        "relatedNoteId": "note-9-8-0"
       },
       {
         "id": "pq-2012-p1-44",
@@ -397,7 +397,7 @@ export const paper2012_p1: Paper = {
       {
         "id": "pq-2012-p1-48",
         "questionNumber": 48,
-        "content": "<p>පහත දැක්වෙන අසම්පූර්ණ පයිතන් ක්‍රමලේඛය සලකන්න:</p>[CODE:python]name = ['Kamal', 'Ruwan', 'Nimal', 'Wimal']\ndatacount = len(name)\nfor i in range(datacount - 1):\n  for k in range(i+1, datacount):\n    if .................... :\n      name[i],name[k] = name[k],name[i][/CODE]<p>name දත්ත ව්‍යුහයෙහි දත්ත අයිතම ප්‍රතිලෝම අකාරාදී පිළිවෙළට (in the reverse alphabetic order) පිළියෙල කිරීම සඳහා ඉහත හිස්තැනෙහි, පහත දැක්වෙන කවර පයිතන් ප්‍රකාශය ඇතුළත් කළ යුතු ද?</p>",
+        "content": "<p>පහත දැක්වෙන අසම්පූර්ණ පයිතන් (Python) ක්‍රමලේඛය සලකන්න:</p>[CODE:python]name = ['Kamal', 'Ruwan', 'Nimal', 'Wimal']\ndatacount = len(name)\nfor i in range(datacount - 1):\n  for k in range(i+1, datacount):\n    if .................... :\n      name[i],name[k] = name[k],name[i][/CODE]<p>name දත්ත ව්‍යුහයෙහි දත්ත අයිතම ප්‍රතිලෝම අකාරාදී පිළිවෙළට (in the reverse alphabetic order) පිළියෙල කිරීම සඳහා ඉහත හිස්තැනෙහි, පහත දැක්වෙන කවර පයිතන් ප්‍රකාශය ඇතුළත් කළ යුතු ද?</p>",
         "options": ["name[i] < name[k]", "name[i] > name[k]", "name[i] = name[k]", "name[i] < name[k];", "name[i] > name[k];"],
         "correctAnswer": 1,
         "relatedNoteId": "note-9-13-0"
@@ -405,7 +405,7 @@ export const paper2012_p1: Paper = {
       {
         "id": "pq-2012-p1-49",
         "questionNumber": 49,
-        "content": "<p>පහත දැක්වෙන පයිතන් ක්‍රමලේඛය සලකා බලන්න:</p>[CODE:python]def fun(a):\n  i, c, j = 1, a[0],0\n  while i < len(a):\n    if (a[i] > c):\n      c = a[i]\n      j = i\n    i = i + 1\n  return j\nprint (fun([5, 2, 23, 10, -3]))[/CODE]<p>මෙම ක්‍රමලේඛයෙහි ප්‍රතිදානය (output) කුමක් ද?</p>",
+        "content": "<p>පහත දැක්වෙන පයිතන් (Python) ක්‍රමලේඛය සලකා බලන්න:</p>[CODE:python]def fun(a):\n  i, c, j = 1, a[0],0\n  while i < len(a):\n    if (a[i] > c):\n      c = a[i]\n      j = i\n    i = i + 1\n  return j\nprint (fun([5, 2, 23, 10, -3]))[/CODE]<p>මෙම ක්‍රමලේඛයෙහි ප්‍රතිදානය (output) කුමක් ද?</p>",
         "options": ["23", "10", "5", "2", "-3"],
         "correctAnswer": 4,
         "relatedNoteId": "note-9-8-5"
@@ -413,7 +413,7 @@ export const paper2012_p1: Paper = {
       {
         "id": "pq-2012-p1-50",
         "questionNumber": 50,
-        "content": "<p>පහත දැක්වෙන පයිතන් ක්‍රමලේඛය සලකා බලන්න:</p>[CODE:python]f1 = open('input.txt', 'r')\nf2 = open('output.txt', 'w')\nfor line in f1:\n  data = (line.strip()).split(\",\")\n  total = float(data[1]) + float(data[2])\n  f2.write('%7s-%4d\\n'% (data[0],total))\nf1.close()\nf2.close()[/CODE]<p>\"input.txt\" ගොනුවෙහි අන්තර්ගතය පහත දී ඇත.</p><p>Nimal,30,60</p><p>Saman,80,45</p><p>Upali,100,80</p><p>ක්‍රමලේඛය ක්‍රියාත්මක කිරීමෙන් පසු, \"output.txt\" ගොනුවෙහි අන්තර්ගතය දැක්වෙන ආකාරය කුමක් වේ ද?</p>",
+        "content": "<p>පහත දැක්වෙන පයිතන් (Python) ක්‍රමලේඛය සලකා බලන්න:</p>[CODE:python]f1 = open('input.txt', 'r')\nf2 = open('output.txt', 'w')\nfor line in f1:\n  data = (line.strip()).split(\",\")\n  total = float(data[1]) + float(data[2])\n  f2.write('%7s-%4d\\n'% (data[0],total))\nf1.close()\nf2.close()[/CODE]<p>\"input.txt\" ගොනුවෙහි අන්තර්ගතය පහත දී ඇත.</p><p>Nimal,30,60</p><p>Saman,80,45</p><p>Upali,100,80</p><p>ක්‍රමලේඛය ක්‍රියාත්මක කිරීමෙන් පසු, \"output.txt\" ගොනුවෙහි අන්තර්ගතය දැක්වෙන ආකාරය කුමක් වේ ද?</p>",
         "options": ["Nimal\nSaman\nUpali", "Nimal - 90\nSaman - 125\nUpali - 180", "Nimal - 90.0\nSaman - 125.0\nUpali - 180.0", "Nimal,30,60,90\nSaman,80,45,125\nUpali,100,80,180", "Nimal - 90 Saman - 125 Upali - 180"],
         "correctAnswer": 2,
         "relatedNoteId": "note-9-11-0"
@@ -421,5 +421,3 @@ export const paper2012_p1: Paper = {
     ]
   }
 };
-
-    
