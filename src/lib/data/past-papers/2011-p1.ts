@@ -1,5 +1,4 @@
 
-
 import type { Paper } from "../../types";
 
 export const paper2011_p1: Paper = {
@@ -136,7 +135,8 @@ export const paper2011_p1: Paper = {
         "questionNumber": 15,
         "content": "<p>C1A₁₆ + 4A2₁₆ =</p>",
         "options": ["523₁₆", "FBC₁₆", "FBB₁₆", "0BC₁₆", "10BC₁₆"],
-        "correctAnswer": 5
+        "correctAnswer": 5,
+        "relatedNoteId": "note-3-1-2"
       },
       {
         "id": "pq-2011-p1-16",
@@ -282,7 +282,7 @@ export const paper2011_p1: Paper = {
       {
         "id": "pq-2011-p1-33",
         "questionNumber": 33,
-        "content": "<p>පහත දැක්වෙන ප්‍රකාශ සලකන්න.</p><p>A - මතකයෙන් කියවීමේ කාල පමාව (Latency) නොගිණිය හැකි යැයි උපකල්පනය කිරීම.</p><p>B - ධූරාවලි ස්මරණ ව්‍යුහය (Hierarchical memory structure) භාවිත කිරීම.</p><p>C - සකසු ස්පන්ද සංඛ්‍යාතයෙහි (Processor clock speed) සීමාව පූර්වයෙන් දැකීමට නොහැකි වීම.</p><p>වොන් නියුමාන් (Vonn Neumann) නිර්මාණකරණය ඉක්මවන සේ තාක්ෂණික වර්ධනය වළක්වන ලද්දේ ඉහත දැක්වෙන කවරක් විසින් ද?</p>",
+        "content": "<p>පහත දැක්වෙන ප්‍රකාශ සලකා බලන්න.</p><p>A - මතකයෙන් කියවීමේ කාල පමාව (Latency) නොගිණිය හැකි යැයි උපකල්පනය කිරීම.</p><p>B - ධූරාවලි ස්මරණ ව්‍යුහය (Hierarchical memory structure) භාවිත කිරීම.</p><p>C - සකසු ස්පන්ද සංඛ්‍යාතයෙහි (Processor clock speed) සීමාව පූර්වයෙන් දැකීමට නොහැකි වීම.</p><p>වොන් නියුමාන් (Vonn Neumann) නිර්මාණකරණය ඉක්මවන සේ තාක්ෂණික වර්ධනය වළක්වන ලද්දේ ඉහත දැක්වෙන කවරක් විසින් ද?</p>",
         "options": ["A පමණි", "B පමණි", "C පමණි", "A හා B පමණි", "A හා C පමණි"],
         "correctAnswer": 5,
         "relatedNoteId": "note-2-2-0"
@@ -322,7 +322,7 @@ export const paper2011_p1: Paper = {
       {
         "id": "pq-2011-p1-38",
         "questionNumber": 38,
-        "content": "<p>HTML ලේඛනයක පහත දී ඇති කේත ඛණ්ඩයට (Code segment) අනුරූපවන නිවැරදි පිරිසැලසුම තෝරන්න.</p><pre><code><ul>\n  <li>Fruits\n    <ul><li>Mango\n      <ul>\n        <li>Gira amba</li>\n        <li>Dampara</li></ul></li>\n      <li>Pineapple</li></li></ul>\n  <li>Vegetables</li>\n</ul></code></pre><Component id=\"2011-p1-q38-options\" />",
+        "content": "<p>HTML ලේඛනයක පහත දී ඇති කේත ඛණ්ඩයට (Code segment) අනුරූපවන නිවැරදි පිරිසැලසුම තෝරන්න.</p>[CODE:html]<ul>\n  <li>Fruits\n    <ul><li>Mango\n      <ul>\n        <li>Gira amba</li>\n        <li>Dampara</li></ul></li>\n      <li>Pineapple</li></li></ul>\n  <li>Vegetables</li>\n</ul>[/CODE]<Component id=\"2011-p1-q38-options\" />",
         "options": ["1", "2", "3", "4", "5"],
         "correctAnswer": 1,
         "relatedNoteId": "note-10-4-0"
@@ -384,7 +384,7 @@ export const paper2011_p1: Paper = {
       {
         "id": "pq-2011-p1-46",
         "questionNumber": 46,
-        "content": "<p>ක්‍රමලේඛයකට අයත් පහත දැක්වෙන ප්‍රකාශ සලකා බලන්න.</p><p>A - # This is a comment.</p><p>B - // This is a comment.</p><p>C - /* This is a comment. */</p><p>D - a=1 # This is a comment.</p><p>E - # Initial value of a=1</p><p>ඉහත දැක්වෙන ඒවා අතුරෙන් කාරක රීතිවලට අනුකූලව (Syntactically) නිවැරදි පයිතන් (Python) ප්‍රකාශ වන්නේ මොනවා ද?</p>",
+        "content": "<p>පහත දැක්වෙන ප්‍රකාශ සලකා බලන්න.</p><p>A - # This is a comment.</p><p>B - // This is a comment.</p><p>C - /* This is a comment. */</p><p>D - a=1 # This is a comment.</p><p>E - # Initial value of a=1</p><p>ඉහත දැක්වෙන ඒවා අතුරෙන් කාරක රීතිවලට අනුකූලව (Syntactically) නිවැරදි පයිතන් (Python) ප්‍රකාශ වන්නේ මොනවා ද?</p>",
         "options": ["A හා D පමණි", "C හා E පමණි", "A, D හා E පමණි", "B, C හා D පමණි", "C, D හා E පමණි"],
         "correctAnswer": 3,
         "relatedNoteId": "note-9-7-0"
@@ -400,7 +400,7 @@ export const paper2011_p1: Paper = {
       {
         "id": "pq-2011-p1-48",
         "questionNumber": 48,
-        "content": "<p>පහත දැක්වෙන අසම්පූර්ණ පයිතන් (Python) ක්‍රමලේඛය සලකන්න:</p><pre><code>data=[5, 1, 23, 10]\ndatacount = len(data)\nfor i in range(datacount-1):\n  for k in range (i, datacount):\n    # EMPTY LINE FOR THE CONDITION\n    temp = data[i]\n    data[i],data[k] =data[k],temp\nfor i in range(datacount):\n  print (data[i])</code></pre><p>‘data’ නැමැති දත්ත ව්‍යුහය තුළ ඇති දත්ත අයිතම ආරෝහණ පටිපාටියට මුද්‍රණය කිරීම සඳහා හිස් පේළියෙහි අන්තර්ගත කළ යුත්තේ පහත දැක්වෙන කවර පයිතන් (Python) ප්‍රකාශය ද?</p>",
+        "content": "<p>පහත දැක්වෙන අසම්පූර්ණ පයිතන් (Python) ක්‍රමලේඛය සලකන්න:</p>[CODE:python]data=[5, 1, 23, 10]\ndatacount = len(data)\nfor i in range(datacount-1):\n  for k in range (i, datacount):\n    # EMPTY LINE FOR THE CONDITION\n    temp = data[i]\n    data[i],data[k] =data[k],temp\nfor i in range(datacount):\n  print (data[i])[/CODE]<p>‘data’ නැමැති දත්ත ව්‍යුහය තුළ ඇති දත්ත අයිතම ආරෝහණ පටිපාටියට මුද්‍රණය කිරීම සඳහා හිස් පේළියෙහි අන්තර්ගත කළ යුත්තේ පහත දැක්වෙන කවර පයිතන් (Python) ප්‍රකාශය ද?</p>",
         "options": ["if data[i] < data[k]:", "if data[i] > data[k]:", "if data[i] = data[k]:", "if data[i] < data[k]", "if data[i] > data[k]"],
         "correctAnswer": 2,
         "relatedNoteId": "note-9-13-0"
@@ -408,7 +408,7 @@ export const paper2011_p1: Paper = {
       {
         "id": "pq-2011-p1-49",
         "questionNumber": 49,
-        "content": "<p>පහත දැක්වෙන පයිතන් (Python) ක්‍රමලේඛය සලකන්න.</p><pre><code>data = [5, 1, 23, 10, -3]\ndef fun(a):\n  i, c, j = 1, a[0],0\n  while i < len(a):\n    if (a[i] > c):\n      c = a[i]\n      j = i\n    i = i + i\n  return j\nprint (fun(data))</code></pre><p>පහත දැක්වෙන ඒවා අතුරෙන් මෙම වැඩසටහනෙහි ප්‍රතිදානය (Output) කුමක් ද?</p>",
+        "content": "<p>පහත දැක්වෙන පයිතන් (Python) ක්‍රමලේඛය සලකන්න.</p>[CODE:python]data = [5, 1, 23, 10, -3]\ndef fun(a):\n  i, c, j = 1, a[0],0\n  while i < len(a):\n    if (a[i] > c):\n      c = a[i]\n      j = i\n    i = i + i\n  return j\nprint (fun(data))[/CODE]<p>පහත දැක්වෙන ඒවා අතුරෙන් මෙම වැඩසටහනෙහි ප්‍රතිදානය (Output) කුමක් ද?</p>",
         "options": ["-3", "1", "5", "10", "23"],
         "correctAnswer": 5,
         "relatedNoteId": "note-9-8-5"
@@ -416,7 +416,7 @@ export const paper2011_p1: Paper = {
       {
         "id": "pq-2011-p1-50",
         "questionNumber": 50,
-        "content": "<p>පහත දැක්වෙන පයිතන් (Python) ක්‍රමලේඛය සලකන්න.</p><pre><code>f1 = open('input.txt','r')\nf2 = open('output.txt', 'w')\nline = f1.readline()\nwhile (line):\n  data = (line.strip()).split(\",\")\n  total = float(data[1]) + float(data[2])\n  f2.write('{},{},{},{}\\n'.format(data[0],data[1],data[2],total))\n  line = f1.readline()\nf1.close()\nf2.close()</code></pre><p>“input.txt” ගොනුවෙහි අන්තර්ගතය පහත දී ඇත.</p><p>Nimal,30,60</p><p>Saman,80,45</p><p>Upali,100,80</p><p>වැඩසටහන ක්‍රියාත්මක කිරීමෙන් පසුව “output.txt” ගොනුවෙහි අන්තර්ගතය කුමක් වේ ද?</p>",
+        "content": "<p>පහත දැක්වෙන පයිතන් (Python) ක්‍රමලේඛය සලකන්න.</p>[CODE:python]f1 = open('input.txt','r')\nf2 = open('output.txt', 'w')\nline = f1.readline()\nwhile (line):\n  data = (line.strip()).split(\",\")\n  total = float(data[1]) + float(data[2])\n  f2.write('{},{},{},{}\\n'.format(data[0],data[1],data[2],total))\n  line = f1.readline()\nf1.close()\nf2.close()[/CODE]<p>“input.txt” ගොනුවෙහි අන්තර්ගතය පහත දී ඇත.</p><p>Nimal,30,60</p><p>Saman,80,45</p><p>Upali,100,80</p><p>වැඩසටහන ක්‍රියාත්මක කිරීමෙන් පසුව “output.txt” ගොනුවෙහි අන්තර්ගතය කුමක් වේ ද?</p>",
         "options": [
           "Nimal\nSaman\nUpali",
           "Nimal - 90\nSaman - 125\nUpali - 180",
@@ -430,5 +430,7 @@ export const paper2011_p1: Paper = {
     ]
   }
 };
+
+    
 
     
