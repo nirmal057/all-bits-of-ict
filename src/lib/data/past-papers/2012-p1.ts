@@ -194,6 +194,181 @@ export const paper2012_p1: Paper = {
         "content": "<p>පහත දැක්වෙන දත්ත සමුදා මෙහෙයුම් සලකන්න:</p><p>A - වගුවකින් රෙකෝඩ් (record) ඉවත් කිරීම</p><p>B - වගුවකට නව දත්ත එකතු කිරීම</p><p>C - වගුවක ඇති දත්ත විකරණය (modify) කිරීම</p><p>D - වගුවකින් දත්ත සමුද්ධරණ (retrieve) කිරීම</p><p>“A, B, C සහ D යන දත්තසමුදා මෙහෙයුම් ක්‍රියාත්මක කිරීමට පිළිවෙළින් ...................... යන SQL ප්‍රකාශ භාවිත කළ යුතු වේ.”</p><p>ඉහත ප්‍රකාශයේ හිස්තැන පිරවීම සඳහා පහත දක්වෙන කවර ප්‍රකාශ අනුපිළිවෙළ වඩාත් සුදුසු වේ ද?</p>",
         "options": ["delete, select, update and insert", "delete, insert, select and update", "select, delete, insert and update", "insert, select, delete and update", "delete, insert, update and select"],
         "correctAnswer": 5
+      },
+      {
+        "id": "pq-2012-p1-26",
+        "questionNumber": 26,
+        "content": "<p>පහත දී ඇති බූලීය ප්‍රකාශනය සුළු කළ විට ප්‍රතිඵලය කුමක් වේ ද?</p><p>F(x, y) = xȳ(x + y)(y + ȳ)</p>",
+        "options": ["x̄", "ȳ", "x", "y", "xy"],
+        "correctAnswer": 4
+      },
+      {
+        "id": "pq-2012-p1-27",
+        "questionNumber": 27,
+        "content": "<p>පහත දැක්වෙන කවර බූලීය ප්‍රකාශනය, දී ඇති තර්කන පරිපථයෙහි ප්‍රතිදානය නිරූපණය කරයි ද?</p>[DIAGRAM:2012-p1-q27-1]\n<p>devnote: A logic gate diagram. There are three inputs: A, B, and C. The first gate is a NAND gate with inputs A and B. The second gate is an OR gate with inputs B and C. The outputs of these two gates are the inputs for a final OR gate.</p>",
+        "options": ["(A + B) + (B.C)", "(A + B).(B.C)", "(A + B) + (B.C)", "(A.B) + (B.C)", "(A.B) + (B + C)"],
+        "correctAnswer": 5
+      },
+      {
+        "id": "pq-2012-p1-28",
+        "questionNumber": 28,
+        "content": "<p>CPU තුළට ආහරණ (fetch) කරන ලද උපදෙස් විකේතනය (decode) කරනු ලබන සංරචකය හඳුන්වනු ලබන්නේ</p>",
+        "options": ["ප්‍රාථමික මතකය (Primary Memory) නමිනි.", "රෙජිස්තර ඒකකය (Register Unit) නමිනි.", "පාලන ඒකකය (Control Unit) නමිනි.", "ALU නමිනි.", "ක්‍රමලේඛ ගණකය (Program Counter) නමිනි."],
+        "correctAnswer": 3
+      },
+      {
+        "id": "pq-2012-p1-29",
+        "questionNumber": 29,
+        "content": "<p>පහත සඳහන් ආචයන උපාංග අතුරෙන් වේගවත්ම සසම්භාවී ප්‍රවේශය (Random Access) සපයනු ලබන්නේ කුමකින් ද?</p>",
+        "options": ["ප්‍රධාන මතකය", "චුම්බකිත ඩිස්කය", "CDs/DVDs", "සැනෙළි මතක උපාංග (Flash drives)", "දෘඪ ඩිස්කය"],
+        "correctAnswer": 1
+      },
+      {
+        "id": "pq-2012-p1-30",
+        "questionNumber": 30,
+        "content": "<p>විදේශ රටක රැකියාවක නියුතු පුද්ගලයෙක්, ශ්‍රී ලංකාවේ වෙසෙන සිය මවට, යම් සමාගමක වෙබ් පාදක (web-based) සේවා උපයෝගී කරගනිමින් උපන්දින ත්‍යාගයක් ලැබෙන්නට සැලැස්වීම සඳහා මාර්ගගත (online) ඇනවුමක් කරයි. උපන්දින ත්‍යාගය ඇනවුම් කිරීමේ මෙම ගනුදෙනුව වඩාත්ම හොඳින් වර්ගීකරණය කළ හැක්කේ,</p>",
+        "options": ["පාරිභෝගිකයාගෙන් සුළු වෙළෙන්දාට (Retailer) ලෙස ය.", "පාරිභෝගිකයාගෙන් ව්‍යාපාරයට ලෙස ය.", "ව්‍යාපාරයෙන් පාරිභෝගිකයාට ලෙස ය.", "ව්‍යාපාරයෙන් ව්‍යාපාරයට ලෙස ය.", "සේවකයාගෙන් ව්‍යාපාරයට ලෙස ය."],
+        "correctAnswer": 3
+      },
+      {
+        "id": "pq-2012-p1-31",
+        "questionNumber": 31,
+        "content": "<p>සංවිධානයක සේවකයින් අතර පෞද්ගලික සහ රහස්‍ය පණිවිඩ හා දැන්වීම් සම්ප්‍රේෂණය සඳහා වඩාත් පිරිමැසුම්දායක (cost effective) හා ආරක්ෂිත වන්නේ පහත දක්වෙන කවර ක්‍රමය ද?</p>",
+        "options": ["ඉලෙක්ට්‍රොනික දැන්වීම් පුවරු", "ටෙලි සම්මන්ත්‍රණ පැවැත්වීම (Teleconferencing)", "විද්‍යුත් තැපෑල (e-mail)", "සමාජ ජාලයක් (A social network)", "වෙබ් අඩවියක් (A website)"],
+        "correctAnswer": 3
+      },
+      {
+        "id": "pq-2012-p1-32",
+        "questionNumber": 32,
+        "content": "<p>පහත සඳහන් ලාක්ෂණික (characteristics) සලකා බලන්න:</p><p>A - ස්වතන්ත්‍ර (Autonomous)</p><p>B - ගතික පරිසරවලදී ක්‍රියාකාරිත්වය</p><p>C - කාර්යයන් කාල වකවානුවකට සීමාවීම</p><p>D - බහුලව වර්ධනය වන තොරතුරු සමඟ අන්තර් ක්‍රියාකාරිත්වය</p><p>මෘදුකාංග කාරකයක (agent) ලාක්ෂණික වන්නේ ඉහත සඳහන් කවර ඒවා ද?</p>",
+        "options": ["A සහ B පමණි", "A සහ C පමණි", "A, B සහ C පමණි", "A, B සහ D පමණි", "B, C සහ D පමණි"],
+        "correctAnswer": 4
+      },
+      {
+        "id": "pq-2012-p1-33",
+        "questionNumber": 33,
+        "content": "<p>සර්වවර්තී ආගණනය (ubiquitous computing) ප්‍රයෝජනවත් වන්නේ</p>",
+        "options": ["දේශීය පරිසර අභිරුචිකරණය (Customisation) වැනි යෙදුම්වලදී ය.", "මහා පරිමාණයේ විභාග ප්‍රතිඵල සැකසුම වැනි යෙදුම්වලදී ය.", "ස්වයංකෘත ටෙලර් යන්ත්‍ර (ATM) වැනි යෙදුම්වලදී ය.", "විකුණුම්පොල යන්ත්‍ර (POS Machine) වැනි යෙදුම්වලදී ය.", "බිත්ති ඔරලෝසුවක් පාලනය වැනි යෙදුම්වලදී ය."],
+        "correctAnswer": 1
+      },
+      {
+        "id": "pq-2012-p1-34",
+        "questionNumber": 34,
+        "content": "<p>පහත දැක්වෙන පද සලකා බලන්න:</p><p>A - ආදානය (Input) B - ප්‍රතිදානය (Output) C - ක්‍රියාවලිය (Process) D - ආචයනය (Storage)</p><p>ඉහත ඒවා අතුරෙන්, පද්ධතියක් සඳහා අත්‍යවශ්‍ය වන්නේ මොනවා ද?</p>",
+        "options": ["A සහ B පමණි", "A, B සහ C පමණි", "A, C සහ D පමණි", "B, C සහ D පමණි", "A, B, C සහ D සියල්ල ම."],
+        "correctAnswer": 5
+      },
+      {
+        "id": "pq-2012-p1-35",
+        "questionNumber": 35,
+        "content": "<p>“වීඩියෝ සම්මන්ත්‍රණ පැවැත්වීම (Video conferencing) යන්න, විවිධ ස්ථානවල සිටින දෙදෙනකු හෝ කිහිපදෙනකු අතර ...................... හරහා සිදුවන ...................... සාකච්ඡාවක් ලෙස වඩාත් හොඳින් විස්තර කෙරේ.”</p><p>ඉහත ප්‍රකාශයෙහි හිස්තැන් පිරවීම සඳහා පිළිවෙළින් වඩාත් සුදුසු පිළිතුරු වන්නේ පහත දක්වෙන කවර පද යුගලය ද?</p>",
+        "options": ["රූපවාහිනියක්, වීඩියෝ", "දුරකථනයක්, ශ්‍රව්‍ය", "ජාලයක්, ශ්‍රව්‍ය", "රූපවාහිනියක්, ශ්‍රව්‍යදෘශ්‍ය", "ජාලයක්, ශ්‍රව්‍යදෘශ්‍ය"],
+        "correctAnswer": 5
+      },
+      {
+        "id": "pq-2012-p1-36",
+        "questionNumber": 36,
+        "content": "<p>පහත දැක්වෙන URL ය සලකන්න.</p><p>http://www.schools.org/2012/lessons/index.html</p><p>ඉහත දක්වෙන URL හි නියමාවලිය (protocol) දක්වනු ලබන්නේ පහත සඳහන් කුමක් මගින් ද?</p>",
+        "options": ["http", "html", "www", "org", "www.schools.org"],
+        "correctAnswer": 1
+      },
+      {
+        "id": "pq-2012-p1-37",
+        "questionNumber": 37,
+        "content": "<p>පහත දැක්වෙන වගුව ගොඩනගනු ලබන්නේ කවර html කේතය මගින් ද?</p>[DIAGRAM:2012-p1-q37-1]\n<p>devnote: An HTML table with a caption 'Time Table'. It has one header row with columns 'Time', 'Monday', 'Tuesday'. It has one data row with values '8:00 - 9:00', 'Mathematics', 'Science'.</p>",
+        "options": ["<caption>Time Table</caption>\n<table border = \"1\">\n  <thead>\n    <tr>\n      <th>Time</th>\n      <th>Monday</th>\n      <th>Tuesday</th>\n    </tr>\n  </thead>\n  <tr>\n    <td>8:00 - 9:00</td>\n    <td>Mathematics</td>\n    <td>Science</td>\n  </tr>\n</table>", "<table border = \"1\">\n  <caption>Time Table</caption>\n  <tr>\n    <td>Time</td>\n    <td>Monday</td>\n    <td>Tuesday</td>\n  </tr>\n  <tr>\n    <td>8:00 - 9:00</td>\n    <td>Mathematics</td>\n    <td>Science</td>\n  </tr>\n</table>", "<table border = \"1\">\nTime Table\n  <tr>\n    <th>Time</th>\n    <th>Monday</th>\n    <th>Tuesday</th>\n  </tr>\n  <tr>\n    <td>8:00 - 9:00</td>\n    <td>Mathematics</td>\n    <td>Science</td>\n  </tr>\n</table>", "<table border = \"1\">\n  <caption>Time Table</caption>\n  <tr>\n    <th>Time</th>\n    <th>Monday</th>\n    <th>Tuesday</th>\n  </tr>\n  <tr>\n    <td>8:00 - 9:00</td>\n    <td>Mathematics</td>\n    <td>Science</td>\n  </tr>\n</table>", "<caption>Time Table</caption>\n<table border = \"1\">\n  <tr>\n    <td>Time</td>\n    <td>Monday</td>\n    <td>Tuesday</td>\n  </tr>\n  <tr>\n    <td>8:00 - 9:00</td>\n    <td>Mathematics</td>\n    <td>Science</td>\n  </tr>\n</table>"],
+        "correctAnswer": 1
+      },
+      {
+        "id": "pq-2012-p1-38",
+        "questionNumber": 38,
+        "content": "<p>පහත දැක්වෙන XML ලේඛන සලකන්න:</p><p>A - <?xml version = \"1.0\"?><country></country></p><p>B - <?xml version = \"1.0\"?><country><name>Sri Lanka</name></country></p><p>C - <?xml version = \"1.0\"?><name>Sri Lanka</name><country></country></p><p>D - <?xml version = \"1.0\"?><name><country>Sri Lanka</country></name></p><p>ඉහත සඳහන් කුමක් XML වාක්‍යරීතිවලට අනුකූල වේ ද?</p>",
+        "options": ["A පමණි", "D පමණි", "B සහ C පමණි", "A, C සහ D පමණි", "B, C සහ D පමණි"],
+        "correctAnswer": 4
+      },
+      {
+        "id": "pq-2012-p1-39",
+        "questionNumber": 39,
+        "content": "<p><a href = \"sriLanka.html\" target = \"_blank\">Sri Lanka</a></p><p>යන HTML උසුලනය (tag) “sriLanka.html” නමැති ලේඛනය අතිරික්සුවක් (browser) මගින් සංදර්ශනය කරනු ලබන්නේ</p>",
+        "options": ["එම රාමුවෙහිම (frame) ය.", "නව කවුළුවක (window) ය.", "එම කවුළුවෙහිම ය.", "\"_blank\" නමැති රාමුවක ය.", "\"_blank\" නමැති කවුළුවක ය."],
+        "correctAnswer": 2
+      },
+      {
+        "id": "pq-2012-p1-40",
+        "questionNumber": 40,
+        "content": "<p>HTML පිළිබඳව පහත දක්වෙන ප්‍රකාශ සලකන්න:</p><p>A - හොඳින් සැකසුණු (well formed) HTML ලේඛනයක් ශීර්ෂයකින් (head) සහ කඳ කොටසකින් (body) සමන්විත විය යුතුම ය.</p><p>B - HTML ලේඛනයක් යනු පරිගණක ක්‍රමලේඛයකි.</p><p>C - ලේඛනයක පෙනුම හැඩසව් (formatting) ගැන්වීම සඳහා සුදු අවකාශ (white space), ටැබ්ස් (tabs) සහ හිස් පේළි සැමවිටම යොදා ගත හැකිය.</p><p>D - කඳ කොටසේ අන්තර්ගතය අතිරික්සු (browsers) මගින් සංදර්ශනය කෙරේ.</p><p>ඉහත ප්‍රකාශ අතුරෙන් සත්‍යවන්නේ කවර ඒවා ද?</p>",
+        "options": ["A සහ D පමණි", "B සහ C පමණි", "B සහ D පමණි", "A, C සහ D පමණි", "B, C සහ D පමණි"],
+        "correctAnswer": 1
+      },
+      {
+        "id": "pq-2012-p1-41",
+        "questionNumber": 41,
+        "content": "<p>දෘඪ ඩිස්කයක බෙදීම් (partitions) එකකට වඩා වැඩියෙන් නිර්මාණය කිරීමේ ප්‍රධාන වාසිය වන්නේ,</p>",
+        "options": ["මෙහෙයුම් පද්ධතිය සහ ක්‍රමලේඛ ගොනු වෙන් කරනු ලැබීමයි.", "ගොනු (files) කාර්යක්ෂමව සමුද්ධරණ (retrieve) හැකියාවයි.", "නාමාවලි (directory) හා උප නාමාවලි (sub directory) සැකසීමේ පහසුවයි.", "බහු පරිශීලකයින් පහසුවෙන් නිර්මාණය කිරීමේ හැකියාවයි.", "තෝරාගන්නා ලද ගොනුවල උපස්ථ (backups) ලබාගැනීමේ පහසුවයි."],
+        "correctAnswer": 1
+      },
+      {
+        "id": "pq-2012-p1-42",
+        "questionNumber": 42,
+        "content": "<p>සම්බන්ධක දත්තසමුදා පිළිබඳව පහත දැක්වෙන කවර ප්‍රකාශය සත්‍ය වේ ද?</p>",
+        "options": ["වගුවක සංයුක්ත යතුරක (composite key) අගය අභිශුන්‍ය (null) විය හැකි ය.", "වගුවක ඕනෑම තීරුවක අභිශුන්‍ය (null) අගයයන් තිබිය හැකි ය.", "ප්‍රාථමික යතුරක් නිර්මාණය කිරීම සඳහා වගුවක තීරු දෙකක් හෝ කිහිපයක් සංයෝජනය කළ හැකි ය.", "වගුවක අන්‍ය යතුරක (foreign key) අගයයන් යාවත්කාලීන කළ නොහැකි ය.", "නිර්මාණය කළ පසුව, වගුවක ව්‍යුහය වෙනස් කළ නොහැකි ය."],
+        "correctAnswer": 3
+      },
+      {
+        "id": "pq-2012-p1-43",
+        "questionNumber": 43,
+        "content": "<p>ප්‍රශ්න අංක 43 සහ 44 සඳහා පහත ගැලීම් සටහන සලකන්න.</p>[DIAGRAM:2012-p1-q43-1]\n<p>devnote: A flowchart is shown. It starts, then takes a positive integer 'x' as input. It initializes a variable 'i' to 1. Then it enters a loop with the condition 'if i <= x'. If true, it checks another condition 'if x remainder i = 0?'. If this second condition is true, it prints 'i'. Regardless of the second condition, it increments 'i' by 1 and loops back to the 'i <= x' check. If 'i <= x' is false, the program ends.</p><p>ගැලීම් සටහනෙහි කවර ගැලීම් පාලන ව්‍යුහය/ව්‍යුහ භාවිත කර තිබේ ද?</p>",
+        "options": ["අනුක්‍රමය (Sequence) පමණි.", "අනුක්‍රමය හා තේරීම (Selection) පමණි.", "අනුක්‍රමය සහ පුනර්කරණය (Iteration) පමණි.", "තේරීම හා පුනර්කරණය පමණි.", "අනුක්‍රමය, තේරීම සහ පුනර්කරණය පමණි."],
+        "correctAnswer": 5
+      },
+      {
+        "id": "pq-2012-p1-44",
+        "questionNumber": 44,
+        "content": "<p>පරිශීලකයා අගය ආදානය කරයි නම්, ගැලීම් සටහන මගින් නිරූපිත ඇල්ගොරිතම පිළිබඳව පහත දැක්වෙන කවර ප්‍රකාශය නිවැරදි වේ ද?</p>",
+        "options": ["i හි අගය 6 ට සමාන වන විට එය නවතියි.", "එය ප්‍රතිදානයක් ලෙස අගය 4 මුද්‍රණය කරයි.", "එය ප්‍රතිදානයක් ලෙස අගය 2 මුද්‍රණය කරයි.", "එය 1 සිට 6 තෙක් සියලු නිඛිල මුද්‍රණය කරයි.", "එය 1 සිට 5 තෙක් සියලු නිඛිල මුද්‍රණය කරයි."],
+        "correctAnswer": 3
+      },
+      {
+        "id": "pq-2012-p1-45",
+        "questionNumber": 45,
+        "content": "<p>පහත දක්වෙන පැවරුම් ප්‍රකාශ සලකා බලන්න:</p><p>A - a, b = \"Nimal\", 30</p><p>B - a, b = 1</p><p>C - a = b = 1</p><p>D - a = True</p><p>E - a = true</p><p>වාක්‍යරීතිවලට අනුකූලව නිවැරදි වන්නේ ඉහත දැක්වෙන කවර පයිතන් (Python) ප්‍රකාශ ද?</p>",
+        "options": ["A සහ C පමණි", "B සහ D පමණි", "A, C සහ D පමණි", "B, D සහ E පමණි", "C, D සහ E පමණි"],
+        "correctAnswer": 3
+      },
+      {
+        "id": "pq-2012-p1-46",
+        "questionNumber": 46,
+        "content": "<p>පයිතන් දත්ත ප්‍රරූප පිළිබඳ පහත දක්වෙන ප්‍රකාශ සලකන්න:</p><p>A - tuple ප්‍රරූපයෙහි දත්තයක් කොමාවලින් වෙන් කරනු ලබන පටිපාටිගත අගයන්ගෙන් සමන්විත වේ.</p><p>B - dictionary ප්‍රරූපයෙහි දත්තයක් කොමාවලින් වෙන් කරනු ලබන හා “{“,”}” වරහන් තුළ වන පටිපාටිගත නොවන යතුර : අගය (key:value) යුගල කුලකයකින් යුක්ත වේ.</p><p>C - tuple ප්‍රරූපයෙහි දත්තයක අගයක් dictionary ප්‍රරූපයෙහි දත්තයක් මෙන් විකරණය (modify) කළ හැකිය.</p><p>ඉහත ප්‍රකාශ අතුරෙන් සත්‍ය වන්නේ කවරක්/කවර ඒවා ද?</p>",
+        "options": ["A පමණි", "B පමණි", "C පමණි", "A සහ B පමණි", "B සහ C පමණි"],
+        "correctAnswer": 4
+      },
+      {
+        "id": "pq-2012-p1-47",
+        "questionNumber": 47,
+        "content": "<p>පහත දැක්වෙන කුමන පයිතන් ක්‍රමලේඛය වාක්‍යරීතිවලට අනුව නිවැරදි වේ ද?</p>",
+        "options": ["for i in [8,9,10,11,12]:\n#Generate the multiplication table of i\nprint('Multiplication table of',i)\nfor j in range(1,12):\nprint(i,'*',j,'=',i*j)\nprint()", "for i in [8,9,10,11,12]\n#Generate the multiplication table of i\nprint('Multiplication table of',i)\nfor j in range(1,12):\nprint(i,'*',j,'=',i*j)\nprint()", "for i in [8,9,10,11,12]:\n#Generate the multiplication table of i\nprint('Multiplication table of',i)\nfor j in range(1,12):\nprint(i,'*',j,'=',i*j)\nprint()", "for i in [8,'9',10,'11',12]:\n#Generate the multiplication table of i\nprint('Multiplication table of',i)\nfor j in range(1,12):\nprint(i,'*',j,'=',i*j)\nprint()", "for i in [8,9,10,11,12]:\n#Generate the multiplication table of i\nprint('Multiplication table of',i)\nfor j in range(1,12):\nprint(i,'*',j,'=',i*j)\nprint():"],
+        "correctAnswer": 1
+      },
+      {
+        "id": "pq-2012-p1-48",
+        "questionNumber": 48,
+        "content": "<p>පහත දැක්වෙන අසම්පූර්ණ පයිතන් ක්‍රමලේඛය සලකන්න:</p>[CODE:python]name = ['Kamal', 'Ruwan', 'Nimal', 'Wimal']\ndatacount = len(name)\nfor i in range(datacount - 1):\n  for k in range(i+1, datacount):\n    if .................... :\n      name[i],name[k] = name[k],name[i][/CODE]<p>name දත්ත ව්‍යුහයෙහි දත්ත අයිතම ප්‍රතිලෝම අකාරාදී පිළිවෙළට (in the reverse alphabetic order) පිළියෙල කිරීම සඳහා ඉහත හිස්තැනෙහි, පහත දැක්වෙන කවර පයිතන් ප්‍රකාශය ඇතුළත් කළ යුතු ද?</p>",
+        "options": ["name[i] < name[k]", "name[i] > name[k]", "name[i] = name[k]", "name[i] < name[k];", "name[i] > name[k];"],
+        "correctAnswer": 1
+      },
+      {
+        "id": "pq-2012-p1-49",
+        "questionNumber": 49,
+        "content": "<p>පහත දැක්වෙන පයිතන් ක්‍රමලේඛය සලකන්න:</p>[CODE:python]def fun(a):\n  i, c, j = 1, a[0],0\n  while i < len(a):\n    if (a[i] > c):\n      c = a[i]\n      j = i\n    i = i + 1\n  return j\nprint (fun([5, 2, 23, 10, -3]))[/CODE]<p>මෙම ක්‍රමලේඛයෙහි ප්‍රතිදානය (output) කුමක් ද?</p>",
+        "options": ["23", "10", "5", "2", "-3"],
+        "correctAnswer": 4
+      },
+      {
+        "id": "pq-2012-p1-50",
+        "questionNumber": 50,
+        "content": "<p>පහත දැක්වෙන පයිතන් ක්‍රමලේඛය සලකන්න:</p>[CODE:python]f1 = open('input.txt', 'r')\nf2 = open('output.txt', 'w')\nfor line in f1:\n  data = (line.strip()).split(\",\")\n  total = float(data[1]) + float(data[2])\n  f2.write('%7s-%4d\\n'% (data[0],total))\nf1.close()\nf2.close()[/CODE]<p>\"input.txt\" ගොනුවෙහි අන්තර්ගතය පහත දී ඇත.</p><p>Nimal,30,60</p><p>Saman,80,45</p><p>Upali,100,80</p><p>ක්‍රමලේඛය ක්‍රියාත්මක කිරීමෙන් පසු, \"output.txt\" ගොනුවෙහි අන්තර්ගතය දැක්වෙන ආකාරය කුමක් වේ ද?</p>",
+        "options": ["Nimal\nSaman\nUpali", "Nimal - 90\nSaman - 125\nUpali - 180", "Nimal - 90.0\nSaman - 125.0\nUpali - 180.0", "Nimal,30,60,90\nSaman,80,45,125\nUpali,100,80,180", "Nimal - 90 Saman - 125 Upali - 180"],
+        "correctAnswer": 2
       }
     ]
   }
