@@ -895,6 +895,57 @@ export const SystemTypesMatch2024Q21 = () => (
     </div>
 );
 
+const LogicGate2011P2Q5d = () => (
+    <svg viewBox="0 0 400 300" className="w-full max-w-lg h-auto">
+        <text x="10" y="30">A</text><line x1="20" y1="25" x2="50" y2="25"/>
+        <text x="10" y="60">B</text><line x1="20" y1="55" x2="50" y2="55"/>
+        <text x="10" y="90">C</text><line x1="20" y1="85" x2="50" y2="85"/>
+        <text x="10" y="120">D</text><line x1="20" y1="115" x2="50" y2="115"/>
+        
+        {/* NOT Gates */}
+        <path d="M 50 25 L 70 30 L 50 35 Z" className="fill-card stroke-foreground" strokeWidth="1.5"/><circle cx="73" cy="30" r="3" className="fill-card stroke-foreground" strokeWidth="1.5"/><line x1="76" y1="30" x2="100" y2="30"/>
+        <path d="M 50 55 L 70 60 L 50 65 Z" className="fill-card stroke-foreground" strokeWidth="1.5"/><circle cx="73" cy="60" r="3" className="fill-card stroke-foreground" strokeWidth="1.5"/><line x1="76" y1="60" x2="100" y2="60"/>
+        
+        {/* First level AND gates */}
+        <path d="M 100 20 L 100 70 C 120 70, 120 20, 100 20 Z" className="fill-card stroke-foreground" strokeWidth="1.5" /><line x1="130" y1="45" x2="160" y2="45"/>
+        <text x="135" y="40">A'B'</text>
+        
+        {/* Second level AND gate */}
+        <line x1="50" y1="85" x2="160" y2="85"/><line x1="50" y1="115" x2="160" y2="115"/>
+        <path d="M 160 75 L 160 125 C 180 125, 180 75, 160 75 Z" className="fill-card stroke-foreground" strokeWidth="1.5" /><line x1="190" y1="100" x2="220" y2="100"/>
+        <text x="195" y="95">CD</text>
+
+        {/* Final OR gate */}
+        <line x1="160" y1="45" x2="220" y2="80"/><line x1="220" y1="100" x2="220" y2="120"/>
+        <path d="M 220 70 C 240 70, 260 90, 250 110 L 220 130 Z" className="fill-card stroke-foreground" strokeWidth="1.5"/><line x1="250" y1="110" x2="280" y2="110"/>
+        <text x="290" y="115">F</text>
+    </svg>
+);
+
+
+const Flowchart2011P1Q21 = () => (
+    <svg viewBox="0 0 350 450" className="w-full max-w-sm h-auto">
+        <FlowchartNode label="Start" x={175} y={30} type="terminal" />
+        <Arrow from={{x:175, y:45}} to={{x:175, y:75}} />
+        <FlowchartNode label="X = 5" x={175} y={95} type="process"/>
+        <Arrow from={{x:175, y:115}} to={{x:175, y:145}} />
+        <FlowchartNode label="Display 'I have a positive integer. Can you guess it?'" x={175} y={165} type="io" />
+        <Arrow from={{x:175, y:185}} to={{x:175, y:215}} />
+        <FlowchartNode label="Get Y" x={175} y={235} type="io" />
+        <Arrow from={{x:175, y:255}} to={{x:175, y:285}} />
+        <FlowchartNode label="Y < 0?" x={175} y={310} type="decision" />
+        <Arrow from={{x:175, y:335}} to={{x:175, y:365}} label="No" />
+        <Arrow from={{x:245, y:310}} to={{x:280, y:310}} label="Yes"/>
+        <FlowchartNode label="Stop" x={280} y={335} type="terminal" />
+        
+        <FlowchartNode label="X = Y?" x={175} y={390} type="decision" />
+        <Arrow from={{x:175, y:415}} to={{x:175, y:445}} label="No" />
+        <Arrow from={{x:245, y:390}} to={{x:280, y:390}} label="Yes" />
+        <FlowchartNode label="Display 'You are correct'" x={280} y={415} type="io" />
+        <Arrow from={{x:280, y:435}} to={{x:280, y:310}} />
+    </svg>
+);
+
 
 type DiagramProps = {
   id: string;
@@ -957,7 +1008,23 @@ export const PastPaperDiagram = ({ id }: DiagramProps) => {
         return <ResultTable2024P2Q9b />;
     case "2024-p2-q10d-table":
         return <PageTable2024P2Q10d />;
+    case "2011-p1-q21-flowchart":
+        return <Flowchart2011P1Q21 />;
+    case "2011-p2-b-5d-truthtable":
+        return <Table>
+            <TableHeader><TableRow><TableHead>A</TableHead><TableHead>B</TableHead><TableHead>C</TableHead><TableHead>D</TableHead><TableHead>F</TableHead></TableRow></TableHeader>
+            <TableBody>
+                {Array.from({length: 16}).map((_, i) => {
+                    const bin = i.toString(2).padStart(4, '0');
+                    return <TableRow key={i}><TableCell>{bin[0]}</TableCell><TableCell>{bin[1]}</TableCell><TableCell>{bin[2]}</TableCell><TableCell>{bin[3]}</TableCell><TableCell></TableCell></TableRow>
+                })}
+            </TableBody>
+        </Table>;
+    case "2011-p2-b-5d-logic-circuit":
+        return <LogicGate2011P2Q5d />;
     default:
       return <div className="text-red-500">Diagram not found: {id}</div>;
   }
 };
+
+    
