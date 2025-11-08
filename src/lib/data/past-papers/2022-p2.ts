@@ -1,4 +1,3 @@
-
 import type { Paper, StructuredQuestion } from "../../types";
 
 const partA: StructuredQuestion[] = [
@@ -39,7 +38,8 @@ const partA: StructuredQuestion[] = [
 </html>[/CODE]`,
           marks: 2,
           requiresAnswerBox: true,
-          answerBoxSize: "large"
+          answerBoxSize: "large",
+          relatedNoteId: "note-10-5-0"
         },
         {
           id: "pq-2022-p2-1c",
@@ -50,7 +50,8 @@ const partA: StructuredQuestion[] = [
 </form>...</html>[/CODE]`,
           marks: 4,
           requiresAnswerBox: true,
-          answerBoxSize: "large"
+          answerBoxSize: "large",
+          relatedNoteId: "note-10-3-0"
         },
         {
           id: "pq-2022-p2-1d",
@@ -127,50 +128,90 @@ const partB: StructuredQuestion[] = [
     {
         id: "pq-2022-p2-5",
         questionNumber: "5",
-        content: "",
+        content: `(a) පහත පරිපථය සඳහා සම්පූර්ණ සත්‍යතා වගුව අඳින්න.<br/>[DIAGRAM:2024-p2-q5a]<br/>(ලකුණු 02යි.)<br/><br/>
+(b) පහත බූලීය ප්‍රකාශය එහි සරලතම ආකාරයෙන් ලියා දක්වන්න.<br/>(A + B) • (A + B̅) + AB̅<br/>(ලකුණු 01යි.)<br/><br/>
+(c) A, B සහ C නම් වූ ආදාන තුනකින් යුත් පරිපථයක ආදාන දෙකක් හෝ තුනක් හෝ, ඉන් එක එකක් 1 විට, Z ප්‍රතිදානය 1 විය යුතු ය. කිසිම ආදානයක් 1 නොවන විට සහ ආදාන එකක් පමණක් 1 විට, ප්‍රතිදානය 0 විය යුතු ය.<br/>
+(i) ඉහත පරිපථය සඳහා සම්පූර්ණ සත්‍යතා වගුව අඳින්න. (ලකුණු 02යි.)<br/>
+(ii) ඉහත පරිපථයට අදාල කානෝ සිතියම පහත ආකෘතිය පරිදි සම්පූර්ණ කරන්න.<br/>[DIAGRAM:2024-p2-q5c-ii]<br/>(ලකුණු 02යි.)<br/>
+(iii) Z ප්‍රතිදානය සඳහා ගුණිතවල එකතුවෙහි (sum-of-products) වඩාත් සරලතම ප්‍රකාශය කානෝ සිතියම භාවිතයෙන් ව්‍යුත්පන්න කරන්න. ලූප (loops) පැහැදිලිව කානෝ සිතියමේ පෙන්වන්න. (ලකුණු 02යි.)<br/>
+(iv) ඉහත (iii) හි ලබා ගත් සරලතම ප්‍රකාශය සඳහා, AND, NOT සහ OR ද්වාර පමණක් භාවිත කෙරෙන තාර්කික පරිපථයක් ඇඳ දක්වන්න. (ලකුණු 01යි.)<br/><br/>
+(d) (i) අංකිත පරිපථවල අර්ධාකලකයේ (half adder) භාවිතය පහදන්න. (ලකුණු 01යි.)<br/>
+(ii) අංකිත පරිපථවල මතක මූලයක් (memory element) ලෙස පිළිපොළක් (flip-flop) ක්‍රියා කරන අයුරු විස්තර කරන්න. එය සංයෝජන (combinational) තර්කන ද්වාරවලින් වෙනස් වන අයුරු පහදන්න. (ලකුණු 02යි.)<br/>
+(iii) පූර්ණාකලක (full adder) පරිපථයක සත්‍යතා වගුව අඳින්න. (ලකුණු 02යි.)`,
+        totalMarks: 15,
+        questionType: "essay"
+    },
+    {
+        id: "pq-2022-p2-6a",
+        questionNumber: "6(a)",
+        content: "<p>පහත සඳහන් ජාල උපාංග සහ තාක්ෂණයන්හි කාර්යයන් කෙටියෙන් විස්තර කරන්න.</p>(i) Router (ii) Repeater (iii) Firewall",
+        totalMarks: 15,
+        questionType: "essay",
+        relatedNoteId: "note-6-11-0"
+    },
+    {
+        id: "pq-2022-p2-6b",
+        questionNumber: "6(b)",
+        content: "<p>පහත දැක්වෙන IP ලිපිනය සහ උපජාල ආවරණය සලකා බලන්න...</p>",
+        totalMarks: 15,
+        questionType: "calculation",
+        relatedNoteId: "note-6-7-0"
+    },
+    {
+        id: "pq-2022-p2-7a",
+        questionNumber: "7(a)",
+        content: "<p>IoT (Internet of Things) පද්ධතියක් යනු කුමක්දැයි කෙටියෙන් විස්තර කර, එහි මූලික සංරචක තුනක් නම් කරන්න.</p>",
+        totalMarks: 15,
+        questionType: "essay",
+        relatedNoteId: "note-11-2-0"
+    },
+    {
+        id: "pq-2022-p2-8a-i",
+        questionNumber: "8(a)(i)",
+        content: "<p>පහත දැක්වෙන Python කේතයේ ප්‍රතිදානය කුමක්ද?</p>[CODE:python]i=1\\nsum=0\\nwhile(i<=5):\\n  if (i%2==0):\\n    sum=sum+i\\n  i=i+1\\nprint(sum)[/CODE]",
         totalMarks: 15,
         questionType: "structured",
-        subParts: [
-          {
-            id: "pq-2022-p2-5a",
-            label: "(a)",
-            content: "<p>පහත පරිපථය සඳහා සම්පූර්ණ සත්‍යතා වගුව අඳින්න.<br/>[DIAGRAM:2024-p2-q5a]<br/>(ලකුණු 02යි.)</p>",
-            marks: 2,
-            relatedNoteId: "note-4-2-0",
-            requiresAnswerBox: true,
-            answerBoxSize: "medium"
-          },
-          {
-            id: "pq-2022-p2-5b",
-            label: "(b)",
-            content: "<p>පහත බූලීය ප්‍රකාශය එහි සරලතම ආකාරයෙන් ලියා දක්වන්න.<br/>(A + B) • (A + B̅) + AB̅<br/>(ලකුණු 01යි.)</p>",
-            marks: 1,
-            requiresAnswerBox: true,
-            answerBoxSize: "small"
-          },
-          {
-            id: "pq-2022-p2-5c",
-            label: "(c)",
-            content: `<p>A, B සහ C නම් වූ ආදාන තුනකින් යුත් පරිපථයක ආදාන දෙකක් හෝ තුනක් හෝ, ඉන් එක එකක් 1 විට, Z ප්‍රතිදානය 1 විය යුතු ය. කිසිම ආදානයක් 1 නොවන විට සහ ආදාන එකක් පමණක් 1 විට, ප්‍රතිදානය 0 විය යුතු ය.<br/>
-            (i) ඉහත පරිපථය සඳහා සම්පූර්ණ සත්‍යතා වගුව අඳින්න. (ලකුණු 02යි.)<br/>
-            (ii) ඉහත පරිපථයට අදාල කානෝ සිතියම පහත ආකෘතිය පරිදි සම්පූර්ණ කරන්න.<br/>[DIAGRAM:2024-p2-q5c-ii]<br/>(ලකුණු 02යි.)<br/>
-            (iii) Z ප්‍රතිදානය සඳහා ගුණිතවල එකතුවෙහි (sum-of-products) වඩාත් සරලතම ප්‍රකාශය කානෝ සිතියම භාවිතයෙන් ව්‍යුත්පන්න කරන්න. ලූප (loops) පැහැදිලිව කානෝ සිතියමේ පෙන්වන්න. (ලකුණු 02යි.)<br/>
-            (iv) ඉහත (iii) හි ලබා ගත් සරලතම ප්‍රකාශය සඳහා, AND, NOT සහ OR ද්වාර පමණක් භාවිත කෙරෙන තාර්කික පරිපථයක් ඇඳ දක්වන්න. (ලකුණු 01යි.)</p>`,
-            marks: 7,
-            requiresAnswerBox: true,
-            answerBoxSize: "xlarge"
-          },
-          {
-            id: "pq-2022-p2-5d",
-            label: "(d)",
-            content: `<p>(i) අංකිත පරිපථවල අර්ධාකලකයේ (half adder) භාවිතය පහදන්න. (ලකුණු 01යි.)<br/>
-            (ii) අංකිත පරිපථවල මතක මූලයක් (memory element) ලෙස පිළිපොළක් (flip-flop) ක්‍රියා කරන අයුරු විස්තර කරන්න. එය සංයෝජන (combinational) තර්කන ද්වාරවලින් වෙනස් වන අයුරු පහදන්න. (ලකුණු 02යි.)<br/>
-            (iii) පූර්ණාකලක (full adder) පරිපථයක සත්‍යතා වගුව අඳින්න. (ලකුණු 02යි.)</p>`,
-            marks: 5,
-            requiresAnswerBox: true,
-            answerBoxSize: "large"
-          }
-        ]
+        relatedNoteId: "note-9-8-7"
+    },
+    {
+        id: "pq-2022-p2-8b",
+        questionNumber: "8(b)",
+        content: "<p>Python හි ශ්‍රිතයක් යනු කුමක්ද? පරිශීලක-නිර්වචිත ශ්‍රිතයක් සහ තුළැති ශ්‍රිතයක් අතර වෙනස කුමක්දැයි උදාහරණ දෙන්න.</p>",
+        totalMarks: 15,
+        questionType: "essay",
+        relatedNoteId: "note-9-9-0"
+    },
+    {
+        id: "pq-2022-p2-9a",
+        questionNumber: "9(a)",
+        content: "<p>භූතාර්ථ-සම්බන්ධතා (ER) රූප සටහනක භූතාර්ථයක්, උපලක්ෂණයක්, සහ සම්බන්ධතාවයක් යනු කුමක්දැයි උදාහරණ සමඟ පැහැදිලි කරන්න.</p>",
+        totalMarks: 15,
+        questionType: "essay",
+        relatedNoteId: "note-8-2-0"
+    },
+    {
+        id: "pq-2022-p2-9b-i",
+        questionNumber: "9(b)(i)",
+        content: "<p>පහත දැක්වෙන වගු සඳහා, 'SELECT * FROM Employee WHERE Salary > 50000' යන SQL විමසුමේ ප්‍රතිදානය කුමක්ද?</p>",
+        totalMarks: 15,
+        questionType: "structured",
+        relatedNoteId: "note-8-6-0"
+    },
+    {
+        id: "pq-2022-p2-10a",
+        questionNumber: "10(a)",
+        content: "<p>ක්‍රියායනයක (process) 'සූදානම්' (Ready) සහ 'අවහිර කළ' (Blocked) යන අවස්ථා දෙක අතර වෙනස කුමක්ද?</p>",
+        totalMarks: 15,
+        questionType: "essay",
+        relatedNoteId: "note-5-3-2"
+    },
+    {
+        id: "pq-2022-p2-10c",
+        questionNumber: "10(c)",
+        content: "<p>අතථ්‍ය මතකය (Virtual Memory) යනු කුමක්ද සහ එය මතක කළමනාකරණයේදී වැදගත් වන්නේ ඇයි දැයි පැහැදිලි කරන්න.</p>",
+        totalMarks: 15,
+        questionType: "essay",
+        relatedNoteId: "note-5-4-0"
     }
 ];
 
@@ -204,5 +245,3 @@ export const paper2022_p2: Paper = {
       }
     }
   };
-
-    

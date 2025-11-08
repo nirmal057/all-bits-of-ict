@@ -1,6 +1,5 @@
 
 
-
 export type Activity =
   | 'activity-data-vs-info-quiz'
   | 'activity-data-processing-animation'
@@ -73,6 +72,7 @@ export interface SubQuestion {
   marks: number;
   requiresAnswerBox?: boolean;
   answerBoxSize?: 'small' | 'medium' | 'large';
+  relatedNoteId?: string; // Added this line
 }
 
 
