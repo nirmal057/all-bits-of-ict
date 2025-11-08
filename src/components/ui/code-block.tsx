@@ -3,8 +3,9 @@
 
 import React from "react";
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
-import { vscDarkPlus, prism as vscLight } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import { vscDarkPlus, prism } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import { useTheme } from "next-themes";
+import { cn } from "@/lib/utils";
 
 interface CodeBlockProps {
   language: string;
@@ -12,20 +13,13 @@ interface CodeBlockProps {
   showLineNumbers?: boolean;
 }
 
-export function CodeBlock({ language, code, showLineNumbers }: CodeBlockProps) {
-  const { theme } = useTheme();
+export function CodeBlock({ language, code, showLineNumbers, className }: CodeBlockProps & {className?: string}) {
+  const { resolvedTheme } = useTheme();
   
-  const style = theme === 'dark' ? vscDarkPlus : vscLight;
+  const style = resolvedTheme === 'dark' ? vscDarkPlus : prism;
   
-  const codeProps = {
-    style: {
-      whiteSpace: 'pre-wrap',
-      wordBreak: 'break-all',
-    }
-  };
-
   return (
-    <div className="my-4 rounded-lg border bg-background not-prose">
+    <div className={cn("my-4 rounded-lg border bg-background not-prose text-sm", className)}>
         <div className="flex justify-between items-center px-4 py-1.5 border-b bg-muted/50 rounded-t-lg">
             <span className="text-xs font-semibold uppercase">{language}</span>
         </div>
@@ -42,7 +36,6 @@ export function CodeBlock({ language, code, showLineNumbers }: CodeBlockProps) {
                 whiteSpace: 'pre-wrap', 
                 wordBreak: 'break-all',   
             }}
-            codeTagProps={codeProps}
             wrapLongLines={true}
         >
             {code}
@@ -50,5 +43,3 @@ export function CodeBlock({ language, code, showLineNumbers }: CodeBlockProps) {
     </div>
   );
 }
-
-    
