@@ -4,6 +4,8 @@ import { paper2011_p1 } from "./2011-p1";
 import { paper2011_p2 } from "./2011-p2";
 import { paper2012_p1 } from "./2012-p1";
 import { paper2012_p2 } from "./2012-p2";
+import { paper2013_p1 } from "./2013-p1";
+import { paper2013_p2 } from "./2013-p2";
 import { paper2014_p1 } from "./2014-p1";
 import { paper2015_p1 } from "./2015-p1";
 import { paper2017_p1 } from "./2017-p1";
@@ -24,6 +26,8 @@ export const pastPapers: Paper[] = [
     paper2011_p2,
     paper2012_p1,
     paper2012_p2,
+    paper2013_p1,
+    paper2013_p2,
     paper2014_p1,
     paper2015_p1,
     paper2017_p1,
