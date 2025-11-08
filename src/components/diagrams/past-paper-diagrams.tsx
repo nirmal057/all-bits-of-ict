@@ -74,6 +74,92 @@ const KMapCell = ({ val, x, y, className }: { val: string, x: number, y: number,
     <text x={x} y={y} textAnchor="middle" alignmentBaseline="middle" className={cn("text-lg font-bold", className)}>{val}</text>
 );
 
+export const LogicCircuit2014P1Q12 = () => (
+    <svg viewBox="0 0 350 150" className="w-full max-w-sm h-auto">
+        <text x="10" y="25">X</text><line x1="20" y1="20" x2="50" y2="20" className="stroke-foreground"/>
+        <text x="10" y="55">Y</text><line x1="20" y1="50" x2="50" y2="50" className="stroke-foreground"/>
+        <text x="80" y="105">Z</text><line x1="90" y1="100" x2="130" y2="100" className="stroke-foreground"/>
+
+        {/* OR Gate (X, Y) */}
+        <path d="M 50 15 C 80 35, 80 55, 50 75 Q 60, 45, 50 15 Z" className="fill-card stroke-foreground" strokeWidth="1.5" />
+        <line x1="83" y1="45" x2="130" y2="45" className="stroke-foreground"/>
+
+        {/* AND Gate */}
+        <path d="M 130 40 L 130 105 C 150 105, 150 40, 130 40 Z" className="fill-card stroke-foreground" strokeWidth="1.5"/>
+        <line x1="160" y1="72.5" x2="190" y2="72.5" className="stroke-foreground"/>
+
+        {/* Final OR Gate */}
+        <line x1="20" y1="50" x2="165" y2="50" className="stroke-foreground"/>
+        <line x1="165" y1="50" x2="190" y2="60" className="stroke-foreground"/>
+        <path d="M 190 55 C 220 72.5, 220 92.5, 190 110 Q 200, 82.5, 190 55 Z" className="fill-card stroke-foreground" strokeWidth="1.5" />
+        <line x1="223" y1="82.5" x2="250" y2="82.5" className="stroke-foreground"/>
+        <text x="260" y="87.5">Q</text>
+    </svg>
+);
+export const LogicCircuit2014P1Q12Options = () => {
+    // Simplified circuits based on the options. Only showing the correct one (4).
+    return(
+        <div className="flex justify-center">
+            <svg viewBox="0 0 250 100" className="w-full max-w-xs h-auto">
+                <text x="10" y="25">X</text><line x1="20" y1="20" x2="50" y2="20" className="stroke-foreground"/>
+                <text x="10" y="85">Z</text><line x1="20" y1="80" x2="50" y2="80" className="stroke-foreground"/>
+                <text x="80" y="55">Y</text><line x1="90" y1="50" x2="130" y2="50" className="stroke-foreground"/>
+                {/* AND Gate (X,Z) */}
+                <path d="M 50 15 L 50 85 C 70 85, 70 15, 50 15 Z" className="fill-card stroke-foreground" strokeWidth="1.5" />
+                <line x1="80" y1="50" x2="130" y2="50" className="stroke-foreground"/>
+                {/* OR Gate */}
+                <path d="M 130 45 C 160 62.5, 160 82.5, 130 100 Q 140, 72.5, 130 45 Z" className="fill-card stroke-foreground" transform="translate(0, -20)" strokeWidth="1.5" />
+                <line x1="163" y1="52.5" x2="190" y2="52.5" className="stroke-foreground"/>
+                <text x="200" y="57.5">Q</text>
+            </svg>
+        </div>
+    );
+};
+
+
+export const CircuitDiagram2014P1Q13 = () => (
+    <svg viewBox="0 0 300 150" className="w-full max-w-xs h-auto">
+        {/* Power Source */}
+        <circle cx="20" cy="75" r="10" className="fill-none stroke-foreground" /><text x="20" y="79" textAnchor="middle">+</text>
+        
+        {/* Wires */}
+        <line x1="30" y1="75" x2="60" y2="75" className="stroke-foreground" />
+        <line x1="60" y1="25" x2="60" y2="125" className="stroke-foreground" />
+        <line x1="60" y1="25" x2="100" y2="25" className="stroke-foreground" />
+        <line x1="60" y1="125" x2="100" y2="125" className="stroke-foreground" />
+        <line x1="60" y1="75" x2="100" y2="75" className="stroke-foreground" />
+
+        <line x1="180" y1="25" x2="220" y2="25" className="stroke-foreground" />
+        <line x1="180" y1="125" x2="220" y2="125" className="stroke-foreground" />
+        <line x1="180" y1="75" x2="220" y2="75" className="stroke-foreground" />
+        <line x1="220" y1="25" x2="220" y2="125" className="stroke-foreground" />
+        <line x1="220" y1="75" x2="260" y2="75" className="stroke-foreground" />
+        
+        {/* Switches */}
+        <g transform="translate(100, 20)"><circle cx="20" cy="5" r="3" className="fill-foreground"/><line x1="20" y1="5" x2="60" y2="5" className="stroke-foreground"/><text x="40" y="-5" textAnchor="middle">S1</text></g>
+        <g transform="translate(100, 120)"><circle cx="20" cy="5" r="3" className="fill-foreground"/><line x1="20" y1="5" x2="60" y2="5" className="stroke-foreground"/><text x="40" y="-5" textAnchor="middle">S4</text></g>
+        <g transform="translate(100, 70)"><circle cx="20" cy="5" r="3" className="fill-foreground"/><line x1="20" y1="5" x2="30" y2="5" className="stroke-foreground"/><text x="10" y="-5" textAnchor="middle">S2</text></g>
+        <g transform="translate(140, 70)"><circle cx="20" cy="5" r="3" className="fill-foreground"/><line x1="20" y1="5" x2="30" y2="5" className="stroke-foreground"/><text x="10" y="-5" textAnchor="middle">S3</text></g>
+        
+        {/* Bulb */}
+        <circle cx="270" cy="75" r="10" className="fill-none stroke-foreground" /><line x1="264" y1="70" x2="276" y2="80" className="stroke-foreground"/><line x1="264" y1="80" x2="276" y2="70" className="stroke-foreground"/>
+    </svg>
+);
+
+
+export const DirectoryTree2014P1Q18 = () => (
+    <div className="font-mono text-sm p-4 bg-muted/50 rounded-lg">
+        <p>shop/</p>
+        <p className="pl-4">├── index.html</p>
+        <p className="pl-4">├── home/</p>
+        <p className="pl-4">├── images/</p>
+        <p className="pl-4">└── greeting/</p>
+        <p className="pl-8">    └── birthday/</p>
+        <p className="pl-12">        └── greeting.html</p>
+    </div>
+);
+
+
 export const InformationValueDecayDiagram = () => (
     <svg viewBox="0 0 400 250" className="w-full max-w-md h-auto">
         <title>Information Value Decay Over Time</title>
@@ -1022,6 +1108,38 @@ export const PastPaperDiagram = ({ id }: DiagramProps) => {
         </Table>;
     case "2011-p2-b-5d-logic-circuit":
         return <LogicGate2011P2Q5d />;
+    case "2012-p2-B1b-1":
+        // devnote: A table is shown with two columns: 'කොන්දේසිය/ක්‍රියාවලිය' (Condition/Process) and 'බූලියානු අගය' (Boolean Value). The rows are as follows: 'පංකාව අත්යුරුව ක්‍රියාත්මක කරනු ලබයි' -> 1, 'පංකාව අත්පුරුව වසා දමනු ලබයි' -> 0, 'කාලගණකය ක්‍රියාත්මක වී ඇත' -> 1, 'කාලගණකය ක්‍රියාත්මක වී නැත' -> 0, 'පරිසරය සිසිල් බව සංවේදකය හඳුනාගනියි' -> 1, 'පරිසරය උණුසුම් බව සංවේදකය හඳුනාගනියි' -> 0.
+        return <div className="text-muted-foreground">[Diagram for 2012 P2 Q1(b) is not yet implemented]</div>;
+    case "2012-p2-B2c":
+        // devnote: A webpage design is shown. Main heading 'Agriculture Sri Lanka'. Below is a large image with 'AGRI SRI LANKA' text overlay. Below the image, there is a paragraph starting 'Sri Lanka is an agricultural country...'. Then a heading 'The main plantation crops are' followed by a bulleted list with 'tea', 'rubber', 'coconut'. Then a heading 'Links to agricultural firms' followed by two hyperlinks: 'Jay Agro Technologies' and 'Lanka Agri Systems Pvt Ltd.'.
+        return <div className="text-muted-foreground">[Diagram for 2012 P2 Q2(c) is not yet implemented]</div>;
+    case "2012-p2-B4":
+        // devnote: An ER diagram is shown. Entities are: Class (attributes: Class ID), Desk (attributes: Desk ID), Student (attributes: Student ID, Name, NIC), House (attributes: House ID, Name), Subject (attributes: Subject ID, Title). Relationships are: Class 'Has' (1 to n) Student, Desk 'Has' (1 to 1) Student, House 'Has' (1 to n) Student, Student 'Obtains Marks for' (m to n) Subject.
+        return <div className="text-muted-foreground">[Diagram for 2012 P2 Q4 is not yet implemented]</div>;
+    case "2013-p1-q23":
+        // devnote: Five different ER diagrams are shown as options, depicting relationships between Student and Sport entities.
+        return <div className="text-muted-foreground">[Diagram for 2013 P1 Q23 is not yet implemented]</div>;
+    case "2013-p1-q28":
+        // devnote: A DFD is shown with entities 'student' and 'admin', processes '1.0' and '2.0', and data stores 'D1' and 'D2'.
+        return <div className="text-muted-foreground">[Diagram for 2013 P1 Q28 is not yet implemented]</div>;
+    case "2013-p2-q1":
+         // devnote: A webpage screenshot is shown for a travel company. It has a title, an image, a paragraph, a list of highlights, and a table of tour packages.
+        return <div className="text-muted-foreground">[Diagram for 2013 P2 Q1 is not yet implemented]</div>;
+    case "2013-p2-q3b":
+        // devnote: A DFD for a library system is shown.
+        return <div className="text-muted-foreground">[Diagram for 2013 P2 Q3(b) is not yet implemented]</div>;
+    case "2013-p2-q4b":
+        // devnote: An ER diagram is shown for a company database involving Employees, Departments, and Projects.
+        return <div className="text-muted-foreground">[Diagram for 2013 P2 Q4(b) is not yet implemented]</div>;
+     case "2014-p1-q12":
+        return <LogicCircuit2014P1Q12 />;
+    case "2014-p1-q12-options":
+        return <LogicCircuit2014P1Q12Options />;
+    case "2014-p1-q13":
+        return <CircuitDiagram2014P1Q13 />;
+    case "2014-p1-q18":
+        return <DirectoryTree2014P1Q18 />;
     default:
       return <div className="text-red-500">Diagram not found: {id}</div>;
   }

@@ -34,7 +34,8 @@ const pastPaperDiagramIds = [
     "memory-hierarchy-pyramid", "k-map-and-circuit-2024-9", "process-state-transition-2024-10", "fat-table-2024-12", "system-types-match-2024-21",
     "2024-p2-q5a", "2024-p2-q5c-ii",
     "2024-p2-q7a", "2024-p2-q9b-table", "2024-p2-q10d-table",
-    "2011-p1-q21-flowchart", "2011-p2-b-5d-truthtable", "2011-p2-b-5d-logic-circuit", "2012-p2-B1b-1", "2012-p2-B2c", "2012-p2-B4", "2013-p1-q23", "2013-p1-q28", "2013-p2-q1", "2013-p2-q3b", "2013-p2-q4b"
+    "2011-p1-q21-flowchart", "2011-p2-b-5d-truthtable", "2011-p2-b-5d-logic-circuit", "2012-p2-B1b-1", "2012-p2-B2c", "2012-p2-B4", "2013-p1-q23", "2013-p1-q28", "2013-p2-q1", "2013-p2-q3b", "2013-p2-q4b",
+    "2014-p1-q12", "2014-p1-q12-options", "2014-p1-q13", "2014-p1-q18"
 ];
 
 pastPaperDiagramIds.forEach(id => {
