@@ -1,9 +1,8 @@
-
 import type { Paper } from "../../types";
 
-export const paper2012: Paper = {
-    id: "past-paper-2012",
-    title: "A/L ICT Paper - 2012",
+export const paper2012_p2: Paper = {
+    id: "past-paper-2012-p2",
+    title: "A/L ICT Paper II - 2012",
     examName: {
       sinhala: "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය",
       tamil: "கல்விப் பொதுத் தராதரப் பத்திர (உயர் தர)ப் பரீட்சை",
@@ -23,7 +22,7 @@ export const paper2012: Paper = {
       english: "Three hours"
     },
     content: {
-      title: "Paper I & II",
+      title: "Paper II",
        partA: {
         title: "Part A - Structured Essay",
         instructions: "Answer all questions on this paper itself.",
@@ -41,15 +40,6 @@ export const paper2012: Paper = {
         title: "Part B - Essay",
         instructions: "Answer any four questions only.",
         questions: [
-            {
-                id: "pq-2012-p1-3",
-                questionNumber: 3,
-                content: "<p>“………… යනු කිසියම් අර්ථයක් ලබා දීම සඳහා සකස් කරනු ලැබූ දත්ත වේ.” ඉහත ප්‍රකාශයේ හිස්තැන පිරවීම සඳහා වඩාත් යෝග්‍ය වන්නේ කුමක් ද?</p>",
-                options: ["ගොනු (Files)", "ක්‍රමලේඛ (Programs)", "තොරතුරු (Information)", "වස්තු (Objects)", "වාර්තා (Records)"],
-                correctAnswer: 3,
-                totalMarks: 0,
-                relatedNoteId: "note-1-1-1"
-            }
         ]
       }
     }
