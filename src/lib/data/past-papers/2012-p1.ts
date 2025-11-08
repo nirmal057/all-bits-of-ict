@@ -192,8 +192,8 @@ export const paper2012_p1: Paper = {
       {
         "id": "pq-2012-p1-22",
         "questionNumber": 22,
-        "content": "<p>සම්බන්ධක දත්ත සමුදා (Relational Databases) පිළිබඳව පහත දක්වෙන ප්‍රකාශ සලකා බලන්න:</p><p>A - වගුවක් (table), වස්තුවක් (object), ලෙස සැලකේ.</p><p>B - වගුවක දත්ත තීරුවකට (column) එම වගුවෙහි ක්ෂේත්‍රයක් (field)/උපලක්ෂණයක් (attribute) යැයි කියනු ලැබේ.</p><p>C - වගුවක දත්ත පේළියකට (row) රෙකෝඩයක් (record) යැයි කියනු ලැබේ.</p><p>ඉහත ප්‍රකාශ අතුරෙන් කුමන ප්‍රකාශය/ප්‍රකාශ සත්‍ය වේ ද?</p>",
-        "options": ["A පමණි", "B පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි"],
+        "content": "<p>සම්බන්ධක දත්ත සමුදා (Relational Databases) පිළිබඳව පහත දක්වෙන කවර ප්‍රකාශය නිවැරදි වේ ද?</p>",
+        "options": ["වගුවක් (table), වස්තුවක් (object), ලෙස සැලකේ.", "වගුවක දත්ත තීරුවකට (column) එම වගුවෙහි ක්ෂේත්‍රයක් (field)/උපලක්ෂණයක් (attribute) යැයි කියනු ලැබේ.", "වගුවක දත්ත පේළියකට (row) රෙකෝඩයක් (record) යැයි කියනු ලැබේ.", "වගුවක අන්‍ය යතුරක (foreign key) අගයයන් යාවත්කාලීන කළ නොහැකි ය.", "නිර්මාණය කළ පසුව, වගුවක ව්‍යුහය වෙනස් කළ නොහැකි ය."],
         "correctAnswer": 5,
         "relatedNoteId": "note-8-1-0"
       },
@@ -256,7 +256,7 @@ export const paper2012_p1: Paper = {
       {
         "id": "pq-2012-p1-30",
         "questionNumber": 30,
-        "content": "<p>විදේශ රටක රැකියාවක නියුතු පුද්ගලයෙක්, ශ්‍රී ලංකාවේ වෙසෙන සිය මවට, යම් සමාගමක වෙබ් පාදක (web-based) සේවා උපයෝගී කරගනිමින් උපන්දින ත්‍යාගයක් ලැබෙන්නට සැලැස්වීම සඳහා මාර්ගගත (online) ඇනවුමක් කරයි. උපන්දින ත්‍යාගය ඇනවුම් කිරීමේ මෙම ගනුදෙනුව වඩාත්ම හොඳින් වර්ගීකරණය කළ හැක්කේ,</p>",
+        "content": "<p>විදේශ රටක රැකියාවක නියුතු පුද්ගලයෙක්, ශ්‍රී ලංකාවේ වෙසෙන සිය මවට, යම් සමාගමක වෙබ් පාදක (web-based) සේවා උපයෝගී කරගනිමින් උපන්දින ත්‍යාගයක් ලැබෙන්නට සැලැස්වීම සඳහා මාර්ගගත (online) ඇනවුමක් කරයි. උපන්දින ත්‍යාගය ඇනවුම් කිරීමේ මෙම ගනුදෙනුව වඩාත් හොඳින් වර්ගීකරණය කළ හැක්කේ,</p>",
         "options": ["පාරිභෝගිකයාගෙන් සුළු වෙළෙන්දාට (Retailer) ලෙස ය.", "පාරිභෝගිකයාගෙන් ව්‍යාපාරයට ලෙස ය.", "ව්‍යාපාරයෙන් පාරිභෝගිකයාට ලෙස ය.", "ව්‍යාපාරයෙන් ව්‍යාපාරයට ලෙස ය.", "සේවකයාගෙන් ව්‍යාපාරයට ලෙස ය."],
         "correctAnswer": 3,
         "relatedNoteId": "note-12-1-0"
@@ -310,7 +310,7 @@ export const paper2012_p1: Paper = {
       {
         "id": "pq-2012-p1-37",
         "questionNumber": 37,
-        "content": "<p>පහත දැක්වෙන වගුව ගොඩනගනු ලබන්නේ කවර html කේතය මගින් ද?</p>[DIAGRAM:2012-p1-q37-1]\n<p>devnote: An HTML table with a caption 'Time Table'. It has one header row with columns 'Time', 'Monday', 'Tuesday'. It has one data row with values '8:00 - 9:00', 'Mathematics', 'Science'.</p>",
+        "content": "<p>පහත දැක්වෙන වගුව ගොඩනගනු ලබන්නේ කවර html කේතය මගින් ද?</p>[DIAGRAM:2012-p1-q37-1]<p>devnote: An HTML table with a caption 'Time Table'. It has one header row with columns 'Time', 'Monday', 'Tuesday'. It has one data row with values '8:00 - 9:00', 'Mathematics', 'Science'.</p>",
         "options": ["<caption>Time Table</caption>\n<table border = \"1\">\n  <thead>\n    <tr>\n      <th>Time</th>\n      <th>Monday</th>\n      <th>Tuesday</th>\n    </tr>\n  </thead>\n  <tr>\n    <td>8:00 - 9:00</td>\n    <td>Mathematics</td>\n    <td>Science</td>\n  </tr>\n</table>", "<table border = \"1\">\n  <caption>Time Table</caption>\n  <tr>\n    <td>Time</td>\n    <td>Monday</td>\n    <td>Tuesday</td>\n  </tr>\n  <tr>\n    <td>8:00 - 9:00</td>\n    <td>Mathematics</td>\n    <td>Science</td>\n  </tr>\n</table>", "<table border = \"1\">\nTime Table\n  <tr>\n    <th>Time</th>\n    <th>Monday</th>\n    <th>Tuesday</th>\n  </tr>\n  <tr>\n    <td>8:00 - 9:00</td>\n    <td>Mathematics</td>\n    <td>Science</td>\n  </tr>\n</table>", "<table border = \"1\">\n  <caption>Time Table</caption>\n  <tr>\n    <th>Time</th>\n    <th>Monday</th>\n    <th>Tuesday</th>\n  </tr>\n  <tr>\n    <td>8:00 - 9:00</td>\n    <td>Mathematics</td>\n    <td>Science</td>\n  </tr>\n</table>", "<caption>Time Table</caption>\n<table border = \"1\">\n  <tr>\n    <td>Time</td>\n    <td>Monday</td>\n    <td>Tuesday</td>\n  </tr>\n  <tr>\n    <td>8:00 - 9:00</td>\n    <td>Mathematics</td>\n    <td>Science</td>\n  </tr>\n</table>"],
         "correctAnswer": 1,
         "relatedNoteId": "note-10-3-0"
@@ -357,7 +357,7 @@ export const paper2012_p1: Paper = {
       {
         "id": "pq-2012-p1-43",
         "questionNumber": 43,
-        "content": "<p>ප්‍රශ්න අංක 43 සහ 44 සඳහා පහත ගැලීම් සටහන සලකන්න.</p>[DIAGRAM:2012-p1-q43-1]\n<p>devnote: A flowchart is shown. It starts, then takes a positive integer 'x' as input. It initializes a variable 'i' to 1. Then it enters a loop with the condition 'if i <= x'. If true, it checks another condition 'if x remainder i = 0?'. If this second condition is true, it prints 'i'. Regardless of the second condition, it increments 'i' by 1 and loops back to the 'i <= x' check. If 'i <= x' is false, the program ends.</p><p>ගැලීම් සටහනෙහි කවර ගැලීම් පාලන ව්‍යුහය/ව්‍යුහ භාවිත කර තිබේ ද?</p>",
+        "content": "<p>ප්‍රශ්න අංක 43 සහ 44 සඳහා පහත ගැලීම් සටහන සලකන්න.</p><Component id=\"2012-p1-q43-1\" /><p>ගැලීම් සටහනෙහි කවර ගැලීම් පාලන ව්‍යුහය/ව්‍යුහ භාවිත කර තිබේ ද?</p>",
         "options": ["අනුක්‍රමය (Sequence) පමණි.", "අනුක්‍රමය හා තේරීම (Selection) පමණි.", "අනුක්‍රමය සහ පුනර්කරණය (Iteration) පමණි.", "තේරීම හා පුනර්කරණය පමණි.", "අනුක්‍රමය, තේරීම සහ පුනර්කරණය පමණි."],
         "correctAnswer": 5,
         "relatedNoteId": "note-9-3-1"
@@ -373,7 +373,7 @@ export const paper2012_p1: Paper = {
       {
         "id": "pq-2012-p1-45",
         "questionNumber": 45,
-        "content": "<p>පහත දක්වෙන පැවරුම් ප්‍රකාශ සලකා බලන්න:</p><p>A - a, b = \"Nimal\", 30</p><p>B - a, b = 1</p><p>C - a = b = 1</p><p>D - a = True</p><p>E - a = true</p><p>වාක්‍යරීතිවලට අනුකූලව නිවැරදි වන්නේ ඉහත දැක්වෙන කවර පයිතන් (Python) ප්‍රකාශ ද?</p>",
+        "content": "<p>පහත දැක්වෙන පැවරුම් ප්‍රකාශ සලකා බලන්න:</p><p>A - a, b = \"Nimal\", 30</p><p>B - a, b = 1</p><p>C - a = b = 1</p><p>D - a = True</p><p>E - a = true</p><p>වාක්‍යරීතිවලට අනුකූලව නිවැරදි වන්නේ ඉහත දැක්වෙන කවර පයිතන් (Python) ප්‍රකාශ ද?</p>",
         "options": ["A සහ C පමණි", "B සහ D පමණි", "A, C සහ D පමණි", "B, D සහ E පමණි", "C, D සහ E පමණි"],
         "correctAnswer": 3,
         "relatedNoteId": "note-9-7-0"
@@ -413,7 +413,7 @@ export const paper2012_p1: Paper = {
       {
         "id": "pq-2012-p1-50",
         "questionNumber": 50,
-        "content": "<p>පහත දැක්වෙන පයිතන් ක්‍රමලේඛය සලකන්න:</p>[CODE:python]f1 = open('input.txt', 'r')\nf2 = open('output.txt', 'w')\nfor line in f1:\n  data = (line.strip()).split(\",\")\n  total = float(data[1]) + float(data[2])\n  f2.write('%7s-%4d\\n'% (data[0],total))\nf1.close()\nf2.close()[/CODE]<p>\"input.txt\" ගොනුවෙහි අන්තර්ගතය පහත දී ඇත.</p><p>Nimal,30,60</p><p>Saman,80,45</p><p>Upali,100,80</p><p>ක්‍රමලේඛය ක්‍රියාත්මක කිරීමෙන් පසු, \"output.txt\" ගොනුවෙහි අන්තර්ගතය දැක්වෙන ආකාරය කුමක් වේ ද?</p>",
+        "content": "<p>පහත දැක්වෙන පයිතන් ක්‍රමලේඛය සලකා බලන්න:</p>[CODE:python]f1 = open('input.txt', 'r')\nf2 = open('output.txt', 'w')\nfor line in f1:\n  data = (line.strip()).split(\",\")\n  total = float(data[1]) + float(data[2])\n  f2.write('%7s-%4d\\n'% (data[0],total))\nf1.close()\nf2.close()[/CODE]<p>\"input.txt\" ගොනුවෙහි අන්තර්ගතය පහත දී ඇත.</p><p>Nimal,30,60</p><p>Saman,80,45</p><p>Upali,100,80</p><p>ක්‍රමලේඛය ක්‍රියාත්මක කිරීමෙන් පසු, \"output.txt\" ගොනුවෙහි අන්තර්ගතය දැක්වෙන ආකාරය කුමක් වේ ද?</p>",
         "options": ["Nimal\nSaman\nUpali", "Nimal - 90\nSaman - 125\nUpali - 180", "Nimal - 90.0\nSaman - 125.0\nUpali - 180.0", "Nimal,30,60,90\nSaman,80,45,125\nUpali,100,80,180", "Nimal - 90 Saman - 125 Upali - 180"],
         "correctAnswer": 2,
         "relatedNoteId": "note-9-11-0"
