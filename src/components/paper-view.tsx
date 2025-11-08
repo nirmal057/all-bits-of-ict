@@ -1,7 +1,8 @@
 
+
 "use client";
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import type { Paper, PaperI, PaperII, MCQQuestion, StructuredQuestion, PaperPart, MarkingComponent, Note, SubQuestion } from "@/lib/types";
 import { Button } from "./ui/button";
 import { Link, CheckCircle, XCircle, RefreshCcw, Award } from "lucide-react";
@@ -70,12 +71,43 @@ const MCQQuestionView = ({
 }) => {
     const isCorrect = isSubmitted && selectedAnswer === question.correctAnswer.toString();
     const isIncorrect = isSubmitted && selectedAnswer && selectedAnswer !== question.correctAnswer.toString();
+    const [showHint, setShowHint] = useState(false);
+
+    useEffect(() => {
+        if (isSubmitted && question.relatedNoteId) {
+            const hintShown = sessionStorage.getItem('noteLinkHintShown');
+            if (!hintShown) {
+                setShowHint(true);
+                sessionStorage.setItem('noteLinkHintShown', 'true');
+                const timer = setTimeout(() => setShowHint(false), 3000); // Show hint for 3 seconds
+                return () => clearTimeout(timer);
+            }
+        }
+    }, [isSubmitted, question.relatedNoteId]);
     
     return (
         <div id={question.id} className={cn("p-4 rounded-lg border transition-colors", isSubmitted && (isCorrect ? 'border-green-500 bg-green-50 dark:bg-green-900/20' : isIncorrect ? 'border-red-500 bg-red-50 dark:bg-red-900/20' : ''))}>
-            <div className="flex items-start mb-4">
-                <span className="font-bold mr-4">{question.questionNumber}.</span>
-                <div className="flex-grow prose prose-p:my-1 prose-p:leading-normal prose-sm max-w-none">{parseQuestionContent(question.content)}</div>
+            <div className="flex justify-between items-start mb-4">
+                <div className="flex items-start">
+                    <span className="font-bold mr-4">{question.questionNumber}.</span>
+                    <div className="flex-grow prose prose-p:my-1 prose-p:leading-normal prose-sm max-w-none">{parseQuestionContent(question.content)}</div>
+                </div>
+                 {isSubmitted && question.relatedNoteId && (
+                     <div className="no-print">
+                        <TooltipProvider>
+                            <Tooltip open={showHint} onOpenChange={setShowHint}>
+                                <TooltipTrigger asChild>
+                                    <Button variant="ghost" size="icon" onClick={() => onNoteLinkClick(question.relatedNoteId!)}>
+                                        <Link className="h-5 w-5" />
+                                    </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                    <p>අදාළ සටහන බලන්න</p>
+                                </TooltipContent>
+                            </Tooltip>
+                        </TooltipProvider>
+                    </div>
+                )}
             </div>
             
             <RadioGroup 
@@ -109,15 +141,6 @@ const MCQQuestionView = ({
                     );
                 })}
             </RadioGroup>
-            
-            {isSubmitted && question.relatedNoteId && (
-                <div className="mt-4 flex justify-end no-print">
-                    <Button variant="link" size="sm" onClick={() => onNoteLinkClick(question.relatedNoteId!)}>
-                        <Link className="h-4 w-4 mr-1" />
-                        අදාළ සටහන බලන්න
-                    </Button>
-                </div>
-            )}
         </div>
     );
 };
