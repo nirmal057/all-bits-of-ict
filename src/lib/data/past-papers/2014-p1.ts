@@ -1,9 +1,9 @@
 
 import type { Paper } from "../../types";
 
-export const paper2014: Paper = {
-    id: "past-paper-2014",
-    title: "A/L ICT Paper - 2014",
+export const paper2014_p1: Paper = {
+    id: "past-paper-2014-p1",
+    title: "A/L ICT Paper I - 2014",
     examName: {
       sinhala: "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය",
       tamil: "கல்விப் பொதுத் தராதரப் பத்திர (உயர் தர)ப் பரீட்சை",

@@ -1,9 +1,8 @@
-
 import type { Paper } from "../../types";
 
-export const paper2023: Paper = {
-    id: "past-paper-2023",
-    title: "A/L ICT Paper - 2023",
+export const paper2023_p1: Paper = {
+    id: "past-paper-2023-p1",
+    title: "A/L ICT Paper I - 2023",
     examName: {
       sinhala: "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය",
       tamil: "கல்விப் பொதுத் தராதரப் பத்திர (உயர் தர)ப் பரீட்சை",
@@ -186,7 +185,6 @@ print(y, "-", z)[/CODE]`,
         },
         {
             id: "pq-2023-p1-43",
-            questionNumber: 43,
             content: `[CODE:python]list1 = [5, 1, 8, 9, 2]
 i = 0
 while True:
@@ -194,16 +192,17 @@ while True:
     break
   print(list1[i], end = ' ')
   i += 1[/CODE]`,
+            questionNumber: 43,
             options: ["5 1", "5 1 8", "5 1 9", "5 1 8 9 2", "No output"],
             correctAnswer: 1,
             relatedNoteId: "note-9-8-7",
         },
         {
             id: "pq-2023-p1-44",
-            questionNumber: 44,
             content: `[CODE:python]data = {1:"A", 2:"B", 3:"C"}
 value = data.pop(2)
 print(value, len(data))[/CODE]`,
+            questionNumber: 44,
             options: ["A 2", "A 3", "B 2", "B 3", "C 2"],
             correctAnswer: 3,
             relatedNoteId: "note-9-10-0",
@@ -240,7 +239,6 @@ print(count)[/CODE]`,
         },
         {
             id: "pq-2023-p1-48",
-            questionNumber: 48,
             content: `<p>පහත කවරක් PHP කේත ඛණ්ඩයක් වෙබ් සේවාදායකයක (web server) ක්‍රියාත්මක කළ විට එහි ප්‍රතිදානය වේ ද?</p>[CODE:php]<?php
   $a = 5;
   $b = '5';
@@ -255,6 +253,7 @@ print(count)[/CODE]`,
     echo "No";
   }
 ?>[/CODE]`,
+            questionNumber: 48,
             options: ["YesYes", "YesNo", "NoYes", "NoNo", "දෝෂ පණිවුඩයක්"],
             correctAnswer: 2,
             relatedNoteId: "note-10-7-0",
@@ -270,7 +269,3 @@ print(count)[/CODE]`,
       ]
     }
   };
-    
-
-
-    

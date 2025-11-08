@@ -1,9 +1,9 @@
 
 import type { Paper } from "../../types";
 
-export const paper2015: Paper = {
-    id: "past-paper-2015",
-    title: "A/L ICT Paper - 2015",
+export const paper2015_p1: Paper = {
+    id: "past-paper-2015-p1",
+    title: "A/L ICT Paper I - 2015",
     examName: {
       sinhala: "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය",
       tamil: "கல்விப் பொதுத் தராதரப் பத்திர (உயர் தர)ப் பரீட்சை",
@@ -24,7 +24,7 @@ export const paper2015: Paper = {
     },
     content: {
       title: "Paper I",
-      instructions: "* Answer all the questions.\n* Write your Index Number in the space provided in the answer sheet.\n* Instructions are also given on the back of the answer sheet. Follow those carefully.\n* In each of the questions 1 to 50, pick one of the alternatives from (1), (2), (3), (4), (5) which is correct or most appropriate and mark your response on the answer sheet with a cross (x) in accordance with the instructions given on the back of the answer sheet.\n* Use of calculators is not allowed.",
+      instructions: "* Answer all the questions.\\n* Write your Index Number in the space provided in the answer sheet.\\n* Instructions are also given on the back of the answer sheet. Follow those carefully.\\n* In each of the questions 1 to 50, pick one of the alternatives from (1), (2), (3), (4), (5) which is correct or most appropriate and mark your response on the answer sheet with a cross (x) in accordance with the instructions given on the back of the answer sheet.\\n* Use of calculators is not allowed.",
       questions: [
          {
             id: "pq-2015-p1-35",
