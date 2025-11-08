@@ -64,5 +64,7 @@ bubble_sort(my_list)
 print("Sorted list is:", my_list)\`} />
     `,
     tags: ["searching", "sorting", "sequential search", "bubble sort", "algorithms"],
+    relatedQuestions: [{id: "pq-2011-p1-48"}]
 };
 
+    

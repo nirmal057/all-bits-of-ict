@@ -65,6 +65,7 @@ print("Goodbye!")
 \`} />
     `,
     tags: ["control structures", "repetition", "looping", "while", "python"],
-    relatedQuestions: [{id: "pq-2020-p1-40"}]
+    relatedQuestions: [{id: "pq-2020-p1-40"}, {id: "pq-2011-p1-49"}]
 };
 
+    

@@ -1,3 +1,4 @@
+
 import type { Paper } from "../../types";
 
 export const paper2011_p1: Paper = {
@@ -179,7 +180,7 @@ export const paper2011_p1: Paper = {
       {
         "id": "pq-2011-p1-21",
         "questionNumber": 21,
-        "content": "<p>දී ඇති ගැලීම් සටහන සලකන්න. ගැලීම් සටහන මගින් නිරූපණය කෙරෙන ඇල්ගොරිතමය පිළිබඳව පහත දැක්වෙන කවර ප්‍රකාශය සාවද්‍ය වේද?</p>[DIAGRAM:2011-p1-q21-flowchart]\n<p><b>devnote:</b> A flowchart for a number guessing game. It starts. A variable X is set to 5. It displays a message 'I have a positive integer. Can you guess it?'. It gets a number Y from the user. It checks if Y < 0. If yes, it stops. If no, it checks if X = Y. If yes, it displays 'You are correct' and then stops. If no, it checks if the value of Y-X is less than 3. If yes, it displays 'You are very close' and loops back to get a new number Y from the user. If no, it loops back to get a new number Y from the user. </p>",
+        "content": "<p>දී ඇති ගැලීම් සටහන සලකන්න. ගැලීම් සටහන මගින් නිරූපණය කෙරෙන ඇල්ගොරිතමය පිළිබඳව පහත දැක්වෙන කවර ප්‍රකාශය සාවද්‍ය වේද?</p>[DIAGRAM:2011-p1-q21-flowchart]",
         "options": ["පරිශීලකයා –1 අගය ඇතුළු කළ විට එය නවතියි.", "පරිශීලකයා 5 අගය ඇතුළු කළ විට එය නවතියි.", "පරිශීලකයා 9 අගය ඇතුළු කළ විට එය, “ඔබ ඉතා සමීපයි.” යන පණිවිඩය දෙයි.", "පරිශීලකයා 6 අගය ඇතුළු කළ විට එය, “ඔබ ඉතා සමීපයි.” යන පණිවිඩය දෙයි.", "පරිශීලකයා ඇතුළු කළ අගය 8 නම්, ඔහුට වෙනත් අගයක් ඇතුළු කිරීමට එය ඉඩදෙයි."],
         "correctAnswer": 3,
         "relatedNoteId": "note-9-3-1"
@@ -227,35 +228,40 @@ export const paper2011_p1: Paper = {
           "SELECT Student.admissionNo, studentName, subjectCode, marksObtained FROM Student, Mark WHERE Student.admissionNo = admissionNo",
           "SELECT Student.admissionNo, studentName, subjectCode, marksObtained FROM Student, Mark WHERE admissionNo = Mark.admissionNo"
         ],
-        "correctAnswer": 1
+        "correctAnswer": 1,
+        "relatedNoteId": "note-8-6-0"
       },
       {
         "id": "pq-2011-p1-27",
         "questionNumber": 27,
         "content": "<p>ඩි මොර්ගන් න්‍යාය භාවිත කර F(x,y) = (x + y).(x + y') යන බූලියන් ප්‍රකාශනය සුළු කළ විට ප්‍රතිඵලය වනුයේ පහත දැක්වෙන කවරක් ද?</p>",
         "options": ["x", "y", "0", "1", "x, y"],
-        "correctAnswer": 1
+        "correctAnswer": 1,
+        "relatedNoteId": "note-4-2-1"
       },
       {
         "id": "pq-2011-p1-28",
         "questionNumber": 28,
-        "content": "<p>දී ඇති තාර්කික පරිපථය නිරූපනය කරනු ලබන්නේ පහත දැක්වෙන කවර බූලීය ප්‍රකාශනය මගින් ද?</p>[DIAGRAM:2011-p1-q28-logic-circuit]\n<p><b>devnote:</b> A logic circuit diagram. There are three inputs: A, B, and C. The first gate is a NOR gate with inputs A and B. The second gate is an AND gate with inputs B and C. The outputs of the NOR gate and the AND gate go into an OR gate. The final output is from this OR gate.</p>",
+        "content": "<p>දී ඇති තාර්කික පරිපථය නිරූපනය කරනු ලබන්නේ පහත දැක්වෙන කවර බූලීය ප්‍රකාශනය මගින් ද?</p>[DIAGRAM:2011-p1-q28-logic-circuit]",
         "options": ["(A + B)' + (B + C)", "(A + B)' + (B.C)", "(A' + B) + (B' + C)", "(A.B) + (B.C)", "(A' + B)' + (B.C)"],
-        "correctAnswer": 2
+        "correctAnswer": 2,
+        "relatedNoteId": "note-4-1-0"
       },
       {
         "id": "pq-2011-p1-29",
         "questionNumber": 29,
         "content": "<p>පහත දැක්වෙන ලක්ෂණ සලකන්න.</p><p>A - ඝනත්වය (Density)</p><p>B - ධාරිතාව (Capacity)</p><p>C - ආරක්ෂාව (Security)</p><p>D - පිරිවැය (Cost)</p><p>E - ප්‍රවේශ කාලය (Access time)</p><p>ඉහත ලක්ෂණ අතුරෙන් විවිධ වර්ගවල පරිගණක මතක වර්ගීකරණය සඳහා යොදාගැනෙන ප්‍රධාන ලක්ෂණ වනුයේ</p>",
         "options": ["B හා D පමණි", "A, B හා C පමණි", "B, D හා E පමණි", "A, B, C හා D පමණි", "A, B, D හා E පමණි"],
-        "correctAnswer": 5
+        "correctAnswer": 5,
+        "relatedNoteId": "note-2-4-0"
       },
       {
         "id": "pq-2011-p1-30",
         "questionNumber": 30,
         "content": "<p>පහත දැක්වෙන මතක වර්ග සලකන්න.</p><p>A - පඨනමාත්‍ර මතකය (Read Only Memory)</p><p>B - ද්විතියික ආචයනය (Secondary storage)</p><p>C - නිහිත මතකය (Cache memory)</p><p>D - සැනෙළි මතකය (Flash memory)</p><p>E - සසම්භාවී ප්‍රවේශ මතකය (Random Access Memory)</p><p>නෂ්‍ය මතක (Volatile memories) වශයෙන් සැලකිය හැක්කේ ඉහත සඳහන් කුමන ඒවා ද?</p>",
         "options": ["A හා B පමණි", "A හා C පමණි", "C හා D පමණි", "C හා E පමණි", "D හා E පමණි"],
-        "correctAnswer": 4
+        "correctAnswer": 4,
+        "relatedNoteId": "note-2-4-1"
       },
       {
         "id": "pq-2011-p1-31",
@@ -277,49 +283,56 @@ export const paper2011_p1: Paper = {
         "questionNumber": 33,
         "content": "<p>පහත දැක්වෙන ප්‍රකාශ සලකා බලන්න.</p><p>A - මතකයෙන් කියවීමේ කාල පමාව (Latency) නොගිණිය හැකි යැයි උපකල්පනය කිරීම.</p><p>B - ධූරාවලි ස්මරණ ව්‍යුහය (Hierarchical memory structure) භාවිත කිරීම.</p><p>C - සකසු ස්පන්ද සංඛ්‍යාතයෙහි (Processor clock speed) සීමාව පූර්වයෙන් දැකීමට නොහැකි වීම.</p><p>වොන් නියුමාන් (Vonn Neumann) නිර්මාණකරණය ඉක්මවන සේ තාක්ෂණික වර්ධනය වළක්වන ලද්දේ ඉහත දැක්වෙන කවරක් විසින් ද?</p>",
         "options": ["A පමණි", "B පමණි", "C පමණි", "A හා B පමණි", "A හා C පමණි"],
-        "correctAnswer": 5
+        "correctAnswer": 5,
+        "relatedNoteId": "note-2-2-0"
       },
       {
         "id": "pq-2011-p1-34",
         "questionNumber": 34,
         "content": "<p>පහත දැක්වෙන පරිගණක යෙදුම් සලකන්න.</p><p>A - සංචාරකයින්ට ඔවුන් දැනට සිටින ස්ථානය පදනම් කර ගනිමින් මඟ පෙන්වීම.</p><p>B - රථවාහන අභිරුචිකරණය (Customization of automobiles)</p><p>C - අන්තර්ජාල හරහා ප්‍රචාරණය (Advertising)</p><p>D - දේශීය පරිසර අභිරුචිකරණය (Customization of domestic environments)</p><p>සාර්වත්‍රවර්තී ආගණනය (Ubiquitous computing) මගින් වඩාත්ම ප්‍රතිලාභ ලබා ඇත්තේ ඉහත දැක්වෙන කවරක් ද?</p>",
         "options": ["A හා B පමණි", "B හා C පමණි", "A, B හා C පමණි", "A, B හා D පමණි", "B, C හා D පමණි"],
-        "correctAnswer": 4
+        "correctAnswer": 4,
+        "relatedNoteId": "note-13-1-0"
       },
       {
         "id": "pq-2011-p1-35",
         "questionNumber": 35,
         "content": "<p>පහත සඳහන් අයිතම සලකන්න:</p><p>A - වස්තු නැඹුරු (Object oriented)</p><p>B - ශීඝ්‍ර යෙදුම් සංවර්ධනය (Rapid Application Development)</p><p>C - සර්පිලාකාර (Spiral)</p><p>D - ව්‍යුහගත (Structured)</p><p>E - දියඇලි (Waterfall)</p><p>“.................., ..................... සහ ..................... යනු පද්ධති සංවර්ධන ක්‍රමවේද වේ.”</p><p>මෙම ප්‍රකාශයේ හිස්තැන් පිරවීම සඳහා වඩාත්ම සුදුසු වන්නේ ඉහත දැක්වෙන කවර ඒවා ද?</p>",
         "options": ["A, B හා C පමණි", "A, C හා D පමණි", "B, C හා D පමණි", "B, C හා E පමණි", "B, D හා E පමණි"],
-        "correctAnswer": 4
+        "correctAnswer": 4,
+        "relatedNoteId": "note-7-3-0"
       },
       {
         "id": "pq-2011-p1-36",
         "questionNumber": 36,
         "content": "<p>අන්තර්ජාලය පිළිබඳව පහත දැක්වෙන ප්‍රකාශ සලකා බලන්න.</p><p>A - අන්තර්ජාලය යනු ජාලවල ගෝලීය ජාලයකි.</p><p>B - අන්තර්ජාලය හා සම්බන්ධ වන පුද්ගලයන්ට හා සංවිධානවලට අන්තර්ජාලයේ හවුලේ පරිහරණය කරනු ලබන විශාල තොරතුරු ගබඩාවට ප්‍රවේශ විය හැකිය.</p><p>C - W3C යනු අන්තර්ජාලයේ භාරකාරත්වයයි.</p><p>D - දත්ත බාගත හැක්කේ File Transfer Protocol (FTP) මගින් පමණි.</p><p>E - ඕනෑම අයකුට අන්තර්ජාලයෙහි තොරතුරු ප්‍රසිද්ධියට පත් කිරීමට හෝ නව සේවා නිර්මාණය කිරීමට හෝ හැකි</p><p>ඉහත ඒවා අතුරෙන් කවර ප්‍රකාශ නිවැරදි වේද?</p>",
         "options": ["A, B හා D පමණි", "A, B හා E පමණි", "A, D හා E පමණි", "B, C හා D පමණි", "B, C හා E පමණි"],
-        "correctAnswer": 2
+        "correctAnswer": 2,
+        "relatedNoteId": "note-1-2-3"
       },
       {
         "id": "pq-2011-p1-37",
         "questionNumber": 37,
         "content": "<p>පහත දැක්වෙන පයිතන් (Python) දත්ත අයිතම සලකා බලන්න.</p><p>A - 15.2</p><p>B - [12, 'abc', 5.2]</p><p>C - {'name': 'Nimal', 'age': 18}</p><p>ඉහත A, B, C දත්ත අයිතමවල Python දත්ත ප්‍රරූප (Data types) පිළිවෙළින්</p>",
         "options": ["float, list, dictionary.", "integer, tuple, dictionary.", "float, list, tuple.", "integer, tuple, list.", "float, tuple, dictionary."],
-        "correctAnswer": 1
+        "correctAnswer": 1,
+        "relatedNoteId": "note-9-7-0"
       },
       {
         "id": "pq-2011-p1-38",
         "questionNumber": 38,
-        "content": "<p>HTML ලේඛනයක පහත දී ඇති කේත ඛණ්ඩයට (Code segment) අනුරූපවන නිවැරදි පිරිසැලසුම තෝරන්න.</p>[CODE:html]<ul>\n  <li>Fruits\n    <ul><li>Mango\n      <ul>\n        <li>Gira amba</li>\n        <li>Dampara</li></ul></li>\n      <li>Pineapple</li></li></ul>\n  <li>Vegetables</li>\n</ul>[/CODE][DIAGRAM:2011-p1-q38-options]\n<p><b>devnote:</b> Five images showing different renderings of a nested list. Option (1) correctly represents the HTML structure: 'Fruits' and 'Vegetables' at the top level. 'Mango' and 'Pineapple' under 'Fruits'. 'Gira amba' and 'Dampara' under 'Mango'.</p>",
+        "content": "<p>HTML ලේඛනයක පහත දී ඇති කේත ඛණ්ඩයට (Code segment) අනුරූපවන නිවැරදි පිරිසැලසුම තෝරන්න.</p>[CODE:html]<ul>\n  <li>Fruits\n    <ul><li>Mango\n      <ul>\n        <li>Gira amba</li>\n        <li>Dampara</li></ul></li>\n      <li>Pineapple</li></li></ul>\n  <li>Vegetables</li>\n</ul>[/CODE][DIAGRAM:2011-p1-q38-options]",
         "options": ["Image option 1", "Image option 2", "Image option 3", "Image option 4", "Image option 5"],
-        "correctAnswer": 1
+        "correctAnswer": 1,
+        "relatedNoteId": "note-10-4-0"
       },
       {
         "id": "pq-2011-p1-39",
         "questionNumber": 39,
         "content": "<p>පහත දැක්වෙන අයිතම සලකන්න.</p><p>A - radio</p><p>B - textarea</p><p>C - select</p><p>D - checkbox</p><p>E - textbox</p><p>ආකෘතියක (Form) ආදාන මුලිකාංගයක (Input element) අනුලක්ෂණ (Attribute) ලෙස යෙදිය හැකිවන්නේ කවරක් ද?</p>",
         "options": ["A, B හා C පමණි", "A, B හා D පමණි", "A, D හා E පමණි", "B, C හා D පමණි", "B, D හා E පමණි"],
-        "correctAnswer": 3
+        "correctAnswer": 3,
+        "relatedNoteId": "note-10-3-0"
       },
       {
         "id": "pq-2011-p1-40",
@@ -331,7 +344,7 @@ export const paper2011_p1: Paper = {
       {
         "id": "pq-2011-p1-41",
         "questionNumber": 41,
-        "content": "<p>පහත දැක්වෙන XML උපදේශාවලි (XML Scripts) සලකන්න.</p>[DIAGRAM:2011-p1-q41-xml-snippets]\n<p><b>devnote:</b> Four boxes (A, B, C, D) each containing a short XML script. Snippet A is a well-formed XML document with a root element `<students>`. Snippet B has a syntax error in an attribute. Snippet C is missing a root element. Snippet D has multiple syntax errors including unquoted attribute values and an invalid `</xml>` tag.</p><p>කාරකරීතිවලට අනුකූලව (Syntactically) නිවැරදි වන්නේ ඉහත දැක්වෙන කවර උපදේශාවලියන් ද?</p>",
+        "content": "<p>පහත දැක්වෙන XML උපදේශාවලි (XML Scripts) සලකන්න.</p>[DIAGRAM:2011-p1-q41-xml-snippets]\n<p>කාරකරීතිවලට අනුකූලව (Syntactically) නිවැරදි වන්නේ ඉහත දැක්වෙන කවර උපදේශාවලියන් ද?</p>",
         "options": ["A හා B පමණි", "A හා C පමණි", "A හා D පමණි", "B හා C පමණි", "C හා D පමණි"],
         "correctAnswer": 2
       },
@@ -340,56 +353,64 @@ export const paper2011_p1: Paper = {
         "questionNumber": 42,
         "content": "<p>මෙහෙයුම් පද්ධති පිළිබඳව පහත දැක්වෙන ප්‍රකාශ සලකා බලන්න.</p><p>A - උබුන්ටු (Ubuntu) යනු විවෘත ප්‍රභව (Open Source) මෙහෙයුම් පද්ධතියකි.</p><p>B - වින්ඩෝස් XP (Windows XP) යනු හිමිකම් සහිත (Proprietary) මෙහෙයුම් පද්ධතියකි.</p><p>C - ලිනක්ස් (Linux) යනු හිමිකම් සහිත මෙහෙයුම් පද්ධතියකි.</p><p>ඉහත ප්‍රකාශ අතුරෙන් සත්‍ය වන්නේ</p>",
         "options": ["A පමණි", "B පමණි", "C පමණි", "A හා B පමණි", "A හා C පමණි"],
-        "correctAnswer": 4
+        "correctAnswer": 4,
+        "relatedNoteId": "note-1-3-3"
       },
       {
         "id": "pq-2011-p1-43",
         "questionNumber": 43,
         "content": "<p>ER සටහන් පිළිබඳව පහත දැක්වෙන ප්‍රකාශ සලකා බලන්න.</p><p>A - ER සටහනක භූතාර්ථ (Entities) සහ සම්බන්ධතා (Relationships) ඇත.</p><p>B - සියලු සම්බන්ධතාවල ගණනීයතාව (Cardinality) සැමවිටම එකට එක (One-to-One) විය යුතුය.</p><p>C - භූතාර්ථවලට අනුලක්ෂණ (Attributes) තිබිය හැකිය.</p><p>D - ඒවායේ ද්විමය (Binary) සහ තෘතීය (Teritary) සම්බන්ධතා තිබිය හැකිය.</p><p>ඉහත ප්‍රකාශ අතුරෙන් නිවැරදි වන්නේ කවර ඒවා ද?</p>",
         "options": ["A හා D පමණි", "B හා C පමණි", "B හා D පමණි", "A, C හා D පමණි", "B, C හා D පමණි"],
-        "correctAnswer": 4
+        "correctAnswer": 4,
+        "relatedNoteId": "note-8-2-0"
       },
       {
         "id": "pq-2011-p1-44",
         "questionNumber": 44,
         "content": "<p>භාෂා පරිවර්තක පිළිබඳව පහත දැක්වෙන ප්‍රකාශ සලකා බලන්න.</p><p>A - අර්ථ වින්‍යායකය (Interpreters) මගින් සමස්ත ප්‍රභව (Source) ක්‍රමලේඛයම වස්තු (Object) ක්‍රමලේඛයකට එකවර පරිවර්තනය කරනු ලැබේ.</p><p>B - සම්පාදක (Compilers) මගින් සමස්ත ප්‍රභව ක්‍රමලේඛයම වස්තු ක්‍රමලේඛයකට එකවර හරවනු ලැබේ.</p><p>C - ඉහළ මට්ටමේ භාෂාවලින් ලියන ලද ක්‍රමලේඛ ආකෘතික (Typical) පරිගණකයක් තුළ ක්‍රියාත්මක කිරීම සඳහා භාෂා පරිවර්තක අවශ්‍ය නොවේ.</p><p>ඉහත ප්‍රකාශ අතුරෙන් සත්‍ය වන්නේ</p>",
         "options": ["A පමණි", "B පමණි", "C පමණි", "A හා B පමණි", "B හා C පමණි"],
-        "correctAnswer": 2
+        "correctAnswer": 2,
+        "relatedNoteId": "note-9-5-0"
       },
       {
         "id": "pq-2011-p1-45",
         "questionNumber": 45,
         "content": "<p>ක්‍රමලේඛ භාෂා පිළිබඳව පහත දැක්වෙන ප්‍රකාශ සලකා බලන්න.</p><p>A - C ක්‍රමලේඛ භාෂාව, පළමුවන පරම්පරාවේ (1GL) භාෂාවකි.</p><p>B - Assembly භාෂාව දෙවන පරම්පරාවේ (2GL) භාෂාවකි.</p><p>C - Python දෙවන පරම්පරාවේ (2GL) භාෂාවකි.</p><p>ඉහත ප්‍රකාශ අතුරෙන් සත්‍ය වන්නේ කුමක් ද?</p>",
         "options": ["A පමණි", "B පමණි", "C පමණි", "A හා B පමණි", "B හා C පමණි"],
-        "correctAnswer": 2
+        "correctAnswer": 2,
+        "relatedNoteId": "note-9-4-0"
       },
       {
         "id": "pq-2011-p1-46",
         "questionNumber": 46,
         "content": "<p>ක්‍රමලේඛයකට අයත් පහත දැක්වෙන ප්‍රකාශ සලකා බලන්න.</p><p>A - # This is a comment.</p><p>B - // This is a comment.</p><p>C - /* This is a comment. */</p><p>D - a=1 # This is a comment.</p><p>E - # Initial value of a=1</p><p>ඉහත දැක්වෙන ඒවා අතුරෙන් කාරක රීතිවලට අනුකූලව (Syntactically) නිවැරදි පයිතන් (Python) ප්‍රකාශ වන්නේ මොනවා ද?</p>",
         "options": ["A හා D පමණි", "C හා E පමණි", "A, D හා E පමණි", "B, C හා D පමණි", "C, D හා E පමණි"],
-        "correctAnswer": 3
+        "correctAnswer": 3,
+        "relatedNoteId": "note-9-7-0"
       },
       {
         "id": "pq-2011-p1-47",
         "questionNumber": 47,
-        "content": "<p>පහත දැක්වෙන පැවරුම් ප්‍රකාශ සලකා බලන්න.</p><p>A - a = 'Nimal's address'</p><p>B - a = \"Nimal's address\"</p><p>C - a, b, c = 1</p><p>D - a, b, c = 1, 2, 'string'</p><p>E - a = b = c = 1</p><p>ඉහත දැක්වෙන ඒවා අතුරෙන් කාරක රීතිවලට අනුකූලව (Syntactically) නිවැරදි පයිතන් (Python) ප්‍රකාශ වන්නේ මොනවා ද?</p>",
+        "content": "<p>පහත දැක්වෙන පැවරුම් ප්‍රකාශ සලකා බලන්න.</p><p>A - a, b = \"Nimal\", 30</p><p>B - a, b = 1</p><p>C - a = b = 1</p><p>D - a = True</p><p>E - a = true</p><p>ඉහත දැක්වෙන ඒවා අතුරෙන් කාරක රීතිවලට අනුකූලව (Syntactically) නිවැරදි පයිතන් (Python) ප්‍රකාශ වන්නේ මොනවා ද?</p>",
         "options": ["A හා C පමණි", "B හා D පමණි", "A, C හා E පමණි", "B, D හා E පමණි", "C, D හා E පමණි"],
-        "correctAnswer": 4
+        "correctAnswer": 4,
+        "relatedNoteId": "note-9-7-0"
       },
       {
         "id": "pq-2011-p1-48",
         "questionNumber": 48,
         "content": "<p>පහත දැක්වෙන අසම්පූර්ණ පයිතන් (Python) ක්‍රමලේඛය සලකන්න:</p>[CODE:python]data=[5, 1, 23, 10]\ndatacount = len(data)\nfor i in range(datacount-1):\n  for k in range (i, datacount):\n    # EMPTY LINE FOR THE CONDITION\n    temp = data[i]\n    data[i],data[k] =data[k],temp\nfor i in range(datacount):\n  print (data[i])[/CODE]<p>‘data’ නැමැති දත්ත ව්‍යුහය තුළ ඇති දත්ත අයිතම ආරෝහණ පටිපාටියට මුද්‍රණය කිරීම සඳහා හිස් පේළියෙහි අන්තර්ගත කළ යුත්තේ පහත දැක්වෙන කවර පයිතන් (Python) ප්‍රකාශය ද?</p>",
         "options": ["if data[i] < data[k]:", "if data[i] > data[k]:", "if data[i] = data[k]:", "if data[i] < data[k]", "if data[i] > data[k]"],
-        "correctAnswer": 2
+        "correctAnswer": 2,
+        "relatedNoteId": "note-9-13-0"
       },
       {
         "id": "pq-2011-p1-49",
         "questionNumber": 49,
         "content": "<p>පහත දැක්වෙන පයිතන් (Python) ක්‍රමලේඛය සලකන්න.</p>[CODE:python]data = [5, 1, 23, 10, -3]\ndef fun(a):\n  i, c=1, a[0]\n  while i < len(a):\n    if(a[i] > c):\n      c=a[i]\n    i=i+i\n  return c\nprint (fun(data))[/CODE]<p>පහත දැක්වෙන ඒවා අතුරෙන් මෙම වැඩසටහනෙහි ප්‍රතිදානය (Output) කුමක් ද?</p>",
         "options": ["-3", "1", "5", "10", "23"],
-        "correctAnswer": 5
+        "correctAnswer": 5,
+        "relatedNoteId": "note-9-8-5"
       },
       {
         "id": "pq-2011-p1-50",
@@ -397,12 +418,13 @@ export const paper2011_p1: Paper = {
         "content": "<p>පහත දැක්වෙන පයිතන් (Python) ක්‍රමලේඛය සලකන්න.</p>[CODE:python]f1 = open('input.txt','r')\nf2 = open('output.txt', 'w')\nline = f1.readline()\nwhile (line):\n  data = (line.strip()).split(\",\")\n  total = float(data[1]) + float(data[2])\n  f2.write('{},{},{},{}\\n'.format(data[0],data[1],data[2],total))\n  line = f1.readline()\nf1.close()\nf2.close()[/CODE]<p>“input.txt” ගොනුවෙහි අන්තර්ගතය පහත දී ඇත.</p><p>Nimal,30,60</p><p>Saman,80,45</p><p>Upali,100,80</p><p>වැඩසටහන ක්‍රියාත්මක කිරීමෙන් පසුව “output.txt” ගොනුවෙහි අන්තර්ගතය කුමක් වේ ද?</p>",
         "options": [
           "Nimal\nSaman\nUpali",
-          "Nimal,30,60\nSaman,80,45\nUpali,100,80",
+          "Nimal - 90\nSaman - 125\nUpali - 180",
           "Nimal,30,60,90\nSaman,80,45,125\nUpali,100,80,180",
           "Nimal,30,60,90.0\nSaman,80,45,125.0\nUpali,100,80,180.0",
           "Nimal - 90 Saman - 125 Upali - 180"
         ],
-        "correctAnswer": 4
+        "correctAnswer": 4,
+        "relatedNoteId": "note-9-11-0"
       }
     ]
   }

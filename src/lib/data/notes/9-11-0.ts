@@ -34,6 +34,7 @@ with open("myfile.txt", "r") as f:
 \`} />
     `,
     tags: ["file handling", "python", "io"],
-    relatedQuestions: ["pq-2020-p1-41", "pq-2024-p1-42"],
+    relatedQuestions: ["pq-2020-p1-41", "pq-2024-p1-42", {id: "pq-2011-p1-50"}],
 };
 
+    

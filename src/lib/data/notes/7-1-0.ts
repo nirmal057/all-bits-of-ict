@@ -61,7 +61,9 @@ export const note_7_1_0: Note = {
       </table></div>
     `,
     tags: ["system concepts", "open systems", "closed systems", "physical systems", "abstract systems"],
-    relatedQuestions: [{ id: "pq-2011-p1-11" }],
+    relatedQuestions: [{ id: "pq-2011-p1-11" }, { id: "pq-2012-p1-10"}],
 };
+
+    
 
     

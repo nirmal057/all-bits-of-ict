@@ -42,9 +42,12 @@ export const note_9_4_0: Note = {
       </ul>
     `,
     tags: ["programming paradigms", "imperative", "declarative", "object-oriented", "procedural"],
-    relatedQuestions: [{id: "pq-2021-p1-23"}]
+    relatedQuestions: [{id: "pq-2021-p1-23"}, {id: "pq-2011-p1-45"}]
 };
 
   
 
 
+
+
+    
