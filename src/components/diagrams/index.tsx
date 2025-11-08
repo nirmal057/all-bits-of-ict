@@ -4,6 +4,9 @@ import { VonNeumannArchitectureDiagram } from './von-neumann-architecture';
 import { ControlFlowStructuresDiagram } from './control-flow-structures';
 import { PastPaperDiagram } from './past-paper-diagrams';
 import { BigDataVisualization } from './big-data-visualization';
+import { LogicGate2011P1Q28 } from './logic-gate-2011-p1-q28';
+import { ListRendering2011P1Q38 } from './list-rendering-2011-p1-q38';
+import { XmlSnippets2011P1Q41 } from './xml-snippets-2011-p1-q41';
 
 // This is a mapping from string identifiers to React components.
 // It's used in NoteView.tsx to dynamically render components
@@ -13,6 +16,9 @@ export const componentMap: Record<string, React.ComponentType<any>> = {
     'diagram-von-neumann-architecture': VonNeumannArchitectureDiagram,
     'diagram-control-flow-structures': ControlFlowStructuresDiagram,
     'diagram-big-data-visualization': BigDataVisualization,
+    '2011-p1-q28-logic-circuit': LogicGate2011P1Q28,
+    '2011-p1-q38-options': ListRendering2011P1Q38,
+    '2011-p1-q41-xml-snippets': XmlSnippets2011P1Q41,
 };
 
 // Add specific past paper diagrams to the map
