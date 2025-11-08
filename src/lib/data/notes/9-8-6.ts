@@ -47,4 +47,7 @@ for character in message:
 \`}/>
     `,
     tags: ["control structures", "repetition", "looping", "for", "python", "range"],
+    relatedQuestions: [{id:"pq-2012-p1-47"}],
 };
+
+    

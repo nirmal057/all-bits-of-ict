@@ -29,7 +29,7 @@ while count <= 5:
     # IMPORTANT: Update the counter to avoid an infinite loop
     count = count + 1 # or count += 1
 
-print("Loop finished!")\`} />
+print("Loop finished!")\`}/>
 
       <h4 class="mt-4">උදාහරණය 2: 10 සිට 0 දක්වා ආපසු ගණන් කිරීම</h4>
        <Activity id="python-sandbox" code={\`# Countdown from 10
@@ -40,7 +40,7 @@ while countdown >= 0:
     print(countdown)
     countdown = countdown - 1
 
-print("Blast off!")\`} />
+print("Blast off!")\`}/>
 
     <h4 class="mt-4">උදාහරණය 3: පරිශීලක ආදානයක් මත පදනම් වූ ලූපය</h4>
     <p>පරිශීලකයා 'quit' ලෙස යතුරුලියනය කරන තුරු ඔවුන්ගෙන් ආදාන ලබා ගන්නා වැඩසටහනකි.</p>
@@ -62,10 +62,12 @@ while command != "quit":
         print(f"You entered: {command}")
 
 print("Goodbye!")
-\`} />
+\`}/>
     `,
     tags: ["control structures", "repetition", "looping", "while", "python"],
-    relatedQuestions: [{id: "pq-2020-p1-40"}, {id: "pq-2011-p1-49"}]
+    relatedQuestions: [{id: "pq-2020-p1-40"}, {id: "pq-2011-p1-49"}, {id: "pq-2012-p1-49"}]
 };
+
+    
 
     

@@ -45,5 +45,7 @@ export const note_1_2_5: Note = {
       <Activity id="activity-ergonomics-quiz" />
     `,
     tags: ["ergonomics", "health", "rsi", "eye strain", "computer vision syndrome"],
-    relatedQuestions: []
+    relatedQuestions: [{id:"pq-2012-p2-A1"}]
 };
+
+    

@@ -91,7 +91,9 @@ export const note_2_1_1: Note = {
       </div>
     `,
     tags: ["history", "evolution", "abacus", "pascaline", "babbage"],
-    relatedQuestions: [{ id: "pq-2011-p1-1" }]
+    relatedQuestions: [{ id: "pq-2011-p1-1" }, {id: "pq-2012-p1-1"}]
 };
+
+    
 
     

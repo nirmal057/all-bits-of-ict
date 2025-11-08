@@ -59,5 +59,7 @@ my_dict["subject"] = "ICT"
 print("After adding subject:", my_dict)\`} />
     `,
     tags: ["data structures", "python", "lists", "tuples", "dictionaries", "strings"],
-    relatedQuestions: ["pq-2022-p1-40", "pq-2023-p1-42", "pq-2023-p1-44", "pq-2020-p1-36", "pq-2020-p1-37"],
+    relatedQuestions: ["pq-2022-p1-40", "pq-2023-p1-42", "pq-2023-p1-44", "pq-2020-p1-36", "pq-2020-p1-37", {id: "pq-2012-p1-46"}],
 };
+
+    

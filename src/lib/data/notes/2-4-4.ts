@@ -38,5 +38,7 @@ export const note_2_4_4: Note = {
       </ul>
     `,
     tags: ["secondary storage", "optical storage", "cd", "dvd", "blu-ray"],
-    relatedQuestions: [],
+    relatedQuestions: [{id:"pq-2012-p1-3"}],
 };
+
+    

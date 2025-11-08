@@ -1,3 +1,4 @@
+
 import type { Note } from "../../types";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
@@ -48,5 +49,7 @@ export const note_2_1_5: Note = {
       </div>
     `,
     tags: ["classification", "purpose", "special purpose", "general purpose"],
-    relatedQuestions: [],
+    relatedQuestions: [{id:"pq-2012-p1-12"}],
 };
+
+    

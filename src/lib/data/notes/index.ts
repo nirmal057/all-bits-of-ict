@@ -1,5 +1,4 @@
 
-
 import type { Note } from "../../types";
 import { note_1_1_0 } from "./1-1-0";
 import { note_1_1_1 } from "./1-1-1";
@@ -318,3 +317,5 @@ export const notes: Note[] = [
     note_13_3_0,
     tool_mindmap_1_1,
 ];
+
+    
