@@ -1,10 +1,11 @@
+
 import type { Paper, StructuredQuestion } from "../../types";
 
 const partA: StructuredQuestion[] = [
     {
       id: "al-2011-p2-1a",
       questionNumber: "1(a)",
-      content: "<p>ප්‍රථම පරිගණක පරම්පරා හතර සඳහා භාවිත කර ඇති ප්‍රධාන තාක්ෂණ සඳහන් කරන්න.</p>",
+      content: `<p>ප්‍රථම පරිගණක පරම්පරා හතර සඳහා භාවිත කර ඇති ප්‍රධාන තාක්ෂණ සඳහන් කරන්න.</p>`,
       totalMarks: 0,
       questionType: "structured",
       relatedNoteId: "note-2-1-2",
@@ -14,7 +15,7 @@ const partA: StructuredQuestion[] = [
     {
       id: "al-2011-p2-1b",
       questionNumber: "1(b)",
-      content: "<p>ක්‍රමලේඛ ක්‍රියාත්මක වීමේදී භාවිත වන ආහරණ - ක්‍රියාකරවුම් චක්‍රය (Fetch-execute cycle) නිරූපණය කිරීමට රූපසටහනක් අඳින්න.</p>",
+      content: `<p>ක්‍රමලේඛ ක්‍රියාත්මක වීමේදී භාවිත වන ආහරණ - ක්‍රියාකරවුම් චක්‍රය (Fetch-execute cycle) නිරූපණය කිරීමට රූපසටහනක් අඳින්න.</p>`,
       totalMarks: 0,
       questionType: "structured",
       relatedNoteId: "note-2-2-5",
@@ -24,7 +25,7 @@ const partA: StructuredQuestion[] = [
     {
       id: "al-2011-p2-1c",
       questionNumber: "1(c)",
-      content: "<p>බිටු අටේ (8-bit) දෙකෙහි අනුපූරක (Two's complement) අංක ගණිතය මගින් 5+(−3) ආගණනය කරන අයුරු පෙන්වන්න. වැඩිම වෙසෙසි බිටුව (Most significant bit) මගින් උත්පාදනය වූ ආනීතය (Carry) සමග ඔබ කටයුතු කරන ආකාරය පැහැදිලි කරන්න.</p>",
+      content: `<p>බිටු අටේ (8-bit) දෙකෙහි අනුපූරක (Two's complement) අංක ගණිතය මගින් 5+(−3) ආගණනය කරන අයුරු පෙන්වන්න. වැඩිම වෙසෙසි බිටුව (Most significant bit) මගින් උත්පාදනය වූ ආනීතය (Carry) සමග ඔබ කටයුතු කරන ආකාරය පැහැදිලි කරන්න.</p>`,
       totalMarks: 0,
       questionType: "structured",
       relatedNoteId: "note-3-1-3",
@@ -262,7 +263,7 @@ const partB: StructuredQuestion[] = [
             id: "al-2011-p2-b-8d",
             label: "(d)",
             marks: 0,
-            content: "<p>ඔබ නව ජංගම දුරකථනයක් මිලට ගැනීමට සැලසුම් කරන්නේ යැයි ද එහි ක්‍රියාකාරිත්වය පරීක්ෂා කිරීමට කැමැත්තෙන් සිටින්නේ යැයි ද සිතන්න. මෙම ක්‍රියාවලියේදී කਾਲ මංජුසා පිරික්සුම (Black Box testing) යොදාගත හැකිවන්නේ කෙසේදැයි විස්තර කරන්න.</p>",
+            content: "<p>ඔබ නව ජංගම දුරකථනයක් මිලට ගැනීමට සැලසුම් කරන්නේ යැයි ද එහි ක්‍රියාකාරිත්වය පරීක්ෂා කිරීමට කැමැත්තෙන් සිටින්නේ යැයි ද සිතන්න. මෙම ක්‍රියාවලියේදී කාල මංජුසා පිරික්සුම (Black Box testing) යොදාගත හැකිවන්නේ කෙසේදැයි විස්තර කරන්න.</p>",
             "relatedNoteId": "note-7-8-0"
           }
         ]
@@ -337,9 +338,42 @@ const partB: StructuredQuestion[] = [
           }
         ]
     }
-]
+];
+
+export const paper2011_p2: Paper = {
+    id: "al-ict-paper-2011-p2",
+    title: "A/L ICT Paper II - 2011",
+    examName: {
+      sinhala: "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය",
+      tamil: "கல்விப் பொதுத் தராதரப் பத்திர (உயர் தர)ப் பரீட்சை",
+      english: "General Certificate of Education (Adv. Level) Examination",
+    },
+    year: 2011,
+    issuer: {
+      sinhala: "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
+      tamil: "இலங்கைப் பரீட்சைத் திணைக்களம்",
+      english: "Department of Examinations, Sri Lanka"
+    },
+    subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය",
+    subjectCode: 20,
+    time: {
+        sinhala: "පැය තුනයි",
+        tamil: "மூன்று மணித்தியாலம்",
+        english: "Three hours"
+    },
+    content: {
+      title: "Paper II",
+       partA: {
+        title: "Part A - Structured Essay",
+        instructions: "Answer all questions on this paper itself.",
+        questions: partA
+      },
+      partB: {
+        title: "Part B - Essay",
+        instructions: "Answer any four questions only.",
+        questions: partB
+      }
     }
-  }
 };
 
     

@@ -322,7 +322,7 @@ export const paper2011_p1: Paper = {
       {
         "id": "pq-2011-p1-38",
         "questionNumber": 38,
-        "content": "<p>HTML ලේඛනයක පහත දී ඇති කේත ඛණ්ඩයට (Code segment) අනුරූපවන නිවැරදි පිරිසැලසුම තෝරන්න.</p>[CODE:html]<ul>\n  <li>Fruits\n    <ul><li>Mango\n      <ul>\n        <li>Gira amba</li>\n        <li>Dampara</li></ul></li>\n      <li>Pineapple</li></li></ul>\n  <li>Vegetables</li>\n</ul>[/CODE]<Component id=\"2011-p1-q38-options\" />",
+        "content": "<p>HTML ලේඛනයක පහත දී ඇති කේත ඛණ්ඩයට (Code segment) අනුරූපවන නිවැරදි පිරිසැලසුම තෝරන්න.</p><Component id=\"2011-p1-q38-options\" />",
         "options": ["1", "2", "3", "4", "5"],
         "correctAnswer": 1,
         "relatedNoteId": "note-10-4-0"
