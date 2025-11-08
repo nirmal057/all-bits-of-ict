@@ -238,6 +238,30 @@
     }
   }
 
+  /* Paper Question Layout Improvements */
+    .structured-question .question-main .question-number {
+        @apply text-base font-bold;
+    }
+    .structured-question .question-main .question-intro {
+        @apply text-base;
+    }
+
+    .sub-question {
+        @apply mt-6 pl-4;
+    }
+
+    .sub-question-header {
+        @apply flex items-start gap-3;
+    }
+    .sub-question .sub-label {
+        @apply text-sm font-semibold;
+    }
+    .sub-question .sub-content {
+        @apply flex-grow text-sm;
+    }
+    .marks-inline {
+        @apply text-xs font-semibold text-primary ml-2;
+    }
 }
 
 @layer utilities {
@@ -324,6 +348,7 @@ pre {
 }
 
   
+
 
 
 

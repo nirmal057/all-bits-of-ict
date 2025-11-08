@@ -1,3 +1,4 @@
+
 import type { Paper } from "../../types";
 
 export const paper2019_p1: Paper = {
@@ -44,7 +45,7 @@ export const paper2019_p1: Paper = {
           questionNumber: 2,
           content: "<p>පරිගණකයකට ලබා දී ඇති විදුලි බලය විසන්ධි කළ විට පහත කුමන දෘඪාංග සංරචකවල ඇති දත්ත අහිමි වේ ද?</p><p>A - රෙජිස්තර</p><p>B - නිහිත මතක</p><p>C - ප්‍රධාන මතකය</p>",
           options: [
-            "A හි පමණි",
+            "A පමණි",
             "A සහ B හි පමණි",
             "A සහ C හි පමණි",
             "B සහ C හි පමණි",
@@ -402,7 +403,7 @@ export const paper2019_p1: Paper = {
         {
           id: "pq-2019-p1-29",
           questionNumber: 29,
-          content: "<p>පහත දැක්වෙන SQL ප්‍රකාශය සලකන්න.</p><pre><code>Alter table subject add primary key (Subject_Id);</code></pre><p>මෙම SQL ප්‍රකාශය සම්බන්ධව පහත සඳහන් කුමක් සාවද්‍ය වේ ද?</p>",
+          content: "<p>පහත දැක්වෙන SQL ප්‍රකාශය සලකන්න.</p><pre><code>Alter table subject add primary key (Subject_Id);</code></pre><p>මෙම SQL ප්‍රකාශය සම්බන්ධයෙන් පහත සඳහන් කුමක් සාවද්‍ය වේ ද?</p>",
           options: ["එය subject නම් වන වගුවට ප්‍රාථමික යතුරු සංරෝධකයක් එකතු කරයි.", "subject නමින් වන වගුව මේ වන විට පැවතිය යුතු ය.", "Subject_Id නම් ක්ෂේත්‍රය අභිශුන්‍ය (null) නොවිය යුතු ය.", "එය Subject_Id නම් වූ ප්‍රාථමික යතුරක් සහිත subject නම් වූ වගුවක් නිර්මාණය කරයි.", "subject වගුවෙහි Subject_Id නම් ක්ෂේත්‍රයෙහි ඇති අගයන් පුණර්කරණය (repeat) විය නොහැක."],
           correctAnswer: 4,
           relatedNoteId: "note-8-6-0",
@@ -466,7 +467,7 @@ export const paper2019_p1: Paper = {
         {
           id: "pq-2019-p1-37",
           questionNumber: 37,
-          content: "<p>පහත දැක්වෙන පයිතන් කේත ඛණ්ඩයෙහි ප්‍රතිදානය කුමක් ද?</p><pre><code>S = \\"corona virus pandemic\\"\\nV = \\"aeiou\\"\\ncount = 0\\nfor i in range(len(S)):\\n  if (S[i] in V):\\n    count = count + 1\\nprint(count)</code></pre>",
+          content: "<p>පහත දැක්වෙන පයිතන් කේත ඛණ්ඩයෙහි ප්‍රතිදානය කුමක් ද?</p><pre><code>S = \"corona virus pandemic\"\\nV = \"aeiou\"\\ncount = 0\\nfor i in range(len(S)):\\n  if (S[i] in V):\\n    count = count + 1\\nprint(count)</code></pre>",
           options: ["0", "5", "8", "19", "21"],
           correctAnswer: 3,
           relatedNoteId: "note-9-10-0",
@@ -482,7 +483,7 @@ export const paper2019_p1: Paper = {
         {
           id: "pq-2019-p1-39",
           questionNumber: 39,
-          content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ආදානය 100 විට, ප්‍රතිදානය කුමක්ද?</p><pre><code>n = int(input())\\nif (n > 0):\\n  m = \\"Z\\"\\n  if (n > 10):\\n    if (n > 100):\\n      m = \\"A\\"\\n    elif (n < 50):\\n      m = \\"B\\"\\n    else:\\n      m = \\"C\\"\\n  else:\\n    m = \\"D\\"\\nprint(m)</code></pre>",
+          content: "<p>පහත දැක්වෙන පයිතන් කේතයේ ආදානය 100 විට, ප්‍රතිදානය කුමක්ද?</p><pre><code>n = int(input())\\nif (n > 0):\\n  m = \"Z\"\\n  if (n > 10):\\n    if (n > 100):\\n      m = \"A\"\\n    elif (n < 50):\\n      m = \"B\"\\n    else:\\n      m = \"C\"\\n  else:\\n    m = \"D\"\\nprint(m)</code></pre>",
           options: ["A", "B", "C", "D", "Z"],
           correctAnswer: 3,
           relatedNoteId: "note-9-8-4",
@@ -498,7 +499,7 @@ export const paper2019_p1: Paper = {
         {
           id: "pq-2019-p1-41",
           questionNumber: 41,
-          content: "<p>පහත දැක්වෙන පයිතන් ක්‍රමලේඛය සලකන්න.</p><pre><code>f1 = open(\\"inFile.txt\\", \\"r\\")\\nf2 = open(\\"outFile.txt\\", \\"w\\")\\ncheckString = \\"No\\"\\nfor line in f1:\\n  if (checkString not in line):\\n    f2.write(line)\\nf1.close()\\nf2.close()</code></pre><p>ඉහත ක්‍රමලේඛය සම්බන්ධයෙන් පහත කවර ප්‍රකාශ සත්‍ය වේ ද?<br/>A - ආදාන ගොනුවේ (inFile.txt) අන්තර්ගතය, වරකට එක පේළිය බැගින්, ලූපයක් තුළ පරීක්ෂාවකට බඳුන් වේ (processed).<br/>B - එක ගොනුවක මුළු අන්තර්ගතය, තවත් ගොනුවක ලියැවේ.<br/>C - ගොනු දෙකෙන් එක ගොනුවක් හෝ නොමැති විට, ක්‍රමලේඛය එහි මුල් පේළි දෙක ක්‍රියාත්මක කිරීමේදී නතර වී ඉවත්වීම (stop and exit) සිදු වේ.</p>",
+          content: "<p>පහත දැක්වෙන පයිතන් ක්‍රමලේඛය සලකන්න.</p><pre><code>f1 = open(\"inFile.txt\", \"r\")\\nf2 = open(\"outFile.txt\", \"w\")\\ncheckString = \"No\"\\nfor line in f1:\\n  if (checkString not in line):\\n    f2.write(line)\\nf1.close()\\nf2.close()</code></pre><p>ඉහත ක්‍රමලේඛය සම්බන්ධයෙන් පහත කවර ප්‍රකාශ සත්‍ය වේ ද?<br/>A - ආදාන ගොනුවේ (inFile.txt) අන්තර්ගතය, වරකට එක පේළිය බැගින්, ලූපයක් තුළ පරීක්ෂාවකට බඳුන් වේ (processed).<br/>B - එක ගොනුවක මුළු අන්තර්ගතය, තවත් ගොනුවක ලියැවේ.<br/>C - ගොනු දෙකෙන් එක ගොනුවක් හෝ නොමැති විට, ක්‍රමලේඛය එහි මුල් පේළි දෙක ක්‍රියාත්මක කිරීමේදී නතර වී ඉවත්වීම (stop and exit) සිදු වේ.</p>",
           options: ["A පමණි", "B පමණි", "A සහ B පමණි", "A සහ C පමණි", "A, B සහ C සියල්ලම"],
           correctAnswer: 4,
           relatedNoteId: "note-9-11-0",
@@ -522,7 +523,7 @@ export const paper2019_p1: Paper = {
         {
           id: "pq-2019-p1-44",
           questionNumber: 44,
-          content: "<p>පහත PHP කේත කොටසෙන් බලාපොරොත්තු වන ප්‍රතිදානය කුමක් ද?</p><pre><code>&lt;?php\\n$one = \\"Welcome\\";\\n$two = \\"2020\\";\\necho $one.$two ;\\n?&gt;</code></pre>",
+          content: "<p>පහත PHP කේත කොටසෙන් බලාපොරොත්තු වන ප්‍රතිදානය කුමක් ද?</p><pre><code>&lt;?php\\n$one = \"Welcome\";\\n$two = \"2020\";\\necho $one.$two ;\\n?&gt;</code></pre>",
           options: ["Welcome.2020", "Welcome2020", "Welcome 2020", "Welcome;2020;", "Welcome.2020;"],
           correctAnswer: 2,
           relatedNoteId: "note-10-7-0",
@@ -546,8 +547,8 @@ export const paper2019_p1: Paper = {
         {
           id: "pq-2019-p1-47",
           questionNumber: 47,
-          content: "<p>පහත HTML කේත පේළිය සලකන්න:<br/><code>&lt;a href=\\"#PartA\\"&gt; Go to Part A &lt;/a&gt;</code><br/>ඉහත කේත පේළියේ ප්‍රතිඵලය පහත වගුවේ කුමන පේළියෙන් විස්තර කෙරේ ද?</p>",
-          options: ["#PartA | \\"Go to Part A\\" ලෙස නම් කළ නව වෙබ් පිටුවකට", "#PartA | \\"Go to Part A\\" Id ලෙස නම් කළ එම වෙබ් පිටුවේම වෙනත් කොටසකට", "Go to Part A | \\"#PartA\\" ලෙස නම් කළ නව වෙබ් පිටුවකට", "Go to Part A | \\"#PartA\\" Id ලෙස නම් කළ එම වෙබ් පිටුවේම තවත් කොටසකට", "Go to Part A | \\"Part A\\" Id ලෙස නම් කළ එම වෙබ් පිටුවේම තවත් කොටසකට"],
+          content: "<p>පහත HTML කේත පේළිය සලකන්න:<br/><code>&lt;a href=\"#PartA\"&gt; Go to Part A &lt;/a&gt;</code><br/>ඉහත කේත පේළියේ ප්‍රතිඵලය පහත වගුවේ කුමන පේළියෙන් විස්තර කෙරේ ද?</p>",
+          options: ["#PartA | \"Go to Part A\" ලෙස නම් කළ නව වෙබ් පිටුවකට", "#PartA | \"Go to Part A\" Id ලෙස නම් කළ එම වෙබ් පිටුවේම වෙනත් කොටසකට", "Go to Part A | \"#PartA\" ලෙස නම් කළ නව වෙබ් පිටුවකට", "Go to Part A | \"#PartA\" Id ලෙස නම් කළ එම වෙබ් පිටුවේම තවත් කොටසකට", "Go to Part A | \"Part A\" Id ලෙස නම් කළ එම වෙබ් පිටුවේම තවත් කොටසකට"],
           correctAnswer: 5,
           relatedNoteId: "note-10-4-0",
         },
@@ -578,3 +579,5 @@ export const paper2019_p1: Paper = {
       ]
     }
   };
+
+    

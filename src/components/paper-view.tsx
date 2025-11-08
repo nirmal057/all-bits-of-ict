@@ -2,7 +2,7 @@
 "use client";
 
 import React from 'react';
-import type { Paper, PaperI, PaperII, MCQQuestion, StructuredQuestion, PaperPart, MarkingComponent, Note } from "@/lib/types";
+import type { Paper, PaperI, PaperII, MCQQuestion, StructuredQuestion, PaperPart, MarkingComponent, Note, SubQuestion } from "@/lib/types";
 import { Button } from "./ui/button";
 import { Link, CheckCircle, XCircle, RefreshCcw, Award } from "lucide-react";
 import { RadioGroup, RadioGroupItem } from './ui/radio-group';
@@ -26,13 +26,13 @@ import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from './ui/t
 import { CodeBlock } from './ui/code-block';
 
 const parseQuestionContent = (content: string) => {
-    const regex = /(\[CODE:(?:python|text|html)\][\s\S]*?\[\/CODE\]|\[DIAGRAM:[^\]]+\])/g;
+    const regex = /(\[CODE:(?:python|text|html|cpp)\][\s\S]*?\[\/CODE\]|\[DIAGRAM:[^\]]+\])/g;
     const parts = content.split(regex);
 
     return parts.map((part, index) => {
         if (!part) return null;
 
-        const codeMatch = part.match(/\[CODE:(python|text|html)\]([\s\S]*?)\[\/CODE\]/);
+        const codeMatch = part.match(/\[CODE:(python|text|html|cpp)\]([\s\S]*?)\[\/CODE\]/);
         if (codeMatch) {
             const lang = codeMatch[1];
             const code = codeMatch[2].trim();
@@ -42,7 +42,7 @@ const parseQuestionContent = (content: string) => {
         const diagramMatch = part.match(/\[DIAGRAM:([^\]]+)\]/);
         if (diagramMatch) {
             const diagramId = diagramMatch[1];
-            return <PastPaperDiagram key={index} id={diagramId} />;
+            return <div className="my-4 flex justify-center"><PastPaperDiagram key={index} id={diagramId} /></div>;
         }
 
         return <div key={index} dangerouslySetInnerHTML={{ __html: part.replace(/\\n/g, '<br/>') }} />;
@@ -150,11 +150,25 @@ const MarkingSchemeView = ({ scheme, totalMarks }: { scheme: MarkingComponent[],
 
 const StructuredQuestionView = ({ question, onNoteLinkClick }: { question: StructuredQuestion, onNoteLinkClick: (noteId: string) => void; }) => {
     return (
-        <div id={question.id} className="mb-8 break-inside-avoid">
-             <div className="flex items-start mb-4">
-                <span className="font-bold mr-4">{question.questionNumber}.</span>
-                <div className="flex-grow prose prose-sm max-w-none prose-p:my-1 prose-p:leading-normal">{parseQuestionContent(question.content)}</div>
+        <div id={question.id} className="mb-8 break-inside-avoid structured-question">
+             <div className="question-main flex items-start mb-4">
+                <span className="question-number font-bold mr-4">{question.questionNumber}.</span>
+                <div className="flex-grow prose prose-sm max-w-none prose-p:my-1 prose-p:leading-normal">
+                    {parseQuestionContent(question.content)}
+                </div>
             </div>
+
+            {question.subParts && question.subParts.map(subPart => (
+                 <div key={subPart.id} className="sub-question">
+                    <div className="sub-question-header">
+                        <span className="sub-label">{subPart.label}</span>
+                        <div className="sub-content prose prose-sm max-w-none prose-p:my-1 prose-p:leading-normal">
+                          {parseQuestionContent(subPart.content)}
+                        </div>
+                        <span className="marks-inline">(ලකුණු {subPart.marks}යි.)</span>
+                    </div>
+                 </div>
+            ))}
 
             <div className="flex justify-end items-center gap-4 mt-4 no-print">
                  {question.relatedNoteId && (
@@ -290,7 +304,7 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         return <NoteView note={paper as Note} onQuestionLinkClick={onNoteLinkClick} />;
     }
 
-    const isModelPaper = paper.id.startsWith("model-paper");
+    const isModelPaper = paper.id.startsWith("model-paper") || paper.id.startsWith("recall-paper");
     const isPaperI = (content: PaperI | PaperII): content is PaperI => 'questions' in content && Array.isArray((content as any).questions);
     const paperType = isPaperI(paper.content) ? "I" : "II";
     

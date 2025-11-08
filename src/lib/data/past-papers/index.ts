@@ -10,6 +10,7 @@ import { paper2017_p1 } from "./2017-p1";
 import { paper2018_p1 } from "./2018-p1";
 import { paper2019_p1 } from "./2019-p1";
 import { paper2020_p1 } from "./2020-p1";
+import { paper2020_p2 } from "./2020-p2";
 import { paper2021_p1 } from "./2021-p1";
 import { paper2022_p1 } from "./2022-p1";
 import { paper2022_p2 } from "./2022-p2";
@@ -29,6 +30,7 @@ export const pastPapers: Paper[] = [
     paper2018_p1,
     paper2019_p1,
     paper2020_p1,
+    paper2020_p2,
     paper2021_p1,
     paper2022_p1,
     paper2022_p2,

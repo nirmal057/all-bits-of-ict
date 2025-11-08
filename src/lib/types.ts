@@ -1,5 +1,6 @@
 
 
+
 export type Activity =
   | 'activity-data-vs-info-quiz'
   | 'activity-data-processing-animation'
@@ -46,6 +47,7 @@ export interface Topic {
 }
 
 // --- Paper Mode Types ---
+export type QuestionType = 'mcq' | 'essay' | 'structured' | 'diagram-based' | 'calculation';
 
 export interface MCQQuestion {
   id: string;
@@ -64,13 +66,27 @@ export interface MarkingComponent {
   dependency?: string; // e.g., "A"
 }
 
+export interface SubQuestion {
+  id: string;
+  label: string; // e.g., "(i)", "(ii)", "(a)", "(b)"
+  content: string;
+  marks: number;
+  requiresAnswerBox?: boolean;
+  answerBoxSize?: 'small' | 'medium' | 'large';
+}
+
+
 export interface StructuredQuestion {
   id: string;
   questionNumber: string; // e.g., "2(a)(i)"
   content: string;
   totalMarks: number;
-  markingScheme?: MarkingComponent[];
   relatedNoteId?: string;
+  markingScheme?: MarkingComponent[];
+  questionType?: QuestionType; // NEW
+  subParts?: SubQuestion[]; // NEW
+  requiresAnswerBox?: boolean; // NEW
+  answerBoxSize?: 'small' | 'medium' | 'large' | 'xlarge'; // NEW
 }
 
 export interface PaperPart {
