@@ -3,7 +3,7 @@ import type { Paper } from "../../types";
 
 export const paper2011_p1: Paper = {
   "id": "al-ict-paper-2011",
-  "title": "A/L Information & Communication Technology Paper I - 2011",
+  "title": "A/L ICT Paper I - 2011",
   "examName": {
     "sinhala": "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය",
     "tamil": "கல்விப் பொதுத் தராதரப் பத்திர (உயர் தர)ப் பரீட்சை",

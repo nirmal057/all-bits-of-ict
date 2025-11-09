@@ -20,6 +20,7 @@ export const note_1_3_0: Note = {
       <p>මෙම සියලු අංග එකට එකතු වී, සුසංයෝගයෙන් ක්‍රියා කිරීමෙන්, දත්ත ප්‍රයෝජනවත් තොරතුරු බවට පත් කරයි. එමගින් ආයතනයකට හෝ පුද්ගලයෙකුට දැනුවත්, වඩා හොඳ තීරණ ගැනීමට හැකි වේ.</p>
     `,
     tags: ["information production", "model", "hardware", "software", "liveware"],
-    relatedQuestions: []
+    relatedQuestions: [{ id: "pq-2015-p1-21" }]
 };
 
+    

@@ -42,7 +42,7 @@ export const note_6_8_0: Note = {
       </table></div>
     `,
     tags: ["transport protocols", "tcp", "udp"],
-    relatedQuestions: ["pq-2022-p1-15", "pq-2021-p1-17", { id: "pq-2011-p1-19" }],
+    relatedQuestions: ["pq-2022-p1-15", "pq-2021-p1-17", { id: "pq-2011-p1-19" }, {id: "pq-2015-p1-18"}],
 };
 
     

@@ -57,5 +57,7 @@ export const note_6_7_0: Note = {
       <p>උපජාලය හඳුනාගැනීම සඳහා <b>උපජාල ආවරණයක් (Subnet Mask)</b> භාවිතා කරයි.</p>
     `,
     tags: ["interconnection", "hub", "switch", "router", "gateway", "subnetting"],
-    relatedQuestions: ["pq-2022-p1-18", "pq-2022-p2-6b", "pq-2019-p1-21", {id:"pq-2013-p1-41"}, {id:"pq-2013-p1-46"}],
+    relatedQuestions: ["pq-2022-p1-18", "pq-2022-p2-6b", "pq-2019-p1-21", {id:"pq-2013-p1-41"}, {id:"pq-2013-p1-46"}, {id: "pq-2015-p1-20"}],
 };
+
+    
