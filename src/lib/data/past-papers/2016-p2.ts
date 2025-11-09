@@ -142,23 +142,14 @@ const partA: StructuredQuestion[] = [
 
 const partB: StructuredQuestion[] = [
     {
-        id: "pq-2016-p2-b-1",
-        questionNumber: "1",
-        content: "",
-        questionType: "essay",
-        totalMarks: 0,
-        subParts: [
-          {
-            id: "pq-2016-p2-b-1a",
-            label: "",
-            content: "<p>SLFC නමැති ආපන ශාලා දාමයේ කිරිබත් පිළියෙල කිරීම සඳහා භාවිත කරන ඉතා රහසිගත වට්ටෝරුව ප්‍රධාන කාර්යාලයෙහි ඇති ආරක්ෂිත විද්‍යුත් සේප්පුවක තැන්පත් කර ඇත. මෙම සේප්පුවෙහි අගුල (L) අගුලුලා හෝ අගුලු ඇර හෝ අවස්ථා දෙකෙන් එකක පැවතිය හැකි අතර, එම අවස්ථා පිළිවෙළින් 0 සහ 1 යන තාර්කික සත්‍යතා අගයන් මගින් නිරූපණය කරයි. මෙම අගුලට K1, K2 සහ K3 යන එකිනෙකට වෙනස් වූ යතුරු සිදුරු තුනක් ඇති අතර සෑම යතුරු සිදුරකට ම අනන්‍ය වූ යතුරක් ද ඇත. මෙම යතුරු තුන SLFC ආයතනයේ අධ්‍යක්ෂකවරු තිදෙනකු භාරයේ පවතී. යතුරු සිදුරුවලට අවම වශයෙන් අදාළ යතුරු දෙකක්වත් ඇතුළත් කර ඇති විට අගුල විවෘත වෙයි. ඕනෑම යතුරු සිදුරකට අදාළ යතුර නිසි ලෙස ඇතුළත් කර ඇති අවස්ථාව තාර්කික සත්‍යතා අගය 1 මගින් ද අනික් සියලුම අවස්ථා තාර්කික සත්‍යතා අගය 0 මගින් ද නිරූපණය වේ.</p><p>පහත දක්වා ඇති සංගෘහිත පරිපථ (ICs) පමණක් ඇති බව උපකල්පනය කරමින් සත්‍යතා වගු සහ බූලියානු වීජගණිතය භාවිත කරමින් ඉහත අගුල (L) ක්‍රියාත්මක කිරීම සඳහා තාර්කික පරිපථයක් ගොඩනගන්න. ඔබේ පරිපථය ගොඩනැගීම සඳහා භාවිත කළ සත්‍යතා වගු, බූලියානු ප්‍රකාශන සහ සරල කිරීමට යොදාගත් බූලියානු වීජගණිත නීති පැහැදිලි ව සඳහන් කරන්න.</p>[DIAGRAM:2016-p2-b-1]",
-            devnote: "Two diagrams of Integrated Circuits (ICs) are shown. The first IC has pin numbers from 11 to 20 on the top and 1 to 10 on the bottom. It contains multiple logic gates (NAND, AND, OR). The second IC has pin numbers 5 to 8 on top and 1 to 4 on the bottom, containing what appears to be OR and AND gates.",
-            marks: 0,
-            requiresAnswerBox: true,
-            answerBoxSize: "xlarge",
-            relatedNoteId: "note-4-3-0"
-          }
-        ]
+      id: "pq-2016-p2-b-1",
+      questionNumber: "1",
+      content: "<p>SLFC නමැති ආපන ශාලා දාමයේ කිරිබත් පිළියෙල කිරීම සඳහා භාවිත කරන ඉතා රහසිගත වට්ටෝරුව ප්‍රධාන කාර්යාලයෙහි ඇති ආරක්ෂිත විද්‍යුත් සේප්පුවක තැන්පත් කර ඇත. මෙම සේප්පුවෙහි අගුල (L) අගුලුලා හෝ අගුලු ඇර හෝ අවස්ථා දෙකෙන් එකක පැවතිය හැකි අතර, එම අවස්ථා පිළිවෙළින් 0 සහ 1 යන තාර්කික සත්‍යතා අගයන් මගින් නිරූපණය කරයි. මෙම අගුලට K1, K2 සහ K3 යන එකිනෙකට වෙනස් වූ යතුරු සිදුරු තුනක් ඇති අතර සෑම යතුරු සිදුරකට ම අනන්‍ය වූ යතුරක් ද ඇත. මෙම යතුරු තුන SLFC ආයතනයේ අධ්‍යක්ෂකවරු තිදෙනකු භාරයේ පවතී. යතුරු සිදුරුවලට අවම වශයෙන් අදාළ යතුරු දෙකක්වත් ඇතුළත් කර ඇති විට අගුල විවෘත වෙයි. ඕනෑම යතුරු සිදුරකට අදාළ යතුර නිසි ලෙස ඇතුළත් කර ඇති අවස්ථාව තාර්කික සත්‍යතා අගය 1 මගින් ද අනික් සියලුම අවස්ථා තාර්කික සත්‍යතා අගය 0 මගින් ද නිරූපණය වේ.</p><p>පහත දක්වා ඇති සංගෘහිත පරිපථ (ICs) පමණක් ඇති බව උපකල්පනය කරමින් සත්‍යතා වගු සහ බූලියානු වීජගණිතය භාවිත කරමින් ඉහත අගුල (L) ක්‍රියාත්මක කිරීම සඳහා තාර්කික පරිපථයක් ගොඩනගන්න. ඔබේ පරිපථය ගොඩනැගීම සඳහා භාවිත කළ සත්‍යතා වගු, බූලියානු ප්‍රකාශන සහ සරල කිරීමට යොදාගත් බූලියානු වීජගණිත නීති පැහැදිලි ව සඳහන් කරන්න.</p>[DIAGRAM:2016-p2-b-1]",
+      devnote: "Two diagrams of Integrated Circuits (ICs) are shown. The first IC has pin numbers from 11 to 20 on the top and 1 to 10 on the bottom. It contains multiple logic gates (NAND, AND, OR). The second IC has pin numbers 5 to 8 on top and 1 to 4 on the bottom, containing what appears to be OR and AND gates.",
+      questionType: "essay",
+      totalMarks: 0,
+      subParts: [],
+      relatedNoteId: "note-4-3-0"
     },
     {
       id: "pq-2016-p2-b-2",
@@ -200,9 +191,9 @@ const partB: StructuredQuestion[] = [
       id: "pq-2016-p2-b-3",
       questionNumber: "3",
       content: "<p>සිරිලක් බැංකුවෙහි කළමනාකාරිත්වය එහි සේවකයින්ට පෞද්ගලික වූ සේවාවන් (personalized services) සැපයීම සඳහා වෙබ් බිහිදොරක් (web portal) සංවර්ධනය කිරීමට තීරණය කොට ඇත. මෙම සේවාවලට බැංකු සැලසුම්, රෙගුලාසි හා ප්‍රතිපත්තිවලට ප්‍රවේශ වීම, බැංකුව විසින් සපයන ලද ඉගෙනුම් සේවා සඳහා ලියාපදිංචි වීම, වේගවත් සෙවුම් (quick search), කාලගුණ වාර්තා, අනෙක් සේවකයින් සමග සන්නිවේදනය කිරීම, නිවාඩු සහ ණය සම්බන්ධ සේවා අඩංගු වේ. බැංකුවෙහි ප්‍රධාන තොරතුරු නිලධාරියාට අනුව මෙම වෙබ් බිහිදොර සංවර්ධනය කිරීමේ ප්‍රධාන අරමුණ වන්නේ බැංකු සේවකයින්ට ඔවුන්ගේ පෞද්ගලික ජීවිත වඩාත් පහසුවෙන් කළමනාකරණය කිරීමට හැකියාව ලබා දීමයි.</p>",
-      questionType": "essay",
-      totalMarks": 0,
-      subParts": [
+      questionType: "essay",
+      totalMarks: 0,
+      subParts: [
         {
           id: "pq-2016-p2-b-3a",
           label: "(අ)",
@@ -225,7 +216,7 @@ const partB: StructuredQuestion[] = [
           id: "pq-2016-p2-b-3c",
           label: "(ඇ)",
           content: "<p>යෝජිත වෙබ් බිහිදොර ක්‍රියාවට නැංවීමෙන් පසු බැංකු සේවකයින්ගෙන් වඩාත් හොඳ සේවාවක් ලබාගත හැකි බව බැංකුවේ කළමනාකාරීත්වය අපේක්ෂා කරයි. මෙම අදහස සමග ඔබ එකඟ වන්නේ ද? ඔබේ පිළිතුර සත්‍යාපනය කරන්න.</p>",
-          marks": 0,
+          marks: 0,
           requiresAnswerBox: true,
           answerBoxSize: "medium",
           relatedNoteId: "note-1-7-1"
@@ -247,7 +238,7 @@ const partB: StructuredQuestion[] = [
       content: "<p>පාසලක ආපනශාලාවක් විවිධ ආහාර වර්ග 10ක් අලෙවි කරයි. මෙම ආහාර වර්ග රාක්කයක අසුරා ඇත. සිසුන්ට රාක්කය අසලින් ඇවිදින ගමන් ආහාර වර්ග තෝරාගෙන බන්දේසියක තබා ගත හැකි ය. මෙම බන්දේසි ආපනශාලාවට ඇතුලුවන ස්ථානයේ තබා ඇත. ආහාර තෝරා ගැනීමෙන් පසු සිසුවකු මුදල් ගෙවීම සඳහා ආහාර බන්දේසියද රැගෙන මුදල් අයකැමි වෙත ළඟා විය යුතු ය.</p><p>එක් ආහාර බන්දේසියකට ගෙවිය යුතු මුදල ගණනය කිරීම සඳහා පරිගණක ක්‍රමලේඛයක් සකස් කිරීමට ඔබට භාර කොට ඇත. මේ අරමුණ සඳහා සෑම ආහාර වර්ගයකටම 1 සිට 10 දක්වා වූ අනන්‍ය නිඛිලයක් ලබා දී ඇත.</p><p>පහත දැක්වෙන වගුවෙහි එක් එක් ආහාර වර්ගයක් සඳහා ලබා දී ඇති අනන්‍ය නිඛිලය සහ එහි ඒකක මිල දක්වා ඇත.</p>[TABLE:2016-p2-b-4]",
       devnote: "A table with two rows. The first row 'ආහාර වර්ගය' (Food Type) has columns 1 through 10. The second row 'ඒකක මිල (රු.)' (Unit Price (Rs.)) has corresponding prices: 10.00, 12.00, 15.00, 10.00, 25.00, 45.00, 50.00, 25.00, 10.00, 12.00.",
       questionType: "essay",
-      totalMarks: 0,
+      totalMarks": 0,
       subParts: [
         {
           id: "pq-2016-p2-b-4a",
@@ -263,7 +254,7 @@ const partB: StructuredQuestion[] = [
           label: "(ආ)",
           content: "<p>ආහාර බන්දේසියකට ගෙවිය යුතු මුදල ගණනය කිරීම සඳහා අවශ්‍ය වන ඇල්ගොරිතමය නිරූපණය කිරීම සඳහා ගැලීම් සටහනක් අඳින්න.</p>",
           marks": 0,
-          requiresAnswerBox": true,
+          requiresAnswerBox: true,
           answerBoxSize: "large",
           relatedNoteId: "note-9-3-1"
         },
@@ -272,7 +263,7 @@ const partB: StructuredQuestion[] = [
           label: "(ඇ)",
           content: "<p>ඉහත ගැලීම් සටහන පයිතන් ක්‍රමලේඛයකට පරිවර්තනය කරන්න.</p>",
           marks": 0,
-          requiresAnswerBox": true,
+          requiresAnswerBox: true,
           answerBoxSize: "large",
           relatedNoteId: "note-9-1-4"
         }
@@ -284,7 +275,7 @@ const partB: StructuredQuestion[] = [
       content: "",
       questionType: "essay",
       totalMarks": 0,
-      subParts": [
+      subParts: [
         {
           id: "pq-2016-p2-b-5a",
           label: "",
