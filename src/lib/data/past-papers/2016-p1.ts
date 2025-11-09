@@ -687,8 +687,7 @@ export const paper2016_p1: Paper = {
       {
         "id": "pq-2016-p1-48",
         "questionNumber": 48,
-        "content": "<p>සම්බන්ධතා දත්ත සමුදායක ඇති පහත සඳහන් වගුව සලකා බලන්න:</p>[TABLE:2016-p1-q48]<p>ඉහත වගුවෙහි zscore උපලැකියේ සියලු අගයයන් 2.1 ලෙස යාවත්කාලීන කිරීමට අවශ්‍ය අවම SQL වගන්ති සංඛ්‍යාව කොපමණ ද?</p>",
-        "devnote": "A table is shown with the following columns and data: student, name, telephone, zscore. Row 1: S0001, Dananjaya, 0711118337, 1.8. Row 2: S0002, Saluka, 0712227447, 1.9. Row 3: S0003, Upul, 0713333882, 2.0. Row 4: S0004, Priyankara, 0714445225, 1.9. Row 5: S0005, Supun, 0715556446, 2.1.",
+        "content": "<p>සම්බන්ධතා දත්ත සමුදායක ඇති පහත සඳහන් වගුව සලකා බලන්න:</p>[TABLE:2016-p1-q48]<p>ඉහත වගුවෙහි zscore උපලැකියේ සියලු අගයයන් 2.1 ලෙස යාවත්කාලීන කිරීමට අවශ්‍ය අවම SQL වගන්ති සංඛ්‍යාව කොපමණ ද?</p> devnote: A table is shown with the following columns and data: student, name, telephone, zscore. Row 1: S0001, Dananjaya, 0711118337, 1.8. Row 2: S0002, Saluka, 0712227447, 1.9. Row 3: S0003, Upul, 0713333882, 2.0. Row 4: S0004, Priyankara, 0714445225, 1.9. Row 5: S0005, Supun, 0715556446, 2.1.",
         "options": [
           "1",
           "2",

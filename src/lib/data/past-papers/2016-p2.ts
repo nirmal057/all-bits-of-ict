@@ -30,8 +30,7 @@ const partA: StructuredQuestion[] = [
         {
           id: "pq-2016-p2-1c",
           label: "(ඇ)",
-          content: "<p>පහත සඳහන් HTML කේත ඛණ්ඩය සලකන්න:</p>[CODE:html]<body>\n  <h2>How web search engines work</h2>\n  <p>A search engine maintains three processes.</p>\n</body>[/CODE]<p>ඉහත දී ඇති කේත ඛණ්ඩයෙහි ඇති මූලාංග සඳහා පහත සඳහන් රටා යෙදීමට අවශ්‍ය අභ්‍යන්තර රටා (Internal styles) ලියා දක්වන්න.</p>[TABLE:2016-p2-q1c]<p>මූලාංග: h2, ලක්ෂණය: Colour, රටාව: Red</p><p>මූලාංග: h2, ලක්ෂණය: Text, රටාව: Centre aligned</p><p>මූලාංග: p, ලක්ෂණය: Font, රටාව: Courier New, 14 points high</p>",
-          devnote: "A table with three columns: 'මූලාංග' (Element), 'ලක්ෂණය' (Attribute), 'රටාව' (Style). Row 1: h2, Colour, Red. Row 2: h2, Text, Centre aligned. Row 3: P, Font, Courier New, 14 points high.",
+          content: "<p>පහත සඳහන් HTML කේත ඛණ්ඩය සලකන්න:</p>[CODE:html]<body>\n  <h2>How web search engines work</h2>\n  <p>A search engine maintains three processes.</p>\n</body>[/CODE]<p>ඉහත දී ඇති කේත ඛණ්ඩයෙහි ඇති මූලාංග සඳහා පහත සඳහන් රටා යෙදීමට අවශ්‍ය අභ්‍යන්තර රටා (Internal styles) ලියා දක්වන්න.</p>[TABLE:2016-p2-q1c]<p>මූලාංග: h2, ලක්ෂණය: Colour, රටාව: Red</p><p>මූලාංග: h2, ලක්ෂණය: Text, රටාව: Centre aligned</p><p>මූලාංග: p, ලක්ෂණය: Font, රටාව: Courier New, 14 points high</p> devnote:A table with three columns: 'මූලාංග' (Element), 'ලක්ෂණය' (Attribute), 'රටාව' (Style). Row 1: h2, Colour, Red. Row 2: h2, Text, Centre aligned. Row 3: P, Font, Courier New, 14 points high.",
           marks: 0,
           requiresAnswerBox: true,
           answerBoxSize: "large",
@@ -124,7 +123,7 @@ const partA: StructuredQuestion[] = [
           content: "<p>පහත දැක්වෙන පයිතන් ක්‍රමලේඛය සලකන්න:</p>[CODE:python]#Print the sum of integers from 1 to 5 (including 1 and 5)\ntotal = 0\ni = 1\nwhile (i <= 5):\n total = total + i\n i = i + 1\nprint (total)[/CODE]<p>(i) ඉහත ක්‍රමලේඛය ක්‍රියාත්මක කිරීමෙන් ලැබෙන ප්‍රතිදානය කුමක් විය හැකි ද? ඔබගේ පිළිතුර සත්‍යාපනය කරන්න.</p><p>(ii) ඉහත ක්‍රමලේඛයේ ඇති ප්‍රකාශන සංඛ්‍යාව වැඩි නොකරමින් 1 සිට 10 දක්වා (1 සහ 10 ඇතුලුව) ඇති නිඛිලවල (integers) එකතුව ගණනය කිරීමට හැකි වන පරිදි එම ක්‍රමලේඛය වෙනස් කොට ලියා දක්වන්න.</p>",
           marks: 0,
           requiresAnswerBox: true,
-          answerBoxSize: "xlarge",
+          answerBoxSize: "large",
           relatedNoteId: "note-9-8-5"
         },
         {
@@ -152,10 +151,10 @@ const partB: StructuredQuestion[] = [
             id: "pq-2016-p2-b-1a",
             label: "",
             content: "<p>SLFC නමැති ආපන ශාලා දාමයේ කිරිබත් පිළියෙල කිරීම සඳහා භාවිත කරන ඉතා රහසිගත වට්ටෝරුව ප්‍රධාන කාර්යාලයෙහි ඇති ආරක්ෂිත විද්‍යුත් සේප්පුවක තැන්පත් කර ඇත. මෙම සේප්පුවෙහි අගුල (L) අගුලුලා හෝ අගුලු ඇර හෝ අවස්ථා දෙකෙන් එකක පැවතිය හැකි අතර, එම අවස්ථා පිළිවෙළින් 0 සහ 1 යන තාර්කික සත්‍යතා අගයන් මගින් නිරූපණය කරයි. මෙම අගුලට K1, K2 සහ K3 යන එකිනෙකට වෙනස් වූ යතුරු සිදුරු තුනක් ඇති අතර සෑම යතුරු සිදුරකට ම අනන්‍ය වූ යතුරක් ද ඇත. මෙම යතුරු තුන SLFC ආයතනයේ අධ්‍යක්ෂකවරු තිදෙනකු භාරයේ පවතී. යතුරු සිදුරුවලට අවම වශයෙන් අදාළ යතුරු දෙකක්වත් ඇතුළත් කර ඇති විට අගුල විවෘත වෙයි. ඕනෑම යතුරු සිදුරකට අදාළ යතුර නිසි ලෙස ඇතුළත් කර ඇති අවස්ථාව තාර්කික සත්‍යතා අගය 1 මගින් ද අනික් සියලුම අවස්ථා තාර්කික සත්‍යතා අගය 0 මගින් ද නිරූපණය වේ.</p><p>පහත දක්වා ඇති සංගෘහිත පරිපථ (ICs) පමණක් ඇති බව උපකල්පනය කරමින් සත්‍යතා වගු සහ බූලියානු වීජගණිතය භාවිත කරමින් ඉහත අගුල (L) ක්‍රියාත්මක කිරීම සඳහා තාර්කික පරිපථයක් ගොඩනගන්න. ඔබේ පරිපථය ගොඩනැගීම සඳහා භාවිත කළ සත්‍යතා වගු, බූලියානු ප්‍රකාශන සහ සරල කිරීමට යොදාගත් බූලියානු වීජගණිත නීති පැහැදිලි ව සඳහන් කරන්න.</p>[DIAGRAM:2016-p2-b-1]",
-            devnote: "Two diagrams of Integrated Circuits (ICs) are shown. The first IC has pin numbers from 11 to 20 on the top and 1 to 10 on the bottom. It contains multiple logic gates (NAND, AND, OR). The second IC has pin numbers 5 to 8 on top and 1 to 4 on the bottom, containing what appears to be OR and AND gates.",
+            // devnote: "Two diagrams of Integrated Circuits (ICs) are shown. The first IC has pin numbers from 11 to 20 on the top and 1 to 10 on the bottom. It contains multiple logic gates (NAND, AND, OR). The second IC has pin numbers 5 to 8 on top and 1 to 4 on the bottom, containing what appears to be OR and AND gates.",
             marks: 0,
             requiresAnswerBox: true,
-            answerBoxSize: "xlarge",
+            answerBoxSize: "large",
             relatedNoteId: "note-4-3-0"
           }
         ]
@@ -245,7 +244,7 @@ const partB: StructuredQuestion[] = [
       id: "pq-2016-p2-b-4",
       questionNumber: "4",
       content: "<p>පාසලක ආපනශාලාවක් විවිධ ආහාර වර්ග 10ක් අලෙවි කරයි. මෙම ආහාර වර්ග රාක්කයක අසුරා ඇත. සිසුන්ට රාක්කය අසලින් ඇවිදින ගමන් ආහාර වර්ග තෝරාගෙන බන්දේසියක තබා ගත හැකි ය. මෙම බන්දේසි ආපනශාලාවට ඇතුලුවන ස්ථානයේ තබා ඇත. ආහාර තෝරා ගැනීමෙන් පසු සිසුවකු මුදල් ගෙවීම සඳහා ආහාර බන්දේසියද රැගෙන මුදල් අයකැමි වෙත ළඟා විය යුතු ය.</p><p>එක් ආහාර බන්දේසියකට ගෙවිය යුතු මුදල ගණනය කිරීම සඳහා පරිගණක ක්‍රමලේඛයක් සකස් කිරීමට ඔබට භාර කොට ඇත. මේ අරමුණ සඳහා සෑම ආහාර වර්ගයකටම 1 සිට 10 දක්වා වූ අනන්‍ය නිඛිලයක් ලබා දී ඇත.</p><p>පහත දැක්වෙන වගුවෙහි එක් එක් ආහාර වර්ගයක් සඳහා ලබා දී ඇති අනන්‍ය නිඛිලය සහ එහි ඒකක මිල දක්වා ඇත.</p>[TABLE:2016-p2-b-4]",
-      devnote: "A table with two rows. The first row 'ආහාර වර්ගය' (Food Type) has columns 1 through 10. The second row 'ඒකක මිල (රු.)' (Unit Price (Rs.)) has corresponding prices: 10.00, 12.00, 15.00, 10.00, 25.00, 45.00, 50.00, 25.00, 10.00, 12.00.",
+      // devnote: "A table with two rows. The first row 'ආහාර වර්ගය' (Food Type) has columns 1 through 10. The second row 'ඒකක මිල (රු.)' (Unit Price (Rs.)) has corresponding prices: 10.00, 12.00, 15.00, 10.00, 25.00, 45.00, 50.00, 25.00, 10.00, 12.00.",
       questionType: "essay",
       totalMarks: 0,
       subParts: [
@@ -291,7 +290,7 @@ const partB: StructuredQuestion[] = [
           content: "<p>අධ්‍යාපනික ආයතනයක් එහි දේශන, ප්‍රායෝගික පංති හා සම්මන්ත්‍රණ හැසිර වීම සඳහා කාලසටහනක් පවත්වා ගෙන යයි. කාල සටහන පෙ.ව. 08.00 සිට පෙ.ව. 10.00, පෙ.ව. 10.00 සිට මධ්‍යහ්න 12.00, ප.ව. 01.00 සිට ප.ව. 03.00, සහ ප.ව. 03.00 සිට ප.ව. 05.00 ලෙස පැය දෙකෙහි කාල පරිච්ඡේදවලින් යුක්ත වේ. දේශන, ප්‍රායෝගික පංති සහ සම්මන්ත්‍රණ කාලපරිච්ඡේද එකක් හෝ වැඩි ගණනකට අනුයුක්ත කොට ඇත. දේශනයක් දේශකවරයකුට පවරා ඇති අතර ප්‍රායෝගික පංති ප්‍රදර්ශකවරුන් සමූහයක් විසින් පවත්වනු ලබයි. සම්මන්ත්‍රණයක වගකීම අවම වශයෙන් දේශකවරුන් දෙදෙනකුට පැවරේ.</p><p>ඉහත පද්ධතිය සඳහා භූතාර්ථ සම්බන්ධතා (ER-Entity Relationship) රූප සටහනක් අඳින්න. ඔබගේ රූපසටහනේ උපලක්ෂණ (attributes) හා ප්‍රාථමික යතුරු (primary keys) පැහැදිලි ව දැක්විය යුතු ය. ඔබගේ උපකල්පන වෙතොත් පැහැදිලි ව ප්‍රකාශ කරන්න.</p>",
           marks: 0,
           requiresAnswerBox: true,
-          answerBoxSize: "xlarge",
+          answerBoxSize: "large",
           relatedNoteId: "note-8-2-0"
         }
       ]
@@ -309,11 +308,9 @@ const partB: StructuredQuestion[] = [
           content: "<p>පහත විස්තර කෙරෙන පුස්තකාල පද්ධතියේ දළ විශ්ලේෂණයක් පෙන්වීමට සන්දර්භ රූප සටහනක් Structured System Analysis and Design Methodology (SSADM) ප්‍රමිතියට අනුකූල වෙමින් අඳින්න. ඔබගේ සටහනේ බාහිර භූතාර්ථ (external entities) සහ දත්ත ගැලීම් (data flows) පැහැදිලි ව පෙන්වන්න. ඔබ විසින් කරන ලද උපකල්පන වෙතොත් සටහන් කරන්න.</p><p>ICT පිළිබඳ ජාතික විශ්වවිද්‍යාලය (NUICT) දුරස්ථ අධ්‍යාපන වැඩසටහන් පවත්වාගෙන යයි. NUICT හි සිසුන් ව මාර්ගගත පැවරුම් මගින් අඛණ්ඩව ඇගයීමට ලක් කරයි. NUICT හි සිසුන් පැවරුම් අවපතනය කිරීම (download) හා පිළිතුරුපත් උත්පතනය (upload) කිරීමට NetAssign නම් වූ මාර්ගගත පැවරුම් කළමනාකරණ පද්ධතියක් භාවිත කරයි. පරීක්ෂකවරුන් පැවරුම් උත්පතනය කිරීමට සහ පිළිතුරුපත් අවපතනය කිරීමට NetAssign භාවිත කරයි. පිළිතුරුපත් ඇගයීමෙන් පසු ව, පරීක්ෂකවරුන් විසින් ලකුණු NetAssign තුළට ඇතුළත් කරයි. සිසුන්ට NetAssign මගින් තීරණය කරනු ලබන ශ්‍රේණි පමණක් දැක ගත හැකි වේ. NetAssign භාවිත කිරීම සඳහා පරීක්ෂකවරුන් සහ සිසුන් පද්ධතිය භාවිත කිරීමට ඇති අවසරය තහවුරු කිරීමට (authentication) අවශ්‍ය තොරතුරු පද්ධතිය වෙත ලබා දිය යුතු ය. මෙම පද්ධතිය භාවිත කිරීමට ඇති අවසරය තහවුරු කිරීමට අවශ්‍ය තොරතුරු NUICT මගින් සිසුන්ට සහ පරීක්ෂකවරුන්ට ලබා දෙයි.</p>",
           marks: 0,
           requiresAnswerBox: true,
-          answerBoxSize: "xlarge",
+          answerBoxSize: "large",
           relatedNoteId: "note-7-6-0"
         }
       ]
     }
-    ]
-  }
-}
+]
