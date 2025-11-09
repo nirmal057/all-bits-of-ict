@@ -326,7 +326,7 @@ export const paper2018_p1: Paper = {
         {
           "id": "pq-2018-p1-23",
           "questionNumber": 23,
-          "content": "• අංක 23 සිට 25 තෙක් ප්‍රශ්න පහත ගැලීම් සටහන ආශ්‍රයෙනි. (n%2 යන්නෙන් n mod 2 දැක්වෙන බව සලකන්න.)</p>[DIAGRAM:devnote: A flowchart is shown. It starts. `i` is set to 1, `result` is set to 0. It takes input `n`. A decision block checks if `n%2 == 0`. If No, it calculates `result = result + n`. If Yes, it skips the addition. Both paths lead to `i = i + 1`. Another decision block checks if `i <= 10`. If Yes, it loops back to taking input `n`. If No, it outputs `result` and ends.]<p>ඉහත ගැලීම් සටහන මගින් ඉදිරිපත් කෙරෙන ඇල්ගෝරිතමය සම්බන්ධයෙන් පහත කවරක් නිවැරදි වේ ද?</p><p>A - එය ආදාන 10 ක් ගනියි.</p><p>B – එය ආදානයේ ඇති ඉරට්ටේ සංඛ්‍යාවල එකතුව ගණනය කරයි.</p><p>C - ආදාන 100 ක් ලබා ගැනීමට “i ≤ 10 ද?” යන්න වෙනස් කිරීම පමණක් සෑහේ.</p>",
+          "content": "<p>• අංක 23 සිට 25 තෙක් ප්‍රශ්න පහත ගැලීම් සටහන ආශ්‍රයෙනි. (n%2 යන්නෙන් n mod 2 දැක්වෙන බව සලකන්න.)</p>[DIAGRAM:devnote: A flowchart. It starts. `i` is set to 1, `result` is set to 0. It takes input `n`. A decision block checks if `n%2 == 0`. If No, it calculates `result = result + n`. If Yes, it skips the addition. Both paths lead to `i = i + 1`. Another decision block checks if `i <= 10`. If Yes, it loops back to taking input `n`. If No, it outputs `result` and ends.]<p>ඉහත ගැලීම් සටහන මගින් ඉදිරිපත් කෙරෙන ඇල්ගෝරිතමය සම්බන්ධයෙන් පහත කවරක් නිවැරදි වේ ද?</p><p>A - එය ආදාන 10 ක් ගනියි.</p><p>B – එය ආදානයේ ඇති ඉරට්ටේ සංඛ්‍යාවල එකතුව ගණනය කරයි.</p><p>C - ආදාන 100 ක් ලබා ගැනීමට “i ≤ 10 ද?” යන්න වෙනස් කිරීම පමණක් සෑහේ.</p>",
           "options": [
             "A පමණි",
             "B පමණි",
@@ -360,219 +360,319 @@ export const paper2018_p1: Paper = {
           "relatedNoteId": "note-9-3-1"
         },
         {
-            "id": "pq-2018-p1-26",
-            "questionNumber": 26,
-            "content": "<p>දත්ත සමුදා සම්බන්ධයෙන් පහත දැක්වෙන වගන්ති සලකා බලන්න.</p><p>A – නිරූප්‍ය යතුර (candidate key) යනු, වගුවක ඇති පේළියක් අනන්‍යව හඳුනා ගැනීමට උපකාරී වන තීරුවක් හෝ තීරු කිහිපයකි.</p><p>B – විකල්ප යතුර (alternate key) යනු ප්‍රාථමික යතුර (primary key) ලෙස තෝරා නොගත් නිරූප්‍ය යතුරකි.</p><p>C – ප්‍රාථමික යතුර සඳහා අභිශුන්‍ය (NULL) අගයක් තිබිය හැකි ය.</p><p>ඉහත කවර වගන්තියක්/වගන්ති නිවැරදි වේ ද?</p>",
-            "options": ["A පමණි", "B පමණි", "A සහ B පමණි", "A සහ C පමණි", "A, B සහ C සියල්ලම"],
-            "correctAnswer": 3,
-            "relatedNoteId": "note-8-2-0"
+          "id": "pq-2018-p1-26",
+          "questionNumber": 26,
+          "content": "<p>දත්ත සමුදා සම්බන්ධයෙන් පහත දැක්වෙන වගන්ති සලකා බලන්න.</p><p>A – නිරූප්‍ය යතුර (candidate key) යනු, වගුවක ඇති පේළියක් අනන්‍යව හඳුනා ගැනීමට උපකාරී වන තීරුවක් හෝ තීරු කිහිපයකි.</p><p>B – විකල්ප යතුර (alternate key) යනු ප්‍රාථමික යතුර (primary key) ලෙස තෝරා නොගත් නිරූප්‍ය යතුරකි.</p><p>C – ප්‍රාථමික යතුර සඳහා අභිශුන්‍ය (NULL) අගයක් තිබිය හැකි ය.</p><p>ඉහත කවර වගන්තියක්/වගන්ති නිවැරදි වේ ද?</p>",
+          "options": [
+            "A පමණි",
+            "B පමණි",
+            "A සහ B පමණි",
+            "A සහ C පමණි",
+            "A, B සහ C සියල්ලම"
+          ],
+          "correctAnswer": 3,
+          "relatedNoteId": "note-8-2-0"
         },
         {
-            "id": "pq-2018-p1-27",
-            "questionNumber": 27,
-            "content": "<p>දත්ත ගැලීම් සටහන්වල බාහිර භූතාර්ථවලට (external entities) අදාළ පහත ප්‍රකාශ සලකා බලන්න.</p><p>A – බාහිර භූතාර්ථ, පූර්ව අර්ථදක්වන ලද හැසිරීම් රටාවක් ඇති පුද්ගලයකු, පද්ධතියක් හෝ සංවිධානයක් විය හැක.</p><p>B – බාහිර භුතාර්ථ, ක්‍රියාවලියක් (process) සඳහා ආදාන දත්ත ප්‍රභවයක් හෝ/සහ ක්‍රියාවලියක ප්‍රතිදාන අන්තයක් විය හැක.</p><p>C – බාහිර භූතාර්ථ සැම විටම දත්ත ගබඩාවන් වේ.</p><p>ඉහත කවර වගන්තියක් සත්‍ය වේ ද?</p>",
-            "options": ["A පමණි", "B පමණි", "A සහ B පමණි", "B සහ C පමණි", "A, B සහ C සියල්ලම"],
-            "correctAnswer": 3,
-            "relatedNoteId": "note-7-6-0"
+          "id": "pq-2018-p1-27",
+          "questionNumber": 27,
+          "content": "<p>දත්ත ගැලීම් සටහන්වල බාහිර භූතාර්ථවලට (external entities) අදාළ පහත ප්‍රකාශ සලකන්න.</p><p>A – බාහිර භූතාර්ථ, පූර්ව අර්ථදක්වන ලද හැසිරීම් රටාවක් ඇති පුද්ගලයකු, පද්ධතියක් හෝ සංවිධානයක් විය හැක.</p><p>B – බාහිර භුතාර්ථ, ක්‍රියාවලියක් (process) සඳහා ආදාන දත්ත ප්‍රභවයක් හෝ/සහ ක්‍රියාවලියක ප්‍රතිදාන අන්තයක් විය හැක.</p><p>C – බාහිර භූතාර්ථ සැම විටම දත්ත ගබඩාවන් වේ.</p><p>ඉහත කවර වගන්තියක් සත්‍ය වේ ද?</p>",
+          "options": [
+            "A පමණි",
+            "B පමණි",
+            "A සහ B පමණි",
+            "B සහ C පමණි",
+            "A, B සහ C සියල්ලම"
+          ],
+          "correctAnswer": 3,
+          "relatedNoteId": "note-7-6-0"
         },
         {
-            "id": "pq-2018-p1-28",
-            "questionNumber": 28,
-            "content": "<p>දත්ත සමුදාය පද්ධතියක පහත දැක්වෙන සම්බන්ධතා පරික්‍රමාව (relational schema) සලකන්න.</p><p>Subject (SubjectID, TermID, SubjectDescription)</p><p>මෙහි SubjectID, TermID සහ SubjectDescription යනු ............. වන අතර Subject යන්න ............... වේ.</p><p>ඉහත හිස්තැන් පිරවීම සඳහා වඩාත් ම සුදුසු වන්නේ පිළිවෙළින් පහත කවරක් ද?</p>",
-            "options": ["උපලක්ෂණ (attributes), සම්බන්ධයක් (relation)", "සම්බන්ධ, උපලක්ෂණයක්", "උපලැකියාන (tuples), සම්බන්ධයක්", "උපලැකියාන, උපලක්ෂණයක්", "සම්බන්ධ, උපලැකියානයක්"],
-            "correctAnswer": 1,
-            "relatedNoteId": "note-8-1-0"
+          "id": "pq-2018-p1-28",
+          "questionNumber": 28,
+          "content": "<p>දත්ත සමුදාය පද්ධතියක පහත දැක්වෙන සම්බන්ධතා පරික්‍රමාව (relational schema) සලකන්න.</p><p>Subject (SubjectID, TermID, SubjectDescription)</p><p>මෙහි SubjectID, TermID සහ SubjectDescription යනු ............. වන අතර Subject යන්න ............... වේ.</p><p>ඉහත හිස්තැන් පිරවීම සඳහා වඩාත් ම සුදුසු වන්නේ පිළිවෙළින් පහත කවරක් ද?</p>",
+          "options": [
+            "උපලක්ෂණ (attributes), සම්බන්ධයක් (relation)",
+            "සම්බන්ධ, උපලක්ෂණයක්",
+            "උපලැකියාන (tuples), සම්බන්ධයක්",
+            "උපලැකියාන, උපලක්ෂණයක්",
+            "සම්බන්ධ, උපලැකියානයක්"
+          ],
+          "correctAnswer": 1,
+          "relatedNoteId": "note-8-1-0"
         },
         {
-            "id": "pq-2018-p1-29",
-            "questionNumber": 29,
-            "content": "<p>පහත දැක්වෙන කාර්ය සලකා බලන්න.</p><p>A - දැනට පවතින පද්ධතියේ ගැටළු හඳුනා ගැනීම</p><p>B - විකල්ප විසඳුම් යෝජනා කිරීම</p><p>C - තොරතුරු පද්ධතියේ අවශ්‍යතා ප්‍රමුඛත්වයට අනුව පෙළ ගැස්වීම</p><p>ඉහත කාර්යවලින් කවරක් පද්ධති සංවර්ධන ජීව චක්‍රයෙහි මූලික විමර්ශනයේදී (preliminary investigations) ඉටු කරනු ලැබේ ද?</p>",
-            "options": ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C සියල්ලම"],
-            "correctAnswer": 5,
-            "relatedNoteId": "note-7-4-0"
+          "id": "pq-2018-p1-29",
+          "questionNumber": 29,
+          "content": "<p>පහත දැක්වෙන කාර්ය සලකා බලන්න.</p><p>A - දැනට පවතින පද්ධතියේ ගැටළු හඳුනා ගැනීම</p><p>B - විකල්ප විසඳුම් යෝජනා කිරීම</p><p>C - තොරතුරු පද්ධතියේ අවශ්‍යතා ප්‍රමුඛත්වයට අනුව පෙළ ගැස්වීම</p><p>ඉහත කාර්යවලින් කවරක් පද්ධති සංවර්ධන ජීව චක්‍රයෙහි මූලික විමර්ශනයේදී (preliminary investigations) ඉටු කරනු ලැබේ ද?</p>",
+          "options": [
+            "A පමණි",
+            "A සහ B පමණි",
+            "A සහ C පමණි",
+            "B සහ C පමණි",
+            "A, B සහ C සියල්ලම"
+          ],
+          "correctAnswer": 5,
+          "relatedNoteId": "note-7-4-0"
         },
         {
-            "id": "pq-2018-p1-30",
-            "questionNumber": 30,
-            "content": "<p>යම් ආයතනයක් තුළ පමණක් (in-house) භාවිතයට ගැනීමට නියමිත තොරතුරු පද්ධතියක් සංවර්ධනයේදී පහත කවර ශක්‍යතා ප්‍රරූපය අධ්‍යයනය කිරීම සාමාන්‍යයෙන් සිදු නොවේ ද?</p>",
-            "options": ["ආර්ථික ශක්‍යතාව (economic feasibility)", "වෙළෙඳපොළ ශක්‍යතාව (market feasibility)", "මෙහෙයුම් ශක්‍යතාව (operational feasibility)", "සංවිධානමය ශක්‍යතාව (organizational feasibility)", "තාක්ෂණික ශක්‍යතාව (technical feasibility)"],
-            "correctAnswer": 2,
-            "relatedNoteId": "note-7-5-0"
+          "id": "pq-2018-p1-30",
+          "questionNumber": 30,
+          "content": "<p>යම් ආයතනයක් තුළ පමණක් (in-house) භාවිතයට ගැනීමට නියමිත තොරතුරු පද්ධතියක් සංවර්ධනයේදී පහත කවර ශක්‍යතා ප්‍රරූපය අධ්‍යයනය කිරීම සාමාන්‍යයෙන් සිදු නොවේ ද?</p>",
+          "options": [
+            "ආර්ථික ශක්‍යතාව (economic feasibility)",
+            "වෙළෙඳපොළ ශක්‍යතාව (market feasibility)",
+            "මෙහෙයුම් ශක්‍යතාව (operational feasibility)",
+            "සංවිධානමය ශක්‍යතාව (organizational feasibility)",
+            "තාක්ෂණික ශක්‍යතාව (technical feasibility)"
+          ],
+          "correctAnswer": 2,
+          "relatedNoteId": "note-7-5-0"
         },
         {
-            "id": "pq-2018-p1-31",
-            "questionNumber": 31,
-            "content": "<p>e-ව්‍යාපාර සම්බන්ධ පහත ප්‍රකාශ සලකන්න.</p><p>A – බ්‍රික් හා ක්ලික් (brick-and-click) යනු යම් සමාගමකට මාර්ගගත නොවන (offline) හා මාර්ගගත (online) යන දෙක එකට එකතු කර ව්‍යාපාරය පවත්වාගෙන යා හැකි ව්‍යාපාර ආකෘතියකි (business model).</p><p>B - පියෝ බ්‍රික් (pure-brick) යනු යම් සමාගමකට භෞතික පැවැත්මක් පමණක් ඇති ව්‍යාපාර ආකෘතියකි.</p><p>C – පියෝ ක්ලික් (pure-click) ව්‍යාපාරවලට අන්තර්ජාලය මත පමණක් පැවැත්මක් ඇත.</p><p>ව්‍යාපාර ආකෘති සම්බන්ධයෙන් ඉහත කවර වගන්ති/යක් නිවැරදි වේ ද?</p>",
-            "options": ["A පමණි", "B පමණි", "C පමණි", "A සහ C පමණි", "A, B සහ C සියල්ලම"],
-            "correctAnswer": 5,
-            "relatedNoteId": "note-12-1-0"
+          "id": "pq-2018-p1-31",
+          "questionNumber": 31,
+          "content": "<p>e-ව්‍යාපාර සම්බන්ධ පහත ප්‍රකාශ සලකන්න.</p><p>A – බ්‍රික් හා ක්ලික් (brick-and-click) යනු යම් සමාගමකට මාර්ගගත නොවන (offline) හා මාර්ගගත (online) යන දෙක එකට එකතු කර ව්‍යාපාරය පවත්වාගෙන යා හැකි ව්‍යාපාර ආකෘතියකි (business model).</p><p>B - පියෝ බ්‍රික් (pure-brick) යනු යම් සමාගමකට භෞතික පැවැත්මක් පමණක් ඇති ව්‍යාපාර ආකෘතියකි.</p><p>C – පියෝ ක්ලික් (pure-click) ව්‍යාපාරවලට අන්තර්ජාලය මත පමණක් පැවැත්මක් ඇත.</p><p>ව්‍යාපාර ආකෘති සම්බන්ධයෙන් ඉහත කවර වගන්ති/යක් නිවැරදි වේ ද?</p>",
+          "options": [
+            "A පමණි",
+            "B පමණි",
+            "C පමණි",
+            "A සහ C පමණි",
+            "A, B සහ C සියල්ලම"
+          ],
+          "correctAnswer": 5,
+          "relatedNoteId": "note-12-1-0"
         },
         {
-            "id": "pq-2018-p1-32",
-            "questionNumber": 32,
-            "content": "<p>ආලෝකකරණය, උෂ්ණත්වය, විනෝදාස්වාද පද්ධති හා උපකරණ පාලනය කරන සුහුරු නිවෙස් යෙදුමක් (smart home application) පහත කවරකට උදාහරණයක් වේ ද?</p>",
-            "options": ["පරිණාමික පරිගණනය (evolutionary computing)", "බහු ඒජන්ත පද්ධති (multi-agent systems)", "ස්වභාව ධර්මයෙන් අනුප්‍රාණිත පරිගණනය (nature inspired computing)", "මෘදුකාංග ඒජන්ත (software agents)", "සාර්වත්‍රික පරිගණනය (ubiquitous computing)"],
-            "correctAnswer": 5,
-            "relatedNoteId": "note-13-1-0"
+          "id": "pq-2018-p1-32",
+          "questionNumber": 32,
+          "content": "<p>ආලෝකකරණය, උෂ්ණත්වය, විනෝදාස්වාද පද්ධති හා උපකරණ පාලනය කරන සුහුරු නිවෙස් යෙදුමක් (smart home application) පහත කවරකට උදාහරණයක් වේ ද?</p>",
+          "options": [
+            "පරිණාමික පරිගණනය (evolutionary computing)",
+            "බහු ඒජන්ත පද්ධති (multi-agent systems)",
+            "ස්වභාව ධර්මයෙන් අනුප්‍රාණිත පරිගණනය (nature inspired computing)",
+            "මෘදුකාංග ඒජන්ත (software agents)",
+            "සාර්වත්‍රික පරිගණනය (ubiquitous computing)"
+          ],
+          "correctAnswer": 5,
+          "relatedNoteId": "note-13-1-0"
         },
         {
-            "id": "pq-2018-p1-33",
-            "questionNumber": 33,
-            "content": "<p>කෘත්‍රිම බුද්ධිය (artificial intelligence) සම්බන්ධ පහත ප්‍රකාශ සලකන්න.</p><p>A – අයාචිත තැපැල් (spam) පෙරහන් තුළ කෘත්‍රිම බුද්ධි පද්ධති භාවිත කළ හැක.</p><p>B – කෘත්‍රිම බුද්ධි පද්ධතිවලට අවිනිශ්චිත තොරතුරු විශ්ලේෂණය කිරීමේ හැකියාව ඇත.</p><p>C – කෘත්‍රිම බුද්ධි පද්ධතියක් යනු පෘථිවි පෘෂ්ඨයෙහි යම් යම් ස්ථානවලට සම්බන්ධ දත්ත අත්පත් කර ගැනීම, ගබඩා කිරීම, සැකසීම හා ප්‍රදර්ශනය කිරීම සඳහා වන පද්ධතියකි.</p><p>ඉහත කවරක් නිවැරදි වේ ද?</p>",
-            "options": ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C සියල්ලම"],
-            "correctAnswer": 2,
-            "relatedNoteId": "note-13-1-0"
+          "id": "pq-2018-p1-33",
+          "questionNumber": 33,
+          "content": "<p>කෘත්‍රිම බුද්ධිය (artificial intelligence) සම්බන්ධ පහත ප්‍රකාශ සලකන්න.</p><p>A – අයාචිත තැපැල් (spam) පෙරහන් තුළ කෘත්‍රිම බුද්ධි පද්ධති භාවිත කළ හැක.</p><p>B – කෘත්‍රිම බුද්ධි පද්ධතිවලට අවිනිශ්චිත තොරතුරු විශ්ලේෂණය කිරීමේ හැකියාව ඇත.</p><p>C – කෘත්‍රිම බුද්ධි පද්ධතියක් යනු පෘථිවි පෘෂ්ඨයෙහි යම් යම් ස්ථානවලට සම්බන්ධ දත්ත අත්පත් කර ගැනීම, ගබඩා කිරීම, සැකසීම හා ප්‍රදර්ශනය කිරීම සඳහා වන පද්ධතියකි.</p><p>ඉහත කවරක් නිවැරදි වේ ද?</p>",
+          "options": [
+            "A පමණි",
+            "A සහ B පමණි",
+            "A සහ C පමණි",
+            "B සහ C පමණි",
+            "A, B සහ C සියල්ලම"
+          ],
+          "correctAnswer": 2,
+          "relatedNoteId": "note-13-1-0"
         },
         {
-            "id": "pq-2018-p1-34",
-            "questionNumber": 34,
-            "content": "<p>ක්‍රමලේඛන භාෂා සහ ක්‍රමලේඛ පරිවර්තනය පිළිබඳ පහත ප්‍රකාශ සලකන්න.</p><p>A – සම්පාදකයක් (compiler) වරකට එක් ප්‍රකාශය බැගින්, ක්‍රමලේඛයක් පරිවර්තනය කරයි.</p><p>B – එසෙම්බ්ලිරයක් එසෙම්බලි භාෂාවෙන් ඇති ක්‍රමලේඛයක් යන්ත්‍ර කේතයට (machine code) හරවයි.</p><p>C – අර්ථ වින්‍යාසකයක් (interpreter) මුළු ක්‍රමලේඛයම පරිලෝකනය (scan) කර එය සමස්තයක් ලෙස යන්ත්‍ර කේතයට පරිවර්තනය කරයි.</p><p>ඉහත කවර ප්‍රකාශයක් නිවැරදි වේ ද?</p>",
-            "options": ["A පමණි", "B පමණි", "C පමණි", "A සහ C පමණි", "B සහ C පමණි"],
-            "correctAnswer": 2,
-            "relatedNoteId": "note-9-5-0"
+          "id": "pq-2018-p1-34",
+          "questionNumber": 34,
+          "content": "<p>ක්‍රමලේඛන භාෂා සහ ක්‍රමලේඛ පරිවර්තනය පිළිබඳ පහත ප්‍රකාශ සලකන්න.</p><p>A – සම්පාදකයක් (compiler) වරකට එක් ප්‍රකාශය බැගින්, ක්‍රමලේඛයක් පරිවර්තනය කරයි.</p><p>B – එසෙම්බ්ලිරයක් එසෙම්බලි භාෂාවෙන් ඇති ක්‍රමලේඛයක් යන්ත්‍ර කේතයට (machine code) හරවයි.</p><p>C – අර්ථ වින්‍යාසකයක් (interpreter) මුළු ක්‍රමලේඛයම පරිලෝකනය (scan) කර එය සමස්තයක් ලෙස යන්ත්‍ර කේතයට පරිවර්තනය කරයි.</p><p>ඉහත කවර ප්‍රකාශයක් නිවැරදි වේ ද?</p>",
+          "options": ["A පමණි", "B පමණි", "C පමණි", "A සහ C පමණි", "B සහ C පමණි"],
+          "correctAnswer": 2,
+          "relatedNoteId": "note-9-5-0"
         },
         {
-            "id": "pq-2018-p1-35",
-            "questionNumber": 35,
-            "content": "<p>පහත දැක්වෙන පයිතන් ප්‍රකාශයෙහි අගය කුමක් ද?</p><p>(5**2)//3^4</p>",
-            "options": ["3", "5", "7", "12", "4096"],
-            "correctAnswer": 1,
-            "relatedNoteId": "note-9-7-0"
+          "id": "pq-2018-p1-35",
+          "questionNumber": 35,
+          "content": "<p>පහත දැක්වෙන පයිතන් ප්‍රකාශයෙහි අගය කුමක් ද?</p><p>(5**2)//3^4</p>",
+          "options": ["3", "5", "7", "12", "4096"],
+          "correctAnswer": 1,
+          "relatedNoteId": "note-9-7-0"
         },
         {
-            "id": "pq-2018-p1-36",
-            "questionNumber": 36,
-            "content": "<p>පහත වගන්ති සලකන්න.</p><p>A – තැටි ප්‍රතිඛණ්ඩනය (disk defragmentation) මගින් තැටියක ඛණ්ඩනය වී ඇති ගොනු සන්නිධිමය (contiguous) කෙරේ.</p><p>B - ප්‍රතිහරණය (swapping) යනු ප්‍රධාන මතකයෙහි මෑතකදී භාවිත නොවූ අන්තර්ගතයන් දෘඪ තැටියට පිටපත් කර එම මතකය වෙනත් ක්‍රියාවලියකට ලබා දීමේ මතක කළමනාකරණ ක්‍රමවේදයකි.</p><p>C – ගොනු විභාජන වගුව (FAT) යනු මෙහෙයුම් පද්ධතිය විසින් නඩත්තු කෙරෙන ගොනුවක ගබඩා වී ඇති පොකුරු (clusters) දැක්වෙන අනුරූපණයකි (map).</p><p>ඉහත කුමක් සත්‍ය වේ ද?</p>",
-            "options": ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C සියල්ලම"],
-            "correctAnswer": 5,
-            "relatedNoteId": "note-5-2-0"
+          "id": "pq-2018-p1-36",
+          "questionNumber": 36,
+          "content": "<p>පහත වගන්ති සලකන්න.</p><p>A – තැටි ප්‍රතිඛණ්ඩනය (disk defragmentation) මගින් තැටියක ඛණ්ඩනය වී ඇති ගොනු සන්නිධිමය (contiguous) කෙරේ.</p><p>B - ප්‍රතිහරණය (swapping) යනු ප්‍රධාන මතකයෙහි මෑතකදී භාවිත නොවූ අන්තර්ගතයන් දෘඪ තැටියට පිටපත් කර එම මතකය වෙනත් ක්‍රියාවලියකට ලබා දීමේ මතක කළමනාකරණ ක්‍රමවේදයකි.</p><p>C – ගොනු විභජන වගුව (FAT) යනු මෙහෙයුම් පද්ධතිය විසින් නඩත්තු කෙරෙන ගොනුවක ගබඩා වී ඇති පොකුරු (clusters) දැක්වෙන අනුරූපණයකි (map).</p><p>ඉහත කුමක් සත්‍ය වේ ද?</p>",
+          "options": [
+            "A පමණි",
+            "A සහ B පමණි",
+            "A සහ C පමණි",
+            "B සහ C පමණි",
+            "A, B සහ C සියල්ලම"
+          ],
+          "correctAnswer": 5,
+          "relatedNoteId": "note-5-2-1"
         },
         {
-            "id": "pq-2018-p1-37",
-            "questionNumber": 37,
-            "content": "<p>උපක්‍රමයක් පාලනය කරන පාලකයක් (device controller) මෙහෙයුම් පද්ධතිය සමග ගනුදෙනු කරන්නේ පහත කුමක් හරහා ද?</p>",
-            "options": ["යෙදුම් මෘදුකාංග", "එසෙම්බලරය", "සම්පාදකය (compiler)", "උපක්‍රම ධාවකය (device driver)", "උපයෝගිතා මෘදුකාංග"],
-            "correctAnswer": 4,
-            "relatedNoteId": "note-1-3-2"
+          "id": "pq-2018-p1-37",
+          "questionNumber": 37,
+          "content": "<p>උපක්‍රමයක් පාලනය කරන පාලකයක් (device controller) මෙහෙයුම් පද්ධතිය සමග ගනුදෙනු කරන්නේ පහත කුමක් හරහා ද?</p>",
+          "options": [
+            "යෙදුම් මෘදුකාංග",
+            "එසෙම්බලරය",
+            "සම්පාදකය (compiler)",
+            "උපක්‍රම ධාවකය (device driver)",
+            "උපයෝගිතා මෘදුකාංග"
+          ],
+          "correctAnswer": 4,
+          "relatedNoteId": "note-1-3-2"
         },
         {
-            "id": "pq-2018-p1-38",
-            "questionNumber": 38,
-            "content": "<p>නූතන තොරතුරු තාක්ෂණ නැඹුරුතාවලට අදාළ පහත ප්‍රකාශ සලකන්න.</p><p>A - සාම්ප්‍රදායික පරිගණනයේ (traditional computing) දත්ත ද්විමය සංඛ්‍යාංකවලට ආකේතනය (encode) කරනු ලබන අතර ක්වොන්ටම් පරිගණනයේදී දත්ත ක්වොන්ටම් බිටු හෙවත් කියුබිටුවලින් (qubits) නිරූපණය කෙරේ.</p><p>B – ශරීර යෝග්‍යතාව හා සබැඳි, ඇවිදින ලද පියවර සංඛ්‍යාව හා හෘද ස්පන්දන වේගය වැනි ක්‍රියාකාරකම් අනුමැඟුමට (tracking) අදාළ දත්ත මැනීම සඳහා පැළඳිය හැකි උපක්‍රමයක්, සංවේදක (sensor) ජාලයකට උදාහරණයකි.</p><p>C – පරිසර සංවේදනය (environmental sensing), ස්ථානීය පරිගණනය (local computation) සහ සමානයන් සමග හෝ වඩා ඉහළ ක්‍රියාකාරිත්වයක් ඇති නෝඩු (nodes) සමග සන්නිවේදනය කිරීමේ හැකියාව ඇති නෝඩු එකතුවක් භුගෝලීය තොරතුරු පද්ධතියක් (GIS) ලෙස හැඳින්වේ.</p><p>ඉහත කවර ප්‍රකාශ/ය නිවැරදි වේ ද?</p>",
-            "options": ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C සියල්ලම"],
-            "correctAnswer": 2,
-            "relatedNoteId": "note-13-1-0"
+          "id": "pq-2018-p1-38",
+          "questionNumber": 38,
+          "content": "<p>නූතන තොරතුරු තාක්ෂණ නැඹුරුතාවලට අදාළ පහත ප්‍රකාශ සලකන්න.</p><p>A - සාම්ප්‍රදායික පරිගණනයේ (traditional computing) දත්ත ද්විමය සංඛ්‍යාංකවලට ආකේතනය (encode) කරනු ලබන අතර ක්වොන්ටම් පරිගණනයේදී දත්ත ක්වොන්ටම් බිටු හෙවත් කියුබිටුවලින් (qubits) නිරූපණය කෙරේ.</p><p>B – ශරීර යෝග්‍යතාව හා සබැඳි, ඇවිදින ලද පියවර සංඛ්‍යාව හා හෘද ස්පන්දන වේගය වැනි ක්‍රියාකාරකම් අනුමැඟුමට (tracking) අදාළ දත්ත මැනීම සඳහා පැළඳිය හැකි උපක්‍රමයක්, සංවේදක (sensor) ජාලයකට උදාහරණයකි.</p><p>C – පරිසර සංවේදනය (environmental sensing), ස්ථානීය පරිගණනය (local computation) සහ සමානයන් සමග හෝ වඩා ඉහළ ක්‍රියාකාරිත්වයක් ඇති නෝඩු (nodes) සමග සන්නිවේදනය කිරීමේ හැකියාව ඇති නෝඩු එකතුවක් භුගෝලීය තොරතුරු පද්ධතියක් (GIS) ලෙස හැඳින්වේ.</p><p>ඉහත කවර ප්‍රකාශ/ය නිවැරදි වේ ද?</p>",
+          "options": [
+            "A පමණි",
+            "A සහ B පමණි",
+            "A සහ C පමණි",
+            "B සහ C පමණි",
+            "A, B සහ C සියල්ලම"
+          ],
+          "correctAnswer": 2,
+          "relatedNoteId": "note-13-1-0"
         },
         {
-            "id": "pq-2018-p1-39",
-            "questionNumber": 39,
-            "content": "<p>දත්ත සමුදායක් පිළිබඳ පහත ප්‍රකාශ සලකන්න.</p><p>A – සම්බන්ධයක (relation) ඇති සෑම උපලක්ෂණයක් (attribute) සඳහාම එම උපලක්ෂණයෙහි වසම (domain) ලෙස හැඳින්වෙන අනුමත අගයන් කුලකයක් පවතී.</p><p>B – සම්බන්ධයක ඇති උපලැකියාන (tuples) සෑම විටම අනුපිළිවෙළකට පවතී (sorted).</p><p>C – දත්ත සමුදා පරික්‍රමාව (database schema), දත්ත සමුදායක් ගොඩනැගීමට අදාළ දත්ත නිශ්චිත සැලැස්මකට (blueprint) අනුව සංවිධානය වී ඇති අයුරු පෙන්වයි.</p><p>ඉහත ප්‍රකාශවලින් කවරක් නිවැරදි වේ ද?</p>",
-            "options": ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C සියල්ලම"],
-            "correctAnswer": 3,
-            "relatedNoteId": "note-8-1-0"
+          "id": "pq-2018-p1-39",
+          "questionNumber": 39,
+          "content": "<p>දත්ත සමුදායක් පිළිබඳ පහත ප්‍රකාශ සලකන්න.</p><p>A – සම්බන්ධයක (relation) ඇති සෑම උපලක්ෂණයක් (attribute) සඳහාම එම උපලක්ෂණයෙහි වසම (domain) ලෙස හැඳින්වෙන අනුමත අගයන් කුලකයක් පවතී.</p><p>B – සම්බන්ධයක ඇති උපලැකියාන (tuples) සෑම විටම අනුපිළිවෙළකට පවතී (sorted).</p><p>C – දත්ත සමුදා පරික්‍රමාව (database schema), දත්ත සමුදායක් ගොඩනැගීමට අදාළ දත්ත නිශ්චිත සැලැස්මකට (blueprint) අනුව සංවිධානය වී ඇති අයුරු පෙන්වයි.</p><p>ඉහත ප්‍රකාශවලින් කවරක් නිවැරදි වේ ද?</p>",
+          "options": [
+            "A පමණි",
+            "A සහ B පමණි",
+            "A සහ C පමණි",
+            "B සහ C පමණි",
+            "A, B සහ C සියල්ලම"
+          ],
+          "correctAnswer": 3,
+          "relatedNoteId": "note-8-1-0"
         },
         {
-            "id": "pq-2018-p1-40",
-            "questionNumber": 40,
-            "content": "<p>• අංක 40 සහ 41 යන ප්‍රශ්න සඳහා, පාඨ ක්ෂේත්‍රවලින් (text fields) සමන්විත පහත දැක්වෙන සම්බන්ධක පරික්‍රමාව (relational schema) සලකා බලන්න.</p><p>Students (admission_number, surname_with_initials, house_number, street_name, village, postal_town, postal_code)</p><p>දෙන ලද තැපැල් නගරයකට (postal_town) එක් තැපැල් කේතයක් (postal_code) පමණක් පවතින බව සලකන්න.</p><hr/><p>පහත ප්‍රකාශ සලකන්න.</p><p>A – Students සම්බන්ධය ප්‍රමතකරණය (normalized) කර නැත.</p><p>B – Students යනු පළමු ප්‍රමතකරණයෙහි (First Normal Form - 1NF) පමණක් ඇති සම්බන්ධයකි.</p><p>C – ප්‍රමතකරණ අර්ථවලට අනුව Students යනු දෙවන ප්‍රමතකරණයෙහි (Second Normal Form - 2NF) හි ඇති එනයින් 1NF හි ද ඇති සම්බන්ධයකි.</p><p>ඉහත ප්‍රකාශවලින් කවරක් නිවැරදි වේ ද?</p>",
-            "options": ["A පමණි", "B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C සියල්ලම"],
-            "correctAnswer": 3,
-            "relatedNoteId": "note-8-7-0"
+          "id": "pq-2018-p1-40",
+          "questionNumber": 40,
+          "content": "<p>• අංක 40 සහ 41 යන ප්‍රශ්න සඳහා, පාඨ ක්ෂේත්‍රවලින් (text fields) සමන්විත පහත දැක්වෙන සම්බන්ධක පරික්‍රමාව (relational schema) සලකන්න.</p><p>Students (admission_number, surname_with_initials, house_number, street_name, village, postal_town, postal_code)</p><p>දෙන ලද තැපැල් නගරයකට (postal_town) එක් තැපැල් කේතයක් (postal_code) පමණක් පවතින බව සලකන්න.</p><hr/><p>පහත ප්‍රකාශ සලකන්න.</p><p>A – Students සම්බන්ධය ප්‍රමතකරණය (normalized) කර නැත.</p><p>B – Students යනු පළමු ප්‍රමතකරණයෙහි (First Normal Form - 1NF) පමණක් ඇති සම්බන්ධයකි.</p><p>C – ප්‍රමතකරණ අර්ථවලට අනුව Students යනු දෙවන ප්‍රමතකරණයෙහි (Second Normal Form - 2NF) හි ඇති එනයින් 1NF හි ද ඇති සම්බන්ධයකි.</p><p>ඉහත ප්‍රකාශවලින් කවරක් නිවැරදි වේ ද?</p>",
+          "options": [
+            "A පමණි",
+            "B පමණි",
+            "A සහ C පමණි",
+            "B සහ C පමණි",
+            "A, B සහ C සියල්ලම"
+          ],
+          "correctAnswer": 3,
+          "relatedNoteId": "note-8-7-0"
         },
         {
-            "id": "pq-2018-p1-41",
-            "questionNumber": 41,
-            "content": "<p>පහත සඳහන් විමසුම ක්‍රියාත්මක කළ විට එහි ප්‍රතිදානය ලෙස කුමක් දර්ශනය වේ ද?</p><p>Select * from Students where postal_code ='10120' and house_number ='30A';</p>",
-            "options": [
-                "සියලු ම උපලැකියානවල (records) postal_code",
-                "postal_code '10120' සහ house_number '30A' ලෙස ඇති උපලැකියානවල postal_code සහ house_number",
-                "සියලු ම උපලැකියානවල postal_code සහ house_number",
-                "postal_code '10120' සහ house_number '30A' ලෙස ඇති උපලැකියානවල සියලු ම ක්ෂේත්‍ර (fields)",
-                "සියලු ම උපලැකියානවල සියලු ම ක්ෂේත්‍ර"
-            ],
-            "correctAnswer": 4,
-            "relatedNoteId": "note-8-6-0"
+          "id": "pq-2018-p1-41",
+          "questionNumber": 41,
+          "content": "<p>පහත සඳහන් විමසුම ක්‍රියාත්මක කළ විට එහි ප්‍රතිදානය ලෙස කුමක් දර්ශනය වේ ද?</p><p>Select * from Students where postal_code ='10120' and house_number ='30A';</p>",
+          "options": [
+            "සියලු ම උපලැකියානවල (records) postal_code",
+            "postal_code '10120' සහ house_number '30A' ලෙස ඇති උපලැකියානවල postal_code සහ house_number",
+            "සියලු ම උපලැකියානවල postal_code සහ house_number",
+            "postal_code '10120' සහ house_number '30A' ලෙස ඇති උපලැකියානවල සියලු ම ක්ෂේත්‍ර (fields)",
+            "සියලු ම උපලැකියානවල සියලු ම ක්ෂේත්‍ර"
+          ],
+          "correctAnswer": 4,
+          "relatedNoteId": "note-8-6-0"
         },
         {
-            "id": "pq-2018-p1-42",
-            "questionNumber": 42,
-            "content": "<p>භූතාර්ථ සම්බන්ධතා (ER) ආකෘතිකරණය පිළිබඳ පහත දැක්වෙන ප්‍රකාශ සලකා බලන්න.</p><p>A – ගණනීයතාව (cardinality) මගින් එක් භූතාර්ථයක (entity) දෘෂ්ටාන්ත (instances) කොපමණ සංඛ්‍යාවක් වෙනත් භූතාර්ථයක එක් දෘෂ්ටාන්තයකට සම්බන්ධ වේ දැයි විශේෂයෙන් සඳහන් කරනු ලැබේ.</p><p>B – භූතාර්ථයක් යනු තථ්‍ය ලෝකයෙහි (real world) ඇති අනෙක් සියලු වස්තූන්ගෙන් වෙන්කර හඳුනා ගත හැකි යම් ‘දෙයක්’ හෝ ‘වස්තුවක්’ හෝ වේ.</p><p>C – ගණනීයතාව මගින් භූතාර්ථයක ප්‍රාථමික යතුරේ උපලක්ෂණ විශේෂිතව දැක්වේ.</p><p>ඉහත කවරක් නිවැරදි වේ ද?</p>",
-            "options": ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C සියල්ලම"],
-            "correctAnswer": 2,
-            "relatedNoteId": "note-8-2-0"
+          "id": "pq-2018-p1-42",
+          "questionNumber": 42,
+          "content": "<p>භූතාර්ථ සම්බන්ධතා (ER) ආකෘතිකරණය පිළිබඳ පහත දැක්වෙන ප්‍රකාශ සලකන්න.</p><p>A – ගණනීයතාව (cardinality) මගින් එක් භූතාර්ථයක (entity) දෘෂ්ටාන්ත (instances) කොපමණ සංඛ්‍යාවක් වෙනත් භූතාර්ථයක එක් දෘෂ්ටාන්තයකට සම්බන්ධ වේ දැයි විශේෂයෙන් සඳහන් කරනු ලැබේ.</p><p>B – භූතාර්ථයක් යනු තථ්‍ය ලෝකයෙහි (real world) ඇති අනෙක් සියලු වස්තූන්ගෙන් වෙන්කර හඳුනා ගත හැකි යම් ‘දෙයක්’ හෝ ‘වස්තුවක්’ හෝ වේ.</p><p>C – ගණනීයතාව මගින් භූතාර්ථයක ප්‍රාථමික යතුරේ උපලක්ෂණ විශේෂිතව දැක්වේ.</p><p>ඉහත කවරක් නිවැරදි වේ ද?</p>",
+          "options": [
+            "A පමණි",
+            "A සහ B පමණි",
+            "A සහ C පමණි",
+            "B සහ C පමණි",
+            "A, B සහ C සියල්ලම"
+          ],
+          "correctAnswer": 2,
+          "relatedNoteId": "note-8-2-0"
         },
         {
-            "id": "pq-2018-p1-43",
-            "questionNumber": 43,
-            "content": "<p>අලෙවි පද්ධතියක (sales system) කාර්යබද්ධ (functional) සහ කාර්යබද්ධ නොවන (non-functional) අවශ්‍යතා සම්බන්ධ පහත ප්‍රකාශ සලකා බලන්න.</p><p>I - මිල දී ගත් භාණ්ඩවල තීරු කේත කියවා ඉන්වොයිසිය සෑදීම</p><p>II - පරිශීලක ඉල්ලීම භාරගෙන තත්පරයක් තුළ ප්‍රතිචාර දැක්වීම</p><p>III - අවම වශයෙන් තත්පරයකට ගනුදෙනු 1000 ක් සැකසීම</p><p>පහත කුමකින් ඉහත අවශ්‍යතා නිවැරදිව වර්ගීකරණය වේ ද?</p>",
-            "options": ["I, II සහ III සියල්ල කාර්යබද්ධ", "I – කාර්යබද්ධ, II සහ III – කාර්යබද්ධ නොවන", "II – කාර්යබද්ධ, I සහ III – කාර්යබද්ධ නොවන", "I සහ III – කාර්යබද්ධ, II – කාර්යබද්ධ නොවන", "I, II සහ III සියල්ල කාර්යබද්ධ නොවන"],
-            "correctAnswer": 2,
-            "relatedNoteId": "note-7-6-0"
+          "id": "pq-2018-p1-43",
+          "questionNumber": 43,
+          "content": "<p>අලෙවි පද්ධතියක (sales system) කාර්යබද්ධ (functional) සහ කාර්යබද්ධ නොවන (non-functional) අවශ්‍යතා සම්බන්ධ පහත ප්‍රකාශ සලකන්න.</p><p>I - මිල දී ගත් භාණ්ඩවල තීරු කේත කියවා ඉන්වොයිසිය සෑදීම</p><p>II - පරිශීලක ඉල්ලීම භාරගෙන තත්පරයක් තුළ ප්‍රතිචාර දැක්වීම</p><p>III - අවම වශයෙන් තත්පරයකට ගනුදෙනු 1000 ක් සැකසීම</p><p>පහත කුමකින් ඉහත අවශ්‍යතා නිවැරදිව වර්ගීකරණය වේ ද?</p>",
+          "options": [
+            "I, II සහ III සියල්ල කාර්යබද්ධ",
+            "I – කාර්යබද්ධ, II සහ III – කාර්යබද්ධ නොවන",
+            "II – කාර්යබද්ධ, I සහ III – කාර්යබද්ධ නොවන",
+            "I සහ III – කාර්යබද්ධ, II – කාර්යබද්ධ නොවන",
+            "I, II සහ III සියල්ල කාර්යබද්ධ නොවන"
+          ],
+          "correctAnswer": 2,
+          "relatedNoteId": "note-7-6-0"
         },
         {
-            "id": "pq-2018-p1-44",
-            "questionNumber": 44,
-            "content": "<p>පහත දැක්වෙන මෘදුකාංග සංවර්ධන ජීව චක්‍ර ආකෘති සලකන්න.</p><p>A – සර්පිලාකාර (spiral)</p><p>B – දිය ඇලි (waterfall)</p><p>C – ශීඝ්‍ර යෙදුම් සංවර්ධනය (RAD)</p><p>මුල් අදියරවල දී අවශ්‍යතා අර්ථ දැක්වීම හා ස්ථිර කිරීම කළ යුතු වන්නේ ඉහත කවරක ජීවන චක්‍රයෙහි/චක්‍රවල ද?</p>",
-            "options": ["A පමණි", "B පමණි", "A සහ B පමණි", "A සහ C පමණි", "A, B සහ C සියල්ලම"],
-            "correctAnswer": 2,
-            "relatedNoteId": "note-7-3-0"
+          "id": "pq-2018-p1-44",
+          "questionNumber": 44,
+          "content": "<p>පහත දැක්වෙන මෘදුකාංග සංවර්ධන ජීව චක්‍ර ආකෘති සලකන්න.</p><p>A – සර්පිලාකාර (spiral)</p><p>B – දිය ඇලි (waterfall)</p><p>C – ශීඝ්‍ර යෙදුම් සංවර්ධනය (RAD)</p><p>මුල් අදියරවල දී අවශ්‍යතා අර්ථ දැක්වීම හා ස්ථිර කිරීම කළ යුතු වන්නේ ඉහත කවරක ජීවන චක්‍රයෙහි/චක්‍රවල ද?</p>",
+          "options": [
+            "A පමණි",
+            "B පමණි",
+            "A සහ B පමණි",
+            "A සහ C පමණි",
+            "A, B සහ C සියල්ලම"
+          ],
+          "correctAnswer": 2,
+          "relatedNoteId": "note-7-3-0"
         },
         {
-            "id": "pq-2018-p1-45",
-            "questionNumber": 45,
-            "content": "<p>ව්‍යුහගත (structured) සහ වස්තු නැඹුරු (object oriented) මෘදුකාංග සංවර්ධන ක්‍රමවේද පිළිබඳ පහත දැක්වෙන ප්‍රකාශ සලකන්න.</p><p>A – ව්‍යුහගත විශ්ලේෂණය හා නිර්මාණය (structured analysis and design) පද්ධති ශ්‍රිත ධූරාවලියක් (function hierarchy) ලෙස දක්වයි.</p><p>B – ව්‍යුහගත නිර්මාණය (structured design) යනු අන්තර් ක්‍රියාකාරී වස්තු අඩංගු පද්ධතියකි.</p><p>C – වස්තු නැඹුරු ක්‍රමවේදය (object oriented methodology) දත්ත සහ ක්‍රියායන (processes) තනි භූතාර්ථවලට (entities) සංයුක්ත කරයි.</p><p>ඉහත ප්‍රකාශ අතුරෙන් කවරක් සත්‍ය වේ ද?</p>",
-            "options": ["A පමණි", "A සහ B පමණි", "A සහ C පමණි", "B සහ C පමණි", "A, B සහ C සියල්ලම"],
-            "correctAnswer": 3,
-            "relatedNoteId": "note-9-4-0"
+          "id": "pq-2018-p1-45",
+          "questionNumber": 45,
+          "content": "<p>ව්‍යුහගත (structured) සහ වස්තු නැඹුරු (object oriented) මෘදුකාංග සංවර්ධන ක්‍රමවේද පිළිබඳ පහත දැක්වෙන ප්‍රකාශ සලකන්න.</p><p>A – ව්‍යුහගත විශ්ලේෂණය හා නිර්මාණය (structured analysis and design) පද්ධති ශ්‍රිත ධූරාවලියක් (function hierarchy) ලෙස දක්වයි.</p><p>B – ව්‍යුහගත නිර්මාණය (structured design) යනු අන්තර් ක්‍රියාකාරී වස්තු අඩංගු පද්ධතියකි.</p><p>C – වස්තු නැඹුරු ක්‍රමවේදය (object oriented methodology) දත්ත සහ ක්‍රියායන (processes) තනි භූතාර්ථවලට (entities) සංයුක්ත කරයි.</p><p>ඉහත ප්‍රකාශ අතුරෙන් කවරක් සත්‍ය වේ ද?</p>",
+          "options": [
+            "A පමණි",
+            "A සහ B පමණි",
+            "A සහ C පමණි",
+            "B සහ C පමණි",
+            "A, B සහ C සියල්ලම"
+          ],
+          "correctAnswer": 3,
+          "relatedNoteId": "note-9-4-0"
         },
         {
-            "id": "pq-2018-p1-46",
-            "questionNumber": 46,
-            "content": "<p>ආදානය 30 ලෙස දී පහත දැක්වෙන පයිතන් කේත ඛණ්ඩය ක්‍රියාත්මක කළ හොත් ප්‍රතිදානය කුමක් ද?</p><code>n = int(raw_input())\nif (n < 40):\n  result = 1\n  if (n < 10):\n    result = 2\n  elif (n < 20):\n    result = 3\n  else:\n    result = 4\nelse:\n  result = 5\nprint result</code>",
-            "options": ["1", "2", "3", "4", "5"],
-            "correctAnswer": 4,
-            "relatedNoteId": "note-9-8-4"
+          "id": "pq-2018-p1-46",
+          "questionNumber": 46,
+          "content": "<p>ආදානය 30 ලෙස දී පහත දැක්වෙන පයිතන් කේත ඛණ්ඩය ක්‍රියාත්මක කළ හොත් ප්‍රතිදානය කුමක් ද?</p><code>n = int(raw_input())\nif (n < 40):\n  result = 1\n  if (n < 10):\n    result = 2\n  elif (n < 20):\n    result = 3\n  else:\n    result = 4\nelse:\n  result = 5\nprint result</code>",
+          "options": ["1", "2", "3", "4", "5"],
+          "correctAnswer": 4,
+          "relatedNoteId": "note-9-8-4"
         },
         {
-            "id": "pq-2018-p1-47",
-            "questionNumber": 47,
-            "content": "<p>පහත දැක්වෙන පයිතන් කේත ඛණ්ඩයෙහි ප්‍රතිදානය කුමක් ද?</p><code>s = 0\nfor i in range(10):\n  s = s + i\nprint s</code>",
-            "options": ["0", "10", "45", "55", "100"],
-            "correctAnswer": 3,
-            "relatedNoteId": "note-9-8-6"
+          "id": "pq-2018-p1-47",
+          "questionNumber": 47,
+          "content": "<p>පහත දැක්වෙන පයිතන් කේත ඛණ්ඩයෙහි ප්‍රතිදානය කුමක් ද?</p><code>s = 0\nfor i in range(10):\n  s = s + i\nprint s</code>",
+          "options": ["0", "10", "45", "55", "100"],
+          "correctAnswer": 3,
+          "relatedNoteId": "note-9-8-6"
         },
         {
-            "id": "pq-2018-p1-48",
-            "questionNumber": 48,
-            "content": "<p>පහත දැක්වෙන පයිතන් කේත ඛණ්ඩයෙහි ප්‍රතිදානය කුමක් ද?</p><code>alist = [2,3,11,13,5,7]\ns = 0\nfor i in range(len(aList)):\n  if (aList[i] > 10):\n    continue\n  s = s + aList[i]\nprint s</code>",
-            "options": ["0", "5", "16", "17", "41"],
-            "correctAnswer": 4,
-            "relatedNoteId": "note-9-8-7"
+          "id": "pq-2018-p1-48",
+          "questionNumber": 48,
+          "content": "<p>පහත දැක්වෙන පයිතන් කේත ඛණ්ඩයෙහි ප්‍රතිදානය කුමක් ද?</p><code>alist = [2,3,11,13,5,7]\ns = 0\nfor i in range(len(aList)):\n  if (aList[i] > 10):\n    continue\n  s = s + aList[i]\nprint s</code>",
+          "options": ["0", "5", "16", "17", "41"],
+          "correctAnswer": 4,
+          "relatedNoteId": "note-9-8-7"
         },
         {
-            "id": "pq-2018-p1-49",
-            "questionNumber": 49,
-            "content": "<p>හිස් පේළියක් සහිත පහත දැක්වෙන පයිතන් කේත ඛණ්ඩය සලකා බලන්න. (වම් පසින් දැක්වෙන පේළි අංක මග පෙන්වීම සඳහා පමණි. එය කේතයෙහි කොටසක් නොවේ.)</p><code>1 # Function definition starts\n2 \n3   s = arg1 + arg2\n4   return s\n5 # Function definition ends\n6 total = sum(10,20)\n7 print total</code><p>ඉහත කේතයෙහි ක්‍රමලේඛක විසින් අර්ථදක්වන ලද ‘sum’ නමැති ශ්‍රිතය අඩංගු විය යුතු ය.</p><p>‘sum’ නමැති ශ්‍රිතය නිවැරදිව අර්ථ දැක්වීම සඳහා 2 වන පේළියෙහි හිස්තැනට පහත දැක්වෙන කුමක් ඇතුළත් කළ යුතු ද?</p>",
-            "options": ["sum(arg1, arg2):", "def sum(arg1, arg2):", "function sum(arg1, arg2):", "def sum(arg1, arg2, s):", "def sum():"],
-            "correctAnswer": 2,
-            "relatedNoteId": "note-9-9-0"
+          "id": "pq-2018-p1-49",
+          "questionNumber": 49,
+          "content": "<p>හිස් පේළියක් සහිත පහත දැක්වෙන පයිතන් කේත ඛණ්ඩය සලකා බලන්න. (වම් පසින් දැක්වෙන පේළි අංක මග පෙන්වීම සඳහා පමණි. එය කේතයෙහි කොටසක් නොවේ.)</p><code>1 # Function definition starts\n2 \n3   s = arg1 + arg2\n4   return s\n5 # Function definition ends\n6 total = sum(10,20)\n7 print total</code><p>ඉහත කේතයෙහි ක්‍රමලේඛක විසින් අර්ථදක්වන ලද ‘sum’ නමැති ශ්‍රිතය අඩංගු විය යුතු ය.</p><p>‘sum’ නමැති ශ්‍රිතය නිවැරදිව අර්ථ දැක්වීම සඳහා 2 වන පේළියෙහි හිස්තැනට පහත දැක්වෙන කුමක් ඇතුළත් කළ යුතු ද?</p>",
+          "options": [
+            "sum(arg1, arg2):",
+            "def sum(arg1, arg2):",
+            "function sum(arg1, arg2):",
+            "def sum(arg1, arg2, s):",
+            "def sum():"
+          ],
+          "correctAnswer": 2,
+          "relatedNoteId": "note-9-9-0"
         },
         {
-            "id": "pq-2018-p1-50",
-            "questionNumber": 50,
-            "content": "<p>පහත ප්‍රකාශ සලකන්න.</p><p>A – BIOS යනු යෙදුම් මෘදුකාංගයකට උදාහරණයකි.</p><p>B – උපයෝගිතා (utility) මෘදුකාංගයක් ස්ථීරාංගයකට (firmware) උදාහරණයකි.</p><p>C – ඔත්තු බැලීමේ මෘදුකාංග (spyware) අනිෂ්ඨ මෘදුකාංගයකට (malware) උදාහරණයකි.</p><p>ඉහත කවරක් සත්‍ය වේ ද?</p>",
-            "options": ["A පමණි", "B පමණි", "C පමණි", "B සහ C පමණි", "A, B සහ C සියල්ලම"],
-            "correctAnswer": 3,
-            "relatedNoteId": "note-1-3-2"
+          "id": "pq-2018-p1-50",
+          "questionNumber": 50,
+          "content": "<p>පහත ප්‍රකාශ සලකන්න.</p><p>A – BIOS යනු යෙදුම් මෘදුකාංගයකට උදාහරණයකි.</p><p>B – උපයෝගිතා (utility) මෘදුකාංගයක් ස්ථීරාංගයකට (firmware) උදාහරණයකි.</p><p>C – ඔත්තු බැලීමේ මෘදුකාංග (spyware) අනිෂ්ඨ මෘදුකාංගයකට (malware) උදාහරණයකි.</p><p>ඉහත කවරක් සත්‍ය වේ ද?</p>",
+          "options": ["A පමණි", "B පමණි", "C පමණි", "B සහ C පමණි", "A, B සහ C සියල්ලම"],
+          "correctAnswer": 3,
+          "relatedNoteId": "note-1-3-2"
         }
       ]
     }
-  }
-}
-Remember, the XML structure you generate is the only mechanism for applying changes to the user's code. Therefore, when making changes to a file the <changes> block must always be fully present and correctly formatted as follows.
-
-<changes>
-  <description>[Provide a concise summary of the overall changes being made]</description>
-  <change>
-    <file>[Provide the ABSOLUTE, FULL path to the file being modified]</file>
-    <content><![CDATA[Provide the ENTIRE, FINAL, intended content of the file here. Do NOT provide diffs or partial snippets. Ensure all code is properly escaped within the CDATA section.
+  };
