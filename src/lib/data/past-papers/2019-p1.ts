@@ -41,9 +41,9 @@ export const paper2019_p1: Paper = {
           "content": "<p>පරිගණකයකට ලබා දී ඇති විදුලි බලය විසන්ධි කළ විට පහත කුමන දෘඪාංග සංරචකවල ඇති දත්ත අහිමි වේ ද?</p><p>A - රෙජිස්තර</p><p>B - නිහිත මතක</p><p>C - ප්‍රධාන මතකය</p>",
           "options": [
             "A පමණි",
-            "A සහ B හි පමණි",
-            "A සහ C හි පමණි",
-            "B සහ C හි පමණි",
+            "A සහ B පමණි",
+            "A සහ C පමණි",
+            "B සහ C පමණි",
             "A, B සහ C සියල්ලෙහි ම"
           ],
           "correctAnswer": 5,
@@ -234,7 +234,7 @@ export const paper2019_p1: Paper = {
         {
           "id": "pq-2019-p1-16",
           "questionNumber": 16,
-          "content": "<p>සම්පාදක (compiler) සහ පරිවර්තක (interpreter) පිළිබඳව පහත කවර ප්‍රකාශ සත්‍ය වේ ද?</p><p>A - සම්පාදකයක්, ඉහළ මට්ටමේ (high level) භාෂාවකින් ලියැවුනු මුළු ක්‍රමලේඛයම යන්ත්‍ර කේතයට හරවයි.</p><p>B - පරිවර්තකයක්, ක්‍රමලේඛයක් ක්‍රියාත්මක කිරීමේ දී (execute/run) ඉහළ මට්ටමේ ක්‍රමලේඛයෙහි එක් එක් වගන්තිය (statement) බැගින් ගෙන, එය අදාළ යන්ත්‍ර කේතයට හරවයි.</p><p>C - සාමාන්‍යයෙන් සම්පාදනය වූ කේත, පරිවර්තනය වූ කේතවලට වඩා වැඩි වේගයකින් ධාවනය වේ.</p>",
+          "content": "<p>සම්පාදක (compiler) සහ පරිවර්තක (interpreter) පිළිබඳව පහත කවර ප්‍රකාශ සත්‍ය වේ ද?</p><p>A – සම්පාදකයක්, ඉහළ මට්ටමේ (high level) භාෂාවකින් ලියැවුනු මුළු ක්‍රමලේඛයම යන්ත්‍ර කේතයට හරවයි.</p><p>B - පරිවර්තකයක්, ක්‍රමලේඛයක් ක්‍රියාත්මක කිරීමේ දී (execute/run) ඉහළ මට්ටමේ ක්‍රමලේඛයෙහි එක් එක් වගන්තිය (statement) බැගින් ගෙන, එය අදාළ යන්ත්‍ර කේතයට හරවයි.</p><p>C - සාමාන්‍යයෙන් සම්පාදනය වූ කේත, පරිවර්තනය වූ කේතවලට වඩා වැඩි වේගයකින් ධාවනය වේ.</p>",
           "options": [
             "A පමණි",
             "A සහ B පමණි",
@@ -304,7 +304,7 @@ export const paper2019_p1: Paper = {
         {
           "id": "pq-2019-p1-21",
           "questionNumber": 21,
-          "content": "<p>ඔබ විසින් C පන්තියෙහි අන්තර්ජාල නියමාවලියක් (IP) සහිත උපජාල 16 ක් නිර්මාණය කළ යුතුව ඇත. මෙම උපජාල නිර්මාණය කිරීම සඳහා පහත දැක්වෙන කුමන උපජාල ආවරණය (subnet mask) සුදුසු වන්නේද?</p>",
+          "content": "<p>ඔබ විසින් C පන්තියෙහි අන්තර්ජාල නියමාවලියක් (IP) සහිත උපජාල 16 ක් නිර්මාණය කළ යුතු ය. මෙම උපජාල නිර්මාණය කිරීම සඳහා පහත දැක්වෙන කුමන උපජාල ආවරණය (subnet mask) සුදුසු වන්නේද?</p>",
           "options": [
             "255.255.255.240",
             "255.255.255.248",
@@ -338,7 +338,7 @@ export const paper2019_p1: Paper = {
             "B පමණි",
             "C පමණි",
             "A සහ C පමණි",
-            "A, B සහ C සියල්ලම"
+            "A, B සහ C යන සියල්ල ම"
           ],
           "correctAnswer": 1,
           "relatedNoteId": "note-7-6-0"
@@ -430,7 +430,7 @@ export const paper2019_p1: Paper = {
         {
           "id": "pq-2019-p1-30",
           "questionNumber": 30,
-          "content": "<p>පහත දැක්වෙන ER රූපසටහන සලකා බලන්න.</p>[DIAGRAM:pq-2019-p1-30]<p>devnote: An ER diagram showing two entities, 'Lecturer' and 'Course', connected by a 'Teaches' relationship. The cardinality is M to N.</p><p>ඉහත ER රූපසටහන සම්බන්ධතා ක්‍රමානුරූපයකට අනුරූපණය කළ විට, සෑදෙන වගු මොනවා ද?</p>",
+          "content": "<p>පහත දැක්වෙන භූතාර්ථ සම්බන්ධතා (ER) රූපසටහන සලකන්න.</p>[DIAGRAM:pq-2019-p1-30-er]<p>ඉහත ER රූපසටහන සම්බන්ධතා ක්‍රමානුරූපයකට (relational schema) අනුරූපණය කළ විට, සෑදෙන වගු මොනවා ද?</p>",
           "options": [
             "Lecturer(LecID, Name), Course(CourseID, Title), Teaches(LecID, CourseID)",
             "Lecturer(LecID, Name, CourseID), Course(CourseID, Title)",
@@ -458,7 +458,7 @@ export const paper2019_p1: Paper = {
         {
           "id": "pq-2019-p1-32",
           "questionNumber": 32,
-          "content": "<p>ප්‍රශ්න අංක 32, 33, සහ 34 සඳහා පිළිතුරු දීමට පහත ගැලීම් සටහන සලකා බලන්න.</p>[DIAGRAM:2019-p1-q32]<p>devnote: A flowchart. Start -> Read L, K -> n = len(L) -> count = 0 -> A loop starts here. Decision diamond Q -> True branch -> Process block P -> loop back to Q. The false branch from Q -> Print count -> Stop.</p><p>ඉහත ගැලීම් සටහනෙහි දැක්වෙන ඇල්ගොරිතමය කුමන අරමුණක් සඳහා දැයි පහත දැක්වෙන දෑ අතුරින් තෝරන්න.</p>",
+          "content": "<p>ප්‍රශ්න අංක 32, 33, සහ 34 සඳහා පිළිතුරු දීමට පහත ගැලීම් සටහන සලකා බලන්න.</p>[DIAGRAM:2019-p1-q32]<p>ඉහත ගැලීම් සටහනෙහි දැක්වෙන ඇල්ගොරිතමය කුමන අරමුණක් සඳහා දැයි පහත දැක්වෙන දෑ අතුරින් තෝරන්න.</p>",
           "options": [
             "ලැයිස්තුවෙහි (L) ඇති සියලු ම මූලිකාංග (elements) ගණන් කිරීම",
             "ලැයිස්තුවෙහි, K ට සමාන මූලිකාංග ගණන් කිරීම",
@@ -494,15 +494,15 @@ export const paper2019_p1: Paper = {
         {
           "id": "pq-2019-p1-35",
           "questionNumber": 35,
-          "content": "<p>පහත දැක්වෙන පයිතන් කේතය ක්‍රියාත්මක කළ විට එහි ප්‍රතිදානය කුමක් වේ ද?</p><pre><code>x=5\\ny=6\\nz=7\\nprint((x-y*z)//(y-x*z))</code></pre>",
-          "options": ["-37", "0", "-1", "1", "37"],
-          "correctAnswer": 3,
+          "content": "<p>පහත දැක්වෙන පයිතන් ප්‍රකාශයෙහි අගය කුමක් ද?</p><p>`(100 // 3) % 4 | 8`</p>",
+          "options": ["0", "0.125", "3", "8", "9"],
+          "correctAnswer": 5,
           "relatedNoteId": "note-9-7-0"
         },
         {
           "id": "pq-2019-p1-36",
           "questionNumber": 36,
-          "content": "<p>පහත කුමන වගන්තිය කාරක රීති අනුව වැරදි වේ ද?</p>",
+          "content": "<p>පහත කවර වගන්තියක් කාරක රීති අනුව වැරදි වේ ද?</p>",
           "options": ["d1 = [1, 'apple', 2.3]", "d2 = (1, 'apple', 2.3)", "d3 = [1, (1, 'apple'), 'orange']", "d4 = {'name' : 'Kamal', 'age' : 18}", "d5 = {(1, 'apple'), (1, 2)}"],
           "correctAnswer": 5,
           "relatedNoteId": "note-9-10-0"
@@ -526,7 +526,7 @@ export const paper2019_p1: Paper = {
         {
           "id": "pq-2019-p1-39",
           "questionNumber": 39,
-          "content": "<p>පහත පයිතන් කේතය ක්‍රියාත්මක කළ විට එහි ප්‍රතිදානය කුමක් ද?</p><pre><code>n = 20\\nm = 10\\nif (n < 10):\\n  result = n + m\\nelif (n < 20):\\n  result = n - m\\nelse:\\n  result = n * m\\nprint(result)</code></pre>",
+          "content": "<p>පහත පයිතන් කේතයේ ප්‍රතිදානය කුමක් ද?</p><pre><code>n = 20\\nm = 10\\nif (n < 10):\\n  result = n + m\\nelif (n < 20):\\n  result = n - m\\nelse:\\n  result = n * m\\nprint(result)</code></pre>",
           "options": ["10", "20", "30", "200", "දෝෂ පණිවුඩයක්"],
           "correctAnswer": 4,
           "relatedNoteId": "note-9-8-4"
@@ -534,7 +534,7 @@ export const paper2019_p1: Paper = {
         {
           "id": "pq-2019-p1-40",
           "questionNumber": 40,
-          "content": "<p>පහත පයිතන් කේතය ක්‍රියාත්මක කළ විට එහි ප්‍රතිදානය කුමක් ද?</p><pre><code>s = 0\\ni = 1\\nwhile (i < 10):\\n  s = s + i\\n  i = i + 2\\nprint(s)</code></pre>",
+          "content": "<p>පහත පයිතන් කේතයෙහි ප්‍රතිදානය කුමක් ද?</p><pre><code>s = 0\\ni = 1\\nwhile (i < 10):\\n  s = s + i\\n  i = i + 2\\nprint(s)</code></pre>",
           "options": ["16", "25", "45", "55", "දෝෂ පණිවුඩයක්"],
           "correctAnswer": 2,
           "relatedNoteId": "note-9-8-5"
@@ -566,7 +566,7 @@ export const paper2019_p1: Paper = {
         {
           "id": "pq-2019-p1-44",
           "questionNumber": 44,
-          "content": "<p>පහත PHP කේතය සලකා බලන්න.<br/><code>&lt;?php $x = 5; $y = \"5\"; ?&gt;</code><br/>පහත කවරක් සත්‍ය වේ ද?</p>",
+          "content": "<p>පහත PHP කේතය සලකන්න.<br/><code>&lt;?php $x = 5; $y = \"5\"; ?&gt;</code><br/>පහත කවරක් සත්‍ය වේ ද?</p>",
           "options": ["$x == $y", "$x === $y", "$x != $y", "$x !== $y සහ $x == $y", "$x !== $y සහ $x != $y"],
           "correctAnswer": 4,
           "relatedNoteId": "note-10-7-0"
@@ -619,7 +619,6 @@ export const paper2019_p1: Paper = {
           "correctAnswer": 5,
           "relatedNoteId": "note-13-1-0"
         }
-      ]
-    }
+    ]
   }
 }
