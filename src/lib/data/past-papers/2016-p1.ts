@@ -169,8 +169,7 @@ export const paper2016_p1: Paper = {
       {
         "id": "pq-2016-p1-11",
         "questionNumber": 11,
-        "content": "<p>පහත පෙන්වා ඇති සර්වත්‍ර (universal) ද්වාර ආධාරයෙන් සාදා ඇති තාර්කික පරිපථය සලකන්න:</p>[DIAGRAM:2016-p1-q11]<p>ඉහත පරිපථය තුල්‍ය වනුයේ,</p>",
-        "devnote": "A diagram showing a logic circuit. It consists of two NAND gates. The first NAND gate has two inputs, let's call them A and B. Its output goes into both inputs of the second NAND gate. The final output comes from this second NAND gate.",
+        "content": "<p>පහත පෙන්වා ඇති සර්වත්‍ර (universal) ද්වාර ආධාරයෙන් සාදා ඇති තාර්කික පරිපථය සලකන්න:</p>[DIAGRAM:2016-p1-q11]<p>ඉහත පරිපථය තුල්‍ය වනුයේ,</p> devnote: A diagram showing a logic circuit. It consists of two NAND gates. The first NAND gate has two inputs, let's call them A and B. Its output goes into both inputs of the second NAND gate. The final output comes from this second NAND gate.",
         "options": [
           "NOT ද්වාරයකට ය.",
           "AND ද්වාරයකට ය.",
@@ -422,8 +421,7 @@ export const paper2016_p1: Paper = {
       {
         "id": "pq-2016-p1-29",
         "questionNumber": 29,
-        "content": "<p>පහත ගැලීම් සටහන මගින් නිරූපිත ඇල්ගෝරිතමය, සංඛ්‍යා 5ක් කියවා ඒවායේ ඓක්‍යය මුද්‍රණය කරනු ලැබේ.</p>[DIAGRAM:2016-p1-q29]<p>ඉහත ගැලීම් සටහන නිවැරදිව ක්‍රියාත්මක වීම සඳහා A සහ B පිළිවෙළින් ..................... මගින් ප්‍රතිස්ථාපනය කළ යුතු ය.</p><p>ඉහත වැකියේ හිස්තැන පිරවීම සඳහා සුදුසු වන්නේ කුමක් ද?</p>",
-        "devnote": "A flowchart is shown. It starts with 'ආරම්භය' (Start). An arrow points to a process box labeled 'A'. Then an arrow points to a process box 'tot = 0'. From there, an arrow points to a decision diamond labeled 'B?'. The 'නැත' (No) path from the diamond points to a process box 'tot මුද්‍රණය කරන්න' (Print tot), which then points to 'අවසානය' (End). The 'ඔව්' (Yes) path from the diamond points to a process box 'x සඳහා අගයක් කියවන්න' (Read a value for x). This points to 'tot = tot + x'. This points to 'i = i + 1'. An arrow from this box loops back to the point just before the decision diamond 'B?'.",
+        "content": "<p>පහත ගැලීම් සටහන මගින් නිරූපිත ඇල්ගෝරිතමය, සංඛ්‍යා 5ක් කියවා ඒවායේ ඓක්‍යය මුද්‍රණය කරනු ලැබේ.</p>[DIAGRAM:2016-p1-q29]<p>ඉහත ගැලීම් සටහන නිවැරදිව ක්‍රියාත්මක වීම සඳහා A සහ B පිළිවෙළින් ..................... මගින් ප්‍රතිස්ථාපනය කළ යුතු ය.</p><p>ඉහත වැකියේ හිස්තැන පිරවීම සඳහා සුදුසු වන්නේ කුමක් ද?</p> devnote: A flowchart is shown. It starts with 'ආරම්භය' (Start). An arrow points to a process box labeled 'A'. Then an arrow points to a process box 'tot = 0'. From there, an arrow points to a decision diamond labeled 'B?'. The 'නැත' (No) path from the diamond points to a process box 'tot මුද්‍රණය කරන්න' (Print tot), which then points to 'අවසානය' (End). The 'ඔව්' (Yes) path from the diamond points to a process box 'x සඳහා අගයක් කියවන්න' (Read a value for x). This points to 'tot = tot + x'. This points to 'i = i + 1'. An arrow from this box loops back to the point just before the decision diamond 'B?'.",
         "options": [
           "i = 0 සහ i ≤ 5",
           "i = 1 සහ i = 5",
@@ -493,7 +491,7 @@ export const paper2016_p1: Paper = {
       {
         "id": "pq-2016-p1-34",
         "questionNumber": 34,
-        "content": "<p>පහත දක්වා ඇති ඉහළ මට්ටමේ දත්ත ගැලීම් සටහන් අතුරෙන් දත්ත ගැලීම් ආකෘතිකරණ නීතිවලට අනුකූල ව නිවැරදි වන්නේ කුමක් ද?</p>",
+        "content": "<p>පහත දක්වා ඇති ඉහළ මට්ටමේ දත්ත ගැලීම් සටහන් අතුරෙන් දත්ත ගැලීම් ආකෘතිකරණ නීතිවලට අනුකූල ව නිවැරදි වන්නේ කුමක් ද?</p> Five DFD diagrams are presented as options. Each contains an external entity A (rectangle), a process B (rounded rectangle), a data store M1 (open-ended rectangle), and an external entity C (rectangle). Option (1): A -> B, B -> M1, M1 -> C. Option (2): A -> B -> C, with another arrow from M1 -> B. Option (3): A -> B -> C, with another arrow from B -> M1. Option (4): A -> B -> C, with another arrow from A -> M1. Option (5): A -> B -> M1 -> C (arrows in sequence). The question asks for the correctly formed DFD according to modeling rules.",
         "options": [
           "[DIAGRAM:2016-p1-q34-1]",
           "[DIAGRAM:2016-p1-q34-2]",
@@ -501,7 +499,6 @@ export const paper2016_p1: Paper = {
           "[DIAGRAM:2016-p1-q34-4]",
           "[DIAGRAM:2016-p1-q34-5]"
         ],
-        "devnote": "Five DFD diagrams are presented as options. Each contains an external entity A (rectangle), a process B (rounded rectangle), a data store M1 (open-ended rectangle), and an external entity C (rectangle). Option (1): A -> B, B -> M1, M1 -> C. Option (2): A -> B -> C, with another arrow from M1 -> B. Option (3): A -> B -> C, with another arrow from B -> M1. Option (4): A -> B -> C, with another arrow from A -> M1. Option (5): A -> B -> M1 -> C (arrows in sequence). The question asks for the correctly formed DFD according to modeling rules.",
         "correctAnswer": 2,
         "relatedNoteId": "note-7-6-0"
       },
@@ -563,6 +560,7 @@ export const paper2016_p1: Paper = {
       },
       {
         "id": "pq-2016-p1-39",
+        "questionNumber": 39,
         "content": "<p>පහත දක්වා ඇති පයිතන් කේත ඛණ්ඩවලින් කාරක රීති අනුව වැරදි කුමක් ද?</p>",
         "options": [
           "[CODE:python]if x > 0:\n  y = 2[/CODE]",

@@ -7,7 +7,7 @@ export const paper2018_p1: Paper = {
     examName: {
       sinhala: "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය",
       tamil: "கல்விப் பொதுத் தராதரப் பத்திர (உயர் தர)ப் பரீட்சை",
-      english: "General Certificate of Education (Adv. Level) Examination",
+      english: "General Certificate of Education (Adv. Level) Examination"
     },
     year: 2018,
     issuer: {
@@ -24,46 +24,196 @@ export const paper2018_p1: Paper = {
     },
     content: {
       title: "Paper I",
-      instructions: "* Answer all the questions.\\n* Write your Index Number in the space provided in the answer sheet.\\n* Instructions are also given on the back of the answer sheet. Follow those carefully.\\n* In each of the questions 1 to 50, pick one of the alternatives from (1), (2), (3), (4), (5) which is correct or most appropriate and mark your response on the answer sheet with a cross (x) in accordance with the instructions given on the back of the answer sheet.\\n* Use of calculators is not allowed.",
+      instructions: "* සියලුම ප්‍රශ්නවලට පිළිතුරු සපයන්න.\\n* පිළිතුරු පත්‍රයේ නියමිත ස්ථානයේ ඔබේ විභාග අංකය ලියන්න.\\n* පිළිතුරු පත්‍රයේ පිටුපස දී ඇති උපදෙස් ද සැලකිල්ලෙන් කියවා පිළිපදින්න.\\n* 1 සිට 50 තෙක් එක් එක් ප්‍රශ්නයට (1),(2),(3),(4),(5) යන පිළිතුරුවලින් නිවැරදි හෝ ඉතාමත් ගැළපෙන හෝ පිළිතුර තෝරාගෙන, එය, පිළිතුරු පත්‍රයේ පිටුපස දැක්වෙන උපදෙස් පරිදි කතිරයක් (x) යොදා දක්වන්න.\\n* ගණක යන්ත්‍ර භාවිතයට ඉඩ දෙනු නොලැබේ.",
       questions: [
-         {
+      {
+        "id": "pq-2018-p1-1",
+        "questionNumber": 1,
+        "content": "<p>පිළිවෙළින් දශමය, අෂ්ටක සහ ශඩ් දශමය ආකාරයෙන් ඇති පහත දැක්වෙන සංඛ්‍යා තුන සලකන්න.</p><p>A - 231<sub>10</sub></p><p>B - 347<sub>8</sub></p><p>C - E7<sub>16</sub></p><p>ඉහත කවරක් ද්විමය 11100111<sub>2</sub> ට තුල්‍ය වේ ද?</p>",
+        "options": [
+          "A පමණි",
+          "B පමණි",
+          "A සහ C පමණි",
+          "B සහ C පමණි",
+          "A, B සහ C සියල්ලම"
+        ],
+        "correctAnswer": 5,
+        "relatedNoteId": "note-3-1-2"
+      },
+      {
+        "id": "pq-2018-p1-2",
+        "questionNumber": 2,
+        "content": "<p>ද්විමය 110101.11<sub>2</sub> ට තුල්‍ය වන දශමය සංඛ්‍යාව කුමක් ද?</p>",
+        "options": [
+          "53.00₁₀",
+          "53.50₁₀",
+          "53.75₁₀",
+          "54.25₁₀",
+          "54.75₁₀"
+        ],
+        "correctAnswer": 3,
+        "relatedNoteId": "note-3-1-2"
+      },
+      {
+        "id": "pq-2018-p1-3",
+        "questionNumber": 3,
+        "content": "<p>පහත කවරක් ‘ටෙලිගමනය’ (telecommuting) යන පදය පැහැදිලි කරයි ද?</p>",
+        "options": [
+          "සේවකයකුට එකිනෙකට වෙනස් භූගෝලීය ස්ථානවල සිට නවීන තාක්ෂණය භාවිතයෙන් රාජකාරිය පහසුවෙන් කිරීමට ඇති හැකියාව",
+          "විවිධ භූගෝලීය ස්ථානවල සිටින පුද්ගලයින් සමග මාර්ගගත (online) රැස්වීම් පැවැත්වීම.",
+          "සමාජ සත්කාරය සඳහා ICT භාවිත කිරීම.",
+          "තොරතුරු සමුද්ධරණය (retrieve) කිරීම සඳහා වෙබ් පාදක කරගත් යෙදුම් භාවිතය",
+          "මූල්‍ය ගනුදෙනු මාර්ගගතව සිදු කිරීම"
+        ],
+        "correctAnswer": 1,
+        "relatedNoteId": "note-1-2-3"
+      },
+      {
+        "id": "pq-2018-p1-4",
+        "questionNumber": 4,
+        "content": "<p>පහත ප්‍රකාශ සලකන්න.</p><p>A – පරිගණකයක පද දිග (word size) යනු මධ්‍යම සැකසුම් ඒකකය (CPU) මගින් එක් (තනි) ක්‍රියාවක දී සකසනු ලබන බිටු සංඛ්‍යාව වේ.</p><p>B – දත්ත බසයේ දිග (data bus width) හා රෙජිස්තරයක දිග (register width) පරිගණකයෙහි පද දිගට ඍජුව සම්බන්ධ ය.</p><p>C – පොදු අවශ්‍යතා සඳහා වන නවීන පරිගණකයක පද දිග බිටු 32 හෝ 64 හෝ වේ.</p><p>ඉහත ප්‍රකාශ කවරක් නිවැරදි වේ ද?</p>",
+        "options": [
+          "A පමණි",
+          "B පමණි",
+          "C පමණි",
+          "B සහ C පමණි",
+          "A, B සහ C සියල්ලම"
+        ],
+        "correctAnswer": 5,
+        "relatedNoteId": "note-2-2-3"
+      },
+      {
+        "id": "pq-2018-p1-5",
+        "questionNumber": 5,
+        "content": "<p>පහත දැක්වෙන ප්‍රකාශ සලකා බලන්න.</p><p>A - පොදු යතුරු (public key) ගුප්ත කේතක පද්ධතිවල සන්නිවේදනයේ යෙදෙන, එක් එක් භූතාර්ථ යුගල ගුප්ත කේතනය හා විකේතනය සඳහා තනි යතුරක් හවුලේ භාවිත කරයි.</p><p>B - තතු බැම (phishing) යනු බොහෝ විට පරිශීලක නම සහ මුරපදය වැනි පරිශීලක දත්ත සොරා ගැනීමට යොදා ගැනෙන සමාජ ඉංජිනේරු ප්‍රහාර වර්ගයකි.</p><p>C - කවුළු පරිලෝකනය කිරීම (port scanning) යනු ප්‍රහාරකයන් විසින් ජාල සත්කාරකයක (network host) ඇති විවෘත කවුළු හෝ සේවාවන් හඳුනා ගැනීම සඳහා භාවිත කෙරෙන ක්‍රමයකි.</p><p>D - සංඛ්‍යාංක අත්සන (digital signature) විද්‍යුත් තැපැල් පණිවුඩ සත්‍යාපනය කිරීම (authentication) සඳහා භාවිත කෙරේ.</p><p>ඉහත ප්‍රකාශ කවරක් නිවැරදි වේ ද?</p>",
+        "options": [
+          "B සහ C පමණි",
+          "A, B සහ C පමණි",
+          "A, C සහ D පමණි",
+          "B, C සහ D පමණි",
+          "A, B, C සහ D සියල්ලම"
+        ],
+        "correctAnswer": 4,
+        "relatedNoteId": "note-6-11-0"
+      },
+      {
+        "id": "pq-2018-p1-6",
+        "questionNumber": 6,
+        "content": "<p>පහත ප්‍රකාශ සලකන්න.</p><p>A – IP ජාලයක ඇති DHCP සේවාදායකය ජාල උපක්‍රම සඳහා IP ලිපින ගතිකව වෙන් කරයි.</p><p>B – DNS සේවාදායකය වසම් නාම IP ලිපිනවලට පරිවර්තනය කරයි.</p><p>C – FTP සේවාදායකය මෑතදී ප්‍රවේශ වන ලද වෙබ් පිටු නිහිත කරයි (caches).</p><p>ඉහත ප්‍රකාශ කවරක් නිවැරදි වේ ද?</p>",
+        "options": [
+          "A පමණි",
+          "B පමණි",
+          "A සහ B පමණි",
+          "B සහ C පමණි",
+          "A, B සහ C සියල්ලම"
+        ],
+        "correctAnswer": 3,
+        "relatedNoteId": "note-6-9-0"
+      },
+      {
+        "id": "pq-2018-p1-7",
+        "questionNumber": 7,
+        "content": "<p>පහත ප්‍රකාශ සලකන්න.</p><p>A – TCP යනු සම්බන්ධතා නැඹුරු (connection oriented) විශ්වාස සහගත නියමාවලියකි (protocol).</p><p>B – UDP යනු සම්බන්ධතා රහිත (connectionless) විශ්වාසයෙන් තොර නියමාවලියකි.</p><p>C – TCP සහ UDP යනු ප්‍රවාහන ස්ථරයෙහි (transport layer) නියමාවලි වේ.</p><p>ඉහත ප්‍රකාශ කවරක් නිවැරදි වේ ද?</p>",
+        "options": [
+          "A පමණි",
+          "B පමණි",
+          "A සහ B පමණි",
+          "B සහ C පමණි",
+          "A, B සහ C සියල්ලම"
+        ],
+        "correctAnswer": 5,
+        "relatedNoteId": "note-6-8-0"
+      },
+      {
+        "id": "pq-2018-p1-8",
+        "questionNumber": 8,
+        "content": "<p>OSI සමුද්දේශ ආකෘතියෙහි ජාල ස්ථරය (network layer) .................... සන්නිවේදනය සඳහා දායක වේ.</p><p>ඉහත ප්‍රකාශයෙහි හිස්තැන පිරවීමට පහත කවරක් යෝග්‍ය වේ ද?</p>",
+        "options": [
+          "පුරුකයේ සිට පුරුකයට (node to node)",
+          "ප්‍රභවයේ සිට ගමනාන්තයට (source to destination)",
+          "පිම්මෙන් පිම්මට (hop to hop)",
+          "ස්විචයෙහි සිට මාර්ගකාරකයට (switch to router)",
+          "ක්‍රියාවලියෙන් ක්‍රියාවලියට (process to process)"
+        ],
+        "correctAnswer": 2,
+        "relatedNoteId": "note-6-10-0"
+      },
+      {
+        "id": "pq-2018-p1-9",
+        "questionNumber": 9,
+        "content": "<p>පහත කවරක් C පන්තියේ ජාලයක ඇති සත්කාරක (host) බිටු ගණන සහ IP ලිපින ගණන පිළිවෙළින් දක්වයි ද?</p>",
+        "options": [
+          "8 සහ 256",
+          "8 සහ 65536",
+          "16 සහ 256",
+          "16 සහ 65536",
+          "24 සහ 256"
+        ],
+        "correctAnswer": 1,
+        "relatedNoteId": "note-6-7-1"
+      },
+      {
+        "id": "pq-2018-p1-10",
+        "questionNumber": 10,
+        "content": "<p>පහත දැක්වෙන කුමන ජාල පන්තියකට 192.248.254.1 යන IP ලිපිනය අයත් වේ ද?</p>",
+        "options": ["A", "B", "C", "D", "E"],
+        "correctAnswer": 3,
+        "relatedNoteId": "note-6-7-1"
+      },
+      {
+        "id": "pq-2018-p1-11",
+        "questionNumber": 11,
+        "content": "<p>OSI සමුද්දේශ ආකෘතියෙහි ජාල ස්ථරයෙහි (network layer) නියමාවලි දත්ත ඒකකයක් (protocol data unit) .................... ක් ලෙස හැඳින්වේ.</p><p>පහත ප්‍රකාශයෙහි හිස්තැන පිරවීම සඳහා පහත කවරක් සුදුසු වේ ද?</p>",
+        "options": [
+          "රාමුව (frame)",
+          "ඛණ්ඩය (segment)",
+          "කවුළුව (window)",
+          "පණිවිඩය (message)",
+          "පැකට්ටුව (packet)"
+        ],
+        "correctAnswer": 5,
+        "relatedNoteId": "note-6-10-0"
+      },
+       {
             id: "pq-2018-p1-12",
             questionNumber: 12,
-            content: "<p>Which of the following correctly lists the given computer storage components in the descending order of access speed?</p>",
-            options: [ "cache memory > main memory > magnetic disk > register", "magnetic disk > main memory > cache memory > register", "magnetic disk > main memory > register > cache memory", "register > cache memory > main memory > magnetic disk", "register > main memory > magnetic disk > cache memory"],
+            content: "<p>දී ඇති පරිගණක ආචයන අංග ප්‍රවේශ වේගයෙහි (access speed) අවරෝහණ පිළිවෙළට නිවැරදිව පෙළගස්වා ඇත්තේ පහත කවරක ද?</p>",
+            options: [ "නිහිත මතකය (cache memory) > ප්‍රධාන මතකය (main memory) > චුම්භක ඩිස්කය (magnetic memory) > රෙජිස්තරය (register)", "චුම්භක ඩිස්කය > ප්‍රධාන මතකය > නිහිත මතකය > රෙජිස්තරය", "චුම්භක ඩිස්කය > ප්‍රධාන මතකය > රෙජිස්තරය > නිහිත මතකය", "රෙජිස්තරය > නිහිත මතකය > ප්‍රධාන මතකය > චුම්භක ඩිස්කය", "රෙජිස්තරය > ප්‍රධාන මතකය > චුම්භක ඩිස්කය > නිහිත මතකය" ],
             correctAnswer: 4,
             relatedNoteId: "note-2-4-0"
-          },
-          {
+        },
+        {
             id: "pq-2018-p1-13",
             questionNumber: 13,
-            content: "<p>Consider the following computer memory types.</p><p>A - CMOS memory</p><p>B - cache memory</p><p>C - flash memory</p><p>D - hard disk</p><p>E - RAM</p><p>F - registers</p><p>Which of the above are volatile memory types?</p>",
-            options: [ "A, C and D only", "A and D only", "A, E and F only", "B, E and F only", "All A, B, C" ],
+            content: "<p>පහත දැක්වෙන පරිගණක මතක වර්ග සලකන්න.</p><p>A - CMOS මතකය</p><p>B – නිහිත මතකය (cache memory)</p><p>C – සැනෙලි මතකය (flash memory)</p><p>D – දෘඪ තැටිය</p><p>E - RAM</p><p>F – රෙජිස්තර (registers)</p><p>ඉහත දෑ අතුරෙන් නෂ්‍ය (volatile) මතක වර්ග වන්නේ:</p>",
+            options: [ "A, C සහ D පමණි", "A, D සහ E පමණි", "A, E සහ F පමණි", "B, E සහ F පමණි", "C, E සහ F පමණි" ],
             correctAnswer: 4,
             relatedNoteId: "note-2-4-1"
-          },
-          {
-            id: "pq-2018-p1-18",
-            questionNumber: 18,
-            content: "<p>වර්ෂ 1969 දී ප්‍රථමවරට මිනිසකු සඳ මත පා තැබීම සඳහා වූ අභ්‍යාවකාශ චාරිකාව සලකන්න. මෙම සම්පූර්ණ ක්‍රියාදාමය නිවේදකයින් කිහිප දෙනෙකු විසින් ශ්‍රී ලංකාව සහ ඇමෙරිකා එක්සත් ජනපදය තුළ සිටිමින් ශ්‍රී ලංකා ගුවන් විදුලියෙන් විකාශනය කරන ලදී. පහත සිදුවීම් අතුරෙන් කුමකින් ඉහළම තොරතුරු අගය දැක්වෙයි ද?</p>",
-            options: [
-                "අභ්‍යාවකාශ ෂටලය රැගත් රොකටට්ටුව පෘථිවියෙන් පිටත් වීම සඳහා පහළට ගැණීම (counting down)",
-                "අභ්‍යාවකාශ ෂටලය පෘථිවි ගුරුත්වාකර්ෂණ ක්ෂේත්‍රයෙන් මිදෙන මොහොත",
-                "අභ්‍යාවකාශ ෂටලය චන්ද්‍ර ගුරුත්වාකර්ෂණ ක්ෂේත්‍රයට ඇතුළුවන මොහොත",
-                "ගගනගාමී නිල් ආම්ස්ට්‍රෝන් තම පළමු පියවර සඳ මත තැබූ මොහොත",
-                "ආපසු පෘථිවිය කරා පැමිණීමේදී ගගනගාමීන් සාගරයට පතිත වූ මොහොත"
-            ],
-            correctAnswer: 4,
-            relatedNoteId: "note-1-1-5"
-          },
-          {
-            id: "pq-2018-p1-39",
-            questionNumber: 39,
-            content: "<p>Consider the following data input devices:</p><p>A - On screen keyboard (virtual keyboard)</p><p>B - Bar code reader</p><p>C - Magnetic card reader</p><p>Which of the above devices can be used to input data more efficiently?</p>",
-            options: [ "A only", "B only", "C only", "A and B only", "B and C only" ],
-            correctAnswer: 5,
-            relatedNoteId: "note-1-3-1"
-          }
+        },
+        {
+          "id": "pq-2018-p1-18",
+          questionNumber": 18,
+          "content": "<p>වර්ෂ 1969 දී ප්‍රථමවරට මිනිසකු සඳ මත පා තැබීම සඳහා වූ අභ්‍යාවකාශ චාරිකාව සලකන්න. මෙම සම්පූර්ණ ක්‍රියාදාමය නිවේදකයින් කිහිප දෙනෙකු විසින් ශ්‍රී ලංකාව සහ ඇමෙරිකා එක්සත් ජනපදය තුළ සිටිමින් ශ්‍රී ලංකා ගුවන් විදුලියෙන් විකාශනය කරන ලදී. පහත සිදුවීම් අතුරෙන් කුමකින් ඉහළම තොරතුරු අගය දැක්වෙයි ද?</p>",
+          "options": [
+              "අභ්‍යාවකාශ ෂටලය රැගත් රොකටට්ටුව පෘථිවියෙන් පිටත් වීම සඳහා පහළට ගැණීම (counting down)",
+              "අභ්‍යාවකාශ ෂටලය පෘථිවි ගුරුත්වාකර්ෂණ ක්ෂේත්‍රයෙන් මිදෙන මොහොත",
+              "අභ්‍යාවකාශ ෂටලය චන්ද්‍ර ගුරුත්වාකර්ෂණ ක්ෂේත්‍රයට ඇතුළුවන මොහොත",
+              "ගගනගාමී නිල් ආම්ස්ට්‍රෝන් තම පළමු පියවර සඳ මත තැබූ මොහොත",
+              "ආපසු පෘථිවිය කරා පැමිණීමේදී ගගනගාමීන් සාගරයට පතිත වූ මොහොත"
+          ],
+          "correctAnswer": 4,
+          "relatedNoteId": "note-1-1-5"
+        },
+        {
+          "id": "pq-2018-p1-39",
+          "questionNumber": 39,
+          "content": "<p>Consider the following data input devices:</p><p>A - On screen keyboard (virtual keyboard)</p><p>B - Bar code reader</p><p>C - Magnetic card reader</p><p>Which of the above devices can be used to input data more efficiently?</p>",
+          "options": [ "A only", "B only", "C only", "A and B only", "B and C only" ],
+          "correctAnswer": 5,
+          "relatedNoteId": "note-1-3-1"
+        }
       ]
     }
-  };
+  }
+
+    
