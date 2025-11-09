@@ -46,7 +46,7 @@ const partA: StructuredQuestion[] = [
         {
           id: "pq-2019-p2-2a",
           label: "(a)",
-          content: "<p>වාණිජ්‍යයට සම්බන්ධ පහත (i) සිට (vi) දක්වා වන වාක්‍ය ඛණ්ඩ, පහත දී ඇති පද ලැයිස්තුවෙහි වඩාත්ම සුදුසු අයිතමය සමග ගළපන්න.</p><p><b>ලැයිස්තුව</b> = {දැන්වීම් ප්‍රචාරය ආදායම් ආකෘතියක් ලෙස (advertising as a revenue model), ණයපත් (credit cards), රාජ්‍ය e-ටෙන්ඩර් සේවාව (Government e-Tendering service), රජයෙන් පුරවැසියන්ට (G2C) සේවාව (Government to Citizen service), කණ්ඩායම් ලෙස මිල දී ගැනීම (group purchasing), හානිකර පුපුරන ද්‍රව්‍ය (harmful explosives), මාර්ගගත වෙළෙඳපොළ (online marketplace), ගෙවීම් ද්වාරය (payment gateway), පහසුවෙන් හානිවිය හැකි ද්‍රව්‍ය (perishable goods), සමාජ වාණිජ්‍යය (social commerce), ග්‍රාහකත්වය ආදායම් ආකෘතියක් ලෙස (subscription as a revenue model), සම්ප්‍රදායික වෙළඳපොළ (traditional marketplace)}</p><p><b>වාක්‍ය ඛණ්ඩ:</b></p><p>(i) මෙය මුදලට භාණ්ඩ සහ සේවාවන් හුවමාරු කෙරෙන ගැනුම්කරුවන් සහ වෙළෙන්දන් භෞතික ලෙස අන්තර් ක්‍රියාවේ යෙදෙන ස්ථානයකි.</p><p>(ii) මෙවැනි දෑ e-වාණිජ්‍ය පද්ධති ඔස්සේ විකිණීම හෝ මිල දී ගැනීම සාමාන්‍යයෙන් තහනම් ය.</p><p>(iii) ව්‍යාපාරික වෙබ් අඩවියකට පූර්ණ ප්‍රවේශය සඳහා පරිශීලකයන් විසින් නිතිපතා ගාස්තුවක් ගෙවනු ලැබේ.</p><p>(iv) මෙය මාර්ගගත භාණ්ඩ සහ සේවා මිල දී ගැනීම හා විකිණීම සඳහා සමාජ මාධ්‍ය භාවිත කෙරෙන e-වාණිජ්‍ය උපකුලකයකි.</p><p>(v) මෙය e-වාණිජ්‍ය යෙදුම සහ පසු (back-end) අන්තයෙහි මූල්‍ය සේවා ලබා දෙන අය අතර තොරතුරු හුවමාරු කිරීම මගින් ආරක්ෂාකාරී ලෙස ගෙවීම් කිරීමේ ගනුදෙනුවලට පහසුකම් සපයයි.</p><p>(vi) අදාළ රජයේ කාර්යාලය මගින් ලබා දෙන මාර්ගගත වාහන ආදායම් බලපත්‍ර සේවාව භාවිතයෙන් වාහන ආදායම් බලපත්‍රය අලුත් කිරීම.</p><p><b>සටහන :</b> වාක්‍ය ඛණ්ඩයෙහි අංකය ඉදිරියෙන් ගැළපෙන අයිතමය පමණක් ලියන්න.</p>",
+          content: "<p>වාණිජ්‍යයට සම්බන්ධ පහත (i) සිට (vi) දක්වා වන වාක්‍ය ඛණ්ඩ, පහත දී ඇති පද ලැයිස්තුවෙහි වඩාත්ම සුදුසු අයිතමය සමග ගළපන්න.</p><p><b>ලැයිස්තුව</b> = {දැන්වීම් ප්‍රචාරය ආදායම් ආකෘතියක් ලෙස (advertising as a revenue model), ණයපත් (credit cards), රාජ්‍ය e-ටෙන්ඩර් සේවාව (Government e-Tendering service), රජයෙන් පුරවැසියන්ට (G2C) සේවාව (Government to Citizen service), කණ්ඩායම් ලෙස මිල දී ගැනීම (group purchasing), හානිකර පුපුරන ද්‍රව්‍ය (harmful explosives), මාර්ගගත වෙළඳපොළ (online marketplace), ගෙවීම් ද්වාරය (payment gateway), පහසුවෙන් හානිවිය හැකි ද්‍රව්‍ය (perishable goods), සමාජ වාණිජ්‍යය (social commerce), ග්‍රාහකත්වය ආදායම් ආකෘතියක් ලෙස (subscription as a revenue model), සම්ප්‍රදායික වෙළඳපොළ (traditional marketplace)}</p><p><b>වාක්‍ය ඛණ්ඩ:</b></p><p>(i) මෙය මුදලට භාණ්ඩ සහ සේවාවන් හුවමාරු කෙරෙන ගැනුම්කරුවන් සහ වෙළෙන්දන් භෞතික ලෙස අන්තර් ක්‍රියාවේ යෙදෙන ස්ථානයකි.</p><p>(ii) මෙවැනි දෑ e-වාණිජ්‍ය පද්ධති ඔස්සේ විකිණීම හෝ මිල දී ගැනීම සාමාන්‍යයෙන් තහනම් ය.</p><p>(iii) ව්‍යාපාරික වෙබ් අඩවියකට පූර්ණ ප්‍රවේශය සඳහා පරිශීලකයන් විසින් නිතිපතා ගාස්තුවක් ගෙවනු ලැබේ.</p><p>(iv) මෙය මාර්ගගත භාණ්ඩ සහ සේවා මිල දී ගැනීම හා විකිණීම සඳහා සමාජ මාධ්‍ය භාවිත කෙරෙන e-වාණිජ්‍ය උපකුලකයකි.</p><p>(v) මෙය e-වාණිජ්‍ය යෙදුම සහ පසු (back-end) අන්තයෙහි මූල්‍ය සේවා ලබා දෙන අය අතර තොරතුරු හුවමාරු කිරීම මගින් ආරක්ෂාකාරී ලෙස ගෙවීම් කිරීමේ ගනුදෙනුවලට පහසුකම් සපයයි.</p><p>(vi) අදාළ රජයේ කාර්යාලය මගින් ලබා දෙන මාර්ගගත වාහන ආදායම් බලපත්‍ර සේවාව භාවිතයෙන් වාහන ආදායම් බලපත්‍රය අලුත් කිරීම.</p><p><b>සටහන :</b> වාක්‍ය ඛණ්ඩයෙහි අංකය ඉදිරියෙන් ගැළපෙන අයිතමය පමණක් ලියන්න.</p>",
           marks: 0,
           requiresAnswerBox: true,
           answerBoxSize: "large"
@@ -71,7 +71,7 @@ const partA: StructuredQuestion[] = [
         {
           id: "pq-2019-p2-3a",
           label: "(a)",
-          content: "<p>මෘදුකාංග සංවර්ධන සමාගමක කාර්ය මණ්ඩලය (Staff) විසින් කරනු ලබන ව්‍යාපෘතිවලට (Project) අදාළ තොරතුරු දැක්වෙන පහත භූතාර්ථ සම්බන්ධතා සටහන (Entity Relationship Diagram) සලකා බලන්න.</p>[DIAGRAM:2019-p2-q3a]<p>devnote: An ER Diagram is shown. The 'Staff' entity has attributes StaffID (key), Name, DateOfBirth, Designation, Address. The 'Company' entity has attributes CompanyRegNo (key), Name, Address. The 'Project' entity has attributes ProjectID (key), ProjectName, Leader, StartDate, Duration. 'Staff' and 'Company' are linked by 'Employs' (N to 1). 'Staff' and 'Project' are linked by 'Work for' (N to M). 'Company' and 'Project' are linked by 'Conduct' (1 to N). There is an empty box labeled X connected to the 'Conduct' relationship.</p><p>(i) එක් එක් කාර්ය මණ්ඩල සාමාජිකයා (staff member) එක් එක් ව්‍යාපෘතියෙහි (Project) සේවයෙහි යෙදෙන (work) පැය ගණන (NoOfHours) සටහන් කරනු ලැබේ. නිවැරදි සංකේතය සහ ලේඛලය සමග NoOfHours උපලැකිය ER සටහනෙහි අදාළ ස්ථානයෙහි අඳින්න.</p><p>(ii) භාරගන්නා වූ සෑම ව්‍යාපෘතියක් සඳහාම ව්‍යාපෘතියෙහි කාල වකවානුවට කාර්ය මණ්ඩලය වෙනුවෙන් තාවකාලික ස්ථානයක් (Location) කුලියට ගනු ලැබේ. සෑම ස්ථානයක් සඳහාම අයිතිකරුගේ නම (Owner Name), දුරකථන අංකය (PhoneNo), ලිපිනය (Address), කුලිය (Rent), කුලියට ගත් දිනය (RentedDate) සහ කුලියට ගත් කාල පරිච්ඡේදය (RentedPeriod) සටහන් කරනු ලැබේ. එක් ව්‍යාපෘතියක් සඳහා එක් ස්ථානයක් පවතී. කුලියට ගත් එක් ස්ථානයක් එක් ව්‍යාපෘතියක් සඳහා පමණක් භාවිත කෙරේ. කිසියම් ව්‍යාපෘතියක් නිම වූ විට, එම ව්‍යාපෘතිය සඳහා කුලියට ගත් ස්ථානය නිදහස් කර, අයිතිකරු වෙත භාරදෙනු ලැබේ.</p><p>Location නම් භූතාර්ථය අදාළ උපලැකි සහිතව රූපසටහනෙහි X නම් ප්‍රදේශය තුළ ඇඳ, පවතින ER සටහන සමග ගණනීයතාව දක්වමින් සම්බන්ධ කරන්න.</p>",
+          content: "<p>මෘදුකාංග සංවර්ධන සමාගමක කාර්ය මණ්ඩලය (Staff) විසින් කරනු ලබන ව්‍යාපෘතිවලට (Project) අදාළ තොරතුරු දැක්වෙන පහත භූතාර්ථ සම්බන්ධතා සටහන (Entity Relationship Diagram) සලකන්න.</p>[DIAGRAM:2019-p2-q3a]<p>devnote: An ER Diagram is shown. The 'Staff' entity has attributes StaffID (key), Name, DateOfBirth, Designation, Address. The 'Company' entity has attributes CompanyRegNo (key), Name, Address. The 'Project' entity has attributes ProjectID (key), ProjectName, Leader, StartDate, Duration. 'Staff' and 'Company' are linked by 'Employs' (N to 1). 'Staff' and 'Project' are linked by 'Work for' (N to M). 'Company' and 'Project' are linked by 'Conduct' (1 to N). There is an empty box labeled X connected to the 'Conduct' relationship.</p><p>(i) එක් එක් කාර්ය මණ්ඩල සාමාජිකයා (staff member) එක් එක් ව්‍යාපෘතියෙහි (Project) සේවයෙහි යෙදෙන (work) පැය ගණන (NoOfHours) සටහන් කරනු ලැබේ. නිවැරදි සංකේතය සහ ලේඛලය සමග NoOfHours උපලැකිය ER සටහනෙහි අදාළ ස්ථානයෙහි අඳින්න.</p><p>(ii) භාරගන්නා වූ සෑම ව්‍යාපෘතියක් සඳහාම ව්‍යාපෘතියෙහි කාල වකවානුවට කාර්ය මණ්ඩලය වෙනුවෙන් තාවකාලික ස්ථානයක් (Location) කුලියට ගනු ලැබේ. සෑම ස්ථානයක් සඳහාම අයිතිකරුගේ නම (Owner Name), දුරකථන අංකය (PhoneNo), ලිපිනය (Address), කුලිය (Rent), කුලියට ගත් දිනය (RentedDate) සහ කුලියට ගත් කාල පරිච්ඡේදය (RentedPeriod) සටහන් කරනු ලැබේ. එක් ව්‍යාපෘතියක් සඳහා එක් ස්ථානයක් පවතී. කුලියට ගත් එක් ස්ථානයක් එක් ව්‍යාපෘතියක් සඳහා පමණක් භාවිත කෙරේ. කිසියම් ව්‍යාපෘතියක් නිම වූ විට, එම ව්‍යාපෘතිය සඳහා කුලියට ගත් ස්ථානය නිදහස් කර, අයිතිකරු වෙත භාරදෙනු ලැබේ.</p><p>Location නම් භූතාර්ථය අදාළ උපලැකි සහිතව රූපසටහනෙහි X නම් ප්‍රදේශය තුළ ඇඳ, පවතින ER සටහන සමග ගණනීයතාව දක්වමින් සම්බන්ධ කරන්න.</p>",
           marks: 0,
           requiresAnswerBox: true,
           answerBoxSize: "xlarge"
@@ -119,74 +119,88 @@ const partA: StructuredQuestion[] = [
         }
       ]
     }
-  ];
+];
 
-  const partB: StructuredQuestion[] = [
+const partB: StructuredQuestion[] = [
     {
-      id: "pq-2019-p2-b-1",
-      questionNumber: "1",
-      content: "<p>බහුතර ශ්‍රිතය (majority function) ලෙස හැඳින්වෙන බුලියානු ශ්‍රිතය ද්විමය ආදාන n ලබාගෙන, ආදානයෙන් බහුතරයක් (අඩු තරමින් අඩක්වත්) 1 වේ නම්, 1 ප්‍රතිදානය කරයි, නැතහොත් 0 ප්‍රතිදානය කරයි.</p><p>ආදාන A, B හා C ද ප්‍රතිදානය Z ද වන n = 3 අවස්ථාව එනම් ආදාන 3 හි බහුතර ශ්‍රිතය සලකමු.</p>",
-      questionType: "essay",
-      totalMarks: 0,
-      subParts: [
-        {
-          id: "pq-2019-p2-b-1a",
-          label: "(a)",
-          content: "<p>ආදාන 3 හි බහුතර ශ්‍රිතය සඳහා සත්‍යතා වගුව ඉදිරිපත් කරන්න.</p>",
-          marks: 0,
-          requiresAnswerBox: true,
-          answerBoxSize: "medium",
-          relatedNoteId: ""
-        },
-        {
-          id: "pq-2019-p2-b-1b",
-          label: "(b)",
-          content: "<p>ආදාන 3 හි බහුතර ශ්‍රිතයෙහි Z ප්‍රතිදානය සඳහා සුළු කරන ලද බුලියානු ප්‍රකාශනයක්, කානෝ සිතියම් (karnaugh maps) භාවිත කරමින් ව්‍යුත්පන්න කරන්න.</p>",
-          marks: 0,
-          requiresAnswerBox: true,
-          answerBoxSize: "medium",
-          relatedNoteId: ""
-        },
-        {
-          id: "pq-2019-p2-b-1c",
-          label: "(c)",
-          content: "<p>ආදාන 3 හි බහුතර ශ්‍රිතය සඳහා NAND ද්වාර පමණක් භාවිත කරමින් තර්කන පරිපථයක් ගොඩනගන්න.</p>",
-          marks: 0,
-          requiresAnswerBox: true,
-          answerBoxSize: "medium",
-          relatedNoteId: ""
-        }
-      ]
-    }
-  ];
-
-  export const paper2019_p2: Paper = {
-    id: "past-paper-2019-p2",
-    title: "A/L ICT Paper II - 2019",
-    examName: {
-      sinhala: "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය",
-      tamil: "கல்விப் பொதுத் தராதரப் பத்திர (உயர் தர)ப் பரீட்சை",
-      english: "General Certificate of Education (Adv. Level) Examination",
+        id: "pq-2019-p2-b-1",
+        questionNumber: "1",
+        content: "<p>බහුතර ශ්‍රිතය (majority function) ලෙස හැඳින්වෙන බුලියානු ශ්‍රිතය ද්විමය ආදාන n ලබාගෙන, ආදානයෙන් බහුතරයක් (අඩු තරමින් අඩක්වත්) 1 වේ නම්, 1 ප්‍රතිදානය කරයි, නැතහොත් 0 ප්‍රතිදානය කරයි.</p><p>ආදාන A, B හා C ද ප්‍රතිදානය Z ද වන n = 3 අවස්ථාව එනම් ආදාන 3 හි බහුතර ශ්‍රිතය සලකමු.</p>",
+        questionType: "essay",
+        totalMarks: 0,
+        subParts: [
+          {
+            id: "pq-2019-p2-b-1a",
+            label: "(a)",
+            content: "<p>ආදාන 3 හි බහුතර ශ්‍රිතය සඳහා සත්‍යතා වගුව ඉදිරිපත් කරන්න.</p>",
+            marks: 0,
+            requiresAnswerBox: true,
+            answerBoxSize: "medium",
+            relatedNoteId: ""
+          },
+          {
+            id: "pq-2019-p2-b-1b",
+            label: "(b)",
+            content: "<p>ආදාන 3 හි බහුතර ශ්‍රිතයෙහි Z ප්‍රතිදානය සඳහා සුළු කරන ලද බුලියානු ප්‍රකාශනයක්, කානෝ සිතියම් (karnaugh maps) භාවිත කරමින් ව්‍යුත්පන්න කරන්න.</p>",
+            marks: 0,
+            requiresAnswerBox: true,
+            answerBoxSize: "medium",
+            relatedNoteId: ""
+          },
+          {
+            id: "pq-2019-p2-b-1c",
+            label: "(c)",
+            content: "<p>ආදාන 3 හි බහුතර ශ්‍රිතය සඳහා NAND ද්වාර පමණක් භාවිත කරමින් තර්කන පරිපථයක් ගොඩනගන්න.</p>",
+            marks: 0,
+            requiresAnswerBox: true,
+            answerBoxSize: "medium",
+            relatedNoteId: ""
+          }
+        ]
     },
-    year: 2019,
-    subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය",
-    subjectCode: 20,
-    time: {
-      sinhala: "පැය තුනයි",
-      tamil: "மூன்று மணித்தியாலம்",
-      english: "Three hours"
-    },
-    content: {
-      title: "Paper II",
-      partA: {
-        title: "A කොටස - ව්‍යුහගත රචනා",
-        instructions: "ප්‍රශ්න හතරටම පිළිතුරු මෙම පත්‍රයේම සපයන්න.",
-        questions: partA
-      },
-      partB: {
-        title: "B කොටස - රචනා",
-        instructions: "ඕනෑම ප්‍රශ්න හතරකට පමණක් පිළිතුරු සපයන්න.",
-        questions: partB
+    {
+        id: "pq-2019-p2-b-2",
+        questionNumber: "2",
+        content: "<p>පහත දැක්වෙන සංසිද්ධිය සලකන්න:</p><p>පාසලක් තම පරිපාලන (Admin), විද්‍යාගාර (Lab) හා පුස්තකාල (Lib) ගොඩනැගිලි සඳහා පහත දැක්වෙන සම්පත් ලබා ගෙන ඇත.</p>[TABLE:School Resources|ගොඩනැගිල්ල|සම්පත්|Admin|පරිගණක 5 යි, මුද්‍රක 1 යි.|Lab|පරිගණක 40 යි, මුද්‍රක 1 යි.|Lib|පරිගණක 10 යි, මුද්‍රක 1 යි.]<p>පහත අවශ්‍යතා සපුරා ගැනීම සඳහා පාසල් පරිගණක ජාලයක් නිර්මාණය කළ යුතුව ඇත.</p><ul><li>මුද්‍රකය හවුලේ භාවිත කිරීමට, එක් එක් ගොඩනැගිල්ල සඳහා ස්ථානීය ප්‍රදේශ ජාලයක් (LAN) බැගින් අවශ්‍ය වේ.</li><li>සෑම පරිගණකයකටම, Admin ගොඩනැගිල්ලෙහි එක් පරිගණකයක ධාවනය වන පාසල් තොරතුරු පද්ධතියට ද (SIS), Lib ගොඩනැගිල්ලෙහි එක් පරිගණකයක ධාවනය වන පුස්තකාල තොරතුරු පද්ධතියට ද (LIS) ප්‍රවේශවීම සඳහා ඉහත ජාල තුන එකිනෙක ජාලගත කිරීමට ද අවශ්‍ය ය.</li><li>සෑම පරිගණකයකටම කාර්යක්ෂම අන්තර්ජාල සම්බන්ධතාවයක් ලබා දීමට ද අවශ්‍ය ය. මේ සඳහා පාසල අන්තර්ජාල සේවා සැපයුම්කරුවකුගේ (ISP) සේවාවකට දායක වී ඇති අතර, එම සැපයුම්කරු අන්තර්ජාල සම්බන්ධතාවය Lab ගොඩනැගිල්ලට ලබාදීමට නියමිත ය. Lab ගොඩනැගිල්ල අනෙකුත් ගොඩනැගිලි දෙකෙන් ආසන්න වශයෙන් 500m ක් දුරස්ථව පවතී. Lab ගොඩනැගිල්ලෙහි එක් පරිගණකයක් DNS සේවාදායකය ලෙස භාවිත කිරීමට යෝජිත ය. එම ගොඩනැගිල්ලේ තවත් පරිගණකයක් නියෝජන සේවාදායකය (proxy server) ලෙස භාවිත කිරීමට යෝජිත ය.</li><li>සම්පූර්ණ ජාලයම ගිනි පවුරකින් (firewall) ආරක්ෂා කිරීමට ද යෝජිත ය.</li></ul>",
+        questionType: "essay",
+        totalMarks: 0,
+        subParts: [
+          {
+            id: "pq-2019-p2-b-2a",
+            label: "(a)",
+            content: "<p>විදුහල්පතිට පාසල සඳහා 192.248.16.0/24 IP ලිපින කාණ්ඩය ලැබී ඇත. ගොඩනැගිලි තුන සඳහා මෙම ලිපින කාණ්ඩය මගින් වෙනම උපජාල (subnet) තුනක් නිර්මාණය කිරීමෙන් අනතුරුව පරිගණකවලට IP ලිපින පැවරීමට අදහස් කෙරේ.</p><p>එවැනි උපජාලනය කිරීමක් සිදුකර ඇතැයි උපකල්පනය කර, එක් එක් ගොඩනැගිල්ල සඳහා අදාළ ජාල ලිපිනය (network address), උපජාල ආවරණය (subnet mask) හා පවරන ලද IP ලිපින පරාසය පහත දැක්වෙන වගු ආකෘතිය පිටපත් කර එහි ලියා දක්වන්න.</p>[TABLE:Subnetting|ගොඩනැගිල්ල|ජාල ලිපිනය|උපජාල ආවරණය|IP ලිපින පරාසය|Admin||||Lab||||Lib|||]",
+            marks: 0,
+            requiresAnswerBox: true,
+            answerBoxSize: "large"
+          },
+          {
+            id: "pq-2019-p2-b-2b",
+            label: "(b)",
+            content: "<p>මෙම පාසල් පරිගණක ජාලය සඳහා සම්පූර්ණයෙන්ම සම්බන්ධිත (all-to-all) ජාල සම්බන්ධතා ස්ථලකයක් යෝග්‍ය නොවීමට එක් හේතුවක් ලියා දක්වන්න.</p>",
+            marks: 0,
+            requiresAnswerBox: true,
+            answerBoxSize: "small"
+          },
+          {
+            id: "pq-2019-p2-b-2c",
+            label: "(c)",
+            content: "<p>පාසල් පරිගණක ජාලය පිහිටුවීමේ වගකීම දරන Lab පරිපාලක විසින් ස්විච (switches) හා මාර්ගකාරකයක් (router) ඉල්ලා ඇත.</p><p>ජාල සම්බන්ධතා ස්ථලකය (network connection topology) හා උපක්‍රම (devices) පැහැදිලිව දක්වමින්, පාසලේ අවශ්‍යතා ඉටුකර ගැනීම සඳහා Lab පරිපාලක විසින් ගොඩනගාගත හැකි පාසල් පරිගණක ජාලයයෙහි තර්කන සැකැස්ම නිරූපණය කිරීමට ජාල රූපසටහනක් අඳින්න.</p>",
+            marks: 0,
+            requiresAnswerBox: true,
+            answerBoxSize: "large"
+          },
+          {
+            id: "pq-2019-p2-b-2d",
+            label: "(d)",
+            content: "<p>පාසල් පරිගණක ජාලයේ ප්‍රවාහන නියමාවලිය (transport protocol) සඳහා UDP වෙනුවට TCP භාවිතය වඩා යෝග්‍යවීමට එක් හේතුවක් දෙන්න.</p>",
+            marks: 0,
+            requiresAnswerBox: true,
+            answerBoxSize: "small"
+          }
+        ]
       }
-    }
-  };
+    ]
+  }
+};
+
+  
