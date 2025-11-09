@@ -10,6 +10,11 @@ export const paper2016_p1: Paper = {
     "english": "General Certificate of Education (Adv. Level) Examination"
   },
   "year": 2016,
+  "issuer": {
+      "sinhala": "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
+      "tamil": "இலங்கைப் பரீட்சைத் திணைக்களம்",
+      "english": "Department of Examinations, Sri Lanka"
+  },
   "subject": "තොරතුරු හා සන්නිවේදන තාක්ෂණය",
   "subjectCode": 20,
   "time": {
@@ -164,14 +169,14 @@ export const paper2016_p1: Paper = {
       {
         "id": "pq-2016-p1-11",
         "questionNumber": 11,
-        "content": "<p>පහත පෙන්වා ඇති සර්වත්‍ර (universal) ද්වාර ආධාරයෙන් ස්ථාපිත කරන ලද සංයුක්ත (combinatory) පරිපථය සලකන්න:</p><p>[DIAGRAM:2016-p1-q11]</p><p>ඉහත පරිපථය තුල්‍ය වනුයේ,</p>",
+        "content": "<p>පහත පෙන්වා ඇති සර්වත්‍ර (universal) ද්වාර ආධාරයෙන් සාදා ඇති තාර්කික පරිපථය සලකන්න:</p>[DIAGRAM:2016-p1-q11]<p>ඉහත පරිපථය තුල්‍ය වනුයේ,</p>",
         "devnote": "A diagram showing a logic circuit. It consists of two NAND gates. The first NAND gate has two inputs, let's call them A and B. Its output goes into both inputs of the second NAND gate. The final output comes from this second NAND gate.",
         "options": [
+          "NOT ද්වාරයකට ය.",
           "AND ද්වාරයකට ය.",
           "OR ද්වාරයකට ය.",
           "NAND ද්වාරයකට ය.",
-          "NOR ද්වාරයකට ය.",
-          "NOT ද්වාරයකට ය."
+          "NOR ද්වාරයකට ය."
         ],
         "correctAnswer": 2,
         "relatedNoteId": "note-4-1-0"
@@ -183,9 +188,9 @@ export const paper2016_p1: Paper = {
         "options": [
           "විස්තාර මූර්ජනය (Amplitude Modulation (AM))",
           "සංඛ්‍යාත මූර්ජනය (Frequency Modulation (FM))",
-          "ස්පන්දිත කේත මූර්ඡනය (Pulse Code Modulation (PCM))",
-          "කලා මූර්ඡනය (Phase Modulation (PM))",
-          "ස්පන්ද විතර මූර්ඡනය (Pulse Width Modulation (PWM))"
+          "ස්පන්දිත කේත මූර්ජනය (Pulse Code Modulation (PCM))",
+          "කලා මූර්ජනය (Phase Modulation (PM))",
+          "ස්පන්ද විතර මූර්ජනය (Pulse Width Modulation (PWM))"
         ],
         "correctAnswer": 3,
         "relatedNoteId": "note-6-3-0"
@@ -221,7 +226,7 @@ export const paper2016_p1: Paper = {
       {
         "id": "pq-2016-p1-15",
         "questionNumber": 15,
-        "content": "<p>පහත දී ඇති වගන්ති සලකන්න:</p><p>A - දත්ත යොමු කිරීම (submit) සඳහා HTML පෝරම භාවිත කළ හැකි ය.</p><p>B - දත්ත සමුද්ධරණය කිරීම (retrieve) සඳහා HTML පෝරම භාවිත කළ හැකි ය.</p><p>C - HTML පෝරමයක් වෙනත් HTML පෝරමයක් තුළ ස්ථානගත කළ හැකි ය.</p><p>ඉහත වගන්ති අතුරෙන් නිවැරදි වන්නේ කවරක් ද?</p>",
+        "content": "<p>පහත දී ඇති වගන්ති සලකා බලන්න:</p><p>A - දත්ත යොමු කිරීම (submit) සඳහා HTML පෝරම භාවිත කළ හැකි ය.</p><p>B - දත්ත සමුද්ධරණය කිරීම (retrieve) සඳහා HTML පෝරම භාවිත කළ හැකි ය.</p><p>C - HTML පෝරමයක් වෙනත් HTML පෝරමයක් තුළ ස්ථානගත කළ හැකි ය.</p><p>ඉහත වගන්ති අතුරෙන් නිවැරදි වන්නේ කවරක් ද?</p>",
         "options": [
           "A පමණි",
           "B පමණි",
@@ -319,7 +324,7 @@ export const paper2016_p1: Paper = {
       {
         "id": "pq-2016-p1-22",
         "questionNumber": 22,
-        "content": "<p>පොදු යතුරු ගුප්ත කේතක පද්ධතියක x නම් පුද්ගලයකුගේ පෞද්ගලික යතුර (private key) priv(x) යන ශ්‍රිතය මගින් හා පොදු යතුර (public key) pub(x) යන ශ්‍රිතය මගින් දෙනු ලැබේ.</p><p>පහත සඳහන් වගන්ති සලකන්න:</p><p>A - වඩා හොඳ ආරක්ෂාවක් සඳහා priv(x) හා pub(x) යන දෙක ම එකක් විය යුතු ය.</p><p>B - pub(x) භාවිත කර කේතනය (encrypt) කරන ලද පණිවුඩයක් pub(x) භාවිත කර විකේතනය (decrypt) කළ හැකි ය.</p><p>C - x නම් පුද්ගලයා priv(x) හා pub(x) යන දෙක ම දැන සිටී.</p><p>ඉහත වගන්ති අතුරෙන් නිවැරදි වන්නේ,</p>",
+        "content": "<p>පොදු යතුරු ගුප්ත කේතක පද්ධතියක x නම් පුද්ගලයකුගේ පෞද්ගලික යතුර (private key) priv(x) යන ශ්‍රිතය මගින් හා පොදු යතුර (public key) pub(x) යන ශ්‍රිතය මගින් දෙනු ලැබේ.</p><p>පහත සඳහන් වගන්ති සලකා බලන්න:</p><p>A - වඩා හොඳ ආරක්ෂාවක් සඳහා priv(x) හා pub(x) යන දෙක ම එකක් විය යුතු ය.</p><p>B - pub(x) භාවිත කර කේතනය (encrypt) කරන ලද පණිවුඩයක් pub(x) භාවිත කර විකේතනය (decrypt) කළ හැකි ය.</p><p>C - x නම් පුද්ගලයා priv(x) හා pub(x) යන දෙක ම දැන සිටී.</p><p>ඉහත වගන්ති අතුරෙන් නිවැරදි වන්නේ,</p>",
         "options": [
           "A පමණි",
           "C පමණි",
@@ -585,6 +590,7 @@ export const paper2016_p1: Paper = {
       },
       {
         "id": "pq-2016-p1-41",
+        "questionNumber": 41,
         "content": "<p>පහත සඳහන් කුමන පයිතන් වගන්තිය කාරක රීති අනුව වැරදි වන්නේ ද?</p>",
         "options": [
           "a, b = 10, 15",
@@ -598,6 +604,7 @@ export const paper2016_p1: Paper = {
       },
       {
         "id": "pq-2016-p1-42",
+        "questionNumber": 42,
         "content": "<p>පහත දක්වා ඇති පයිතන් වගන්තිය ක්‍රියාත්මක වූ පසු x විචල්‍යයේ අගය කුමක් වේ ද?</p><p>x = 3 - 4 * 6 / 3 + 12 / 4 * 3</p>",
         "options": [
           "-5.0",
@@ -611,6 +618,7 @@ export const paper2016_p1: Paper = {
       },
       {
         "id": "pq-2016-p1-43",
+        "questionNumber": 43,
         "content": "<p>89₁₀ හි 2හි අනුපූරකය කුමක් ද?</p>",
         "options": [
           "01111011",
@@ -624,6 +632,7 @@ export const paper2016_p1: Paper = {
       },
       {
         "id": "pq-2016-p1-44",
+        "questionNumber": 44,
         "content": "<p>පහත සඳහන් කවරක් විවෘත පද්ධති හා සම්බන්ධ ව නිවැරදි වන්නේ ද?</p>",
         "options": [
           "විවෘත පද්ධතියකට අවශ්‍ය සියලු ආදාන එම පද්ධතිය තුළ ම පවතී.",
@@ -637,6 +646,7 @@ export const paper2016_p1: Paper = {
       },
       {
         "id": "pq-2016-p1-45",
+        "questionNumber": 45,
         "content": "<p>පහත සඳහන් කුමක් කෘත්‍රිම බුද්ධිය (artificial intelligence) සඳහා යෙදුමක් (application) නොවන්නේ ද?</p>",
         "options": [
           "ස්වයං ඉගෙනුම ලබන රොබෝවරුන්",
@@ -650,6 +660,7 @@ export const paper2016_p1: Paper = {
       },
       {
         "id": "pq-2016-p1-46",
+        "questionNumber": 46,
         "content": "<p>SQL වගන්තියක ප්‍රතිදානය සම්බන්ධයෙන් පහත සඳහන් කුමක් නිවැරදි වන්නේ ද?</p>",
         "options": [
           "SQL වගන්තියකින් යොමු වන වගු තුළ දත්ත නොපවතී නම් එවිට දෝෂයක් උත්පාදනය වේ.",
@@ -663,6 +674,7 @@ export const paper2016_p1: Paper = {
       },
       {
         "id": "pq-2016-p1-47",
+        "questionNumber": 47,
         "content": "<p>දත්ත නිර්වචන භාෂා (DDL) වගන්තියක් භාවිතයෙන් අර්ථ දක්වා ඇති උපලැකියක දිග (length) ..................... සංරෝධකයක් වේ.</p><p>පහත සඳහන් කුමක් ඉහත වගන්තියෙහි ඇති හිස්තැන පිරවීම සඳහා වඩාත් සුදුසු වන්නේ ද?</p>",
         "options": [
           "ප්‍රාථමික යතුරු",
@@ -676,7 +688,8 @@ export const paper2016_p1: Paper = {
       },
       {
         "id": "pq-2016-p1-48",
-        "content": "<p>සම්බන්ධතා දත්ත සමුදායක ඇති පහත සඳහන් වගුව සලකන්න:</p>[TABLE:2016-p1-q48]<p>ඉහත වගුවෙහි zscore උපලැකියේ සියලු අගයයන් 2.1 ලෙස යාවත්කාලීන කිරීමට අවශ්‍ය අවම SQL වගන්ති සංඛ්‍යාව කොපමණ ද?</p>",
+        "questionNumber": 48,
+        "content": "<p>සම්බන්ධතා දත්ත සමුදායක ඇති පහත සඳහන් වගුව සලකා බලන්න:</p>[TABLE:2016-p1-q48]<p>ඉහත වගුවෙහි zscore උපලැකියේ සියලු අගයයන් 2.1 ලෙස යාවත්කාලීන කිරීමට අවශ්‍ය අවම SQL වගන්ති සංඛ්‍යාව කොපමණ ද?</p>",
         "devnote": "A table is shown with the following columns and data: student, name, telephone, zscore. Row 1: S0001, Dananjaya, 0711118337, 1.8. Row 2: S0002, Saluka, 0712227447, 1.9. Row 3: S0003, Upul, 0713333882, 2.0. Row 4: S0004, Priyankara, 0714445225, 1.9. Row 5: S0005, Supun, 0715556446, 2.1.",
         "options": [
           "1",
@@ -690,19 +703,21 @@ export const paper2016_p1: Paper = {
       },
       {
         "id": "pq-2016-p1-49",
-        "content": "<p>පහත සඳහන් ප්‍රකාශ සලකා බලන්න:</p><p>A - මෘදුකාංග ඒජන්තවරු පරිගණක ක්‍රමලේඛ වේ.</p><p>B - ඇතැම් පරිගණක වෛරස මෘදුකාංග ඒජන්තවරුන් ලෙස සැලකිය හැකි ය.</p><p>C - සියලු මෘදුකාංග ඒජන්තවරුන්ට පරිශීලක අතුරු මුහුණත් පවතී.</p><p>ඉහත සඳහන් කුමන වගන්ති/වගන්තිය නිවැරදි වන්නේ ද?</p>",
+        "questionNumber": 49,
+        "content": "<p>මෘදුකාංග නියෝජිතවරු (software agents) සම්බන්ධයෙන් වැරදි වන්නේ පහත සඳහන් කුමක් ද?</p>",
         "options": [
-          "A පමණි",
-          "A හා B පමණි",
-          "A හා C පමණි",
-          "B හා C පමණි",
-          "A, B හා C සියල්ලම"
+          "ඔවුන් යම් ප්‍රමාණයකට ස්වාධිකාරය (autonomy) පෙන්නුම් කරයි.",
+          "ඔවුන් ප්‍රතික්‍රියක පද්ධතිවල (reactive systems) උපකුලකයක් වේ.",
+          "ඉලක්කගත (goal directed) චර්යාවන් පෙන්නුම් කිරීමේ හැකියාව සම්බන්ධයෙන් ඔවුන් ප්‍රකීය (proactive) වේ.",
+          "විද්‍යුත් වානිජ්‍ය (electronic commerce) ඔවුන්ගේ ප්‍රධාන යෙදුම් ක්ෂේත්‍රයක් වේ.",
+          "බහු නියෝජිත (multi-agent) පරිසරයක දී ඔවුන් සැමවිට ම එකමුතු (cooperative) වේ."
         ],
-        "correctAnswer": 2,
+        "correctAnswer": 5,
         "relatedNoteId": "note-13-2-0"
       },
       {
         "id": "pq-2016-p1-50",
+        "questionNumber": 50,
         "content": "<p>පහත සඳහන් කුමන පයිතන් ශ්‍රිතය කාරක රීති අනුව වැරදි වන්නේ ද?</p>",
         "options": [
           "[CODE:python]def fun(x,y):\n  return x[/CODE]",
@@ -717,3 +732,5 @@ export const paper2016_p1: Paper = {
     ]
   }
 }
+
+    
