@@ -1,105 +1,295 @@
 
 import type { Paper, StructuredQuestion } from "../../types";
 
-const partA: StructuredQuestion[] = [
-    {
-      id: "pq-2016-p2-A1",
-      questionNumber: "1",
-      content: "",
-      totalMarks: 0,
-      questionType: "structured",
-      subParts: [
-        {
-          id: "pq-2016-p2-A1a",
-          label: "(a)",
-          content: "<p>(i) වෙබ් අතරික්සුවක (browser) පෙන්වන, දී ඇති HTML කේතයේ ප්‍රතිදානය පහත කොටුවේ අඳින්න.</p>[CODE:html]<html>\n<body>\n<table border=1>\n<tr> <th>Designation</th> <th> Contact Telephone Numbers </th> </tr>\n<tr> <td rowspan=2> Principal</td> <td> 061-2223211 </td> </tr>\n<tr> <td> 067-5557772</td> </tr>\n<tr> <td> Vice Principal</td> <td> 061-5557771 </td> </tr>\n<tr> <td colspan=2> Common Phone Number: 019-2233445</td> </tr>\n</table>\n</body>\n</html>[/CODE]<p>(ii) ඉහත (i) හි HTML කේතයේ, වගුවේ මායිම් (borders) නොපෙන්වීමට අවශ්‍ය වෙනස්කම ලියන්න.</p>",
-          marks: 2,
-          requiresAnswerBox: true,
-          answerBoxSize: "medium",
-          relatedNoteId: "note-10-3-0"
-        },
-        {
-          id: "pq-2016-p2-A1b",
-          label: "(b)",
-          content: "<p>වෙබ් අතරික්සුවක් මගින් පහත දක්වා ඇති HTML කේත ඛණ්ඩ විදැහු (render) කරන ආකාරය ලියා දක්වන්න.<br/>(i) `&lt;abc&gt;Greetings!&lt;/abc&gt;`<br/>(ii) `&lt;/u&gt;Greetings!&lt;u&gt;`</p>",
-          marks: 0,
-          requiresAnswerBox: true,
-          answerBoxSize: "medium",
-          relatedNoteId: "note-10-3-0"
-        },
-        {
-          id: "pq-2016-p2-A1c",
-          label: "(c)",
-          content: `<p>පහත දක්වා ඇති නීති, කාරක රීතිවලට අනුකූලව නිවැරදි ද නැතහොත් වැරදි ද යන්න දක්වන්න. යම් නීතියක් වැරදි නම් එහි නිවැරදි ආකාරය ද ලියා දක්වන්න.</p><p>(i) p {color: red}</p><p>p {font-type: Arial;}</p><p>(ii) body{color: red;}<br/>{background-color: yellow;}</p><p>(iii) h1, h3{color: blue;}</p>`,
-          marks: 0,
-          requiresAnswerBox: true,
-          answerBoxSize: "large",
-          relatedNoteId: "note-10-5-0",
-        }
-      ]
-    },
-];
-
-const partB: StructuredQuestion[] = [
-    {
-      id: "pq-2016-p2-b-1",
-      questionNumber: "1",
-      content: "<p>විදුලි පංකාවක් සඳහා පාලන පද්ධතියක්...</p>",
-      questionType: "essay",
-      totalMarks: 0,
-      subParts: [
-        {
-          id: "pq-2016-p2-b-1a",
-          label: "(a)",
-          content: "<p>(i) බූලීය ප්‍රකාශනයක් ව්‍යුත්පන්න කරන්න...</p><p>(ii) සත්‍යතා වගුව ගොඩනගන්න.</p>",
-          marks: 0,
-          requiresAnswerBox: true,
-          answerBoxSize: "large"
-        },
-        {
-          id: "pq-2016-p2-b-1b",
-          label: "(b)",
-          content: "<p>...තාර්කික පරිපථයක් අඳින්න.</p>",
-          marks: 0,
-          requiresAnswerBox: true,
-          answerBoxSize: "medium"
-        }
-      ]
-    },
-];
-
 export const paper2016_p2: Paper = {
-    id: "al-ict-paper-2016-p2",
-    title: "A/L ICT Paper II - 2016",
-    examName: {
-      sinhala: "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය",
-      tamil: "கல்விப் பொதுத் தராதரப் பத்திர (உயர் தர)ப் பரீட்சை",
-      english: "General Certificate of Education (Adv. Level) Examination",
+  "id": "al-ict-paper-2016-p2",
+  "title": "A/L ICT Paper II - 2016",
+  "examName": {
+    "sinhala": "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය",
+    "tamil": "கல்விப் பொதுத் தராதரப் பத்திர (உயர் தர)ப் பரீட்சை",
+    "english": "General Certificate of Education (Adv. Level) Examination"
+  },
+  "year": 2016,
+  "issuer": {
+    "sinhala": "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
+    "tamil": "இலங்கைப் பரீட்சைத் திணைக்களம்",
+    "english": "Department of Examinations, Sri Lanka"
+  },
+  "subject": "තොරතුරු හා සන්නිවේදන තාක්ෂණය",
+  "subjectCode": 20,
+  "time": {
+    "sinhala": "පැය තුනයි",
+    "tamil": "மூன்று மணித்தியாலம்",
+    "english": "Three hours"
+  },
+  "content": {
+    "title": "Paper II",
+    "partA": {
+      "title": "A කොටස - ව්‍යුහගත රචනා",
+      "instructions": "ප්‍රශ්න හතරටම පිළිතුරු මෙම පත්‍රයේම සපයන්න.",
+      "questions": [
+        {
+          "id": "pq-2016-p2-A1",
+          "questionNumber": "1",
+          "content": "",
+          "totalMarks": 0,
+          "questionType": "structured",
+          "subParts": [
+            {
+              "id": "pq-2016-p2-A1a",
+              "label": "(අ)",
+              "content": "<p>පහත දෙන ලද එක් එක් HTML කේත ඛණ්ඩයන්හි ක්‍රියාකාරිත්වය ලියා දක්වන්න.<br/>සියලු HTML ලේඛන සහ අනුරූ (images) එකම ෆෝල්ඩරයෙහි අඩංගු යැයි උපකල්පනය කරන්න.</p><p>(i) &lt;a href=\"coverPage.jpg\" target = \"_blank\"&gt;Cover Page&lt;/a&gt;</p><p>(ii) &lt;a href=\"content.html\"&gt;Content&lt;/a&gt;</p><p>(iii) &lt;a href=\"figures.html\" target = \"_self\"&gt; &lt;img src = \"figures.jpg\"/&gt;&lt;/a&gt;</p>",
+              "marks": 0,
+              "requiresAnswerBox": true,
+              "answerBoxSize": "large"
+            },
+            {
+              "id": "pq-2016-p2-A1b",
+              "label": "(ආ)",
+              "content": "<p>HTML මූලාංග සඳහා රටා යෙදීමට භාවිත කරන යාන්ත්‍රණ තුනෙන් කුමක් වෙබ් අඩවියක නඩත්තු කිරීමේ හැකියාව වැඩි කරයි ද?</p>",
+              "marks": 0,
+              "requiresAnswerBox": true,
+              "answerBoxSize": "small"
+            },
+            {
+              "id": "pq-2016-p2-A1c",
+              "label": "(ඇ)",
+              "content": "<p>පහත සඳහන් HTML කේත ඛණ්ඩය සලකන්න:</p>[CODE:html]<body>\n  <h2>How web search engines work</h2>\n  <p>A search engine maintains three processes.</p>\n</body>[/CODE]<p>ඉහත දී ඇති කේත ඛණ්ඩයෙහි ඇති මූලාංග සඳහා පහත සඳහන් රටා යෙදීමට අවශ්‍ය අභ්‍යන්තර රටා (Internal styles) ලියා දක්වන්න.</p>",
+              "marks": 0,
+              "requiresAnswerBox": true,
+              "answerBoxSize": "large"
+            }
+          ]
+        },
+        {
+          "id": "pq-2016-p2-A2",
+          "questionNumber": "2",
+          "content": "<p>ඔබට නවීනතම කැමරාවක් ත්‍යාගයක් ලෙස ලැබුණ බැවින් මෙතෙක් භාවිත කළ කැමරාව තවදුරටත් අවශ්‍ය නොවන බව උපකල්පනය කරන්න. ඔබගේ පරණ කැමරාව අන්තර්ජාලය ඔස්සේ විකිණිය හැකි බව යහළුවකු යෝජනා කළේ ය. ඒ අනුව වෙබ් අඩවියක් හරහා අප්‍රිකානු රටක ගැණුම්කරුවකුට එය විකිණීමට ඔබට හැකි විය. ගැණුම්කරු විසින් ගෙවන ලද මුදල Paypal වැනි සේවාවක් හරහා ඔබට ලැබුණි.</p>",
+          "totalMarks": 0,
+          "questionType": "structured",
+          "subParts": [
+            {
+              "id": "pq-2016-p2-A2a",
+              "label": "(අ)",
+              "content": "<p>ඉහත ගනුදෙනුව ඇසුරෙන් C2C හා B2C යන e-වාණිජ්‍යය වර්ග සඳහා උදාහරණය බැගින් ලියා දක්වන්න.</p>",
+              "marks": 0,
+              "requiresAnswerBox": true,
+              "answerBoxSize": "medium"
+            },
+            {
+              "id": "pq-2016-p2-A2b",
+              "label": "(ආ)",
+              "content": "<p>මෙහිදී ගනුදෙනු සඳහා Paypal වැනි සේවාවක් අවශ්‍ය වන්නේ ඇයි?</p>",
+              "marks": 0,
+              "requiresAnswerBox": true,
+              "answerBoxSize": "medium"
+            },
+            {
+              "id": "pq-2016-p2-A2c",
+              "label": "(ඇ)",
+              "content": "<p>අන්තර්ජාලය භාවිත කරන සමහරුන් ඒක පුද්ගල විකුණුම්කරුවන්ගෙන් මාර්ගගතව භාණ්ඩ මිල දී ගැනීමට අකමැත්තක් දක්වයි. මෙම අකමැත්තට හේතු දෙකක් ලියා එක් එක් හේතුව සඳහා උදාහරණය බැගින් දෙන්න.</p>",
+              "marks": 0,
+              "requiresAnswerBox": true,
+              "answerBoxSize": "large"
+            }
+          ]
+        },
+        {
+          "id": "pq-2016-p2-A3",
+          "questionNumber": "3",
+          "content": "",
+          "totalMarks": 0,
+          "questionType": "structured",
+          "subParts": [
+            {
+              "id": "pq-2016-p2-A3a",
+              "label": "(අ)",
+              "content": "<p>අභ්‍යාවකාශ නැවතුම්පොළක් (Space Station) එහි ඇති විද්‍යුත් කෝෂ මගින් ලබාදෙන විදුලිය භාවිත කරමින් ජලය (H₂O), ඔක්සිජන් (O₂) සහ හයිඩ්‍රජන් (H₂) වලට විභේදනය කිරීමෙන් එහි සිටින ගගනගාමීන්ට අවශ්‍ය ඔක්සිජන් (O₂) උත්පාදනය කරයි. මෙම ක්‍රියාවලිය පහත සමීකරණය මගින් ලබා දෙයි.</p><p>ජලය → හයිඩ්‍රජන් + ඔක්සිජන් (2H₂O → 2H₂ + O₂)</p><p>ගගනගාමින් විසින් ප්‍රාශ්වාස කරන ලද කාබන්ඩයොක්සයිඩ් (CO₂) සහ ඉහත ක්‍රියාවලියේ දී උත්පාදනය වන හයිඩ්‍රජන් එකට එකතුකොට පහත සමීකරණයට අනුව ජලය (H₂O) සහ මීතේන් (CH₄) බවට පත්කරයි.</p><p>හයිඩ්‍රජන් + කාබන්ඩයොක්සයිඩ් → ජලය + මීතේන් (4H₂ + CO₂ → 2H₂O + CH₄)</p><p>ජනනය කරන ලද මීතේන් අඟුරු පෙරනයන් යොදාගෙන ඉවත් කරයි.</p><p>ඉහත විස්තර කරන ලද පද්ධතිය විවෘත ද සංවෘත දැයි සඳහන් කරන්න. ඔබේ පිළිතුර සඳහා හේතු දෙකක් ලබා දෙන්න.</p>",
+              "marks": 0,
+              "requiresAnswerBox": true,
+              "answerBoxSize": "large"
+            },
+            {
+              "id": "pq-2016-p2-A3b",
+              "label": "(ආ)",
+              "content": "<p>ශුන්‍ය ප්‍රමත ආකාරයේ (zero normal form) හි පවතින සම්බන්ධක දත්ත සමුදායක් ඇති තොරතුරු පද්ධතියකට මුහුණ පෑ හැකි ගැටලු දෙකක් සඳහන් කරන්න.</p>",
+              "marks": 0,
+              "requiresAnswerBox": true,
+              "answerBoxSize": "medium"
+            },
+            {
+              "id": "pq-2016-p2-A3c",
+              "label": "(ඇ)",
+              "content": "<p>මිනිස් මොලය පද්ධතියක් යැයි උපකල්පනය කරමින්, පරිගණක පාදක වූ තොරතුරු පද්ධතියක් හා මිනිස් මොලයක සමාන අසමානතා දක්වමින් සංසන්දනය කරන්න.</p>",
+              "marks": 0,
+              "requiresAnswerBox": true,
+              "answerBoxSize": "large"
+            }
+          ]
+        },
+        {
+          "id": "pq-2016-p2-A4",
+          "questionNumber": "4",
+          "content": "",
+          "totalMarks": 0,
+          "questionType": "structured",
+          "subParts": [
+            {
+              "id": "pq-2016-p2-A4a",
+              "label": "(අ)",
+              "content": "<p>පහත දැක්වෙන පයිතන් ක්‍රමලේඛය සලකන්න:</p>[CODE:python]#Print the sum of integers from 1 to 5 (including 1 and 5)\ntotal = 0\ni = 1\nwhile (i <= 5):\n  total = total + i\n  i = i + 1\nprint (total)[/CODE]<p>(i) ඉහත ක්‍රමලේඛය ක්‍රියාත්මක කිරීමෙන් ලැබෙන ප්‍රතිදානය කුමක් විය හැකි ද? ඔබගේ පිළිතුර සත්‍යාපනය කරන්න.</p><p>(ii) ඉහත ක්‍රමලේඛයේ ඇති ප්‍රකාශන සංඛ්‍යාව වැඩි නොකරමින් 1 සිට 10 දක්වා (1 සහ 10 ඇතුලුව) ඇති නිඛිලවල (integers) එකතුව ගණනය කිරීමට හැකි වන පරිදි එම ක්‍රමලේඛය වෙනස් කොට ලියා දක්වන්න.</p>",
+              "marks": 0,
+              "requiresAnswerBox": true,
+              "answerBoxSize": "large"
+            },
+            {
+              "id": "pq-2016-p2-A4b",
+              "label": "(ආ)",
+              "content": "<p>නිහිත පද්ධතියක් (embedded system) එහි බයිට යොමුගත කළ හැකි (byte addressable) ප්‍රධාන මතකයට ප්‍රවේශ වීම සඳහා බිටු 16ක යොමු බසයක් (address bus) භාවිත කරයි. මෙම පද්ධතියට භාවිත කළ හැකි ප්‍රධාන මතකයේ උපරිම ප්‍රමාණය (maximum size) කොපමණ ද? ඔබගේ ගණනය කිරීම් පැහැදිලි ව දක්වන්න.</p>",
+              "marks": 0,
+              "requiresAnswerBox": true,
+              "answerBoxSize": "medium"
+            }
+          ]
+        }
+      ]
     },
-    year: 2016,
-    issuer: {
-      sinhala: "ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව",
-      tamil: "இலங்கைப் பரீட்சைத் திணைக்களம்",
-      english: "Department of Examinations, Sri Lanka"
-    },
-    subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය",
-    subjectCode: 20,
-    time: {
-        sinhala: "පැය තුනයි",
-        tamil: "மூன்று மணித்தியாலம்",
-        english: "Three hours"
-    },
-    content: {
-      title: "Paper II",
-      partA: {
-        title: "A කොටස - ව්‍යුහගත රචනා",
-        instructions: "ප්‍රශ්න හතරටම පිළිතුරු මෙම පත්‍රයේම සපයන්න.",
-        questions: partA
-      },
-      partB: {
-        title: "B කොටස - රචනා",
-        instructions: "ඕනෑම ප්‍රශ්න හතරකට පමණක් පිළිතුරු සපයන්න.",
-        questions: partB
-      }
+    "partB": {
+      "title": "B කොටස - රචනා",
+      "instructions": "ඕනෑම ප්‍රශ්න හතරකට පමණක් පිළිතුරු සපයන්න.",
+      "questions": [
+        {
+          "id": "pq-2016-p2-B1",
+          "questionNumber": "1",
+          "content": "<p>SLFC නමැති ආපන ශාලා දාමයේ කිරිබත් පිළියෙල කිරීම සඳහා භාවිත කරන ඉතා රහසිගත වට්ටෝරුව ප්‍රධාන කාර්යාලයෙහි ඇති ආරක්ෂිත විද්‍යුත් සේප්පුවක තැන්පත් කර ඇත. මෙම සේප්පුවෙහි අගුල (L) අගුලුලා හෝ අගුලු ඇර හෝ අවස්ථා දෙකෙන් එකක පැවතිය හැකි අතර, එම අවස්ථා පිළිවෙළින් 0 සහ 1 යන තාර්කික සත්‍යතා අගයන් මගින් නිරූපණය කරයි. මෙම අගුලට K1, K2 සහ K3 යන එකිනෙකට වෙනස් වූ යතුරු සිදුරු තුනක් ඇති අතර සෑම යතුරු සිදුරකට ම අනන්‍ය වූ යතුරක් ද ඇත. මෙම යතුරු තුන SLFC ආයතනයේ අධ්‍යක්ෂකවරු තිදෙනකු භාරයේ පවතී. යතුරු සිදුරුවලට අවම වශයෙන් අදාළ යතුරු දෙකක්වත් ඇතුළත් කර ඇති විට අගුල විවෘත වෙයි. ඕනෑම යතුරු සිදුරකට අදාළ යතුර නිසි ලෙස ඇතුළත් කර ඇති අවස්ථාව තාර්කික සත්‍යතා අගය 1 මගින් ද අනික් සියලුම අවස්ථා තාර්කික සත්‍යතා අගය 0 මගින් ද නිරූපණය වේ.</p><p>පහත දක්වා ඇති සංගෘහිත පරිපථ (ICs) පමණක් ඇති බව උපකල්පනය කරමින් සත්‍යතා වගු සහ බූලියානු වීජගණිතය භාවිත කරමින් ඉහත අගුල (L) ක්‍රියාත්මක කිරීම සඳහා තාර්කික පරිපථයක් ගොඩනගන්න. ඔබේ පරිපථය ගොඩනැගීම සඳහා භාවිත කළ සත්‍යතා වගු, බූලියානු ප්‍රකාශන සහ සරල කිරීමට යොදාගත් බූලියානු වීජගණිත නීති පැහැදිලි ව සඳහන් කරන්න.</p>[DIAGRAM:2016-p2-b-1]",
+          "questionType": "essay",
+          "totalMarks": 0,
+          "subParts": []
+        },
+        {
+          "id": "pq-2016-p2-B2",
+          "questionNumber": "2",
+          "content": "<p>R මංහසුරුවක් (Router) මගින් පමණක් සම්බන්ධ වූ L1 සහ L2 යන ස්ථානීය පෙදෙස් ජාල (LAN) දෙකක් ඇත. මෙම ස්ථානීය පෙදෙස් ජාල වෙනත් කිසිදු ජාලයකට සම්බන්ධ නොවේ. P සහ Q යන්ත්‍ර පිළිවෙළින් ස්ථානීය පෙදෙස් ජාල L1 සහ L2 ට සම්බන්ධ කොට ඇත. P යන්ත්‍රය මගින් Q යන්ත්‍රය වෙත IP1 නම් වූ IP පැකැට්ටුවක් සාර්ථකව ළඟා වී ඇත...</p>",
+          "questionType": "essay",
+          "totalMarks": 0,
+          "subParts": [
+            {
+              "id": "pq-2016-p2-B2a",
+              "label": "(අ)",
+              "content": "<p>ඉහත විස්තර කරන ලද ජාලය පිළිබිඹු කිරීම සඳහා පොදු වශයෙන් භාවිත වන සංකේත සහ අංකන යොදා ගනිමින් ජාල සටහනක් අඳින්න.</p>",
+              "marks": 0,
+              "requiresAnswerBox": true,
+              "answerBoxSize": "medium"
+            },
+            {
+              "id": "pq-2016-p2-B2b",
+              "label": "(ආ)",
+              "content": "<p>IP1 පැකැට්ටුව L1 ස්ථානීය පෙදෙස් ජාලය හරහා ගමන් කරමින් සිටිය දී එහි ගමනාන්ත IP ලිපිනය Q ගේ IP ලිපිනය ද, R ගේ IP ලිපිනය ද දැයි ලියා දක්වන්න. ඔබගේ පිළිතුර සත්‍යාපනය කරන්න.</p>",
+              "marks": 0,
+              "requiresAnswerBox": true,
+              "answerBoxSize": "medium"
+            },
+            {
+              "id": "pq-2016-p2-B2c",
+              "label": "(ඇ)",
+              "content": "<p>IP පැකැට්ටුව IP1, L2 ස්ථානීය පෙදෙස් ජාලයේ දී F2 නම් වූ රාමුවක් තුළ තිබුණේ යැයි උපකල්පනය කරන්න. F2 හි ප්‍රභව MAC ලිපිනය P ගේ MAC ලිපිනය ද R ගේ MAC ලිපිනය දැයි ලියා දක්වන්න. ඔබගේ පිළිතුර සත්‍යාපනය කරන්න.</p>",
+              "marks": 0,
+              "requiresAnswerBox": true,
+              "answerBoxSize": "medium"
+            }
+          ]
+        },
+        {
+          "id": "pq-2016-p2-B3",
+          "questionNumber": "3",
+          "content": "<p>සිරිලක් බැංකුවෙහි කළමනාකාරිත්වය එහි සේවකයින්ට පෞද්ගලික වූ සේවාවන් (personalized services) සැපයීම සඳහා වෙබ් බිහිදොරක් (web portal) සංවර්ධනය කිරීමට තීරණය කොට ඇත...</p>",
+          "questionType": "essay",
+          "totalMarks": 0,
+          "subParts": [
+            {
+              "id": "pq-2016-p2-B3a",
+              "label": "(අ)",
+              "content": "<p>ඉහත වෙබ් බිහිදොර මගින් සපයන සේවාවන් කුමන විද්‍යුත් වාණිජ්‍ය වර්ගයකට අයත් වන්නේ ද? ඔබේ පිළිතුර සත්‍යාපනය කරන්න.</p>",
+              "marks": 0,
+              "requiresAnswerBox": true,
+              "answerBoxSize": "small"
+            },
+            {
+              "id": "pq-2016-p2-B3b",
+              "label": "(ආ)",
+              "content": "<p>ඉහත වෙබ් බිහිදොර මගින් සේවකයින්ට ලබාගත හැකි ප්‍රතිලාභ දෙකක් සඳහන් කරන්න.</p>",
+              "marks": 0,
+              "requiresAnswerBox": true,
+              "answerBoxSize": "medium"
+            },
+            {
+              "id": "pq-2016-p2-B3c",
+              "label": "(ඇ)",
+              "content": "<p>යෝජිත වෙබ් බිහිදොර ක්‍රියාවට නැංවීමෙන් පසු බැංකු සේවකයින්ගෙන් වඩාත් හොඳ සේවාවක් ලබාගත හැකි බව බැංකුවේ කළමනාකාරීත්වය අපේක්ෂා කරයි. මෙම අදහස සමග ඔබ එකඟ වන්නේ ද? ඔබේ පිළිතුර සත්‍යාපනය කරන්න.</p>",
+              "marks": 0,
+              "requiresAnswerBox": true,
+              "answerBoxSize": "medium"
+            },
+            {
+              "id": "pq-2016-p2-B3d",
+              "label": "(ඈ)",
+              "content": "<p>ඉහත වෙබ් බිහිදොරෙහි සේවා වැඩිදියුණු කිරීම සඳහා බුද්ධිමත් ඒජන්ත තාක්ෂණය (Intelligent Agent Technology) මත පදනම් වූ ‘පෞද්ගලික පරිශීලක සහායක ඒජන්තවරයකු’ ක්‍රියාවට නැංවීමට උපදේශකයකු යෝජනා කරයි. මෙවැනි ඒජන්තවරයකු මගින් වෙබ් බිහිදොරෙහි සේවාවන් වැඩි දියුණු කළ හැකි ආකාර තුනක් සඳහන් කරන්න.</p>",
+              "marks": 0,
+              "requiresAnswerBox": true,
+              "answerBoxSize": "large"
+            }
+          ]
+        },
+        {
+          "id": "pq-2016-p2-B4",
+          "questionNumber": "4",
+          "content": "<p>පාසලක ආපනශාලාවක් විවිධ ආහාර වර්ග 10ක් අලෙවි කරයි...</p>[TABLE:2016-p2-b-4]",
+          "questionType": "essay",
+          "totalMarks": 0,
+          "subParts": [
+            {
+              "id": "pq-2016-p2-B4a",
+              "label": "(අ)",
+              "content": "<p>පරිගණක ක්‍රමලේඛයකට අවශ්‍ය වන ආදාන හා එයින් බලාපොරොත්තු වන ප්‍රතිදානයන් සඳහන් කරන්න.</p>",
+              "marks": 0,
+              "requiresAnswerBox": true,
+              "answerBoxSize": "medium"
+            },
+            {
+              "id": "pq-2016-p2-B4b",
+              "label": "(ආ)",
+              "content": "<p>ආහාර බන්දේසියකට ගෙවිය යුතු මුදල ගණනය කිරීම සඳහා අවශ්‍ය වන ඇල්ගෝරිතමය නිරූපණය කිරීම සඳහා ගැලීම් සටහනක් අඳින්න.</p>",
+              "marks": 0,
+              "requiresAnswerBox": true,
+              "answerBoxSize": "large"
+            },
+            {
+              "id": "pq-2016-p2-B4c",
+              "label": "(ඇ)",
+              "content": "<p>ඉහත ගැලීම් සටහන පයිතන් ක්‍රමලේඛයකට පරිවර්තනය කරන්න.</p>",
+              "marks": 0,
+              "requiresAnswerBox": true,
+              "answerBoxSize": "large"
+            }
+          ]
+        },
+        {
+          "id": "pq-2016-p2-B5",
+          "questionNumber": "5",
+          "content": "<p>අධ්‍යාපනික ආයතනයක් එහි දේශන, ප්‍රායෝගික පංති හා සම්මන්ත්‍රණ හැසිර වීම සඳහා කාලසටහනක් පවත්වා ගෙන යයි...</p><p>ඉහත පද්ධතිය සඳහා භූතාර්ථ සම්බන්ධතා (ER-Entity Relationship) රූප සටහනක් අඳින්න. ඔබගේ උපකල්පන පැහැදිලි ව ලියා දක්වන්න.</p>",
+          "questionType": "essay",
+          "totalMarks": 0,
+          "subParts": []
+        },
+        {
+          "id": "pq-2016-p2-B6",
+          "questionNumber": "6",
+          "content": "<p>පහත දැක්වෙන මාර්ගගත පැවරුම් කළමනාකරණ පද්ධතියේ ක්‍රියාකාරිත්වය පිළිබිඹු කිරීමට සන්දර්භ රූප සටහනක් Structured System Analysis and Design Methodology (SSADM) ප්‍රමිතියට අනුකූල වෙමින් අඳින්න...</p>",
+          "questionType": "essay",
+          "totalMarks": 0,
+          "subParts": []
+        }
+      ]
     }
-};
+  }
+}
