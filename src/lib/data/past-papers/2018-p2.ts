@@ -48,7 +48,7 @@ const partA: StructuredQuestion[] = [
         {
           id: "pq-2018-p2-1c",
           label: "(c)",
-          content: "<p>වෙබ් අතිරික්සුවක් මගින් විදහා දක්වන පහත දැක්වෙන HTML පෝරමය සලකන්න.</p><p>මෙහි දැක්වෙන්නේ සිසුන් ලියාපදිංචි කිරීම සඳහා භාවිත වන ලියාපදිංචි කිරීමේ ආකෘති පත්‍රයකි. සිසුවාගේ නම, පාඨ ආදානයක් ලෙස ඇතුළත් කර, ගැහැනු පිරිමි බව තෝරා, දිස්ත්‍රික්කය තෝරා ඉන් පසුව Submit බොත්තම එබීම අවශ්‍ය වේ.</p><p>ආකෘති පත්‍රය ප්‍රදර්ශනය කිරීම සඳහා පහත දැක්වෙන කේත ඛණ්ඩයෙහි ඇති හිස්තැන් පුරවන්න.</p>[DIAGRAM: An image of a student registration web form with fields for Student Name (text input), Gender (radio buttons for Male/Female), and Selected District (a dropdown with Colombo, Jaffna, Matara). There is a Submit button at the end.]<br/><code><html>\\n<body>\\n<h3>Student Registration </h3>\\n<... action=\"register.php\" method=\"post\">\\n<div>\\nStudent Name <input ... = \"name\">\\n</div>\\n<br>\\n<div>\\nGender\\n<input ... =\"gtype\" ... =\"male\" checked> Male\\n<input ... = \"gtype\" ... =\"female\">\\nFemale\\n</div>\\n<br>\\n<div>\\nSelected District :\\n<... .= \"city\">\\n<option ... =\"Colombo\">...</option>\\n<option ... =\"Jaffna\">...</option>\\n<option ... =\"Matara\">...</option>\\n</...>\\n</div>\\n<br>\\n<input ... name=\"submit\" ... =\"Submit\">\\n</...>\\n</body>\\n</html>\\n</code>",
+          content: "<p>වෙබ් අතිරික්සුවක් මගින් විදහා දක්වන පහත දැක්වෙන HTML පෝරමය සලකන්න.</p><p>මෙහි දැක්වෙන්නේ සිසුන් ලියාපදිංචි කිරීම සඳහා භාවිත වන ලියාපදිංචි කිරීමේ ආකෘති පත්‍රයකි. සිසුවාගේ නම, පාඨ ආදානයක් ලෙස ඇතුළත් කර, ගැහැනු පිරිමි බව තෝරා, දිස්ත්‍රික්කය තෝරා ඉන් පසුව Submit බොත්තම එබීම අවශ්‍ය වේ.</p><p>ආකෘති පත්‍රය ප්‍රදර්ශනය කිරීම සඳහා පහත දැක්වෙන කේත ඛණ්ඩයෙහි ඇති හිස්තැන් පුරවන්න.</p>[DIAGRAM: An image of a student registration web form with fields for Student Name (text input), Gender (radio buttons for Male/Female), and Selected District (a dropdown with Colombo, Jaffna, Matara). There is a Submit button at the end.]<br/><code><html>\\n<body>\\n<h3>Student Registration </h3>\\n<... action=\"register.php\" method=\"post\">\\n<div>\\nStudent Name <input ... = \"name\">\\n</div>\\n<br>\\n<div>\\nGender\\n<input ... =\"gtype\" ... =\"male\" checked> Male\\n<input ... = \"gtype\" ... =\"female\">\\nFemale\\n</div>\\n<br>\\n<div>\\nSelected District :\\n<... .= \"city\">\\n<option ... =\"Colombo\">...</option>\\n<option ... =\"Jaffna\">...</option>\\n<option ... =\"Matara\">...</option>\\n</...>\n</div>\\n<br>\\n<input ... name=\"submit\" ... =\"Submit\">\\n</...>\n</body>\\n</html>\\n</code>",
           marks: 0,
           requiresAnswerBox: true,
           answerBoxSize: "xlarge",
@@ -159,49 +159,49 @@ const partA: StructuredQuestion[] = [
 
 const partB: StructuredQuestion[] = [
     {
-      "id": "pq-2018-p2-b-1",
-      "questionNumber": "1",
-      "content": "<p>A, B සහ C නම් ආදාන තුනක් සහ Z නම් එක් ප්‍රතිදානයක් සහිත සංඛ්‍යාංක පද්ධතියක් සඳහා තර්කන පරිපථයක් ස්ථාපනය කිරීමට අවශ්‍ය යැයි සිතන්න. එහි හැසිරීම පහත පරිදි වේ.</p><p>ආදානය C=1 නම් Z ප්‍රතිදානය A හි අගය ගනී.</p><p>ආදානය C=0 නම් Z ප්‍රතිදානය B හි අගය ගනී.</p>",
-      "questionType": "essay",
-      "totalMarks": 0,
-      "subParts": [
-        {
-          "id": "pq-2018-p2-b-1a",
-          "label": "(a)",
-          "content": "<p>Z ප්‍රතිදානය සඳහා සත්‍යතා වගුව ලබා ගන්න.</p>",
-          "marks": 0,
-          "requiresAnswerBox": true,
-          "answerBoxSize": "medium",
-          "relatedNoteId": ""
-        },
-        {
-          "id": "pq-2018-p2-b-1b",
-          "label": "(b)",
-          "content": "<p>Z සඳහා ගුණිතයන්ගේ එකතුව (sum of products) හෝ එකතුවල ගුණිතය (product of sums) හෝ ආකාරයට බූලියානු ප්‍රකාශනයක් ලියන්න.</p>",
-          "marks": 0,
-          "requiresAnswerBox": true,
-          "answerBoxSize": "medium",
-          "relatedNoteId": ""
-        },
-        {
-          "id": "pq-2018-p2-b-1c",
-          "label": "(c)",
-          "content": "<p>ඉහත (b) හි Z සඳහා ඔබ ලබා ගත් බූලියනු ප්‍රකාශනය සුළු කරන්න.</p>",
-          "marks": 0,
-          "requiresAnswerBox": true,
-          "answerBoxSize": "medium",
-          "relatedNoteId": ""
-        },
-        {
-          "id": "pq-2018-p2-b-1d",
-          "label": "(d)",
-          "content": "<p>ඉහත (c) හි සුළු කරන ලද ප්‍රකාශනය භාවිත කර පද්ධතිය සඳහා ආදාන දෙකක් සහිත NAND ද්වාර පමණක් හෝ ආදාන දෙකක් සහිත NOR ද්වාර පමණක් හෝ භාවිත කර තර්කන පරිපථයක් ගොඩනගන්න.</p>",
-          "marks": 0,
-          "requiresAnswerBox": true,
-          "answerBoxSize": "large",
-          "relatedNoteId": ""
-        }
-      ]
+        id: "pq-2018-p2-b-1",
+        questionNumber: "1",
+        content: "<p>A, B සහ C නම් ආදාන තුනක් සහ Z නම් එක් ප්‍රතිදානයක් සහිත සංඛ්‍යාංක පද්ධතියක් සඳහා තර්කන පරිපථයක් ස්ථාපනය කිරීමට අවශ්‍ය යැයි සිතන්න. එහි හැසිරීම පහත පරිදි වේ.</p><p>ආදානය C=1 නම් Z ප්‍රතිදානය A හි අගය ගනී.</p><p>ආදානය C=0 නම් Z ප්‍රතිදානය B හි අගය ගනී.</p>",
+        questionType: "essay",
+        totalMarks: 0,
+        subParts: [
+            {
+              id: "pq-2018-p2-b-1a",
+              label: "(a)",
+              content: "<p>Z ප්‍රතිදානය සඳහා සත්‍යතා වගුව ලබා ගන්න.</p>",
+              marks: 0,
+              requiresAnswerBox: true,
+              answerBoxSize: "medium",
+              relatedNoteId: ""
+            },
+            {
+              id: "pq-2018-p2-b-1b",
+              label: "(b)",
+              content: "<p>Z සඳහා ගුණිතයන්ගේ එකතුව (sum of products) හෝ එකතුවල ගුණිතය (product of sums) හෝ ආකාරයට බූලියානු ප්‍රකාශනයක් ලියන්න.</p>",
+              marks: 0,
+              requiresAnswerBox: true,
+              answerBoxSize: "medium",
+              relatedNoteId: ""
+            },
+            {
+              id: "pq-2018-p2-b-1c",
+              label: "(c)",
+              content: "<p>ඉහත (b) හි Z සඳහා ඔබ ලබා ගත් බූලියනු ප්‍රකාශනය සුළු කරන්න.</p>",
+              marks: 0,
+              requiresAnswerBox: true,
+              answerBoxSize: "medium",
+              relatedNoteId: ""
+            },
+            {
+              id: "pq-2018-p2-b-1d",
+              label: "(d)",
+              content: "<p>ඉහත (c) හි සුළු කරන ලද ප්‍රකාශනය භාවිත කර පද්ධතිය සඳහා ආදාන දෙකක් සහිත NAND ද්වාර පමණක් හෝ ආදාන දෙකක් සහිත NOR ද්වාර පමණක් හෝ භාවිත කර තර්කන පරිපථයක් ගොඩනගන්න.</p>",
+              marks: 0,
+              requiresAnswerBox: true,
+              answerBoxSize: "large",
+              relatedNoteId: ""
+            }
+        ]
     },
     {
       "id": "pq-2018-p2-b-2",
@@ -217,7 +217,7 @@ const partB: StructuredQuestion[] = [
           "marks": 0,
           "requiresAnswerBox": true,
           "answerBoxSize": "xlarge",
-          "relatedNoteId": ""
+          "relatedNoteId": "note-6-7-1"
         },
         {
           "id": "pq-2018-p2-b-2b",
@@ -226,7 +226,7 @@ const partB: StructuredQuestion[] = [
           "marks": 0,
           "requiresAnswerBox": true,
           "answerBoxSize": "large",
-          "relatedNoteId": ""
+          "relatedNoteId": "note-6-7-0"
         },
         {
           "id": "pq-2018-p2-b-2c",
@@ -253,7 +253,7 @@ const partB: StructuredQuestion[] = [
           "marks": 0,
           "requiresAnswerBox": true,
           "answerBoxSize": "xlarge",
-          "relatedNoteId": ""
+          "relatedNoteId": "note-12-1-0"
         },
         {
           "id": "pq-2018-p2-b-3b",
@@ -262,7 +262,7 @@ const partB: StructuredQuestion[] = [
           "marks": 0,
           "requiresAnswerBox": true,
           "answerBoxSize": "medium",
-          "relatedNoteId": ""
+          "relatedNoteId": "note-13-2-0"
         }
       ]
     },
@@ -280,7 +280,7 @@ const partB: StructuredQuestion[] = [
           "marks": 0,
           "requiresAnswerBox": true,
           "answerBoxSize": "large",
-          "relatedNoteId": ""
+          "relatedNoteId": "note-9-3-1"
         },
         {
           "id": "pq-2018-p2-b-4b",
@@ -289,7 +289,7 @@ const partB: StructuredQuestion[] = [
           "marks": 0,
           "requiresAnswerBox": true,
           "answerBoxSize": "xlarge",
-          "relatedNoteId": ""
+          "relatedNoteId": "note-9-13-0"
         }
       ]
     },
@@ -307,7 +307,7 @@ const partB: StructuredQuestion[] = [
           "marks": 0,
           "requiresAnswerBox": true,
           "answerBoxSize": "small",
-          "relatedNoteId": ""
+          "relatedNoteId": "note-8-2-0"
         },
         {
           "id": "pq-2018-p2-b-5b",
@@ -316,7 +316,7 @@ const partB: StructuredQuestion[] = [
           "marks": 0,
           "requiresAnswerBox": true,
           "answerBoxSize": "medium",
-          "relatedNoteId": ""
+          "relatedNoteId": "note-8-3-0"
         },
         {
           "id": "pq-2018-p2-b-5c",
@@ -325,7 +325,7 @@ const partB: StructuredQuestion[] = [
           "marks": 0,
           "requiresAnswerBox": true,
           "answerBoxSize": "medium",
-          "relatedNoteId": ""
+          "relatedNoteId": "note-8-7-0"
         },
         {
           "id": "pq-2018-p2-b-5d",
@@ -334,7 +334,7 @@ const partB: StructuredQuestion[] = [
           "marks": 0,
           "requiresAnswerBox": true,
           "answerBoxSize": "medium",
-          "relatedNoteId": ""
+          "relatedNoteId": "note-8-6-0"
         }
       ]
     },
@@ -352,7 +352,7 @@ const partB: StructuredQuestion[] = [
           "marks": 0,
           "requiresAnswerBox": true,
           "answerBoxSize": "xlarge",
-          "relatedNoteId": ""
+          "relatedNoteId": "note-7-6-0"
         },
         {
           "id": "pq-2018-p2-b-6b",
@@ -361,7 +361,7 @@ const partB: StructuredQuestion[] = [
           "marks": 0,
           "requiresAnswerBox": true,
           "answerBoxSize": "large",
-          "relatedNoteId": ""
+          "relatedNoteId": "note-7-6-0"
         }
       ]
     }
