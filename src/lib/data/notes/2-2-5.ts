@@ -44,3 +44,5 @@ export const note_2_2_5: Note = {
     tags: ["fetch-execute cycle", "cpu cycle", "instruction cycle", "von neumann"],
     relatedQuestions: ["pq-2017-p1-1", "pq-2024-p1-4"],
 };
+
+    

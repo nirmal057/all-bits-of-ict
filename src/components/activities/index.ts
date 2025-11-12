@@ -1,3 +1,4 @@
+
 // This file is a barrel, re-exporting all activity components.
 // This is to allow dynamic imports of activities in the NoteView component.
 
@@ -26,3 +27,5 @@ export { MemoryHierarchyAnimation } from './memory-hierarchy-animation';
 export { Mindmap1_1 } from './mindmap-1-1';
 export { ManualComputerSimulator } from './manual-computer-simulator';
 export { BatchProcessingVisualizer } from './batch-processing-visualizer';
+
+    

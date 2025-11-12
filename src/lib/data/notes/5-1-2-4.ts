@@ -30,5 +30,4 @@ export const note_5_1_2_4: Note = {
     tags: ["os evolution", "time-sharing", "multitasking", "context switching", "interactive"],
     relatedQuestions: [],
 };
-`
     

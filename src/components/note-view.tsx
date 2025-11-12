@@ -233,22 +233,22 @@ export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewP
     
     // Handle tools which are also passed as 'note' prop
     const isTool = note.tags?.includes("tool") ?? false;
-    if(isTool) {
-         const activityId = note.content.match(/id="([^"]+)"/)?.[1] as Activity | undefined;
-         const defaultVars = note.content.match(/defaultVars="([^"]+)"/)?.[1];
-         if (activityId) {
-            return (
-                 <div 
-                    className="a4-page transition-all duration-300"
-                    style={{ fontSize: `${fontSize}px` }}
-                >
-                    <h1 className="font-headline text-4xl font-bold mb-2">{note.title}</h1>
-                    <div className="my-6">
-                        <ActivityRenderer activity={activityId} isPrintView={false} defaultVars={defaultVars || '3'} />
-                    </div>
-                </div>
-            );
-         }
+    if (isTool) {
+        const activityId = note.content.match(/id="([^"]+)"/)?.[1] as Activity | undefined;
+        const defaultVars = note.content.match(/defaultVars="([^"]+)"/)?.[1];
+        if (activityId) {
+           return (
+                <div 
+                   className="a4-page transition-all duration-300"
+                   style={{ fontSize: `${fontSize}px` }}
+               >
+                   <h1 className="font-headline text-4xl font-bold mb-2">{note.title}</h1>
+                   <div className="my-6">
+                       <ActivityRenderer activity={activityId} isPrintView={false} defaultVars={defaultVars || '3'} />
+                   </div>
+               </div>
+           );
+        }
     }
 
 
@@ -290,3 +290,5 @@ export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewP
         </div>
     );
 }
+
+    

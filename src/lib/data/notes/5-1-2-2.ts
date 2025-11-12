@@ -36,5 +36,3 @@ export const note_5_1_2_2: Note = {
     tags: ["os evolution", "batch processing", "simple batch systems", "monitor"],
     relatedQuestions: [],
 };
-`
-    

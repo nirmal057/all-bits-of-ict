@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useReducer, useRef } from 'react';
@@ -345,3 +346,5 @@ export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView:
         </TooltipProvider>
     );
 }
+
+    

@@ -24,5 +24,3 @@ export const note_5_1_2_3: Note = {
     tags: ["os evolution", "multiprogramming", "batch systems", "cpu utilization"],
     relatedQuestions: [],
 };
-`
-    
