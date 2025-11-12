@@ -147,3 +147,5 @@ export const ErgonomicsQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
     </Card>
   );
 };
+
+    

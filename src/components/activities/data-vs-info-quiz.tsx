@@ -168,3 +168,5 @@ export const DataVsInfoQuiz = ({ isPrintView }: { isPrintView: boolean }) => {
     </DndContext>
   );
 };
+
+    

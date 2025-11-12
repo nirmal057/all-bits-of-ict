@@ -198,3 +198,5 @@ export const BatchProcessingVisualizer = ({ isPrintView }: { isPrintView: boolea
     </Card>
   );
 };
+
+    

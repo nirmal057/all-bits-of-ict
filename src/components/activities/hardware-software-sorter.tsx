@@ -169,3 +169,5 @@ export const HardwareSoftwareSorter = ({ isPrintView }: { isPrintView: boolean }
     </DndContext>
   );
 };
+
+    

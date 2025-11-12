@@ -169,3 +169,5 @@ export const ProprietaryFossSorter = ({ isPrintView }: { isPrintView: boolean })
     </DndContext>
   );
 };
+
+    

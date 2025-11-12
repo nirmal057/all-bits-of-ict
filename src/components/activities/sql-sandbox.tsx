@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -232,3 +233,5 @@ export const SQLSandbox = ({ isPrintView }: { isPrintView: boolean }) => {
     </Card>
   );
 };
+
+    
