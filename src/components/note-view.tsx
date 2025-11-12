@@ -39,6 +39,7 @@ const KMapSimulator = dynamic(() => import('./activities/k-map-simulator').then(
 const Mindmap1_1 = dynamic(() => import('./activities/mindmap-1-1').then(mod => mod.Mindmap1_1), { ssr: false, loading: () => <ActivitySkeleton /> });
 const MemoryHierarchyAnimation = dynamic(() => import('./activities/memory-hierarchy-animation').then(mod => mod.MemoryHierarchyAnimation), { ssr: false, loading: () => <ActivitySkeleton /> });
 const ManualComputerSimulator = dynamic(() => import('./activities/manual-computer-simulator').then(mod => mod.ManualComputerSimulator), { ssr: false, loading: () => <ActivitySkeleton /> });
+const BatchProcessingVisualizer = dynamic(() => import('./activities/batch-processing-visualizer').then(mod => mod.BatchProcessingVisualizer), { ssr: false, loading: () => <ActivitySkeleton /> });
 
 
 // --- Dynamic Imports for Diagrams ---
@@ -169,6 +170,8 @@ export const ActivityRenderer = ({ activity, code, isPrintView, defaultEncoding,
             return <MemoryHierarchyAnimation isPrintView={isPrintView} />;
         case 'activity-manual-computer-simulator':
             return <ManualComputerSimulator isPrintView={isPrintView} />;
+        case 'activity-batch-processing-visualizer':
+            return <BatchProcessingVisualizer isPrintView={isPrintView} />;
         default:
             return null;
     }

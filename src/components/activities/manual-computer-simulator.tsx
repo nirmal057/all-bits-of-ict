@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useCallback } from 'react';
@@ -237,4 +238,6 @@ export const ManualComputerSimulator = ({ isPrintView }: { isPrintView: boolean 
                 Elapsed Time: <b>{(time / 1000).toFixed(1)}s</b>
             </div>
         </CardFooter>
-    </Card
+    </Card>
+  );
+};
