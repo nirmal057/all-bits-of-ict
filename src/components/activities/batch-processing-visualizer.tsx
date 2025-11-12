@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Play, RotateCcw, FileText, CheckCircle, Loader, Cpu, Printer, Server, User, Tape } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
-import { ButtonGroup } from '../ui/button-group';
+import { ButtonGroup } from '@/components/ui/button-group';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 const JOBS = [
