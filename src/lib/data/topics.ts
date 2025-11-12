@@ -281,7 +281,18 @@ export const topics_structure: Topic[] = [
               { id: "note-5-1-1-1" }
             ] 
           },
-          { id: "topic-5-1-2", title: "මෙහෙයුම් පද්ධතිවල පරිණාමය", notes: [{ id: "note-5-1-2" }] },
+          { 
+            id: "topic-5-1-2", 
+            title: "මෙහෙයුම් පද්ධතිවල පරිණාමය", 
+            notes: [
+              { id: "note-5-1-2" },
+              { id: "note-5-1-2-1" },
+              { id: "note-5-1-2-2" },
+              { id: "note-5-1-2-3" },
+              { id: "note-5-1-2-4" },
+              { id: "note-5-1-2-5" }
+            ] 
+          },
           { id: "topic-5-1-3", title: "මෙහෙයුම් පද්ධතියක ප්‍රධාන කාර්යයන්", notes: [{ id: "note-5-1-3" }] },
           { id: "topic-5-1-5", title: "මෙහෙයුම් පද්ධති වර්ගීකරණය", notes: [{ id: "note-5-1-5" }] },
         ]

@@ -1,4 +1,5 @@
 
+
 import type { Note } from "../../types";
 import { note_1_1_0 } from "./1-1-0";
 import { note_1_1_1 } from "./1-1-1";
@@ -86,6 +87,11 @@ import { note_5_1_0 } from "./5-1-0";
 import { note_5_1_1 } from "./5-1-1";
 import { note_5_1_1_1 } from "./5-1-1-1";
 import { note_5_1_2 } from "./5-1-2";
+import { note_5_1_2_1 } from "./5-1-2-1";
+import { note_5_1_2_2 } from "./5-1-2-2";
+import { note_5_1_2_3 } from "./5-1-2-3";
+import { note_5_1_2_4 } from "./5-1-2-4";
+import { note_5_1_2_5 } from "./5-1-2-5";
 import { note_5_1_3 } from "./5-1-3";
 import { note_5_1_4 } from "./5-1-4";
 import { note_5_1_5 } from "./5-1-5";
@@ -251,6 +257,11 @@ export const notes: Note[] = [
     note_5_1_1,
     note_5_1_1_1,
     note_5_1_2,
+    note_5_1_2_1,
+    note_5_1_2_2,
+    note_5_1_2_3,
+    note_5_1_2_4,
+    note_5_1_2_5,
     note_5_1_3,
     note_5_1_4,
     note_5_1_5,
