@@ -271,7 +271,6 @@ export const topics_structure: Topic[] = [
       { 
         id: "topic-5-1", 
         title: "මෙහෙයුම් පද්ධතිය (OS) සහ එහි අවශ්‍යතාවය",
-        notes: [{id: "note-5-1-0"}],
         subTopics: [
           { id: "topic-5-1-1", title: "මෙහෙයුම් පද්ධතිය හැඳින්වීම", notes: [{ id: "note-5-1-1" }] },
           { id: "topic-5-1-2", title: "මෙහෙයුම් පද්ධතිවල පරිණාමය", notes: [{ id: "note-5-1-2" }] },
@@ -470,3 +469,4 @@ export const topics_structure: Topic[] = [
     ]
   }
 ];
+    
