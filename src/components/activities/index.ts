@@ -26,6 +26,5 @@ export { KMapSimulator } from './k-map-simulator';
 export { MemoryHierarchyAnimation } from './memory-hierarchy-animation';
 export { Mindmap1_1 } from './mindmap-1-1';
 export { ManualComputerSimulator } from './manual-computer-simulator';
-export { BatchProcessingVisualizer } from './batch-processing-visualizer';
 
     

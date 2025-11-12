@@ -31,7 +31,7 @@ export const note_5_1_2_2: Note = {
           <li><b>CPU අක්‍රිය වීම (CPU Idling):</b> කාණ්ඩ පද්ධති මගින් එක් කාර්යයකින් ඊළඟ කාර්යයට මාරු වීමේ කාලය අඩු කළද, තවමත් එක් කාර්යයක් තුළ ආදාන/ප්‍රතිදාන (I/O) මෙහෙයුමක් සිදුවන විට (උදා: ටේප් එකෙන් දත්ත කියවන විට), ප්‍රොසෙසරයට නිකරුනේ බලා සිටීමට සිදු විය.</li>
       </ul>
       <p>මෙම CPU අක්‍රිය වීමේ ගැටලුවට විසඳුමක් ලෙස, ඊළඟ පරම්පරාවේ බහු-ක්‍රමලේඛන පද්ධති (Multi-programmed Systems) බිහි විය. පහත සිමියුලේටරය මගින් මෙම සංකල්පය ගවේෂණය කරන්න.</p>
-      <Activity id="activity-batch-processing-visualizer" />
+      
     `,
     tags: ["os evolution", "batch processing", "simple batch systems", "monitor"],
     relatedQuestions: [],
