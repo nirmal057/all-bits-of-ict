@@ -268,10 +268,17 @@ export const topics_structure: Topic[] = [
     id: "topic-5",
     title: "පරිගණක මෙහෙයුම් පද්ධති",
     subTopics: [
-      {
-        id: "topic-5-1",
-        title: "මෙහෙයුම් පද්ධති හැඳින්වීම",
-        notes: [{ id: "note-5-1-0" }],
+      { 
+        id: "topic-5-1", 
+        title: "මෙහෙයුම් පද්ධතිය (OS) සහ එහි අවශ්‍යතාවය",
+        notes: [{id: "note-5-1-0"}],
+        subTopics: [
+          { id: "topic-5-1-1", title: "මෙහෙයුම් පද්ධතිය හැඳින්වීම", notes: [{ id: "note-5-1-1" }] },
+          { id: "topic-5-1-2", title: "මෙහෙයුම් පද්ධතිවල පරිණාමය", notes: [{ id: "note-5-1-2" }] },
+          { id: "topic-5-1-3", title: "මෙහෙයුම් පද්ධතියක ප්‍රධාන කාර්යයන්", notes: [{ id: "note-5-1-3" }] },
+          { id: "topic-5-1-4", title: "මෙහෙයුම් පද්ධතිය මගින් සපයන වියුක්ත කිරීම්", notes: [{ id: "note-5-1-4" }] },
+          { id: "topic-5-1-5", title: "මෙහෙයුම් පද්ධති වර්ගීකරණය", notes: [{ id: "note-5-1-5" }] },
+        ]
       },
       { 
         id: "topic-5-2", 
@@ -463,5 +470,3 @@ export const topics_structure: Topic[] = [
     ]
   }
 ];
-
-    
