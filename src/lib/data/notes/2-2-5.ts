@@ -39,7 +39,6 @@ export const note_2_2_5: Note = {
         </ol>
       </div>
       <p>මෙම චක්‍රය, වැඩසටහන අවසන් කරන 'HLT' (Halt) වැනි උපදෙසක් හමුවන තුරු හෝ පරිගණකය ක්‍රියා විරහිත කරන තුරු අඛණ්ඩව සිදුවේ. පහත දැක්වෙන අන්තර්ක්‍රියාකාරී සිමියුලේටරය භාවිතයෙන් මෙම චක්‍රය ක්‍රියාත්මක වන ආකාරය ගවේෂණය කරන්න.</p>
-       <Activity id="activity-fetch-decode-execute-simulator"/>
     `,
     tags: ["fetch-execute cycle", "cpu cycle", "instruction cycle", "von neumann"],
     relatedQuestions: ["pq-2017-p1-1", "pq-2024-p1-4"],

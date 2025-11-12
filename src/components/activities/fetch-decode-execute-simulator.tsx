@@ -221,7 +221,7 @@ const BusLine = ({ name, isActive }: { name: string, isActive: boolean }) => (
     <div className={cn("absolute w-full h-1 bg-muted-foreground/30 transition-colors duration-300", isActive && 'bg-primary/70 animate-[pulse_0.5s_ease-in-out_infinite]')} />
 );
 
-export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView: boolean }) {
+export function VonNeumannArchitectureDiagram({ isPrintView }: { isPrintView: boolean }) {
     const [state, dispatch] = useReducer(machineReducer, initialState);
     const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -240,7 +240,7 @@ export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView:
 
     if (isPrintView) {
         return (
-            <div className="p-4 border rounded-lg bg-gray-50 not-prose">
+            <div className="p-4 border rounded-lg bg-gray-50">
                 <h4 className="font-semibold mb-2">Fetch-Decode-Execute Cycle Simulator</h4>
                 <p className="text-sm text-muted-foreground">This is an interactive simulation of the Fetch-Decode-Execute cycle. Please view this content in a web browser to use the simulator.</p>
             </div>
@@ -252,15 +252,9 @@ export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView:
     return (
         <TooltipProvider>
         <Card className="w-full mx-auto my-4 overflow-hidden not-prose">
-             <CardHeader className="flex-col sm:flex-row items-start sm:items-center justify-between bg-muted/50 p-4 border-b">
-                 <div className='mb-4 sm:mb-0'>
-                    <CardTitle>Fetch-Decode-Execute Cycle Simulator</CardTitle>
-                    <p className="text-sm mt-2"><b>Stage:</b> <span className="font-semibold text-primary">{stage.replace(/_/g, ' ')}</span> | <b>Operation:</b> {message}</p>
-                 </div>
-                 <div className="flex flex-wrap items-center gap-2">
-                    <Label htmlFor="speed" className="text-sm">Speed</Label>
-                    <Slider id="speed" min={50} max={2000} step={50} value={[2050 - speed]} onValueChange={(v) => dispatch({ type: 'SET_SPEED', payload: 2050 - v[0]})} className="w-32" />
-                </div>
+             <CardHeader className="bg-muted/50 p-4 border-b">
+                 <p className="text-sm"><b>Current Stage:</b> <span className="font-semibold text-primary">{stage.replace(/_/g, ' ')}</span></p>
+                 <p className="text-sm"><b>Operation:</b> {message}</p>
             </CardHeader>
             <CardContent className="p-4 space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr_2fr] gap-4 items-start">
@@ -331,7 +325,8 @@ export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView:
                     </Card>
                 </div>
             </CardContent>
-            <CardFooter className="p-4 border-t">
+            <Separator />
+            <CardFooter className="p-4 flex flex-wrap items-center justify-between gap-4 bg-muted/50">
                 <ButtonGroup>
                     <Button onClick={() => dispatch({ type: 'STEP' })} disabled={running} size="sm"><SkipForward className="mr-2 h-4 w-4" /> Step</Button>
                     {running ? (
@@ -341,10 +336,12 @@ export function FetchDecodeExecuteCycleSimulator({ isPrintView }: { isPrintView:
                     )}
                     <Button onClick={() => dispatch({ type: 'RESET' })} variant="outline" size="sm"><RefreshCcw className="mr-2 h-4 w-4" /> Reset</Button>
                 </ButtonGroup>
+                <div className="flex items-center gap-2">
+                    <Label htmlFor="speed" className="text-sm">Speed</Label>
+                    <Slider id="speed" min={50} max={2000} step={50} value={[2050 - speed]} onValueChange={(v) => dispatch({ type: 'SET_SPEED', payload: 2050 - v[0]})} className="w-32" />
+                </div>
             </CardFooter>
         </Card>
         </TooltipProvider>
     );
 }
-
-    

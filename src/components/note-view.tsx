@@ -28,7 +28,7 @@ const NumberSystemConverter = dynamic(() => import('./activities/number-system-c
 const SignedNumberConverter = dynamic(() => import('./activities/signed-number-converter').then(mod => mod.SignedNumberConverter), { ssr: false, loading: () => <ActivitySkeleton /> });
 const ColorPickerTool = dynamic(() => import('./activities/color-picker-tool').then(mod => mod.ColorPickerTool), { ssr: false, loading: () => <ActivitySkeleton /> });
 const PositionalAbacus = dynamic(() => import('./activities/positional-abacus').then(mod => mod.PositionalAbacus), { ssr: false, loading: () => <ActivitySkeleton /> });
-const FetchDecodeExecuteCycleSimulator = dynamic(() => import('./activities/fetch-decode-execute-simulator').then(mod => mod.FetchDecodeExecuteCycleSimulator), { ssr: false, loading: () => <ActivitySkeleton /> });
+const VonNeumannArchitectureDiagram = dynamic(() => import('./activities/von-neumann-simulator').then(mod => mod.VonNeumannArchitectureDiagram), { ssr: false, loading: () => <ActivitySkeleton /> });
 const HTMLSandbox = dynamic(() => import('./activities/html-sandbox').then(mod => mod.HTMLSandbox), { ssr: false, loading: () => <ActivitySkeleton /> });
 const MemoryAccessSimulator = dynamic(() => import('./activities/memory-access-simulator').then(mod => mod.MemoryAccessSimulator), { ssr: false, loading: () => <ActivitySkeleton /> });
 const CharacterEncoder = dynamic(() => import('./activities/character-encoder').then(mod => mod.CharacterEncoder), { ssr: false, loading: () => <ActivitySkeleton /> });
@@ -152,8 +152,8 @@ export const ActivityRenderer = ({ activity, code, isPrintView, defaultEncoding,
             return <PythonSandbox initialCode={code || ''} isPrintView={isPrintView} />;
         case 'html-sandbox':
             return <HTMLSandbox initialCode={code || ''} isPrintView={isPrintView} />;
-        case 'activity-fetch-decode-execute-simulator':
-            return <FetchDecodeExecuteCycleSimulator isPrintView={isPrintView} />;
+        case 'activity-von-neumann-simulator':
+             return <VonNeumannArchitectureDiagram isPrintView={isPrintView} />;
         case 'tool-sql-sandbox':
             return <SQLSandbox isPrintView={isPrintView} />;
         case 'activity-memory-access-simulator':

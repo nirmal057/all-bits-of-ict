@@ -1,5 +1,6 @@
 
 
+
 export type Activity =
   | 'activity-data-vs-info-quiz'
   | 'activity-data-processing-animation'
@@ -16,6 +17,7 @@ export type Activity =
   | 'activity-positional-abacus'
   | 'python-sandbox'
   | 'html-sandbox'
+  | 'activity-von-neumann-simulator'
   | 'activity-fetch-decode-execute-simulator'
   | 'tool-sql-sandbox'
   | 'activity-memory-access-simulator'

@@ -1,6 +1,7 @@
 
 
-import { VonNeumannArchitectureDiagram } from './von-neumann-architecture';
+
+import { VonNeumannArchitectureDiagram } from '../activities/von-neumann-simulator';
 import { ControlFlowStructuresDiagram } from './control-flow-structures';
 import { PastPaperDiagram } from './past-paper-diagrams';
 import { BigDataVisualization } from './big-data-visualization';

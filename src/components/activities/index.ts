@@ -15,7 +15,7 @@ export { NumberSystemConverter } from './number-system-converter';
 export { SignedNumberConverter } from './signed-number-converter';
 export { ColorPickerTool } from './color-picker-tool';
 export { PositionalAbacus } from './positional-abacus';
-export { FetchDecodeExecuteCycleSimulator } from './fetch-decode-execute-simulator';
+export { VonNeumannArchitectureDiagram as FetchDecodeExecuteCycleSimulator } from './von-neumann-simulator';
 export { HTMLSandbox } from './html-sandbox';
 export { MemoryAccessSimulator } from './memory-access-simulator';
 export { CharacterEncoder } from './character-encoder';

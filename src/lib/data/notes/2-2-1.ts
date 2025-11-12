@@ -17,6 +17,7 @@ export const note_2_2_1: Note = {
       <h2 class="mt-4">වොන් නියුමාන් නිර්මිතයේ ප්‍රධාන සංරචක</h2>
       <p>වොන් නියුමාන් නිර්මිතය එකිනෙකට සම්බන්ධ වූ, පැහැදිලි කාර්යභාරයන් සහිත ප්‍රධාන කොටස් හතරකින් සමන්විත වේ.</p>
       <Component id="diagram-von-neumann-architecture" />
+      <Activity id="activity-von-neumann-simulator"/>
     `,
     tags: ["von neumann", "architecture", "stored-program concept"],
     relatedQuestions: ["pq-2017-p1-1"],

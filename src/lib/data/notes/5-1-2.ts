@@ -26,5 +26,3 @@ export const note_5_1_2: Note = {
     tags: ["os", "evolution", "history", "introduction"],
     relatedQuestions: [],
 };
-`
-    

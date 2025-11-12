@@ -29,7 +29,7 @@ export const note_5_1_2_5: Note = {
         </li>
         <li>
           <b>ආරක්ෂාව (Security):</b>
-          <p>පරිශීලක ගිණුම්, මුරපද, ගිනිපවුරු (firewalls), සහ ගුප්ත කේතනය (encryption) වැනි බහු-ස්ථර ආරක්ෂක යාන්ත්‍රණ වලින් සමන්විත වේ. මෙමගින් අනවසර ප්‍රවේශයන්ගෙන් සහ අනිෂ්ට මෘදුකාංගවලින් (malware) පද්ධතිය ආරක්ෂා කරයි.</p>
+          <p>පරිශීලක ගිණුම් (User Accounts), මුරපද (Passwords) සහ ගිනිපවුරු (firewalls), සහ ගුප්ත කේතනය (encryption) වැනි බහු-ස්ථර ආරක්ෂක යාන්ත්‍රණ වලින් සමන්විත වේ. මෙමගින් අනවසර ප්‍රවේශයන්ගෙන් සහ අනිෂ්ට මෘදුකාංගවලින් (malware) පද්ධතිය ආරක්ෂා කරයි.</p>
         </li>
         <li>
           <b>උපාංග ධාවක (Device Drivers):</b>
@@ -45,5 +45,4 @@ export const note_5_1_2_5: Note = {
     tags: ["os evolution", "modern os", "gui", "networking", "security", "cloud"],
     relatedQuestions: [],
 };
-`
     
