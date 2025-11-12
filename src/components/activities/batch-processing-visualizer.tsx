@@ -8,7 +8,7 @@ import { Play, RotateCcw, FileText, CheckCircle, Loader, Cpu, Printer, Server, U
 import { AnimatePresence, motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { ButtonGroup } from '../ui/button-group';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 const JOBS = [
   { id: 'job1', name: 'Calculate Payroll', type: 'CPU', duration: 2000 },
@@ -198,5 +198,3 @@ export const BatchProcessingVisualizer = ({ isPrintView }: { isPrintView: boolea
     </Card>
   );
 };
-
-    
