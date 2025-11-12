@@ -23,7 +23,8 @@ export type Activity =
   | 'activity-binary-calculator'
   | 'k-map-simulator'
   | 'memory-hierarchy-animation'
-  | 'mindmap-1-1';
+  | 'mindmap-1-1'
+  | 'activity-manual-computer-simulator';
 
 
 export interface Note {
@@ -144,9 +145,4 @@ export interface GlossaryTerm {
 export interface DataStructure {
   topics: Topic[];
   notes: Note[];
-  pastPapers: Paper[];
-  recallPapers: Paper[];
-  modelPapers: Paper[];
-  tools: Note[];
-  glossary: GlossaryTerm[];
-}
+  pastPapers

@@ -38,6 +38,7 @@ const SQLSandbox = dynamic(() => import('./activities/sql-sandbox').then(mod => 
 const KMapSimulator = dynamic(() => import('./activities/k-map-simulator').then(mod => mod.KMapSimulator), { ssr: false, loading: () => <ActivitySkeleton /> });
 const Mindmap1_1 = dynamic(() => import('./activities/mindmap-1-1').then(mod => mod.Mindmap1_1), { ssr: false, loading: () => <ActivitySkeleton /> });
 const MemoryHierarchyAnimation = dynamic(() => import('./activities/memory-hierarchy-animation').then(mod => mod.MemoryHierarchyAnimation), { ssr: false, loading: () => <ActivitySkeleton /> });
+const ManualComputerSimulator = dynamic(() => import('./activities/manual-computer-simulator').then(mod => mod.ManualComputerSimulator), { ssr: false, loading: () => <ActivitySkeleton /> });
 
 
 // --- Dynamic Imports for Diagrams ---
@@ -166,6 +167,8 @@ export const ActivityRenderer = ({ activity, code, isPrintView, defaultEncoding,
             return <Mindmap1_1 />;
         case 'memory-hierarchy-animation':
             return <MemoryHierarchyAnimation isPrintView={isPrintView} />;
+        case 'activity-manual-computer-simulator':
+            return <ManualComputerSimulator isPrintView={isPrintView} />;
         default:
             return null;
     }
@@ -241,7 +244,7 @@ export function NoteView({ note, onQuestionLinkClick, printSettings }: NoteViewP
                         <ActivityRenderer activity={activityId} isPrintView={false} defaultVars={defaultVars || '3'} />
                     </div>
                 </div>
-            )
+            );
          }
     }
 
