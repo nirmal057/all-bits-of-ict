@@ -36,5 +36,5 @@ export const note_5_3_1: Note = {
       </ul>
     `,
     tags: ["process management", "process states", "state transition", "os"],
-    relatedQuestions: ["pq-2024-p1-10", "pq-2024-p1-16"],
+    relatedQuestions: ["pq-2024-p1-10", "pq-2024-p1-16", { id: "al-2011-p2-2c" }],
 };

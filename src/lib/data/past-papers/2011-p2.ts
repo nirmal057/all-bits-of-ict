@@ -196,7 +196,7 @@ const partB: StructuredQuestion[] = [
             id: "al-2011-p2-b-6b",
             label: "(b)",
             marks: 0,
-            content: "<p>පහත දක්වා ඇති එක එකක් මූලාංගයක් හෝ උපලක්ෂණයක් හෝ ලෙස හඳුනාගෙන ඒවායේ කාර්යයන් විස්තර කරන්න.</p><p>(i) br</p><p>(ii) href</p><p>(iii) src</p><p>(iv) html</p>",
+            content: "<p>පහත දැක්වෙන එක එකක් මූලාංගයක් හෝ උපලක්ෂණයක් හෝ ලෙස හඳුනාගෙන ඒවායේ කාර්යයන් විස්තර කරන්න.</p><p>(i) br</p><p>(ii) href</p><p>(iii) src</p><p>(iv) html</p>",
             relatedNoteId: "note-10-3-0"
           },
           {
@@ -286,7 +286,7 @@ const partB: StructuredQuestion[] = [
             id: "al-2011-p2-b-9b",
             label: "(b)",
             marks: 0,
-            content: "<p>පළමුවන පරම්පරාවේ (First-Generation) සහ දෙවන පරම්පරාවේ (Second-Generation) ක්‍රමලේඛ භාෂා එක එකක් සඳහා ප්‍රධාන ලක්ෂණ දෙකක් බැගින් දක්වන්න.</p>",
+            content: "<p>පළමුවන පරම්පරාවේ (First-Generation) සහ දෙවන පරම්පරාවේ (Second-Generation) ක්‍රමලේඛන භාෂා එක එකක් සඳහා ප්‍රධාන ලක්ෂණ දෙකක් බැගින් දක්වන්න.</p>",
             "relatedNoteId": "note-9-4-0"
           },
           {
@@ -364,13 +364,13 @@ export const paper2011_p2: Paper = {
     content: {
       title: "Paper II",
        partA: {
-        title: "Part A - Structured Essay",
-        instructions: "Answer all questions on this paper itself.",
+        title: "Part A - ව්‍යුහගත රචනා",
+        instructions: "ප්‍රශ්න හතරටම පිළිතුරු මෙම පත්‍රයේම සපයන්න.",
         questions: partA
       },
       partB: {
-        title: "Part B - Essay",
-        instructions: "Answer any four questions only.",
+        title: "Part B - රචනා",
+        instructions: "ඕනෑම ප්‍රශ්න හතරකට පමණක් පිළිතුරු සපයන්න.",
         questions: partB
       }
     }

@@ -408,7 +408,7 @@ export const paper2011_p1: Paper = {
       {
         "id": "pq-2011-p1-49",
         "questionNumber": 49,
-        "content": "<p>පහත දැක්වෙන පයිතන් (Python) ක්‍රමලේඛය සලකන්න.</p>[CODE:python]data = [5, 1, 23, 10, -3]\ndef fun(a):\n  i, c, j = 1, a[0],0\n  while i < len(a):\n    if (a[i] > c):\n      c = a[i]\n      j = i\n    i = i + i\n  return j\nprint (fun(data))[/CODE]<p>පහත දැක්වෙන ඒවා අතුරෙන් මෙම වැඩසටහනෙහි ප්‍රතිදානය (Output) කුමක් ද?</p>",
+        "content": "<p>පහත දැක්වෙන පයිතන් (Python) ක්‍රමලේඛය සලකා බලන්න.</p>[CODE:python]data = [5, 1, 23, 10, -3]\ndef fun(a):\n  i, c, j = 1, a[0],0\n  while i < len(a):\n    if (a[i] > c):\n      c = a[i]\n      j = i\n    i = i + i\n  return j\nprint (fun(data))[/CODE]<p>පහත දැක්වෙන ඒවා අතුරෙන් මෙම වැඩසටහනෙහි ප්‍රතිදානය (Output) කුමක් ද?</p>",
         "options": ["-3", "1", "5", "10", "23"],
         "correctAnswer": 5,
         "relatedNoteId": "note-9-8-5"
@@ -416,7 +416,7 @@ export const paper2011_p1: Paper = {
       {
         "id": "pq-2011-p1-50",
         "questionNumber": 50,
-        "content": "<p>පහත දැක්වෙන පයිතන් (Python) ක්‍රමලේඛය සලකන්න.</p>[CODE:python]f1 = open('input.txt','r')\nf2 = open('output.txt', 'w')\nline = f1.readline()\nwhile (line):\n  data = (line.strip()).split(\",\")\n  total = float(data[1]) + float(data[2])\n  f2.write('{},{},{},{}\\n'.format(data[0],data[1],data[2],total))\n  line = f1.readline()\nf1.close()\nf2.close()[/CODE]<p>“input.txt” ගොනුවෙහි අන්තර්ගතය පහත දී ඇත.</p><p>Nimal,30,60</p><p>Saman,80,45</p><p>Upali,100,80</p><p>වැඩසටහන ක්‍රියාත්මක කිරීමෙන් පසුව “output.txt” ගොනුවෙහි අන්තර්ගතය කුමක් වේ ද?</p>",
+        "content": "<p>පහත දැක්වෙන පයිතන් (Python) ක්‍රමලේඛය සලකා බලන්න.</p>[CODE:python]f1 = open('input.txt','r')\nf2 = open('output.txt', 'w')\nline = f1.readline()\nwhile (line):\n  data = (line.strip()).split(\",\")\n  total = float(data[1]) + float(data[2])\n  f2.write('{},{},{},{}\\n'.format(data[0],data[1],data[2],total))\n  line = f1.readline()\nf1.close()\nf2.close()[/CODE]<p>“input.txt” ගොනුවෙහි අන්තර්ගතය පහත දී ඇත.</p><p>Nimal,30,60</p><p>Saman,80,45</p><p>Upali,100,80</p><p>වැඩසටහන ක්‍රියාත්මක කිරීමෙන් පසුව “output.txt” ගොනුවෙහි අන්තර්ගතය දැක්වෙන ආකාරය කුමක් වේ ද?</p>",
         "options": [
           "Nimal\nSaman\nUpali",
           "Nimal - 90\nSaman - 125\nUpali - 180",

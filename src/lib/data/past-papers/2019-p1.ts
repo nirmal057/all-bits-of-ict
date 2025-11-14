@@ -7,7 +7,7 @@ export const paper2019_p1: Paper = {
     examName: {
       sinhala: "අධ්‍යයන පොදු සහතික පත්‍ර (උසස් පෙළ) විභාගය",
       tamil: "கல்விப் பொதுத் தராதரப் பத்திர (உயர் தர)ப் பரீட்சை",
-      english: "General Certificate of Education (Adv. Level) Examination"
+      english: "General Certificate of Education (Adv. Level) Examination",
     },
     year: 2019,
     subject: "තොරතුරු හා සන්නිවේදන තාක්ෂණය",
@@ -240,7 +240,7 @@ export const paper2019_p1: Paper = {
             "A සහ B පමණි",
             "A සහ C පමණි",
             "B සහ C පමණි",
-            "A, B සහ C සියල්ලම"
+            "A, B සහ C යන සියල්ලම"
           ],
           "correctAnswer": 5,
           "relatedNoteId": "note-9-5-0"
@@ -248,7 +248,7 @@ export const paper2019_p1: Paper = {
         {
           "id": "pq-2019-p1-17",
           "questionNumber": 17,
-          "content": "<p>නියමු (guided) මාධ්‍ය සහ නියමු නොවන (unguided) මාධ්‍ය සම්බන්ධයෙන් පහත කවර වගන්ති සත්‍ය වේ ද?</p><p>A - නියමු මාධ්‍යවල සම්ප්‍රේෂණය, නියමු නොවන මාධ්‍යවල සම්ප්‍රේෂණයට වඩා ඉහළ දත්ත වේග (data speeds) ලබාගැනීමට ඉවහල් වේ.</p><p>B - නියමු මාධ්‍ය, නියමු නොවන මාධ්‍යවලට වඩා අඩු නිරෝධනයට (interference) බඳුන් වේ.</p><p>C - නියමු නොවන මාධ්‍යවල සම්ප්‍රේෂණය, නියමු මාධ්‍යවල සම්ප්‍රේෂණයට වඩා ආරක්ෂාකාරී වේ.</p><p>D - නියමු නොවන මාධ්‍යවල සම්ප්‍රේෂණය, නියමු මාධ්‍යවල සම්ප්‍රේෂණයට වඩා අඩු කලාප පළලක් (bandwidth) භාවිත කරයි.</p>",
+          "content": "<p>නියමු (guided) මාධ්‍ය සහ නියමු නොවන (unguided) මාධ්‍ය සම්බන්ධයෙන් පහත කවර වගන්ති සත්‍ය වේ ද?</p><p>A – නියමු මාධ්‍යවල සම්ප්‍රේෂණය, නියමු නොවන මාධ්‍යවල සම්ප්‍රේෂණයට වඩා ඉහළ දත්ත වේග (data speeds) ලබාගැනීමට ඉවහල් වේ.</p><p>B – නියමු මාධ්‍ය, නියමු නොවන මාධ්‍යවලට වඩා අඩු නිරෝධනයට (interference) බඳුන් වේ.</p><p>C – නියමු නොවන මාධ්‍යවල සම්ප්‍රේෂණය, නියමු මාධ්‍යවල සම්ප්‍රේෂණයට වඩා ආරක්ෂාකාරී වේ.</p><p>D – නියමු නොවන මාධ්‍යවල සම්ප්‍රේෂණය, නියමු මාධ්‍යවල සම්ප්‍රේෂණයට වඩා අඩු කලාප පළලක් (bandwidth) භාවිත කරයි.</p>",
           "options": [
             "A, B සහ C පමණි",
             "A, B සහ D පමණි",
@@ -430,7 +430,7 @@ export const paper2019_p1: Paper = {
         {
           "id": "pq-2019-p1-30",
           "questionNumber": 30,
-          "content": "<p>පහත දැක්වෙන භූතාර්ථ සම්බන්ධතා (ER) රූපසටහන සලකන්න.</p>[DIAGRAM:pq-2019-p1-30-er]<p>ඉහත ER රූපසටහන සම්බන්ධතා ක්‍රමානුරූපයකට (relational schema) අනුරූපණය කළ විට, සෑදෙන වගු මොනවා ද?</p>",
+          "content": "<p>පහත දැක්වෙන භූතාර්ථ සම්බන්ධතා (ER) රූපසටහන සලකන්න.</p>[DIAGRAM:pq-2019-p1-30-er]<p>මෙම ER රූපසටහන සම්බන්ධක ක්‍රමානුරූපයකට (relational schema) අනුරූපණය කළ විට, සෑදෙන වගු මොනවා ද?</p>",
           "options": [
             "Lecturer(LecID, Name), Course(CourseID, Title), Teaches(LecID, CourseID)",
             "Lecturer(LecID, Name, CourseID), Course(CourseID, Title)",
@@ -518,7 +518,7 @@ export const paper2019_p1: Paper = {
         {
           "id": "pq-2019-p1-38",
           "questionNumber": 38,
-          "content": "<p>පහත පයිතන් ශ්‍රිතය සලකන්න.</p><pre><code>def f(x):\\n  y = x % 10\\n  x = x // 10\\n  while x > 0:\\n    y = y * 10 + x % 10\\n    x = x // 10\\n  return y\\nprint(f(123))</code></pre><p>මෙම කේතයේ ප්‍රතිදානය කුමක් ද?</p>",
+          "content": "<p>පහත පයිතන් ශ්‍රිතය සලකන්න.<br/><code>def f(x):\\n  y = x % 10\\n  x = x // 10\\n  while x > 0:\\n    y = y * 10 + x % 10\\n    x = x // 10\\n  return y\\nprint(f(123))</code><br/>මෙම කේතයේ ප්‍රතිදානය කුමක් ද?</p>",
           "options": ["0", "1", "3", "6", "321"],
           "correctAnswer": 5,
           "relatedNoteId": "note-9-9-0"

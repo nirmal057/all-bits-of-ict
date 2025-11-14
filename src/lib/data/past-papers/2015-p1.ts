@@ -57,7 +57,7 @@ export const paper2015_p1: Paper = {
       {
         "id": "pq-2015-p1-3",
         "questionNumber": 3,
-        "content": "<p>110110₂ සඳහා තුල්‍ය වන දශමය සංඛ්‍යාව</p>",
+        "content": "<p>110110₂ ට තුල්‍ය වන දශමය සංඛ්‍යාව</p>",
         "options": [
           "39 වේ.",
           "48 වේ.",
@@ -99,7 +99,7 @@ export const paper2015_p1: Paper = {
       {
         "id": "pq-2015-p1-6",
         "questionNumber": 6,
-        "content": "<p>පරිගණකයක ප්‍රාථමික මතකයේ උපරිම මතක අවකාශයට වඩා වැඩි අවකාශයක් අවශ්‍ය වන යෙදුමක් ධාවනය සඳහා සූදානම් වී ඇත. එම පරිගණකයේ මෙහෙයුම් පද්ධතිය පහත සඳහන් කුමක් උපයෝගි කරගෙන මෙම අවශ්‍යතාව සපුරාලයි ද?</p>",
+        "content": "<p>පරිගණකයක ප්‍රාථමික මතකයේ උපරිම මතක අවකාශයට වඩා වැඩි අවකාශයක් අවශ්‍ය වන යෙදුමක් ධාවනය සඳහා සූදානම් වී ඇත. එම පරිගණකයේ මෙහෙයුම් පද්ධතිය පහත සඳහන් කුමක් උපයෝගී කරගෙන මෙම අවශ්‍යතාව සපුරාලයි ද?</p>",
         "options": [
           "සසම්භාවි ප්‍රවේශ මතකය (RAM)",
           "පඨන මාත්‍ර මතකය (ROM)",
@@ -113,15 +113,15 @@ export const paper2015_p1: Paper = {
       {
         "id": "pq-2015-p1-7",
         "questionNumber": 7,
-        "content": "<p>48B₁₆ + 00101011₂ =</p>",
+        "content": "<p>4A6₁₆ + 10111₂ =</p>",
         "options": [
-          "4B6₁₆",
-          "310₁₆",
-          "503₁₆",
-          "513₁₆",
-          "559₁₆"
+          "429₁₀",
+          "1011₁₀",
+          "329₁₀",
+          "529₁₀",
+          "137₁₀"
         ],
-        "correctAnswer": 1,
+        "correctAnswer": 3,
         "relatedNoteId": "note-3-1-2"
       },
       {
@@ -143,11 +143,11 @@ export const paper2015_p1: Paper = {
         "questionNumber": 9,
         "content": "<p>පුද්ගල පරිගණකයක (Personal Computer) ඇති සසම්භාවි ප්‍රවේශ මතකයෙහි (RAM) දර්ශීය භාවිතයක් (typical use) නොවන්නේ පහත සඳහන් කවරක් ද?</p>",
         "options": [
-          "සැකසුම සඳහා දත්ත පවත්වා ගැනීම",
+          "සැකසීම සඳහා දත්ත පවත්වා ගැනීම",
           "මෙහෙයුම් සඳහා උපදෙස් රඳවා ගැනීම",
           "මෙහෙයුම් පද්ධතිය සඳහා ආචයනය (storage) සැපසීම",
           "ප්‍රතිදානය සඳහා තොරතුරු පවත්වා ගැනීම",
-          "ප්‍රවේෂණය (boot-up) කිරීම සඳහා BIOS ක්‍රමලේඛය පවත්වා ගැනීම"
+          "ප්‍රවේශනය (boot-up) කිරීම සඳහා BIOS ක්‍රමලේඛය පවත්වා ගැනීම"
         ],
         "correctAnswer": 5,
         "relatedNoteId": "note-2-4-1"
@@ -169,13 +169,13 @@ export const paper2015_p1: Paper = {
       {
         "id": "pq-2015-p1-11",
         "questionNumber": 11,
-        "content": "<p>පහත පෙන්වා ඇති සාර්වත්‍ර (universal) ද්වාර ආධාරයෙන් ස්ථාපිත කරන ලද සංයුක්ත (combinatory) පරිපථය සලකන්න:</p><p>[DIAGRAM:devnote-A logic circuit diagram shows two inputs, 'a' and 'b'. Input 'a' goes to a 2-input NAND gate where both inputs are connected to 'a'. Input 'b' goes to another 2-input NAND gate where both inputs are connected to 'b'. The outputs of these two NAND gates become the inputs for a third 2-input NAND gate. The final output is labeled 'ප්‍රතිදානය' (Output).]</p><p>ඉහත පරිපථය තාර්කිකව තුල්‍ය වන්නේ,</p>",
+        "content": "<p>පහත පෙන්වා ඇති සර්වත්‍ර (universal) ද්වාර ආධාරයෙන් ස්ථාපිත කරන ලද සංයුක්ත (combinatory) පරිපථය සලකන්න:</p><p>[DIAGRAM:2016-p2-b-1]</p><p>ඉහත පරිපථය තාර්කිකව තුල්‍ය වන්නේ,</p> devnote: A diagram showing a logic circuit. It consists of two NAND gates. The first NAND gate has two inputs, let's call them A and B. Its output goes into both inputs of the second NAND gate. The final output is labeled 'ප්‍රතිදානය' (Output).]",
         "options": [
+          "NOT ද්වාරයකට ය.",
           "AND ද්වාරයකට ය.",
           "OR ද්වාරයකට ය.",
           "NAND ද්වාරයකට ය.",
-          "NOR ද්වාරයකට ය.",
-          "NOT ද්වාරයකට ය."
+          "NOR ද්වාරයකට ය."
         ],
         "correctAnswer": 2,
         "relatedNoteId": "note-4-1-0"
@@ -197,7 +197,7 @@ export const paper2015_p1: Paper = {
       {
         "id": "pq-2015-p1-13",
         "questionNumber": 13,
-        "content": "<p>ජාලයක පවතින පරිගණකයක් 192.248.16.91 යන IP ලිපිනය සහ 255.255.255.128 යන උපජාල ආවරණය (subnet mask) මගින් වින්‍යාසගත කර ඇත. මෙම ජාලයේ පවතින පරිගණකයක් සඳහා ලබාදිය නොහැක්කේ පහත පෙන්වා ඇති කවර IP ලිපිනයක් ද?</p>",
+        "content": "<p>ජාලයක ඇති පරිගණකයක් 192.248.16.91 යන IP ලිපිනය සහ 255.255.255.128 යන උපජාල ආවරණය (subnet mask) මගින් වින්‍යාසගත කර ඇත. මෙම ජාලයේ පවතින පරිගණකයක් සඳහා ලබාදිය නොහැක්කේ පහත පෙන්වා ඇති කවර IP ලිපිනයක් ද?</p>",
         "options": [
           "192.248.16.161",
           "192.248.16.78",
@@ -211,21 +211,21 @@ export const paper2015_p1: Paper = {
       {
         "id": "pq-2015-p1-14",
         "questionNumber": 14,
-        "content": "<p>ශ්‍රී ලංකාවෙහි සමහර පළාත්වල රථවාහන සඳහා ආදායම් බලපත්‍ර මාර්ගගතව (online) ලබා දෙයි. මෙම සේවාව සඳහා නිවැරදි ව්‍යාපාර වර්ගය පහත සඳහන් දෑ අතුරෙන් කුමක් ද?</p>",
+        "content": "<p>විද්‍යුත් වාණිජ්‍යය (e-commerce) සම්බන්ධයෙන් සත්‍ය වන්නේ පහත සඳහන් කවරක් ද?</p>",
         "options": [
-          "B2C",
-          "B2B",
-          "C2B",
-          "B2E",
-          "G2C"
+          "එය විද්‍යුත් ව්‍යාපාරවල (e-business) කොටසක් විය හැකි ය.",
+          "එය බහුවිධ ව්‍යාපාර ක්‍රියාවලි තනි තොරතුරු පද්ධතියකට ඒකාබද්ධ කිරීමට උදව් කරයි.",
+          "එය ව්‍යාපාර සහ ඒවායේ පාරිභෝගිකයන් හට අන්තර්ක්‍රියා කිරීම සඳහා සකසා ඇති වේදිකා (platforms) සමූහයකි.",
+          "www.google.com යනු ජනප්‍රිය විද්‍යුත් වාණිජ්‍යය වෙබ් අඩවියකි.",
+          "විද්‍යුත් වාණිජ්‍යය සිදු කරනු ලබන ශ්‍රී ලාංකික සමාගම් දැනට නොමැත."
         ],
-        "correctAnswer": 5,
+        "correctAnswer": 1,
         "relatedNoteId": "note-12-1-0"
       },
       {
         "id": "pq-2015-p1-15",
         "questionNumber": 15,
-        "content": "<p>පහත සඳහන් HTML මූලාංගය (element) සලකා බලන්න:</p><code>&lt;input type = \"text\" name = \"firstname\" maxlength = \"15\" /&gt;</code><p>ඉහත මූලාංගයේ ක්‍රියාකාරිත්වය මත ‘maxlength’ උපලක්ෂණයේ බලපෑම කුමක් ද?</p>",
+        "content": "<p>පහත දැක්වෙන HTML මූලාංගය (element) සලකා බලන්න:</p><code>&lt;input type = \"text\" name = \"firstname\" maxlength = \"15\" /&gt;</code><p>ඉහත මූලාංගයේ ක්‍රියාකාරිත්වය මත ‘maxlength’ උපලක්ෂණයේ බලපෑම කුමක් ද?</p>",
         "options": [
           "මෙමගින් පාඨ කොටුවේ (textbox) දිග පික්සල 15 ට සකස් කර දෙයි.",
           "මෙමගින් පාඨ කොටුවේ දිග අනුලක්ෂණ (characters) 15 ට සකස් කර දෙයි.",
@@ -239,7 +239,7 @@ export const paper2015_p1: Paper = {
       {
         "id": "pq-2015-p1-16",
         "questionNumber": 16,
-        "content": "<p>පහත සඳහන් HTML මූලාංගය සලකා බලන්න:</p><code>&lt;a href = \"attributes.html\" target = \"_blank\"&gt; Attributes &lt;/a&gt;</code><p>ඉහත වගන්තියේ 'target' නම් උපලක්ෂණයේ අගය මගින් දැක්වෙන ආකාරයට 'attributes.html' නම් වූ සම්බන්ධිත ලේඛනය විවෘත විය යුතු ස්ථානය වන්නේ,</p>",
+        "content": "<p>පහත දැක්වෙන HTML මූලාංගය සලකා බලන්න:</p><code>&lt;a href = \"attributes.html\" target = \"_blank\"&gt; Attributes &lt;/a&gt;</code><p>ඉහත වගන්තියේ 'target' නම් උපලක්ෂණයේ අගය මගින් දැක්වෙන ආකාරයට 'attributes.html' නම් වූ සම්බන්ධිත ලේඛනය විවෘත විය යුතු ස්ථානය වන්නේ,</p>",
         "options": [
           "නව පටිත්තක් (tab) හෝ කවුළුවක් තුළ ය.",
           "එම රාමුව (frame) තුළ ම ය.",
@@ -255,10 +255,10 @@ export const paper2015_p1: Paper = {
         "questionNumber": 17,
         "content": "<p>වෙබ් පිටුවක පසුබිම් (background) වර්ණය කහපාට (yellow) කිරීමට භාවිත කළ යුතු නිවැරදි CSS රීතිය කුමක් ද?</p>",
         "options": [
-          "body {body-color: \"yellow\";}",
-          "body {bgcolor: yellow;}",
+          "p { color: red;}",
+          "p { bgcolor: yellow;}",
           "body {background-color: yellow;}",
-          "body {bgcolor = yellow}",
+          "p {bgcolor = yellow}",
           "body {background-color = yellow;}"
         ],
         "correctAnswer": 3,
@@ -323,7 +323,7 @@ export const paper2015_p1: Paper = {
       {
         "id": "pq-2015-p1-22",
         "questionNumber": 22,
-        "content": "<p>පොදු යතුරු ගුප්ත කේතක පද්ධතියක (public key encryption system) දී x නම් පුද්ගලයකුගේ පෞද්ගලික යතුර (private key), priv(x) යන ශ්‍රිතයෙන් හා පොදු යතුර (public key), pub(x) යන ශ්‍රිතයෙන් ද දෙනු ලැබේ. පහත සඳහන් වගන්ති සලකා බලන්න:</p><p>A – priv(x) භාවිත කිරීම මගින් පමණක් විකේතනය (decrypt) කළ හැකි සේ පණිවුඩයක් ගුප්ත කේතනය කිරීම සඳහා pub(x) භාවිත කරයි.</p><p>B - x වෙත යවන පණිවුඩයක අත්සන් තැබීම (sign) සඳහා pub(x) භාවිත කරයි.</p><p>C - pub(x) භාවිතයෙන් ගුප්ත කේතනය කරනු ලැබූ පණිවුඩයක් pub(x) භාවිතයෙන් විකේතනය කළ හැකි වේ.</p><p>ඉහත වගන්ති අතුරෙන් නිවැරදි වන්නේ,</p>",
+        "content": "<p>පොදු යතුරු ගුප්ත කේතක පද්ධතියක (public key encryption system) දී x නම් පුද්ගලයකුගේ පෞද්ගලික යතුර (private key), priv(x) යන ශ්‍රිතයෙන් හා පොදු යතුර (public key), pub(x) යන ශ්‍රිතය මගින් ද දෙනු ලැබේ. පහත සඳහන් වගන්ති සලකා බලන්න:</p><p>A – priv(x) භාවිත කිරීම මගින් පමණක් විකේතනය (decrypt) කළ හැකි සේ පණිවුඩයක් ගුප්ත කේතනය කිරීම සඳහා pub(x) භාවිත කරයි.</p><p>B - x වෙත යවන පණිවුඩයක අත්සන් තැබීම (sign) සඳහා pub(x) භාවිත කරයි.</p><p>C - pub(x) භාවිතයෙන් ගුප්ත කේතනය කරනු ලැබූ පණිවුඩයක් pub(x) භාවිතයෙන් විකේතනය කළ හැකි වේ.</p><p>ඉහත වගන්ති අතුරෙන් නිවැරදි වන්නේ,</p>",
         "options": [
           "A පමණි",
           "B පමණි",
@@ -351,7 +351,7 @@ export const paper2015_p1: Paper = {
       {
         "id": "pq-2015-p1-24",
         "questionNumber": 24,
-        "content": "<p>පරිගණක ක්‍රමලේඛ භාෂා සම්බන්ධයෙන් පහත වගන්ති සලකා බලන්න:</p><p>A - දර්ශීය (typical) පරිගණකයක සකසනයට එම සකසනයේ යන්ත්‍ර භාෂාව පමණක් තේරුම් ගැනීම සහ ක්‍රියාත්මක කිරීම කළ හැකි ය.</p><p>B - දර්ශීය පරිගණකයක සකසනයට, ඕනෑම සකසනයක ඕනෑම යන්ත්‍ර භාෂාවක් තේරුම්ගෙන ක්‍රියාත්මක කළ හැකි ය.</p><p>C - දර්ශීය පරිගණකයක සකසනයට, ඕනෑම එසෙම්බ්ලි (assembly) භාෂාවකින් වූ ඕනෑම ක්‍රමලේඛයක් තේරුම්ගෙන ක්‍රියාත්මක කළ හැකි ය.</p><p>D - දර්ශීය පරිගණක සකසනයට, පයිතන් භාෂාවෙන් (Python language) ලියන ලද ඕනෑම ක්‍රමලේඛයක් තේරුම්ගෙන ක්‍රියාත්මක කළ හැකි ය.</p><p>ඉහත වගන්ති අතුරෙන් නිවැරදි වන්නේ,</p>",
+        "content": "<p>පරිගණක ක්‍රමලේඛ භාෂා සම්බන්ධයෙන් පහත වගන්ති සලකා බලන්න.</p><p>A – දර්ශීය (typical) පරිගණකයක සකසනයට එම සකසනයේ යන්ත්‍ර භාෂාව පමණක් තේරුම් ගැනීම සහ ක්‍රියාත්මක කිරීම කළ හැකි ය.</p><p>B – දර්ශීය පරිගණකයක සකසනයට, ඕනෑම සකසනයක ඕනෑම යන්ත්‍ර භාෂාවක් තේරුම්ගෙන ක්‍රියාත්මක කළ හැකි ය.</p><p>C – දර්ශීය පරිගණකයක සකසනයට, ඕනෑම එසෙම්බ්ලි (assembly) භාෂාවකින් වූ ඕනෑම ක්‍රමලේඛයක් තේරුම්ගෙන ක්‍රියාත්මක කළ හැකි ය.</p><p>D – දර්ශීය පරිගණක සකසනයට, පයිතන් භාෂාවෙන් (Python language) ලියන ලද ඕනෑම ක්‍රමලේඛයක් තේරුම්ගෙන ක්‍රියාත්මක කළ හැකි ය.</p><p>ඉහත වගන්ති අතුරෙන් නිවැරදි වන්නේ,</p>",
         "options": [
           "A පමණි",
           "A හා B පමණි",
@@ -379,27 +379,27 @@ export const paper2015_p1: Paper = {
       {
         "id": "pq-2015-p1-26",
         "questionNumber": 26,
-        "content": "<p>ගතික සසම්භාවි ප්‍රවේශ මතක (DRAM) හා ස්ථිතික සසම්භාවි ප්‍රවේශ මතක (SRAM) සම්බන්ධයෙන් පහත වගන්ති සලකා බලන්න:</p><p>A - රෙජිස්තර සාදා ඇත්තේ DRAM මගිනි.</p><p>B - SRAM ට වඩා DRAM වේගවත් වේ.</p><p>C - SRAM ට වඩා DRAM ගහන (dense) වේ.</p>",
+        "content": "<p>ගතික සසම්භාවී ප්‍රවේශ මතකය (DRAM) හා ස්ථිතික සසම්භාවී ප්‍රවේශ මතකය (SRAM) සම්බන්ධයෙන් පහත වගන්ති සලකා බලන්න:</p><p>A - DRAM සඳහා කාලාවර්තක පුබුදු කිරීමක් (periodic refreshing) අවශ්‍ය වේ.</p><p>B - සකසනයේ ඇති රෙජිස්තර DRAM වලින් නිපදවා ඇත.</p><p>C - DRAM හි මතක ඝනත්වය ස්ථිතික RAM හි මතක ඝනත්වයට වඩා වැඩි ය.</p>",
         "options": [
           "A පමණි",
           "B පමණි",
-          "C පමණි",
           "A හා B පමණි",
+          "A හා C පමණි",
           "B හා C පමණි"
         ],
-        "correctAnswer": 3,
+        "correctAnswer": 4,
         "relatedNoteId": "note-2-4-1"
       },
       {
         "id": "pq-2015-p1-27",
         "questionNumber": 27,
-        "content": "<p>ABC හෝල්ඩින්ග්ස් යන ශ්‍රී ලාංකික නිෂ්පාදන සමාගමේ ප්‍රධාන කාර්යාලය ජපානයෙහි පිහිටා ඇත. ජපානයේ සිටින ජ්‍යෙෂ්ඨ කළමනාකාරිත්ව කණ්ඩායම හා ශ්‍රී ලංකාවේ සිටින දේශීය කාර්ය මණ්ඩලය අතර සතිපතා ප්‍රගති සමාලෝචන රැස්වීම් පැවැත්වීම සඳහා භාවිතයට වඩාත් ම පහසු ක්‍රමය වන්නේ කුමක් ද?</p>",
+        "content": "<p>“නවීන සංවිධානවල සේවකයන් නිවසේ සිට ඔවුන්ගේ රාජකාරි ඉටු කරයි.”</p><p>ඉහත වගන්තිය වඩාත් හොඳින් විස්තර කරනුයේ පහත කවරකින් ද?</p>",
         "options": [
-          "දුරකථන ඇමතුම්",
-          "ස්කයිප් (Skype)",
-          "විද්‍යුත් තැපෑල",
-          "කෙටි පණිවිඩ (SMS)",
-          "යුටියුබ් (YouTube) භාවිතය"
+          "සමාජ ජාලකරණය (Social networking)",
+          "ටෙලිගමනය (Telecommuting)",
+          "ක්ෂණික පණිවිඩ යැවුම (Instant messaging)",
+          "කාර්යාල ස්වයංකරණය (Office automation)",
+          "බ්ලොග් රචනය (Blogging)"
         ],
         "correctAnswer": 2,
         "relatedNoteId": "note-1-2-3"
@@ -407,20 +407,34 @@ export const paper2015_p1: Paper = {
       {
         "id": "pq-2015-p1-28",
         "questionNumber": 28,
-        "content": "<p>ප්‍රශ්න අංක 28 සිට 31 තෙක් ප්‍රශ්නවලට පිළිතුරු සැපයීමට පහත දී ඇති ගැලීම් සටහන භාවිත කරන්න.</p><p>[DIAGRAM:devnote-A flowchart is shown. START -> Read value for X -> Process block: N=1, T=0 -> Read value for Y -> Process block: T = T + Y -> Decision diamond: 'Is N = X?' -> (Yes branch) -> Print T -> END. From the decision diamond, the (No branch) goes to a process block: N = N + 1, which then loops back to the 'Read value for Y' step.]</p><p>පහත වගන්ති සලකා බලන්න:</p><p>A - මෙම ඇල්ගොරිතමය එක් ආදානයක් පමණක් ලබා ගනියි.</p><p>B - මෙම ඇල්ගොරිතමයට කිසිදු පුනරාවර්තනයක් (repetition/loop) ඇතුළත් නොවේ.</p><p>C - පරිශීලකයා X සඳහා -1 ආදානය කළහොත් ඇල්ගොරිතමය නතර නොවේ.</p><p>D - පරිශීලකයා X සඳහා 1 ආදානය කළහොත් පරිශීලකයා යළිත් අගයක් ඇතුළත් කරන තුරු ඇල්ගොරිතමය නතර නොවේ.</p><p>ඉහත වගන්ති අතුරෙන් නිවැරදි වන්නේ කවරක් ද?</p>",
+        "content": "<p>ගැලීම් සටහන් සම්බන්ධයෙන් පහත වගන්ති සලකා බලන්න:</p><p>A - ගැලීම් සටහනක් යනු ඇල්ගෝරිතමයක චිත්‍රක නිරූපණයක් වේ.</p><p>B - ගැලීම් සටහනක 'නැවතීම' හෝ 'අවසානය' නම් වූ අවසන් කිරීමේ සංකේත එකකට වඩා පැවතිය හැකි ය.</p><p>C - ඇල්ගොරිතම නිරූපණය කළ හැකි වන්නේ ගැලීම් සටහන් භාවිතයෙන් පමණි.</p><p>ඉහත වගන්ති අතුරෙන් නිවැරදි වන්නේ,</p>",
         "options": [
           "A පමණි",
+          "B පමණි",
+          "C පමණි",
           "A හා B පමණි",
-          "A හා D පමණි",
-          "B හා C පමණි",
-          "C හා D පමණි"
+          "B හා C පමණි"
         ],
-        "correctAnswer": 5,
+        "correctAnswer": 4,
         "relatedNoteId": "note-9-3-1"
       },
       {
         "id": "pq-2015-p1-29",
         "questionNumber": 29,
+        "content": "<p>ප්‍රශ්න අංක 29 සිට 31 තෙක් ප්‍රශ්න පහත දී ඇති ගැලීම් සටහන ආශ්‍රයෙනි. (n%2 යන්නෙන් n mod 2 දැක්වෙන බව සලකන්න.)</p>[DIAGRAM:2015-p1-q29-31-flowchart]<p>ඉහත ගැලීම් සටහනෙහි දැක්වෙන ඇල්ගොරිතමය කුමන අරමුණක් සඳහා දැයි පහත දැක්වෙන දෑ අතුරින් තෝරන්න.</p>",
+        "options": [
+          "ලැයිස්තුවෙහි (L) ඇති සියලු ම මූලිකාංග (elements) ගණන් කිරීම",
+          "ලැයිස්තුවෙහි, K ට සමාන මූලිකාංග ගණන් කිරීම",
+          "ලැයිස්තුවෙහි, K ට වඩා කුඩා මූලිකාංග ගණන් කිරීම",
+          "ලැයිස්තුවෙහි, K ට වඩා විශාල මූලිකාංග ගණන් කිරීම",
+          "ලැයිස්තුවෙහි, K ට වඩා කුඩා සහ K ට වඩා විශාල මූලිකාංග ගණන් කිරීම"
+        ],
+        "correctAnswer": 2,
+        "relatedNoteId": "note-9-3-1"
+      },
+      {
+        "id": "pq-2015-p1-30",
+        "questionNumber": 30,
         "content": "<p>ගැලීම් සටහන මගින් නිරූපිත ඇල්ගොරිතමය දුර්වල ඇල්ගොරිතමයක් සේ සලකනු ලබන්නේ,</p>",
         "options": [
           "එය සමහර ආදාන අගයන්වල දී නොනවතින නිසා ය.",
@@ -433,8 +447,8 @@ export const paper2015_p1: Paper = {
         "relatedNoteId": "note-9-3-0"
       },
       {
-        "id": "pq-2015-p1-30",
-        "questionNumber": 30,
+        "id": "pq-2015-p1-31",
+        "questionNumber": 31,
         "content": "<p>මෙම ඇල්ගොරිතමය නවතින්නේ,</p>",
         "options": [
           "අගය 5 ආදානය කළ පසුව ය.",
@@ -447,29 +461,15 @@ export const paper2015_p1: Paper = {
         "relatedNoteId": "note-9-3-1"
       },
       {
-        "id": "pq-2015-p1-31",
-        "questionNumber": 31,
-        "content": "<p>ගැලීම් සටහනේ හැසිරීම ක්‍රියාවට නංවන්නේ පහත සඳහන් කුමන පයිතන් ක්‍රමලේඛයෙන් ද?</p>",
-        "options": [
-          "[CODE:python]x = int(input(\"Enter a value : \"))\nn = 1\nt = 0\nwhile n <= x:\n  y = int(input(\"Enter the next value: \"))\n  t = t + y\n  n = n + 1\nprint(t)[/CODE]",
-          "[CODE:python]x = int(input(\"Enter a value : \"))\nn = 1\nt = 0\nwhile n <= x:\n  y = int(input(\"Enter the next value: \"))\n  t = t + y\n  n = n + 1\nprint(t)[/CODE]",
-          "[CODE:python]x = int(input(\"Enter a value : \"))\nn = 1\nt = 0\niterate = True\nwhile n != x:\n  y = int(input(\"Enter the next value: \"))\n  t = t + y\n  n = n + 1\nprint(t)[/CODE]",
-          "[CODE:python]x = int(input(\"Enter a value : \"))\nn = 1\nt = 0\nwhile n != x:\n  y = int(input(\"Enter the next value: \"))\n  t = t + y\n  n = n + 1\nprint(t)[/CODE]",
-          "[CODE:python]x = int(input(\"Enter a value : \"))\nn = 1\nt = 0\niterate = True\nwhile iterate:\n  y = int(input(\"Enter the next value: \"))\n  t = t + y\n  if n == x:\n    iterate = False\n  else:\n    n = n + 1\nprint(t)[/CODE]"
-        ],
-        "correctAnswer": 1,
-        "relatedNoteId": "note-9-3-1"
-      },
-      {
         "id": "pq-2015-p1-32",
         "questionNumber": 32,
-        "content": "<p>බැංකුවක ස්වයංක්‍රීය ටෙලර් යන්ත්‍රයක් (ATM) සම්බන්ධයෙන් පහත පෙන්වා ඇති වගන්තිය සලකන්න: “පද්ධතිය මගින් මුදල් ලබා දීම තත්පර 10 කට වඩා අඩු කාලයක දී කළ යුතුම ය.” ඉහත වගන්තිය සම්බන්ධයෙන් නිවැරදි වන්නේ පහත සඳහන් කවරක් ද?</p>",
+        "content": "<p>බැංකුවක ස්වයංක්‍රීය ටෙලර් යන්ත්‍රයක (ATM) අවශ්‍යතා සම්බන්ධයෙන් පහත පෙන්වා ඇති වගන්තිය සලකා බලන්න: “පද්ධතිය මගින් මුදල් ලබා දීම තත්පර 10 කට වඩා අඩු කාලයක දී කළ යුතුම ය.”</p><p>ඉහත සඳහන් අවශ්‍යතාව නිවැරදිව වර්ගීකරණය කරන්නේ පහත සඳහන් කුමකින් ද?</p>",
         "options": [
-          "මෙය අත්‍යවශ්‍ය කාර්යබද්ධ නොවන අවශ්‍යතාවකි.",
-          "මෙය ඇත්නම් කදිම කාර්යබද්ධ නොවන අවශ්‍යතාවකි.",
-          "මෙය අත්‍යවශ්‍ය කාර්යබද්ධ අවශ්‍යතාවකි.",
-          "මෙය ඇත්නම් කදිම කාර්යබද්ධ අවශ්‍යතාවකි.",
-          "මෙය පද්ධතිය සඳහා අවශ්‍යතාවක් නොවේ."
+          "අත්‍යවශ්‍ය, කාර්යබද්ධ",
+          "අත්‍යවශ්‍ය, කාර්යබද්ධ නොවන",
+          "අත්‍යවශ්‍ය නොවන, කාර්යබද්ධ",
+          "අත්‍යවශ්‍ය නොවන, කාර්යබද්ධ නොවන",
+          "අත්‍යවශ්‍ය හෝ අත්‍යාවශ්‍ය නොවන, කාර්යබද්ධ"
         ],
         "correctAnswer": 1,
         "relatedNoteId": "note-7-6-0"
@@ -477,7 +477,7 @@ export const paper2015_p1: Paper = {
       {
         "id": "pq-2015-p1-33",
         "questionNumber": 33,
-        "content": "<p>පහත දක්වා ඇති දත්ත ගැලීම් සටහන (DFD) සලකා බලන්න:</p><p>[DIAGRAM:devnote-A DFD diagram is shown. 'A' is an external entity (oval). A data flow arrow points from A to process 'B' (a rectangle with a number 1). Another data flow arrow points from B to data store 'C' (an open-ended rectangle labeled M1).]</p><p>ව්‍යුහගත පද්ධති විශ්ලේෂණ හා සැලසුම් ක්‍රමවේදය (SSADM) අනුව ඉහත රූපයේ දක්වා ඇති A, B හා C සංරචක නිරූපණය කරන්නේ අනුපිළිවෙළින්,</p>",
+        "content": "<p>පහත දැක්වෙන දත්ත ගැලීම් සටහන (DFD) සලකා බලන්න:</p><p>[DIAGRAM:2015-p1-q33-dfd]</p><p>ව්‍යුහගත පද්ධති විශ්ලේෂණ හා සැලසුම් ක්‍රමවේදය (SSADM) අනුව ඉහත රූපයේ දක්වා ඇති A, B හා C සංරචක නිරූපණය කරන්නේ අනුපිළිවෙළින්,</p>",
         "options": [
           "බාහිර භූතාර්ථයක්, ක්‍රියාවලියක් සහ දත්ත ගැලීමක් වේ.",
           "ක්‍රියාවලියක්, භූතාර්ථයක් සහ දත්ත ගබඩාවක් වේ.",
@@ -505,7 +505,7 @@ export const paper2015_p1: Paper = {
       {
         "id": "pq-2015-p1-35",
         "questionNumber": 35,
-        "content": "<p>තොරතුරු සම්බන්ධයෙන් ස්වර්ණමය නීතිය (Golden rule) විදහා දක්වන්නේ පහත දක්වා ඇති කුමන ප්‍රස්තාරයෙන් ද?</p><p>[DIAGRAM:devnote-Five graphs are shown, all plotting 'වටිනාකම' (Value) on the y-axis against 'කාලය' (Time) on the x-axis. (1) shows an inverted U-shaped curve. (2) shows an S-shaped curve. (3) shows a curve that rises and then flattens out. (4) shows a linear upward trend. (5) shows an exponential growth curve.]</p>",
+        "content": "<p>තොරතුරු සම්බන්ධයෙන් ස්වර්ණමය නීතිය (Golden rule) විදහා දක්වන්නේ පහත දක්වා ඇති කුමන ප්‍රස්තාරයෙන් ද?</p><p>[DIAGRAM:pq-2019-p1-32]</p>",
         "options": [
           "(1)",
           "(2)",
@@ -519,7 +519,7 @@ export const paper2015_p1: Paper = {
       {
         "id": "pq-2015-p1-36",
         "questionNumber": 36,
-        "content": "<p>ප්‍රශ්න 36 සිට 38 තෙක් ප්‍රශ්නවලට පිළිතුරු සැපයීමට පහත පෙන්වා ඇති සම්බන්ධතා දත්ත සමුදා වගු හතර සලකා බලන්න.</p><p>programmer (<u>programmerId</u>, programmerName, gender, NIC, mobilePhoneNumber, degree, universityName)</p><p>client(<u>clientId</u>, clientName, address, telephoneNumber)</p><p>project(<u>projectId</u>, projectName, clientId, startDate, endDate, cost)</p><p>workFor(<u>programmerId, projectId</u>, startDate, endDate)</p><p>පහත සඳහන් වගන්ති සලකා බලන්න:</p><p>A - දෙන ලද ඕනෑම අවස්ථාවක දී එක් ක්‍රමලේඛකයකු (programmer) වැඩිමනක් ලෙස එක් ව්‍යාපෘතියක (project) වැඩ කරයි.</p><p>B - එක් ක්‍රමලේඛකයකු දෙන ලද ඕනෑම අවස්ථාවක දී එක් සේවාලාභියකු (client) වෙත පමණක් අනුයුක්ත කරයි.</p><p>C - එක් සේවාලාභියකු හට එක් ව්‍යාපෘතියකට වඩා පැවැතිය හැකි ය.</p><p>සැමවිට ම නිවැරදි වන්නේ ඉහත සඳහන් කවර වගන්තිය/වගන්ති ද?</p>",
+        "content": "<p>ප්‍රශ්න අංක 36 සිට 38 තෙක් ප්‍රශ්නවලට පිළිතුරු සැපයීමට පහත පෙන්වා ඇති සම්බන්ධතා දත්ත සමුදා වගු හතර සලකා බලන්න.</p><p>programmer (<u>programmerId</u>, programmerName, gender, NIC, mobilePhoneNumber, degree, universityName)</p><p>client(<u>clientId</u>, clientName, address, telephoneNumber)</p><p>project(<u>projectId</u>, projectName, clientId, startDate, endDate, cost)</p><p>workFor(<u>programmerId, projectId</u>, startDate, endDate)</p><p>පහත සඳහන් වගන්ති සලකා බලන්න:</p><p>A - දෙන ලද ඕනෑම අවස්ථාවක දී එක් ක්‍රමලේඛකයකු (programmer) වැඩිමනක් ලෙස එක් ව්‍යාපෘතියක (project) වැඩ කරයි.</p><p>B - එක් ක්‍රමලේඛකයකු දෙන ලද ඕනෑම අවස්ථාවක දී එක් සේවාලාභියකු (client) වෙත පමණක් අනුයුක්ත කරයි.</p><p>C - එක් සේවාලාභියකු හට එක් ව්‍යාපෘතියකට වඩා පැවැතිය හැකි ය.</p><p>සැමවිට ම නිවැරදි වන්නේ ඉහත සඳහන් කවර වගන්තිය/වගන්ති ද?</p>",
         "options": [
           "A පමණි",
           "B පමණි",
@@ -575,7 +575,7 @@ export const paper2015_p1: Paper = {
       {
         "id": "pq-2015-p1-40",
         "questionNumber": 40,
-        "content": "<p>ප්‍රශ්න අංක 40 සහ 41 සඳහා පිළිතුරු සැපයීමට පහත පෙන්වා ඇති සම්බන්ධතා දත්ත සමුදා වගු හතර සලකා බලන්න.</p><p>[DIAGRAM:devnote-Four tables are shown. 1. 'item වගුව' (item table) with columns 'item', 'product' and data like (T001, Laptop). 2. 'supplier වගුව' (supplier table) with columns 'supplier', 'name' and data like (S001, BeLap Company Ltd.). 3. 'itemSupplier වගුව' with columns 'item', 'supplier' showing links like (T001, S001). 4. 'delivery වගුව' with columns 'item', 'supplier', 'batch', 'quantity', 'date' and data like (T001, S001, B01, 450, 1.5.2015).]</p><p>''delete from item” යන SQL වගන්තිය ක්‍රියාත්මක කළ විට දත්ත සමුදාය කළමනාකරණ පද්ධතිය මගින් පහත කුමන ක්‍රියාව සිදු කරයි ද?</p>",
+        "content": "<p>ප්‍රශ්න අංක 40 සහ 41 සඳහා පිළිතුරු සැපයීමට පහත පෙන්වා ඇති සම්බන්ධතා දත්ත සමුදා වගු හතර සලකා බලන්න.</p><p>[DIAGRAM:pq-2015-p1-40-tables]</p><p>''delete from item” යන SQL වගන්තිය ක්‍රියාත්මක කළ විට දත්ත සමුදාය කළමනාකරණ පද්ධතිය මගින් පහත කුමන ක්‍රියාව සිදු කරයි ද?</p>",
         "options": [
           "පරිශීලකට ලොප් (delete) කිරීමට අවශ්‍ය කරන උපලැකියාන (records) තෝරා ගන්නා ලෙස දන්වා සිටී.",
           "'item' වගුවේ ඇති සියලු උපලැකියාන ලොප් කිරීම සිදු විය හැකි ය.",

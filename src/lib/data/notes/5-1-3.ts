@@ -30,6 +30,7 @@ export const note_5_1_3: Note = {
         <li>ක්‍රියාවලි නිර්මාණය කිරීම සහ මකා දැමීම.</li>
         <li>CPU කාලය ක්‍රියාවලි අතර බෙදා දීම (Scheduling).</li>
         <li>ක්‍රියාවලි අතර සන්නිවේදනය සහ සමමුහුර්තකරණය (Synchronization) හැසිරවීම සිදු කරයි.</li>
+        <li>අකර්මණ්‍ය (deadlock) අවස්ථා හඳුනාගෙන ඒවා කළමනාකරණය කිරීම.</li>
       </ul>
       
       <h4>iv. මතක කළමනාකරණය (Memory Management)</h4>
@@ -49,6 +50,6 @@ export const note_5_1_3: Note = {
       <p>අනවසර ප්‍රවේශයන්ගෙන් පද්ධතිය සහ පරිශීලක දත්ත ආරක්ෂා කිරීම සඳහා යාන්ත්‍රණ සපයයි. පරිශීලක ගිණුම් (User Accounts), මුරපද (Passwords) සහ ප්‍රවේශ වරප්‍රසාද (Access Privileges) මගින් මෙය සිදු කෙරේ. එසේම, එක් ක්‍රියාවලියකට තවත් ක්‍රියාවලියක මතකයට හෝ සම්පත් වලට බාධා කිරීමට ඉඩ නොදීමෙන් (Protection) පද්ධතියේ ස්ථාවරත්වය සහතික කරයි.</p>
     `,
     tags: ["os", "functions", "resource management", "process management", "memory management", "file system"],
-    relatedQuestions: [],
+    relatedQuestions: [{ id: "pq-2014-p1-15" }],
 };
     

@@ -47,5 +47,5 @@ export const note_5_4_0: Note = {
       </ul>
     `,
     tags: ["memory management", "paging", "segmentation", "virtual memory", "mmu", "page table"],
-    relatedQuestions: ["pq-2022-p2-10c", "pq-2019-p1-4", "pq-2019-p1-15", "pq-2020-p1-4"],
+    relatedQuestions: ["pq-2022-p2-10c", "pq-2019-p1-4", "pq-2019-p1-15", "pq-2020-p1-4", { id: "pq-2015-p1-6" }],
 };
