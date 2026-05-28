@@ -26,7 +26,7 @@ export const note_2_1_5: Note = {
             </li>
         </ul>
         <div class="mt-4 flex justify-center">
-            <Image src="https://picsum.photos/seed/specialpurpose/600/300" alt="Special purpose computer example" width="400" height="200" class="rounded-md border" data-ai-hint="atm machine" />
+            <Image src="https://greenthrottle.com/wp-content/uploads/2020/05/Examples-of-Special-Purpose-Computers.png" alt="Special purpose computer example" width="400" height="200" class="rounded-md border" data-ai-hint="atm machine" />
         </div>
       </div>
       
@@ -44,7 +44,7 @@ export const note_2_1_5: Note = {
             </li>
         </ul>
         <div class="mt-4 flex justify-center">
-            <Image src="https://picsum.photos/seed/generalpurpose/600/300" alt="General purpose computer example" width="400" height="200" class="rounded-md border" data-ai-hint="person using laptop" />
+            <Image src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgqpeMzdQzE6xFx_XUplSzbOTCuq7VzAMi2yDbaPyh_xOKYFKyZeGxx_7UVlsCsUkTgjrN8Bcu6RBSaWikgP89zJWNS9Lef2EAnHoC_xnHgvxqcDmkVi91VBLUWYtv940xQ5ymD7UsOMkw/s1600/computer.jpg" alt="General purpose computer example" width="400" height="200" class="rounded-md border" data-ai-hint="person using laptop" />
         </div>
       </div>
     `,

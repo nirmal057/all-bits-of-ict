@@ -24,7 +24,7 @@ export const note_2_1_6: Note = {
             </li>
         </ul>
         <div class="mt-4 flex justify-center">
-            <Image src="https://picsum.photos/seed/supercomputer/600/300" alt="Supercomputer example" width="400" height="200" class="rounded-md border" data-ai-hint="server room" />
+            <Image src="https://upload.wikimedia.org/wikipedia/commons/d/d3/IBM_Blue_Gene_P_supercomputer.jpg" alt="Supercomputer example" width="400" height="200" class="rounded-md border" data-ai-hint="server room" />
         </div>
       </div>
 
@@ -42,7 +42,7 @@ export const note_2_1_6: Note = {
             </li>
         </ul>
          <div class="mt-4 flex justify-center">
-            <Image src="https://picsum.photos/seed/mainframe/600/300" alt="Mainframe computer example" width="400" height="200" class="rounded-md border" data-ai-hint="data center" />
+            <Image src="https://microcontrollerslab.com/wp-content/uploads/2019/06/Mainframe-and-Mini-Computer.jpg" alt="Mainframe computer example" width="400" height="200" class="rounded-md border" data-ai-hint="data center" />
         </div>
       </div>
 
@@ -64,7 +64,7 @@ export const note_2_1_6: Note = {
             <li><b>ෆැබ්ලට් (Phablet):</b> ස්මාර්ට් ෆෝනයක සහ ටැබ්ලටයක ලක්ෂණ දෙකම ඇති, විශාල තිර සහිත ස්මාර්ට් ෆෝන්.</li>
         </ul>
          <div class="mt-4 flex justify-center">
-            <Image src="https://picsum.photos/seed/mobiledevices/600/300" alt="Mobile devices example" width="400" height="200" class="rounded-md border" data-ai-hint="smartphone tablet" />
+            <Image src="https://www.essay.ws/wp-content/uploads/2015/11/mobile-devices.jpg" alt="Mobile devices example" width="400" height="200" class="rounded-md border" data-ai-hint="smartphone tablet" />
         </div>
       </div>
     `,

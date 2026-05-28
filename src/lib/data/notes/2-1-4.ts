@@ -24,7 +24,7 @@ export const note_2_1_4: Note = {
             </li>
         </ul>
         <div class="mt-4 flex justify-center">
-            <Image src="https://picsum.photos/seed/analog/600/300" alt="Analog device example" width="400" height="200" class="rounded-md border" data-ai-hint="analog gauge" />
+            <Image src="https://upload.wikimedia.org/wikipedia/commons/c/c6/PACE-TR-10_analog_computer_-_National_Cryptologic_Museum_-_DSC07908.JPG" alt="Analog device example" width="400" height="200" class="rounded-md border" data-ai-hint="analog gauge" />
         </div>
       </div>
 
@@ -43,7 +43,7 @@ export const note_2_1_4: Note = {
             </li>
         </ul>
         <div class="mt-4 flex justify-center">
-            <Image src="https://picsum.photos/seed/digital/600/300" alt="Digital device example" width="400" height="200" class="rounded-md border" data-ai-hint="modern laptop" />
+            <Image src="https://upload.wikimedia.org/wikipedia/commons/a/a3/ThinkCentre_S50.jpg" alt="Digital device example" width="400" height="200" class="rounded-md border" data-ai-hint="modern laptop" />
         </div>
       </div>
 
@@ -61,7 +61,7 @@ export const note_2_1_4: Note = {
             </li>
         </ul>
         <div class="mt-4 flex justify-center">
-            <Image src="https://picsum.photos/seed/hybrid/600/300" alt="Hybrid device example" width="400" height="200" class="rounded-md border" data-ai-hint="medical monitor" />
+            <Image src="https://www.thewindowsclub.com/wp-content/uploads/2020/02/Hybrid-Computer.jpg" alt="Hybrid device example" width="400" height="200" class="rounded-md border" data-ai-hint="medical monitor" />
         </div>
       </div>
     `,
