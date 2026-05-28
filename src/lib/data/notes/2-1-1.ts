@@ -13,7 +13,7 @@ export const note_2_1_1: Note = {
       <div class="p-4 border-l-4 my-4 bg-muted">
         <h4 class="font-bold">ඇබකසය (Abacus) - ක්‍රි.පූ. 2400 පමණ</h4>
         <p>ලොව පළමු ගණක යන්ත්‍රය ලෙස සැලකේ. පබළු හෝ ගල් කැට කම්බි මත එහා මෙහා කිරීමෙන් එකතු කිරීම, අඩු කිරීම, ගුණ කිරීම, සහ බෙදීම වැනි මූලික ගණිත කර්ම සිදු කිරීමට මෙය භාවිතා කරන ලදී. එය අදටත් ලෝකයේ සමහර ප්‍රදේශවල භාවිතා වේ.</p>
-        <Image src="https://picsum.photos/seed/abacus/600/400" alt="Abacus" width="300" height="200" class="mt-2 rounded-md border" data-ai-hint="ancient abacus" />
+        <Image src="https://upload.wikimedia.org/wikipedia/commons/a/af/Abacus_%28PSF%29.png" alt="Abacus" width="300" height="200" class="mt-2 rounded-md border" data-ai-hint="ancient abacus" />
       </div>
 
       <h3>යාන්ත්‍රික යුගය (Mechanical Era: 1450-1840)</h3>
@@ -21,7 +21,7 @@ export const note_2_1_1: Note = {
       <div class="p-4 border-l-4 my-4 bg-muted">
         <h4 class="font-bold">පැස්කලයින් (Pascaline) - 1642</h4>
         <p>ප්‍රංශ ගණිතඥයෙකු වූ බ්ලේස් පැස්කල් (Blaise Pascal) විසින් නිර්මාණය කරන ලදී. මෙය එකතු කිරීම සහ අඩු කිරීම සිදු කළ හැකි පළමු යාන්ත්‍රික ගණක යන්ත්‍ර වලින් එකකි.</p>
-         <Image src="https://picsum.photos/seed/pascaline/600/400" alt="Pascaline" width="300" height="200" class="mt-2 rounded-md border" data-ai-hint="pascaline calculator" />
+         <Image src="https://upload.wikimedia.org/wikipedia/commons/7/78/Pascaline-CnAM_823-1-IMG_1506-black.jpg" alt="Pascaline" width="300" height="200" class="mt-2 rounded-md border" data-ai-hint="pascaline calculator" />
       </div>
       <div class="p-4 border-l-4 my-4 bg-muted">
         <h4 class="font-bold">Stepped Reckoner - 1694</h4>
@@ -34,7 +34,7 @@ export const note_2_1_1: Note = {
             <li><b>Difference Engine (1822):</b> බහුපද ශ්‍රිත (polynomial functions) වගුගත කිරීම සඳහා නිර්මාණය කරන ලද ස්වයංක්‍රීය යාන්ත්‍රික ගණක යන්ත්‍රයකි.</li>
             <li><b>Analytical Engine (1837):</b> මෙය ලොව පළමු සාමාන්‍ය කාර්ය (general-purpose) පරිගණකය සඳහා වූ සැලසුමයි. එයට ආදාන (Input), සැකසීම (Processing - the 'Mill'), මතකය (Memory - the 'Store'), සහ ප්‍රතිදාන (Output) යන නූතන පරිගණකයක සියලුම මූලික කොටස් අඩංගු විය. එය ක්‍රමලේඛනය කිරීම සඳහා සිදුරුපත් (punch cards) භාවිතා කිරීමට යෝජනා විය. මෙම සංකල්ප සඳහා සහාය දුන් ඒඩා ලව්ලේස් (Ada Lovelace) ලොව පළමු පරිගණක ක්‍රමලේඛකයා ලෙස සැලකේ.</li>
         </ul>
-        <Image src="https://picsum.photos/seed/babbage/600/400" alt="Babbage's Engine" width="300" height="200" class="mt-2 rounded-md border" data-ai-hint="analytical engine" />
+        <Image src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Charles_Babbage_-_1860.jpg" alt="Babbage's Engine" width="300" height="200" class="mt-2 rounded-md border" data-ai-hint="analytical engine" />
       </div>
 
       <h3>විද්‍යුත්-යාන්ත්‍රික යුගය (Electro-Mechanical Era: 1840–1940)</h3>
