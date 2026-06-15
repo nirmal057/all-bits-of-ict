@@ -73,6 +73,7 @@ export default function AppHomePage() {
   const contentRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const mainScrollAreaRef = useRef<HTMLDivElement>(null);
   const [scrollTargetId, setScrollTargetId] = useState<string | null>(null);
+  const [questionToScrollTo, setQuestionToScrollTo] = useState<string | null>(null);
   const [isScrolling, setIsScrolling] = useState(false);
   const observerRef = useRef<IntersectionObserver | null>(null);
   const { activeTrack, toggleBookmark, addLastViewed } = useProgressStore();
@@ -108,12 +109,10 @@ export default function AppHomePage() {
       }
       if (topic.subTopics) {
           topic.subTopics.forEach(subTopic => {
-              // Add the sub-topic itself as a chapter page
               notes.push(subTopic);
               notes = notes.concat(getNotesForTopic(subTopic));
           });
       } else if (!topic.notes) {
-        // If a topic has no subtopics and no notes, it might be a chapter page itself.
         notes.push(topic);
       }
       return notes;
@@ -165,7 +164,7 @@ export default function AppHomePage() {
       const timer = setTimeout(() => {
         setIsScrolling(false);
         setScrollTargetId(null); 
-      }, 1000); // Allow 1 second for scroll to complete
+      }, 1000); 
 
       return () => clearTimeout(timer);
     }
@@ -248,6 +247,11 @@ export default function AppHomePage() {
  const handleItemSelect = (id: string, type: 'note' | 'paper' | 'question' | 'tool' | 'cover-page' | 'toc-page' | 'topic' | 'glossary', shouldScroll = true, isNewHistoryEntry = true) => {
     let contentToShow: (Note | Paper | Topic)[] = [];
     let finalSelectedId = id;
+    let newQuestionToScrollTo: string | null = null;
+
+    if (type !== 'question') {
+      setQuestionToScrollTo(null);
+    }
 
     switch(type) {
         case 'note':
@@ -299,23 +303,28 @@ export default function AppHomePage() {
             finalSelectedId = id;
             break;
         case 'question':
-            const paperOfQuestion = allPapers.find(p => 
+            const paperOfQuestion = [...allPapers, ...data.modelPapers, ...data.recallPapers].find(p => 
                 (p.content.hasOwnProperty('questions') ? (p.content as any).questions : [...(p.content as any).partA.questions, ...(p.content as any).partB.questions])
                 .some((q: any) => q.id === id)
             );
             if (paperOfQuestion) {
                 contentToShow = [paperOfQuestion];
-                finalSelectedId = id; 
+                finalSelectedId = paperOfQuestion.id;
+                newQuestionToScrollTo = id;
             }
             break;
     }
     
-    if (shouldScroll) {
+    if (shouldScroll && type !== 'question') {
         mainScrollAreaRef.current?.scrollTo({ top: 0, behavior: 'auto' });
     }
     
-    setActiveContent(contentToShow);
-    setSelectedItemId(id); 
+    if (activeContent.length === 0 || contentToShow.length === 0 || activeContent[0].id !== contentToShow[0]?.id) {
+        setActiveContent(contentToShow);
+    }
+
+    setQuestionToScrollTo(newQuestionToScrollTo);
+    setSelectedItemId(finalSelectedId); 
     setMobileMenuOpen(false);
 
     if (isNewHistoryEntry && id !== history[historyIndex]) {
@@ -325,7 +334,7 @@ export default function AppHomePage() {
         setHistoryIndex(newHistory.length - 1);
     }
 
-    if (shouldScroll && finalSelectedId !== 'cover-page' && finalSelectedId !== 'toc-page' && finalSelectedId !== 'glossary-page') {
+    if (shouldScroll && type !== 'question' && finalSelectedId !== 'cover-page' && finalSelectedId !== 'toc-page' && finalSelectedId !== 'glossary-page') {
       setTimeout(() => setScrollTargetId(finalSelectedId), 50);
     }
   };
@@ -353,7 +362,8 @@ export default function AppHomePage() {
       const prevId = history[newIndex];
       const prevItem = allContent.find(item => item.id === prevId);
       if (prevItem) {
-        handleItemSelect(prevId, ('year' in prevItem ? 'paper' : 'note') as any, true, false);
+        const type = isPaper(prevItem) ? 'paper' : allNotes.some(n => n.id === prevId) ? 'note' : 'question';
+        handleItemSelect(prevId, type as any, true, false);
         setHistoryIndex(newIndex);
       }
     }
@@ -365,7 +375,8 @@ export default function AppHomePage() {
       const nextId = history[newIndex];
       const nextItem = allContent.find(item => item.id === nextId);
       if (nextItem) {
-        handleItemSelect(nextId, ('year' in nextItem ? 'paper' : 'note') as any, true, false);
+        const type = isPaper(nextItem) ? 'paper' : allNotes.some(n => n.id === nextId) ? 'note' : 'question';
+        handleItemSelect(nextId, type as any, true, false);
         setHistoryIndex(newIndex);
       }
     }
@@ -422,7 +433,7 @@ export default function AppHomePage() {
         const isTool = 'tags' in item && item.tags?.includes('tool');
 
         const component = isPaper(item)
-          ? <PaperView paper={item as Paper} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} />
+          ? <PaperView paper={item as Paper} onNoteLinkClick={(noteId) => handleItemSelect(noteId, 'note')} scrollToQuestionId={questionToScrollTo} />
           : <NoteView note={item as Note} onQuestionLinkClick={(questionId) => handleItemSelect(questionId, 'question')} />;
         
         return (

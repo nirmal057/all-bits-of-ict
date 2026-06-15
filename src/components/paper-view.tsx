@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import type { Paper, PaperI, PaperII, MCQQuestion, StructuredQuestion, PaperPart, MarkingComponent, Note, SubQuestion } from "@/lib/types";
 import { Button } from "./ui/button";
 import { Link, CheckCircle, XCircle, RefreshCcw, Award } from "lucide-react";
@@ -51,8 +51,9 @@ const parseQuestionContent = (content: string) => {
 
 
 interface PaperViewProps {
-    paper: Paper | Note; // Allow both Paper and Note for model papers
+    paper: Paper | Note; 
     onNoteLinkClick: (noteId: string) => void;
+    scrollToQuestionId?: string | null;
 }
 
 const MCQQuestionView = ({ 
@@ -78,7 +79,7 @@ const MCQQuestionView = ({
             if (!hintShown) {
                 setShowHint(true);
                 sessionStorage.setItem('noteLinkHintShown', 'true');
-                const timer = setTimeout(() => setShowHint(false), 3000); // Show hint for 3 seconds
+                const timer = setTimeout(() => setShowHint(false), 3000); 
                 return () => clearTimeout(timer);
             }
         }
@@ -319,10 +320,27 @@ const PaperIIView = ({ content, onNoteLinkClick }: { content: PaperII, onNoteLin
 };
 
 
-export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
+export function PaperView({ paper, onNoteLinkClick, scrollToQuestionId }: PaperViewProps) {
+    const viewRef = useRef<HTMLDivElement>(null);
     const isFullPaper = (p: Paper | Note): p is Paper => 'year' in p && 'content' in p && typeof p.content === 'object';
     
+    useEffect(() => {
+        if (scrollToQuestionId && viewRef.current) {
+            const questionElement = document.getElementById(scrollToQuestionId);
+            if (questionElement) {
+                setTimeout(() => {
+                    questionElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    questionElement.classList.add('highlight-question');
+                    setTimeout(() => {
+                        questionElement.classList.remove('highlight-question');
+                    }, 2000); // Highlight for 2 seconds
+                }, 100); // Delay to ensure content is rendered
+            }
+        }
+    }, [scrollToQuestionId]);
+
     if (!isFullPaper(paper)) {
+        // This handles model papers that are structured as Notes
         return <NoteView note={paper as Note} onQuestionLinkClick={onNoteLinkClick} />;
     }
 
@@ -354,7 +372,17 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         : paper.time;
 
     return (
-        <div className="a4-page">
+        <div className="a4-page" ref={viewRef}>
+             <style jsx global>{`
+                .highlight-question {
+                    background-color: var(--highlight-bg, #fefce8); /* Yellow-100 */
+                    transition: background-color 0.5s ease-in-out;
+                    border-radius: 8px;
+                }
+                .dark .highlight-question {
+                    background-color: var(--highlight-bg-dark, #42422a); /* Darker yellow */
+                }
+            `}</style>
              <div className="text-xs font-mono flex justify-between">
                 <span>{isModelPaper ? `ModelPaper/${paper.year}/${subjectCode}/${paperType}` : `AL/${paper.year}/${subjectCode}/S-${paperType}`}</span>
             </div>
@@ -373,9 +401,9 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
                      <div className="paper-title-section text-center justify-center">
                         {examName ? (
                             <div className="text-center leading-tight">
-                                <p className="font-bold">{examName.sinhala}, {paper.year}</p>
-                                <p className="font-bold">{examName.tamil}, {paper.year}</p>
-                                <p className="font-bold">{examName.english}, {paper.year}</p>
+                                <p className="font-bold">{examName.sinhala}, ${paper.year}</p>
+                                <p className="font-bold">{examName.tamil}, ${paper.year}</p>
+                                <p className="font-bold">{examName.english}, ${paper.year}</p>
                             </div>
                         ) : (
                              <p className="font-bold">{paper.title}</p>
@@ -414,5 +442,3 @@ export function PaperView({ paper, onNoteLinkClick }: PaperViewProps) {
         </div>
     );
 }
-
-    
